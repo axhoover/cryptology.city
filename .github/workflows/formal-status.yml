@@ -1,0 +1,55 @@
+name: Formal status
+
+# Refreshes .formal/status.json, the prove2.me status of every formalization a
+# page links (scripts/sync-formal-status.mjs). Kept apart from the weekly
+# orchestrator so that refreshing statuses never starts the content bots.
+# Skipped until the PROVE2ME_API_KEY secret is set.
+
+on:
+  schedule:
+    # Saturdays at 04:00 UTC, an hour after the orchestrator.
+    - cron: "0 4 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: formal-status
+  cancel-in-progress: false
+
+jobs:
+  formal_status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - run: npm ci
+
+      - name: Sync prove2.me statuses
+        env:
+          PROVE2ME_API_KEY: ${{ secrets.PROVE2ME_API_KEY }}
+        run: |
+          if [ -z "$PROVE2ME_API_KEY" ]; then
+            echo "PROVE2ME_API_KEY is not set; skipping."
+            exit 0
+          fi
+          node scripts/sync-formal-status.mjs
+
+      - name: Commit status snapshot
+        run: |
+          git config user.name "cryptology-city-orchestrator[bot]"
+          git config user.email "orchestrator@cryptology.city"
+          git add .formal/status.json
+          if git diff --cached --quiet; then
+            echo "No status changes to commit."
+          else
+            git commit -m "formal: refresh prove2.me statuses"
+            git pull --rebase origin main
+            git push
+          fi

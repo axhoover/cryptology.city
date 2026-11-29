@@ -2,7 +2,7 @@ name: Weekly orchestrator
 
 on:
   schedule:
-    # Mondays at 12:00 UTC.
+    # Saturdays at 03:00 UTC.
     - cron: "0 3 * * 6"
   workflow_dispatch:
     inputs:
@@ -72,6 +72,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run_editor == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -88,6 +89,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --max-turns 50
           prompt: |
             Follow the instructions in `.orchestrator/prompts/editor.md`.
             Your scope is the `editor.scope` array in `.orchestrator/state/plan.json`.
@@ -96,6 +99,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run_reference_fixer == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -112,6 +116,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --max-turns 50
           prompt: |
             Follow the instructions in `.orchestrator/prompts/reference-fixer.md`.
             Use `.orchestrator/state/plan.json` for scope and mode
@@ -121,6 +127,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run_skeptical_checker == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -149,6 +156,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run_refactor_simplifier == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -165,6 +173,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --max-turns 50
           prompt: |
             Follow the instructions in `.orchestrator/prompts/refactor-simplifier.md`.
             Read `.orchestrator/state/plan.json` for the trigger reason.
@@ -206,6 +216,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run_microcrypt_sync == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -246,6 +257,8 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --max-turns 50
           prompt: |
             Follow the instructions in `.orchestrator/prompts/microcrypt-sync.md`.
             Read `.orchestrator/state/microcrypt-plan.json` for the current sync plan.
@@ -279,45 +292,6 @@ jobs:
             echo "No state changes to commit."
           else
             git commit -m "orchestrator: microcrypt-sync state (run #${{ needs.plan.outputs.run_count }})"
-            git pull --rebase origin main
-            git push
-          fi
-
-  # Refreshes .formal/status.json, the prove2.me status of every formalization
-  # a page links (scripts/sync-formal-status.mjs). Independent of the plan:
-  # statuses change on prove2.me, not in this repository. Skipped until the
-  # PROVE2ME_API_KEY secret is set.
-  formal_status:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - run: npm ci
-
-      - name: Sync prove2.me statuses
-        id: sync
-        env:
-          PROVE2ME_API_KEY: ${{ secrets.PROVE2ME_API_KEY }}
-        run: |
-          if [ -z "$PROVE2ME_API_KEY" ]; then
-            echo "PROVE2ME_API_KEY is not set; skipping."
-            exit 0
-          fi
-          node scripts/sync-formal-status.mjs
-
-      - name: Commit status snapshot
-        run: |
-          git config user.name "cryptology-city-orchestrator[bot]"
-          git config user.email "orchestrator@cryptology.city"
-          git add .formal/status.json
-          if git diff --cached --quiet; then
-            echo "No status changes to commit."
-          else
-            git commit -m "formal: refresh prove2.me statuses"
             git pull --rebase origin main
             git push
           fi

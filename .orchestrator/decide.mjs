@@ -60,6 +60,11 @@ const DEEP_DIRS = [
 const QUIET_DAYS_FOR_REFACTOR = 30;
 const HUMAN_VERIFIED_REFACTOR_AGE_DAYS = 180;
 const ROT_SWEEP_EVERY_N_RUNS = 4;
+// Most files a file-list bot (editor, reference-fixer, skeptical-checker) is
+// given in one run. A run after a long pause or a site-wide change otherwise
+// hands every bot thousands of files at once. Files past the cap are not
+// carried over: last_run.json advances regardless.
+const MAX_SCOPE = Number(process.env.ORCHESTRATOR_MAX_SCOPE ?? 40);
 const TODO_TRIAGE_THRESHOLD = 25;
 
 const BOT_KEYS = [
@@ -515,6 +520,20 @@ function emitGhOutputs(plan) {
   appendFileSync(outPath, lines.join("\n") + "\n");
 }
 
+/**
+ * Truncates every array scope to its first `max` entries, recording the full
+ * count in `scope_total` and in the reason. Mutates and returns `plan`.
+ */
+export function capScopes(plan, max = MAX_SCOPE) {
+  for (const info of Object.values(plan.bots)) {
+    if (!Array.isArray(info.scope) || info.scope.length <= max) continue;
+    info.scope_total = info.scope.length;
+    info.scope = info.scope.slice(0, max);
+    info.reason += ` (capped at ${max} of ${info.scope_total})`;
+  }
+  return plan;
+}
+
 // ----- Main ----------------------------------------------------------------
 
 async function main() {
@@ -570,6 +589,8 @@ async function main() {
     }
   }
 
+  capScopes(finalPlan);
+
   writeFileSync(PLAN_PATH, JSON.stringify(finalPlan, null, 2) + "\n");
   writeFileSync(REPORT_PATH, renderReport(finalPlan));
   writeFileSync(
@@ -590,7 +611,11 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error(err.stack || err.message);
-  process.exit(1);
-});
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+)
+  main().catch((err) => {
+    console.error(err.stack || err.message);
+    process.exit(1);
+  });
