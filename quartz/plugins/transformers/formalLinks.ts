@@ -39,8 +39,11 @@ export interface FormalEntry {
   variant?: string;
 }
 
-/** Snapshot entries by prove2.me id: { kind, status? }. */
-export type FormalStatus = Map<string, { kind: FormalKind; status?: string }>;
+/** Snapshot entries by prove2.me id: { kind, lean, status? }. */
+export type FormalStatus = Map<
+  string,
+  { kind: FormalKind; lean?: string; status?: string }
+>;
 
 export const prove2meUrl = (id: string) => `https://prove2.me/theorems/${id}`;
 
@@ -97,6 +100,7 @@ export function loadFormalStatus(file: string): FormalStatus {
       if (r?.kind !== "theorem" && r?.kind !== "definition") continue;
       status.set(id, {
         kind: r.kind,
+        ...(typeof r.lean === "string" ? { lean: r.lean } : {}),
         ...(typeof r.status === "string" ? { status: r.status } : {}),
       });
     }
@@ -106,13 +110,45 @@ export function loadFormalStatus(file: string): FormalStatus {
 }
 
 /**
- * The visible text of an entry's link: "Lean: part, proved". `covers: part`
- * (first entry of a reduction page) adds "part".
+ * An entry's prove2.me status ("Proved", "Open", "Disproved"), or undefined
+ * when the snapshot has none for it. A snapshot record for the same id but a
+ * different kind or Lean name does not count: the status shown must be the
+ * status of the declaration the page names.
  */
-export function formalLabel(e: FormalEntry, status: FormalStatus): string {
+export function entryStatus(
+  e: FormalEntry,
+  status: FormalStatus,
+): string | undefined {
+  const s = status.get(e.prove2me);
+  if (!s || s.kind !== e.kind || s.lean !== e.lean) return undefined;
+  return s.status;
+}
+
+/**
+ * The status of several theorems together, lower-cased: "proved" only when
+ * every one is Proved; "disproved" when any is Disproved, else "open" when any
+ * is Open; undefined when any has no known status, or there are none.
+ */
+export function jointStatus(
+  entries: FormalEntry[],
+  status: FormalStatus,
+): string | undefined {
+  const theorems = entries.filter((e) => e.kind === "theorem");
+  if (!theorems.length) return undefined;
+  const all = theorems.map((e) => entryStatus(e, status));
+  if (all.some((x) => x === undefined)) return undefined;
+  if (all.includes("Disproved")) return "disproved";
+  if (all.includes("Open")) return "open";
+  return all.every((x) => x === "Proved") ? "proved" : undefined;
+}
+
+/**
+ * The visible text of a link: "Lean: part, proved". `covers: part` (first
+ * entry of a reduction page) adds "part"; `joint` is the status to show.
+ */
+export function formalLabel(e: FormalEntry, joint?: string): string {
   if (e.kind === "definition") return "Formal definition";
-  const s = status.get(e.prove2me)?.status?.toLowerCase();
-  const qualifiers = [e.covers === "part" ? "part" : "", s ?? ""].filter(
+  const qualifiers = [e.covers === "part" ? "part" : "", joint ?? ""].filter(
     Boolean,
   );
   return qualifiers.length ? `Lean: ${qualifiers.join(", ")}` : "Lean";
@@ -126,8 +162,10 @@ export function formalTitle(e: FormalEntry, more: number): string {
 
 /**
  * The part of a reduction page's metadata line: a markdown link to the first
- * entry, titled with its Lean name and the number of further theorems. Empty
- * when the page lists none.
+ * entry, titled with its Lean name and the number of further theorems. The
+ * status is the joint status of every theorem the page lists, since `covers`
+ * describes what they prove together: one open or unknown milestone keeps the
+ * line from reading "proved". Empty when the page lists none.
  */
 export function formalPart(
   fm: Record<string, unknown>,
@@ -137,7 +175,8 @@ export function formalPart(
   const first = entries[0];
   if (!first) return "";
   const more = entries.slice(1).filter((e) => e.kind === "theorem").length;
-  return `[${formalLabel(first, status)}](<${prove2meUrl(first.prove2me)}> "${formalTitle(first, more)}")`;
+  const joint = jointStatus(entries, status);
+  return `[${formalLabel(first, joint)}](<${prove2meUrl(first.prove2me)}> "${formalTitle(first, more)}")`;
 }
 
 // ------------------------------------------------------- object pages ----
@@ -170,7 +209,8 @@ export function formalParagraph(
       children.push({ type: "text", value: "Formal definition: " });
       children.push(link(url, `${e.lean} on prove2.me`, e.lean));
     } else {
-      children.push(link(url, formalTitle(e, 0), formalLabel(e, status)));
+      const s = entryStatus(e, status)?.toLowerCase();
+      children.push(link(url, formalTitle(e, 0), formalLabel(e, s)));
     }
   });
   return {

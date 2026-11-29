@@ -1452,12 +1452,12 @@ for (const p of pages) {
           "formal-status-missing",
           `prove2.me item ${e.prove2me} (${e.lean}) has no entry in ${STATUS_FILE}, so the page links it without a status. Run "node scripts/sync-formal-status.mjs" with PROVE2ME_CREDENTIALS set, or wait for the weekly orchestrator run.`,
         );
-      else if (s.kind !== e.kind)
+      else if (s.kind !== e.kind || s.lean !== e.lean)
         err(
           p.file,
           1,
           "formal",
-          `prove2.me item ${e.prove2me} is a ${s.kind} on prove2.me, but the page lists it as a ${e.kind} (${e.lean}).`,
+          `prove2.me item ${e.prove2me} is ${s.kind} ${s.lean} in ${STATUS_FILE}, but the page lists it as ${e.kind} ${e.lean}. Check the id against https://prove2.me/theorems/${e.prove2me}; a valid id of another item must never certify the named one.`,
         );
     }
   }

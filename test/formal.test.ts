@@ -127,9 +127,11 @@ test("the committed snapshot is sorted, versioned and well-typed", () => {
   assert.deepStrictEqual(ids, [...ids].sort());
   for (const [id, v] of Object.entries(json.items) as [string, any][]) {
     assert.match(id, /^[0-9a-f-]{36}$/);
-    if (v.kind === "theorem")
+    assert.match(v.lean, /^[A-Za-z_][\w'.]*$/, id);
+    if (v.kind === "theorem") {
       assert.ok(["Open", "Proved", "Disproved"].includes(v.status), id);
-    else assert.deepStrictEqual(v, { kind: "definition" }, id);
+      assert.deepStrictEqual(Object.keys(v), ["kind", "lean", "status"], id);
+    } else assert.deepStrictEqual(Object.keys(v), ["kind", "lean"], id);
   }
   // Byte-stable: the format sync-formal-status.mjs writes.
   assert.strictEqual(src, JSON.stringify(json, null, 2) + "\n");

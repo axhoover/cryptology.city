@@ -11,8 +11,10 @@ import { VFile } from "vfile";
 import {
   FormalLinks,
   FormalStatus,
+  entryStatus,
   formalEntries,
   formalLabel,
+  jointStatus,
   formalPart,
   prove2meUrl,
 } from "./formalLinks";
@@ -22,33 +24,73 @@ import { BuildCtx } from "../../util/ctx";
 const T = "a2116c31-7349-5f74-89c9-f88fabe7590a";
 const T2 = "60f917de-51ec-5fd6-8915-5ed737628c52";
 const D = "4efe456f-28d7-5667-904a-5b7c9494f104";
+const ROM = "CryptologyCity.schnorr_rom_security";
+const SIM = "CryptologyCity.schnorr_sim_bound";
+const DEF = "CryptologyCity_SchnorrROM";
 const status: FormalStatus = new Map([
-  [T, { kind: "theorem", status: "Proved" }],
-  [T2, { kind: "theorem", status: "Open" }],
-  [D, { kind: "definition" }],
+  [T, { kind: "theorem", lean: ROM, status: "Proved" }],
+  [T2, { kind: "theorem", lean: SIM, status: "Open" }],
+  [D, { kind: "definition", lean: DEF }],
 ]);
+const with2 = (s2: string) =>
+  new Map([
+    ...status,
+    [T2, { kind: "theorem" as const, lean: SIM, status: s2 }],
+  ]);
 
-test("label: status lower-cased, part marked, bare when unknown", () => {
+test("label: status as given, part marked, bare when unknown", () => {
   const [e] = formalEntries({
-    formal: [{ theorem: "A.b", prove2me: T, covers: "statement" }],
+    formal: [{ theorem: ROM, prove2me: T, covers: "statement" }],
   });
-  assert.strictEqual(formalLabel(e, status), "Lean: proved");
+  assert.strictEqual(formalLabel(e, "proved"), "Lean: proved");
   assert.strictEqual(
-    formalLabel({ ...e, covers: "part" }, status),
+    formalLabel({ ...e, covers: "part" }, "proved"),
     "Lean: part, proved",
   );
-  assert.strictEqual(formalLabel(e, new Map()), "Lean");
+  assert.strictEqual(formalLabel(e), "Lean");
+  assert.strictEqual(formalLabel({ ...e, covers: "part" }), "Lean: part");
   assert.strictEqual(
-    formalLabel({ ...e, covers: "part" }, new Map()),
-    "Lean: part",
-  );
-  assert.strictEqual(
-    formalLabel({ kind: "definition", lean: "X", prove2me: D }, status),
+    formalLabel({ kind: "definition", lean: DEF, prove2me: D }, "proved"),
     "Formal definition",
   );
 });
 
-test("reduction line: first entry linked, further theorems counted", () => {
+test("entry status: only for the declaration the page names", () => {
+  const [e] = formalEntries({ formal: [{ theorem: ROM, prove2me: T }] });
+  assert.strictEqual(entryStatus(e, status), "Proved");
+  // A valid id whose snapshot record is another theorem certifies nothing.
+  assert.strictEqual(entryStatus({ ...e, lean: SIM }, status), undefined);
+  assert.strictEqual(
+    entryStatus({ ...e, kind: "definition" }, status),
+    undefined,
+  );
+  assert.strictEqual(entryStatus(e, new Map()), undefined);
+});
+
+test("joint status: proved only when every theorem is", () => {
+  const entries = formalEntries({
+    formal: [
+      { theorem: ROM, prove2me: T, covers: "statement" },
+      { theorem: SIM, prove2me: T2 },
+      { definition: DEF, prove2me: D }, // no status; ignored
+    ],
+  });
+  assert.strictEqual(jointStatus(entries, with2("Proved")), "proved");
+  assert.strictEqual(jointStatus(entries, with2("Open")), "open");
+  assert.strictEqual(jointStatus(entries, with2("Disproved")), "disproved");
+  const missing = new Map(status);
+  missing.delete(T2);
+  assert.strictEqual(jointStatus(entries, missing), undefined);
+  // The milestones proved but the goal Open: never "proved".
+  const goalOpen = new Map([
+    ...with2("Proved"),
+    [T, { kind: "theorem" as const, lean: ROM, status: "Open" }],
+  ]);
+  assert.strictEqual(jointStatus(entries, goalOpen), "open");
+  assert.strictEqual(jointStatus(entries.slice(2), status), undefined);
+});
+
+test("reduction line: first entry linked, joint status, theorems counted", () => {
   const fm = {
     type: "reduction",
     class: "fully-black-box",
@@ -56,19 +98,17 @@ test("reduction line: first entry linked, further theorems counted", () => {
     source: ["[[PS96 - Security Proofs for Signature Schemes|PS96]]"],
     "security-loss": "factor $q_H$",
     formal: [
-      {
-        theorem: "CryptologyCity.schnorr_rom_security",
-        prove2me: T,
-        covers: "statement",
-      },
-      { theorem: "CryptologyCity.schnorr_sim_bound", prove2me: T2 },
-      { definition: "CryptologyCity_SchnorrROM", prove2me: D },
+      { theorem: ROM, prove2me: T, covers: "statement" },
+      { theorem: SIM, prove2me: T2 },
+      { definition: DEF, prove2me: D },
     ],
   };
-  assert.strictEqual(
-    formalPart(fm, status),
-    `[Lean: proved](<${prove2meUrl(T)}> "CryptologyCity.schnorr_rom_security on prove2.me, +1 milestone")`,
-  );
+  const link = (label: string) =>
+    `[${label}](<${prove2meUrl(T)}> "${ROM} on prove2.me, +1 milestone")`;
+  // The goal is Proved, the milestone Open: the page is not "proved".
+  assert.strictEqual(formalPart(fm, status), link("Lean: open"));
+  assert.strictEqual(formalPart(fm, with2("Proved")), link("Lean: proved"));
+  assert.strictEqual(formalPart(fm, new Map()), link("Lean"));
   const parts = relationMetaParts(fm, new Map(), {}, status);
   // After the sources, before the security loss.
   assert.strictEqual(parts.at(-2), formalPart(fm, status));
@@ -109,17 +149,13 @@ test("object page: a line under the H1 and under the variant's heading", async (
       second: { anchor: "#schnorr-signatures-1" },
     },
     formal: [
+      { definition: DEF, prove2me: D, variant: "schnorr-signature" },
       {
-        definition: "CryptologyCity_SchnorrROM",
-        prove2me: D,
-        variant: "schnorr-signature",
-      },
-      {
-        theorem: "CryptologyCity.schnorr_sim_bound",
+        theorem: SIM,
         prove2me: T2,
         variant: "second",
       },
-      { theorem: "CryptologyCity.schnorr_rom_security", prove2me: T },
+      { theorem: ROM, prove2me: T },
     ],
   } as never;
   const processor = unified()

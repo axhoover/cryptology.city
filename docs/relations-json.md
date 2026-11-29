@@ -171,8 +171,10 @@ when there are none.
 the page's (a fixed group rather than a group generator, the exact bound) is
 `rationale.formal`. The item's prove2.me status is deliberately absent: it
 changes on prove2.me, so it lives in `.formal/status.json`, which
-`scripts/sync-formal-status.mjs` refreshes weekly, and this manifest stays a
-function of `content/` alone.
+`scripts/sync-formal-status.mjs` refreshes weekly after checking each id's
+declaration name on prove2.me against `lean`, and this manifest stays a
+function of `content/` alone. A consumer reading that snapshot should count a
+status only for a record whose `kind` and `lean` match the entry.
 
 ### `rationale`
 

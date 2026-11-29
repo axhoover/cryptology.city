@@ -5,6 +5,7 @@
 //
 //   node scripts/sync-formal-status.mjs          fetch and rewrite the snapshot
 //   node scripts/sync-formal-status.mjs --dry    fetch and print what would change
+//   --root <dir>   read <dir>/content and write <dir>/.formal (default: the repo)
 //
 // The prove2.me API answers only authenticated requests. The key comes from
 // PROVE2ME_API_KEY, or from PROVE2ME_CREDENTIALS (JSON with an "api_key"
@@ -13,8 +14,12 @@
 //
 // The snapshot has no timestamp and its items are sorted by id, so an
 // unchanged status gives a byte-identical file and a diff always means a
-// status changed. Items no page links any more are dropped. Any failed lookup
-// aborts the run without writing, so a partial snapshot is never committed.
+// status changed. Items no page links any more are dropped. Each id must name
+// the same declaration on every page, and prove2.me must return that
+// declaration's name (theorem_name or definition_name, compared exactly) for
+// it: a valid id of a different item never certifies the named one. Any failed
+// lookup or mismatch aborts the run without writing, so a partial or wrong
+// snapshot is never committed.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -23,10 +28,11 @@ import { formalEntries, STATUS_FILE, THEOREM_STATUSES } from "./formal.mjs";
 const require = createRequire(import.meta.url);
 const matter = require("gray-matter");
 
-const ROOT = path.resolve(
-  path.dirname(new URL(import.meta.url).pathname),
-  "..",
-);
+const rootArg = process.argv.indexOf("--root");
+const ROOT =
+  rootArg > 0
+    ? path.resolve(process.argv[rootArg + 1])
+    : path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CONTENT = path.join(ROOT, "content");
 const API = process.env.PROVE2ME_API ?? "https://prove2.me/api/v1";
 const DRY = process.argv.includes("--dry");
@@ -41,7 +47,7 @@ function walk(dir) {
   return out;
 }
 
-// id -> kind, from every page's entries.
+// id -> { kind, lean }, from every page's entries.
 const wanted = new Map();
 for (const f of walk(CONTENT)) {
   let fm;
@@ -52,13 +58,13 @@ for (const f of walk(CONTENT)) {
   }
   for (const e of formalEntries(fm)) {
     const prev = wanted.get(e.prove2me);
-    if (prev && prev !== e.kind) {
+    if (prev && (prev.kind !== e.kind || prev.lean !== e.lean)) {
       console.error(
-        `${e.prove2me} is listed as both a theorem and a definition; fix the pages first (npm run lint).`,
+        `sync-formal-status: ${e.prove2me} is listed as ${prev.kind} ${prev.lean} and as ${e.kind} ${e.lean} (${path.relative(ROOT, f)}); one id names one prove2.me item. ${STATUS_FILE} left unchanged.`,
       );
       process.exit(1);
     }
-    wanted.set(e.prove2me, e.kind);
+    wanted.set(e.prove2me, { kind: e.kind, lean: e.lean });
   }
 }
 
@@ -102,21 +108,23 @@ async function main() {
 
   const items = {};
   for (const id of [...wanted.keys()].sort()) {
-    const kind = wanted.get(id);
-    if (kind === "theorem") {
-      const t = unwrap(
-        await call("GET", `/theorems/${id}`, { token }),
-        "theorem",
+    const { kind, lean } = wanted.get(id);
+    const route = kind === "theorem" ? `/theorems/${id}` : `/definitions/${id}`;
+    const r = unwrap(await call("GET", route, { token }), kind);
+    const name = r?.[`${kind}_name`];
+    if (name !== lean)
+      throw new Error(
+        `GET ${route} is ${kind} ${JSON.stringify(name)}, but the pages list this id as ${lean}. Fix the id or the name on the page`,
       );
-      if (!THEOREM_STATUSES.includes(t?.status))
+    if (kind === "theorem") {
+      if (!THEOREM_STATUSES.includes(r.status))
         throw new Error(
-          `GET /theorems/${id}: unexpected status ${JSON.stringify(t?.status)} (expected one of ${THEOREM_STATUSES.join(", ")})`,
+          `GET ${route}: unexpected status ${JSON.stringify(r.status)} (expected one of ${THEOREM_STATUSES.join(", ")})`,
         );
-      items[id] = { kind, status: t.status };
+      items[id] = { kind, lean, status: r.status };
     } else {
-      // Definitions have no status; the lookup confirms the item exists.
-      unwrap(await call("GET", `/definitions/${id}`, { token }), "definition");
-      items[id] = { kind };
+      // Definitions have no status; the lookup confirms the item and its name.
+      items[id] = { kind, lean };
     }
   }
 

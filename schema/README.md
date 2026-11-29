@@ -269,15 +269,29 @@ The site shows a reduction page's first entry in the line under its title
 (`Implication · … · PS96 · Lean: proved`), linked to prove2.me, the further
 theorems counted in the link's tooltip. An object page shows its entries in a
 line of the same style under the H1, or under the heading of the variant an
-entry names. The status shown is the item's prove2.me status (Open, Proved,
-Disproved; definitions have none), read from `.formal/status.json`, never
-fetched at build time: the prove2.me API needs an API key, and a build must not
-depend on it. `node scripts/sync-formal-status.mjs` rewrites the snapshot (key
-in `PROVE2ME_API_KEY`, or `PROVE2ME_CREDENTIALS` as JSON with `api_key`), and the
-weekly orchestrator runs it and commits the result. The snapshot is sorted and
-carries no timestamp, so a diff always means a status changed. The lint warns
-on an item missing from it (`formal-status-missing`), which the page then links
-without a status.
+entry names.
+
+The status shown is the item's prove2.me status (Open, Proved, Disproved;
+definitions have none). On a reduction page it is the joint status of every
+theorem the page lists, because `covers` describes what they prove together:
+"proved" only when every one is Proved, "disproved" when any is Disproved,
+"open" when any is Open, and no status when any is unknown. Pedersen's page
+does not read "proved" on its binding proof alone while hiding is open.
+
+Statuses come from `.formal/status.json`, never fetched at build time: the
+prove2.me API needs an API key, and a build must not depend on it. Each
+snapshot record holds the item's kind, Lean name and status. A status counts
+for a page entry only when the record's kind and Lean name match the entry, so
+a valid id of a different item never certifies the named one; the lint rejects
+such a mismatch (`formal`) and warns on an item missing from the snapshot
+(`formal-status-missing`), which the page then links without a status.
+`node scripts/sync-formal-status.mjs` rewrites the snapshot (key in
+`PROVE2ME_API_KEY`, or `PROVE2ME_CREDENTIALS` as JSON with `api_key`), and the
+weekly orchestrator runs it and commits the result. It fails without writing
+when one id is declared as two items, or when prove2.me's `theorem_name` or
+`definition_name` for an id differs from the name the pages give it. The
+snapshot is sorted and carries no timestamp, so a diff always means a status
+changed.
 
 `relations.json` carries the entries, ids only, as `formal` on the reduction or
 object record (`docs/relations-json.md`); the status stays out of it, since the

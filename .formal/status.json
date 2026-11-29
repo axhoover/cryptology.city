@@ -3,107 +3,134 @@
   "items": {
     "03503cd1-a3da-510a-8d29-cf0a912c17fa": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_fork_extract",
       "status": "Proved"
     },
     "053a4115-a41a-5b4c-afd9-83aac277cdf3": {
       "kind": "theorem",
+      "lean": "CryptologyCity.kr00_uniform",
       "status": "Proved"
     },
     "07cbb16e-e56f-4604-b934-1edbd7b8697c": {
-      "kind": "definition"
+      "kind": "definition",
+      "lean": "CryptologyCity_DLogGames"
     },
     "49e3c29b-ec15-5d09-af7d-88e432f1f7c8": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_correct",
       "status": "Proved"
     },
     "4b1dcfa3-c94f-5941-8082-ac3dcf1e8d0d": {
       "kind": "theorem",
+      "lean": "CryptologyCity.kr00_tcol_bijective",
       "status": "Proved"
     },
     "4b754b36-5e00-5b17-b992-58666f85b759": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_special_soundness",
       "status": "Proved"
     },
     "4dc35beb-9fb3-4ff3-8fe9-7330f69637c1": {
       "kind": "theorem",
+      "lean": "CryptologyCity.pedersen_hiding",
       "status": "Proved"
     },
     "4efe456f-28d7-5667-904a-5b7c9494f104": {
-      "kind": "definition"
+      "kind": "definition",
+      "lean": "CryptologyCity_SchnorrROM"
     },
     "60f917de-51ec-5fd6-8915-5ed737628c52": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_sim_bound",
       "status": "Proved"
     },
     "67f60c5b-8624-4006-8c3f-45015894dc41": {
       "kind": "theorem",
+      "lean": "CryptologyCity.cdh_to_dlog",
       "status": "Proved"
     },
     "73015a2a-8613-5846-b2c2-e7d878869842": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_passive_security",
       "status": "Proved"
     },
     "746d45a8-132a-53e3-a4d0-4f80e6e3b8f6": {
-      "kind": "definition"
+      "kind": "definition",
+      "lean": "CryptologyCity_DLogIdentification"
     },
     "8a5fb4e1-9c4e-49dc-ae26-9d4970d513bd": {
       "kind": "theorem",
+      "lean": "CryptologyCity.pedersen_binding",
       "status": "Proved"
     },
     "8d7d854d-8d83-48c2-8d7e-eed7697179ee": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_reset",
       "status": "Proved"
     },
     "933b8658-1272-56a0-b125-eaca7517b02d": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_hvzk",
       "status": "Proved"
     },
     "9458d3da-b71f-4fb0-96a4-89904f23ab6a": {
       "kind": "theorem",
+      "lean": "CryptologyCity.omdl_to_prime_order_dlog",
       "status": "Proved"
     },
     "a2116c31-7349-5f74-89c9-f88fabe7590a": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_rom_security",
       "status": "Proved"
     },
     "a77ae9ad-eb48-55d7-a7dd-a92f925eb503": {
       "kind": "theorem",
+      "lean": "CryptologyCity.cvhp91_collision_resistance",
       "status": "Proved"
     },
     "a7cd2beb-c185-420e-8b5f-a1667e5af4ed": {
       "kind": "theorem",
+      "lean": "CryptologyCity.okamoto_correct",
       "status": "Proved"
     },
     "a9c970a7-b9e8-51e4-a258-b39548bc1324": {
       "kind": "theorem",
+      "lean": "CryptologyCity.pedersen_two_openings",
       "status": "Proved"
     },
     "b85705f5-4ec3-4475-98ec-040c7793b928": {
       "kind": "theorem",
+      "lean": "CryptologyCity.ddh_to_cdh",
       "status": "Proved"
     },
     "ba1231c2-9d80-47f8-97fd-7eeca2a024bf": {
       "kind": "theorem",
+      "lean": "CryptologyCity.okamoto_commitment_uniform",
       "status": "Proved"
     },
     "c46dc786-5ba5-54ca-8352-f18540a92496": {
       "kind": "theorem",
+      "lean": "CryptologyCity.kr00_trapdoor_collision",
       "status": "Proved"
     },
     "ca870db9-aa56-5fdb-a009-d60126783983": {
       "kind": "theorem",
+      "lean": "CryptologyCity.general_forking_lemma",
       "status": "Proved"
     },
     "e6d894dc-606a-5841-9415-6f04080a6bab": {
       "kind": "theorem",
+      "lean": "CryptologyCity.schnorr_commitment_uniform",
       "status": "Proved"
     },
     "f67b7900-8de7-5248-9c4e-58866a546203": {
       "kind": "theorem",
+      "lean": "CryptologyCity.okamoto_special_soundness",
       "status": "Proved"
     },
     "f8c8c880-c947-5975-a941-ab0949456470": {
       "kind": "theorem",
+      "lean": "CryptologyCity.kr00_collision_resistance",
       "status": "Proved"
     }
   }
