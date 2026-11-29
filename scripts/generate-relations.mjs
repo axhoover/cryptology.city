@@ -45,6 +45,7 @@ import {
 import { loadClasses, closure as classClosure } from "./reduction-classes.mjs";
 import { rationaleRecord } from "./lint-edges.mjs";
 import { headingsByAnchor, headingAt } from "./markdown-text.mjs";
+import { formalEntries, formalRecord } from "./formal.mjs";
 const require = createRequire(import.meta.url);
 const matter = require("gray-matter");
 const yaml = require("js-yaml");
@@ -117,6 +118,17 @@ const propositions =
 const variantTitle = (headings, vid, anchor) =>
   (typeof anchor === "string" && headingAt(headings, anchor)) || vid;
 
+// A page's prove2.me formalizations (scripts/formal.mjs), as the record of the
+// page itself (`variant` unset) or of one of its variants carries them; the key
+// is omitted when there are none. Ids only: the status changes on prove2.me
+// and lives in .formal/status.json, outside this manifest.
+const withFormal = (fm, variant) => {
+  const formal = formalEntries(fm)
+    .filter((e) => e.variant === variant)
+    .map(formalRecord);
+  return formal.length ? { formal } : {};
+};
+
 const objects = new Map(); // id -> object record
 for (const p of pages) {
   if (!OBJECT_TYPES.has(p.fm.type)) continue;
@@ -132,6 +144,7 @@ for (const p of pages) {
       title: p.fm.title ?? p.slug,
       aliases: p.fm.aliases ?? [],
       unlisted: p.fm.unlisted === true,
+      ...withFormal(p.fm, undefined),
     });
   for (const [vid, v] of Object.entries(p.fm.variants ?? {})) {
     const anchor = typeof v === "string" ? v : v?.anchor;
@@ -147,7 +160,7 @@ for (const p of pages) {
       title: variantTitle(headings, vid, anchor),
       aliases: [],
       unlisted: p.fm.unlisted === true,
-      ...(typeof v === "object" && v?.formal ? { formal: v.formal } : {}),
+      ...withFormal(p.fm, vid),
     });
   }
 }
@@ -182,6 +195,7 @@ for (const p of pages) {
       // Why a field holds its value, keyed by this record's field names; the
       // key is omitted when the page has no `rationale`.
       ...withRationale(p.fm),
+      ...withFormal(p.fm, undefined),
       status: p.fm.status,
       page: p.rel,
       slug: p.slug,

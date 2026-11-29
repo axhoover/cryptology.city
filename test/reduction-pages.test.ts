@@ -524,7 +524,8 @@ test("rationaleRecord: record field names, record order, omitted when absent", (
     rationale: { source: "x", "conditional-on": "y", oracle: "z" },
   });
   assert.deepEqual(Object.keys(bar), ["conditionalOn", "oracle", "source"]);
-  // The keys are the contract's typing fields, never an endpoint or the id.
+  // The keys are the contract's typing fields (and, on a reduction, its
+  // formalization), never an endpoint or the id.
   assert.deepEqual(Object.keys(RATIONALE_FIELDS.reduction), [
     "kind",
     "class",
@@ -533,6 +534,7 @@ test("rationaleRecord: record field names, record order, omitted when absent", (
     "via",
     "heuristic",
     "security-loss",
+    "formal",
   ]);
   assert.deepEqual(Object.keys(RATIONALE_FIELDS.barrier), [
     "class",

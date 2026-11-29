@@ -162,7 +162,8 @@ export function unnamedConditions(pages, objectIds) {
  * The fields a `rationale` entry may explain, per page type, each mapped to the
  * key its value has in a relations.json record: the typing decisions
  * (schema/README.md § Why a field holds its value: class, model, kind, strength,
- * conditional-on, heuristic, security-loss, via, oracle, source). The endpoints
+ * conditional-on, heuristic, security-loss, via, oracle, source, and on a
+ * reduction formal: how the formal statement differs from the Statement). The endpoints
  * (hypotheses, conclusion), the consequences and circumvented-by take none: a
  * remark about them a reader needs is a Notes bullet. Insertion order is the
  * record's field order, which is the order `rationaleRecord` emits. `oracle` is
@@ -177,6 +178,7 @@ export const RATIONALE_FIELDS = {
     via: "via",
     heuristic: "heuristic",
     "security-loss": "securityLoss",
+    formal: "formal",
   },
   barrier: {
     class: "class",

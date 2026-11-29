@@ -5,11 +5,15 @@ import { Root, Paragraph, Heading } from "mdast";
 import { toString } from "mdast-util-to-string";
 import { QuartzTransformerPlugin } from "../types";
 import { NO_DESCRIPTION_CLASS } from "./description";
+import { FormalStatus, formalPart, loadFormalStatus } from "./formalLinks";
 
 // The metadata line under the H1 of every reduction and barrier page.
 //
 //   # RSA ⇔ FAC
 //   Equivalence · free reduction · non-standard model · DLO24
+//
+// A reduction with a prove2.me formalization (frontmatter `formal`) also links
+// it, after the sources: "· Lean: proved" (quartz/plugins/transformers/formalLinks.ts).
 //
 // The line is built from the page's frontmatter (the relation fields the lint
 // validates) and spliced into the markdown source right after the H1, as an
@@ -41,6 +45,8 @@ export interface Options {
   modelNames: Record<string, string>;
   /** Path to relations.json, relative to the content directory. */
   relationsJson: string;
+  /** Path to the prove2.me status snapshot, relative to the content directory. */
+  formalStatusJson: string;
 }
 
 const defaultOptions: Options = {
@@ -65,6 +71,7 @@ const defaultOptions: Options = {
     other: "non-standard model",
   },
   relationsJson: "../.reductions/relations.json",
+  formalStatusJson: "../.formal/status.json",
 };
 
 // ------------------------------------------------------------ resolution ----
@@ -287,6 +294,7 @@ export function relationMetaParts(
   fm: Frontmatter,
   objects: ObjectIndex,
   options: Partial<Options> = {},
+  formalStatus: FormalStatus = new Map(),
 ): string[] {
   const opts = { ...defaultOptions, ...options };
   const parts: string[] = [];
@@ -319,6 +327,8 @@ export function relationMetaParts(
     const via = asList(fm.via);
     if (via.length) parts.push(`via ${via.join(", ")}`);
     if (sources.length) parts.push(sources.join(", "));
+    const formal = formalPart(fm, formalStatus);
+    if (formal) parts.push(formal);
     const loss = scalar(fm["security-loss"]);
     if (loss) parts.push(`security loss: ${loss}`);
   } else if (fm.type === "barrier") {
@@ -427,7 +437,10 @@ export const RelationMeta: QuartzTransformerPlugin<Partial<Options>> = (
       const objects = loadObjectIndex(
         path.resolve(ctx.argv.directory, opts.relationsJson),
       );
-      const parts = relationMetaParts(fm.data, objects, opts);
+      const formalStatus = loadFormalStatus(
+        path.resolve(ctx.argv.directory, opts.formalStatusJson),
+      );
+      const parts = relationMetaParts(fm.data, objects, opts, formalStatus);
       if (!parts.length) return src;
       return insertUnderH1(src, fm.end, `${parts.join(SEPARATOR)} ${MARKER}`);
     },
