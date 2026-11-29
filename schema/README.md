@@ -288,7 +288,7 @@ such a mismatch (`formal`) and warns on an item missing from the snapshot
 (`formal-status-missing`), which the page then links without a status.
 `node scripts/sync-formal-status.mjs` rewrites the snapshot (key in
 `PROVE2ME_API_KEY`, or `PROVE2ME_CREDENTIALS` as JSON with `api_key`), and the
-weekly orchestrator runs it and commits the result. It fails without writing
+weekly `formal-status` workflow runs it and commits the result. It fails without writing
 when one id is declared as two items, or when prove2.me's `theorem_name` or
 `definition_name` for an id differs from the name the pages give it. The
 snapshot is sorted and carries no timestamp, so a diff always means a status
