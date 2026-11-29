@@ -94,8 +94,11 @@ async function call(method, route, { token, body } = {}) {
   return JSON.parse(text);
 }
 
-// The record may come bare or wrapped ({ theorem: {...} }, { data: {...} }).
-const unwrap = (j, key) => j?.[key] ?? j?.data ?? j;
+// GET /theorems/:id and GET /definitions/:id return the record as a bare
+// object (theorem_name, status, …; definition_name, definition, …). Its
+// `definition` field is the Lean source, not a wrapper, so nothing is unwrapped.
+const isRecord = (j) =>
+  j !== null && typeof j === "object" && !Array.isArray(j);
 
 async function main() {
   let token;
@@ -110,8 +113,9 @@ async function main() {
   for (const id of [...wanted.keys()].sort()) {
     const { kind, lean } = wanted.get(id);
     const route = kind === "theorem" ? `/theorems/${id}` : `/definitions/${id}`;
-    const r = unwrap(await call("GET", route, { token }), kind);
-    const name = r?.[`${kind}_name`];
+    const r = await call("GET", route, { token });
+    if (!isRecord(r)) throw new Error(`GET ${route} returned no record`);
+    const name = r[`${kind}_name`];
     if (name !== lean)
       throw new Error(
         `GET ${route} is ${kind} ${JSON.stringify(name)}, but the pages list this id as ${lean}. Fix the id or the name on the page`,

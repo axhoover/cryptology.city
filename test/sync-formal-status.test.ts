@@ -19,14 +19,19 @@ const BINDING = "8a5fb4e1-9c4e-49dc-ae26-9d4970d513bd";
 const HIDING = "4dc35beb-9fb3-4ff3-8fe9-7330f69637c1";
 const DEF = "a1be51c2-146b-4890-a821-656403929a2e";
 
-// What prove2.me holds: id -> record, as GET /theorems/:id returns it.
+// What prove2.me holds: id -> record, as GET /theorems/:id and
+// GET /definitions/:id return it (bare objects, checked against the live API).
 const API: Record<string, Record<string, unknown>> = {
   [BINDING]: {
     theorem_name: "CryptologyCity.pedersen_binding",
     status: "Proved",
   },
   [HIDING]: { theorem_name: "CryptologyCity.pedersen_hiding", status: "Open" },
-  [DEF]: { definition_name: "CryptologyCity_DLogCommitments" },
+  [DEF]: {
+    definition_name: "CryptologyCity_DLogCommitments",
+    // The real record carries the Lean source in `definition`.
+    definition: "noncomputable def pedersen ...",
+  },
 };
 
 async function withServer<T>(fn: (url: string) => Promise<T>): Promise<T> {
