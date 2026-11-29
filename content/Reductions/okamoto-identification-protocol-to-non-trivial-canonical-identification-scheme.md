@@ -13,6 +13,13 @@ source: folklore
 security-loss: "none"
 rationale:
   class: "Identity construction; the reduction runs any passive impersonator as an oracle, producing its transcripts by playing the honest verifier in sequential prover sessions."
+  formal: "Correctness and the uniformity of the commitment are proved; passive security from active security has no separate formal statement."
+formal:
+  - theorem: CryptologyCity.okamoto_correct
+    prove2me: a7cd2beb-c185-420e-8b5f-a1667e5af4ed
+    covers: part
+  - theorem: CryptologyCity.okamoto_commitment_uniform
+    prove2me: ba1231c2-9d80-47f8-97fd-7eeca2a024bf
 ---
 
 # Okamoto identification protocol ⇒ Non-trivial canonical ID

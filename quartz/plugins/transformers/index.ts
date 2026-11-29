@@ -9,6 +9,7 @@ export { ObsidianFlavoredMarkdown } from "./ofm";
 export { OxHugoFlavouredMarkdown } from "./oxhugofm";
 export { Pseudocode } from "./pseudocode";
 export { RelationMeta } from "./relationMeta";
+export { FormalLinks } from "./formalLinks";
 export { SyntaxHighlighting } from "./syntax";
 export { TableOfContents } from "./toc";
 export { HardLineBreaks } from "./linebreaks";

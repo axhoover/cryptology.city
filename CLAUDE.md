@@ -72,6 +72,7 @@ scripts/             # Utility scripts (rename-slugs.mjs, etc.)
 .github/workflows/   # CI: build, deploy, weekly orchestrator
 .orchestrator/       # Weekly orchestrator: decide.mjs, bot prompts, state
 .fact-check/         # Skeptical-checker queue state (queue.json)
+.formal/             # prove2.me status snapshot (status.json), refreshed weekly
 TODO_SUMMARY.md      # Bot-flagged work for humans to triage
 CLAUDE.md            # This file
 ```
@@ -128,6 +129,7 @@ Prompts for each bot live in `.orchestrator/prompts/`. When making a manual edit
 
 - **`.fact-check/queue.json`** — skeptical-checker state. Each entry tracks a page's review status: `unreviewed`, `bot_verified`, `human_verified`, `stale`, or `bot_flagged`. Entries marked `human_verified` are not re-touched by automation. If a manual edit changes a claim on a `human_verified` page, set its queue entry to `stale` so the skeptical-checker re-reviews it.
 - **`.orchestrator/state/`** — orchestrator bookkeeping (`last_run.json`, `plan.json`, `WEEKLY_REPORT.md`). Committed automatically each run; do not edit by hand.
+- **`.formal/status.json`** — the prove2.me status of every formalization a page links in its `formal` frontmatter (`schema/README.md` § Formalizations). Written by `node scripts/sync-formal-status.mjs` (needs a prove2.me API key) and refreshed by the weekly orchestrator; do not edit by hand.
 - **`TODO_SUMMARY.md`** — where bots flag work they could not safely do themselves (dead links they could not fix, claims they could not verify, references missing from `content/References/`, etc.). When editing a page that has open TODOs against it, resolve them in the same commit when possible.
 
 ### Off-cycle invocation

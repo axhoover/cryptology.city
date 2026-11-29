@@ -19,6 +19,9 @@ variants:
   efficiently-represented-dlog: "#dlog-in-efficiently-represented-groups"
   omdl: "#one-more-discrete-logarithm"
   q-dlog: "#q-dlog"
+formal:
+  - definition: CryptologyCity_DLogGames
+    prove2me: 07cbb16e-e56f-4604-b934-1edbd7b8697c
 ---
 
 # Discrete logarithm

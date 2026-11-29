@@ -29,6 +29,10 @@ variants:
   selective-ds: "#selective-unforgeability"
   suf-cma-ds: "#strong-unforgeability"
   bounded-stateful-ds: "#stateful-signatures"
+formal:
+  - definition: CryptologyCity_SchnorrROM
+    prove2me: 4efe456f-28d7-5667-904a-5b7c9494f104
+    variant: schnorr-signature
 ---
 
 # Digital signature

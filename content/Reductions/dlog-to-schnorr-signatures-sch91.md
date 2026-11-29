@@ -14,6 +14,17 @@ source:
 security-loss: "DLOG success $\\ge (\\varepsilon - 1/|C|)^2$ for impersonation success $\\varepsilon \\ge 1/|C|$"
 rationale:
   class: "One fixed protocol uses only the group operation, and the reduction runs the impersonator only as an oracle, rewinding it to two accepting transcripts with a common commitment."
+  formal: "Proved for a fixed group of prime order p and any nonempty challenge space C: a passive impersonator that sees n honest transcripts and succeeds with probability ε ≥ 1/|C| yields DLOG advantage at least (ε − 1/|C|)²."
+formal:
+  - theorem: CryptologyCity.schnorr_passive_security
+    prove2me: 73015a2a-8613-5846-b2c2-e7d878869842
+    covers: statement
+  - theorem: CryptologyCity.schnorr_reset
+    prove2me: 8d7d854d-8d83-48c2-8d7e-eed7697179ee
+  - theorem: CryptologyCity.schnorr_special_soundness
+    prove2me: 4b754b36-5e00-5b17-b992-58666f85b759
+  - theorem: CryptologyCity.schnorr_hvzk
+    prove2me: 933b8658-1272-56a0-b125-eaca7517b02d
 ---
 
 # DLOG ⇒ Schnorr identification protocol

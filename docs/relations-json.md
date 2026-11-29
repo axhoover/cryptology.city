@@ -77,7 +77,7 @@ wiki having to split the LWE page.
   "title": "Ring LWE", // a page: its frontmatter title; a variant: the heading its anchor points at
   "aliases": ["RLWE"],
   "unlisted": false, // hidden from the explorer and folder listings
-  "formal": "CryptoCity.Assumptions.RLWE", // optional, reserved for the formalization repo
+  "formal": [ ... ], // optional: prove2.me formalizations of this object (§ formal)
 }
 ```
 
@@ -91,9 +91,8 @@ rehype-slug assigns, and the lint rejects an anchor that matches no heading;
 (`"IND$-CPA Security"`), so a consumer rendering titles as markdown escapes a
 `$` that opens no math span, as the wiki's own generated links do.
 
-`formal` is the seam for Lean/EasyCrypt: a variant is already a named security
-notion or syntax, so pointing one at a formal definition needs no new mechanism.
-Nothing consumes it yet.
+`formal`, on an object or a variant, lists the machine-checked definitions (and
+theorems) of that object on prove2.me (§ `formal`).
 
 ## `reductions`
 
@@ -116,6 +115,7 @@ A hyperedge: a **set** of hypotheses implying **one** conclusion.
     // optional: why a field holds its value, keyed by this record's field names
     "class": "The construction calls the PRG only as an oracle, once per input bit, and the hybrid reduction runs any PRF distinguisher only as an oracle.",
   },
+  "formal": [], // optional: prove2.me formalizations of this result (§ formal)
   "status": "draft", // stub | draft | complete
   "page": "content/Reductions/prg-to-prf-ggm86.md",
   "slug": "prg-to-prf-ggm86",
@@ -147,6 +147,34 @@ Four rules a consumer can rely on:
 `kind` matters for reasoning: `inclusion` is containment (`IP ⊆ PSPACE`, not
 "IP implies PSPACE") and `equivalence` holds in both directions. Both take
 exactly one hypothesis.
+
+### `formal`
+
+`formal`, on a reduction, an object or a variant, lists the items on
+[prove2.me](https://prove2.me) that machine-check it, from the page's
+frontmatter `formal` (`schema/README.md` § Formalizations). The key is omitted
+when there are none.
+
+```jsonc
+"formal": [
+  {
+    "kind": "theorem", // theorem | definition
+    "lean": "CryptologyCity.okamoto_special_soundness", // Lean theorem name, or definition file name
+    "prove2me": "f67b7900-8de7-5248-9c4e-58866a546203", // https://prove2.me/theorems/<id>
+    "covers": "part", // reductions, first entry only: statement | part
+  },
+],
+```
+
+`covers` says whether the listed items together formalize the whole Statement
+(`statement`) or a part of it (`part`). How the formal statement differs from
+the page's (a fixed group rather than a group generator, the exact bound) is
+`rationale.formal`. The item's prove2.me status is deliberately absent: it
+changes on prove2.me, so it lives in `.formal/status.json`, which
+`scripts/sync-formal-status.mjs` refreshes weekly after checking each id's
+declaration name on prove2.me against `lean`, and this manifest stays a
+function of `content/` alone. A consumer reading that snapshot should count a
+status only for a record whose `kind` and `lean` match the entry.
 
 ### `rationale`
 

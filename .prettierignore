@@ -7,3 +7,7 @@ vendor/
 # Prettier pass would make the check fail. The other files are records of the
 # reductions audit and migration.
 .reductions/*.json
+
+# Written by scripts/sync-formal-status.mjs with JSON.stringify(snapshot, null,
+# 2); kept byte-stable so a diff always means a status changed.
+.formal/*.json

@@ -14,6 +14,11 @@ source:
 security-loss: "impersonation advantage $\\varepsilon \\ge 1/|C|$ yields DLOG advantage at least $(1 - 1/p)(\\varepsilon - 1/|C|)^2$"
 rationale:
   class: "The protocol is fixed and uses only the group operation, and the reduction plays the honest prover with a key it knows and runs the impersonator only as an oracle, rewinding it."
+  formal: "Only special soundness is proved; security against impersonation under active attack is not formalized."
+formal:
+  - theorem: CryptologyCity.okamoto_special_soundness
+    prove2me: f67b7900-8de7-5248-9c4e-58866a546203
+    covers: part
 ---
 
 # DLOG ⇒ Okamoto identification protocol

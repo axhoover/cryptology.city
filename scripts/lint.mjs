@@ -43,6 +43,9 @@
 //                  a stock sentence, history or a reading note; warns when a
 //                  recorded class has no rationale.class (the stock `free` on
 //                  a complexity-class containment excepted)
+//   formal         `formal` appears only on reductions and object pages and
+//                  lists well-formed prove2.me entries (scripts/formal.mjs);
+//                  warns when an item has no status in .formal/status.json
 //   body           a reduction or barrier body is "# <title>", then
 //                  ## Statement (citing every `source` entry), then optional
 //                  ## Sketch and ## Notes, with nothing between the H1 and the
@@ -83,6 +86,7 @@ import {
   BODY_SECTIONS,
   unjustifiedClasses,
 } from "./lint-edges.mjs";
+import { formalProblems, formalEntries, STATUS_FILE } from "./formal.mjs";
 
 const ROOT = path.resolve(
   path.dirname(new URL(import.meta.url).pathname),
@@ -155,6 +159,7 @@ const OPTIONAL_KEYS = new Set([
   "conditional-on",
   "source",
   "rationale", // reductions and barriers only: why a field holds its value
+  "formal", // reductions and object pages: prove2.me formalizations (scripts/formal.mjs)
 ]);
 // Relation fields may never be hand-authored on an object page: an edge list
 // cannot express {DDH, CRHF} => B without misrepresenting each hypothesis.
@@ -545,6 +550,13 @@ for (const p of pages) {
             `variant id "${vid}" must be lowercase kebab-case (e.g. "ring-lwe").`,
           );
         const anchor = typeof v === "string" ? v : v?.anchor;
+        if (v && typeof v === "object" && v.formal !== undefined)
+          err(
+            f,
+            1,
+            "schema-variants",
+            `variant "${vid}" carries "formal". A variant's formalizations are entries of the page's top-level formal list with "variant: ${vid}" (schema/README.md § Formalizations).`,
+          );
         if (typeof anchor !== "string" || !anchor.startsWith("#"))
           err(
             f,
@@ -593,6 +605,17 @@ for (const p of pages) {
         "edge-circumvented-by",
         `circumvented-by must be a non-empty YAML list of reduction ids, e.g.\n  circumvented-by: [red-oihf-to-ot-bh26]\nOmit the key when no reduction page records the circumvention; describe it in the Notes instead.`,
       );
+  }
+
+  if (fm.formal !== undefined) {
+    if (fm.type !== "reduction" && !TYPES[fm.type]?.object)
+      err(
+        f,
+        1,
+        "formal",
+        `formal applies only to reduction pages and object pages, where it lists the page's prove2.me formalizations. Remove the key from this ${fm.type} page.`,
+      );
+    else for (const msg of formalProblems(fm)) err(f, 1, "formal", msg);
   }
 
   for (const r of rationaleProblems(fm)) {
@@ -1406,6 +1429,37 @@ for (const p of pages) {
       "complete-game",
       `status is "complete" but the page has no pseudocode security game (required for primitives).`,
     );
+  }
+}
+
+// ---------------------------------------------------------------- formal ----
+// Every prove2.me item a page links has a status in the snapshot that
+// scripts/sync-formal-status.mjs writes; a missing one renders as a bare link.
+{
+  let snapshot = null;
+  try {
+    snapshot = JSON.parse(
+      fs.readFileSync(path.join(ROOT, STATUS_FILE), "utf8"),
+    ).items;
+  } catch {}
+  for (const p of pages) {
+    for (const e of formalEntries(p.fm)) {
+      const s = snapshot?.[e.prove2me];
+      if (!s)
+        warn(
+          p.file,
+          1,
+          "formal-status-missing",
+          `prove2.me item ${e.prove2me} (${e.lean}) has no entry in ${STATUS_FILE}, so the page links it without a status. Run "node scripts/sync-formal-status.mjs" with PROVE2ME_CREDENTIALS set, or wait for the weekly orchestrator run.`,
+        );
+      else if (s.kind !== e.kind || s.lean !== e.lean)
+        err(
+          p.file,
+          1,
+          "formal",
+          `prove2.me item ${e.prove2me} is ${s.kind} ${s.lean} in ${STATUS_FILE}, but the page lists it as ${e.kind} ${e.lean}. Check the id against https://prove2.me/theorems/${e.prove2me}; a valid id of another item must never certify the named one.`,
+        );
+    }
   }
 }
 

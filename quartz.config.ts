@@ -69,6 +69,9 @@ const config: QuartzConfig = {
       // (wikilinks, math) under the H1 that the stages below must still see.
       Plugin.RelationMeta(),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
+      // prove2.me formalization lines on object pages (reduction pages carry
+      // theirs in RelationMeta's line).
+      Plugin.FormalLinks(),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.Bibtex(),
       Plugin.TableOfContents(),

@@ -199,20 +199,10 @@ not. Relations on object pages are always generated, never hand-authored — an
 edge list cannot express `{DDH, CRHF} ⇒ B` without misrepresenting each
 hypothesis.
 
-`variants` is also the forward-compatibility seam for formal definitions. A
-variant is a named security notion or syntax already, so when the Lean/EasyCrypt
-repo lands, a variant entry gains a second key pointing at the formal definition
-rather than needing a new mechanism:
-
-```yaml
-variants:
-  ring-lwe:
-    anchor: "#ring-lwe"
-    formal: "CryptoCity.Assumptions.RLWE" # reserved; not yet consumed
-```
-
-Both the string form and the mapping form are accepted, so nothing has to be
-rewritten later.
+A variant is also where a formal definition of a named notion attaches: an
+entry of the page's `formal` list names it with `variant:` (§ Formalizations).
+A variant's own mapping form takes only `anchor`; the lint rejects a `formal`
+key there.
 
 An edge on a variant is listed in the generated "Participates in" section of
 the page declaring the variant, under the same headings as an edge on the
@@ -237,6 +227,75 @@ retires its id and takes `red-<hypotheses>-to-<conclusion>[-<source>]`
 (`bar-…` on a barrier), while the filename stays; refining a node on the same
 theorem keeps the id. The commit that retires an id names it
 (`docs/relations-json.md` § Stability contract).
+
+## Formalizations: `formal`
+
+A page whose result or definition is machine-checked on
+[prove2.me](https://prove2.me) lists the prove2.me items in `formal`, the item
+its Statement is about first. Reduction pages and object pages may carry it;
+barriers and references may not. `scripts/formal.mjs` holds the rules, which
+the lint enforces (`formal`).
+
+```yaml
+# content/Reductions/prime-order-dlog-to-okamoto-identification-protocol-oka92.md
+formal:
+  - theorem: CryptologyCity.okamoto_special_soundness
+    prove2me: f67b7900-8de7-5248-9c4e-58866a546203
+    covers: part
+rationale:
+  formal: "Only special soundness is proved; security against impersonation under active attack is not formalized."
+
+# content/Primitives/digital-signature.md
+formal:
+  - definition: CryptologyCity_SchnorrROM
+    prove2me: 4efe456f-28d7-5667-904a-5b7c9494f104
+    variant: schnorr-signature
+```
+
+| Key        | Means                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theorem`  | the Lean theorem name; or `definition`, the Lean definition file's name. Exactly one of the two                                                                     |
+| `prove2me` | the item's prove2.me id, a lower-case UUID; its page is `https://prove2.me/theorems/<id>` for theorems and definitions                                              |
+| `covers`   | first entry of a reduction page only, required there: `statement` if the listed items together formalize the whole Statement, `part` if they formalize a part of it |
+| `variant`  | object pages only, optional: one of the page's `variants`, whose section the entry belongs to                                                                       |
+
+`covers: part` is what keeps a link honest: the Okamoto page claims security
+under active attack, and only special soundness is formalized, so its line
+reads "Lean: part, proved". How the formal statement differs from the Statement
+(a fixed group rather than a group generator, the exact bound proved) is one
+sentence in `rationale.formal`.
+
+The site shows a reduction page's first entry in the line under its title
+(`Implication · … · PS96 · Lean: proved`), linked to prove2.me, the further
+theorems counted in the link's tooltip. An object page shows its entries in a
+line of the same style under the H1, or under the heading of the variant an
+entry names.
+
+The status shown is the item's prove2.me status (Open, Proved, Disproved;
+definitions have none). On a reduction page it is the joint status of every
+theorem the page lists, because `covers` describes what they prove together:
+"proved" only when every one is Proved, "disproved" when any is Disproved,
+"open" when any is Open, and no status when any is unknown. Pedersen's page
+does not read "proved" on its binding proof alone while hiding is open.
+
+Statuses come from `.formal/status.json`, never fetched at build time: the
+prove2.me API needs an API key, and a build must not depend on it. Each
+snapshot record holds the item's kind, Lean name and status. A status counts
+for a page entry only when the record's kind and Lean name match the entry, so
+a valid id of a different item never certifies the named one; the lint rejects
+such a mismatch (`formal`) and warns on an item missing from the snapshot
+(`formal-status-missing`), which the page then links without a status.
+`node scripts/sync-formal-status.mjs` rewrites the snapshot (key in
+`PROVE2ME_API_KEY`, or `PROVE2ME_CREDENTIALS` as JSON with `api_key`), and the
+weekly orchestrator runs it and commits the result. It fails without writing
+when one id is declared as two items, or when prove2.me's `theorem_name` or
+`definition_name` for an id differs from the name the pages give it. The
+snapshot is sorted and carries no timestamp, so a diff always means a status
+changed.
+
+`relations.json` carries the entries, ids only, as `formal` on the reduction or
+object record (`docs/relations-json.md`); the status stays out of it, since the
+manifest is a function of `content/` alone.
 
 ## Reduction classes
 
@@ -460,10 +519,10 @@ rationale; a remark about them a reader needs is a Notes bullet, and a
 modelling gap goes to `TODO_SUMMARY.md`. The lint checks all of this
 (`edge-rationale`) and rejects the key on any other page type.
 
-| Page type   | Keys                                                                    |
-| ----------- | ----------------------------------------------------------------------- |
-| `reduction` | `kind`, `class`, `model`, `source`, `via`, `heuristic`, `security-loss` |
-| `barrier`   | `class`, `strength`, `conditional-on`, `oracle`, `source`               |
+| Page type   | Keys                                                                              |
+| ----------- | --------------------------------------------------------------------------------- |
+| `reduction` | `kind`, `class`, `model`, `source`, `via`, `heuristic`, `security-loss`, `formal` |
+| `barrier`   | `class`, `strength`, `conditional-on`, `oracle`, `source`                         |
 
 ```yaml
 model: rom
