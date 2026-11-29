@@ -18,7 +18,7 @@ cryptobib_key: CCS:CraSho99
 ## Abstract
 
 We describe and analyze a new digital signature scheme.
-The new scheme is quite efficient, does not require the the signer
+The new scheme is quite efficient, does not require the signer
 to maintain any state, and can be proven secure against adaptive
 chosen message attack under a reasonable intractability assumption,
 the so-called Strong RSA Assumption.

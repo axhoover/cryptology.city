@@ -26,7 +26,7 @@ toto. In this work we:
 (1) Suggest time as a mechanism to design concurrent cryptographic
 protocols and in particular maintaining zero-knowledge under
 concurrent execution.
-(2) Introduce the notion of of Deniable Authentication
+(2) Introduce the notion of Deniable Authentication
 and connect it to the problem of concurrent zero-knowledge.
 
 We do not assume global synchronization, however we assume an
