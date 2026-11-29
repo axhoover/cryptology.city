@@ -43,7 +43,7 @@
 //                  a stock sentence, history or a reading note; warns when a
 //                  recorded class has no rationale.class (the stock `free` on
 //                  a complexity-class containment excepted)
-//   formal         `formal` appears only on reductions and object pages and
+//   formal         `formal` appears only on reductions, barriers and object pages and
 //                  lists well-formed prove2.me entries (scripts/formal.mjs);
 //                  warns when an item has no status in .formal/status.json
 //   body           a reduction or barrier body is "# <title>", then
@@ -159,7 +159,7 @@ const OPTIONAL_KEYS = new Set([
   "conditional-on",
   "source",
   "rationale", // reductions and barriers only: why a field holds its value
-  "formal", // reductions and object pages: prove2.me formalizations (scripts/formal.mjs)
+  "formal", // reductions, barriers and object pages: prove2.me formalizations (scripts/formal.mjs)
 ]);
 // Relation fields may never be hand-authored on an object page: an edge list
 // cannot express {DDH, CRHF} => B without misrepresenting each hypothesis.
@@ -608,12 +608,16 @@ for (const p of pages) {
   }
 
   if (fm.formal !== undefined) {
-    if (fm.type !== "reduction" && !TYPES[fm.type]?.object)
+    if (
+      fm.type !== "reduction" &&
+      fm.type !== "barrier" &&
+      !TYPES[fm.type]?.object
+    )
       err(
         f,
         1,
         "formal",
-        `formal applies only to reduction pages and object pages, where it lists the page's prove2.me formalizations. Remove the key from this ${fm.type} page.`,
+        `formal applies only to reduction, barrier and object pages, where it lists the page's prove2.me formalizations. Remove the key from this ${fm.type} page.`,
       );
     else for (const msg of formalProblems(fm)) err(f, 1, "formal", msg);
   }

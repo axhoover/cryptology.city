@@ -214,6 +214,7 @@ for (const p of pages) {
       circumventedBy: [].concat(p.fm["circumvented-by"] ?? []),
       source: [].concat(p.fm.source ?? []),
       ...withRationale(p.fm),
+      ...withFormal(p.fm, undefined),
       status: p.fm.status,
       page: p.rel,
       slug: p.slug,

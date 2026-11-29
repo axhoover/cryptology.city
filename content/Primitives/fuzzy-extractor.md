@@ -8,6 +8,13 @@ title: Fuzzy extractor
 id: fuzzy-extractor
 variants:
   secure-sketch: "#secure-sketches"
+formal:
+  - theorem: FuzzyExtractors.Hamming.theorem_5_1
+    prove2me: f31a8cd3-19b0-4f53-9404-3ad76e5f1d7f
+    variant: secure-sketch
+  - theorem: FuzzyExtractors.EditSketch.theorem_6_3
+    prove2me: 4911a92e-7267-4130-9546-342e76517eff
+    variant: secure-sketch
 ---
 
 # Fuzzy extractor

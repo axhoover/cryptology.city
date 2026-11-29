@@ -2722,6 +2722,26 @@
    "unlisted": false
   },
   {
+   "id": "fundamental-lemma-of-game-playing",
+   "kind": "variant",
+   "type": "folklore",
+   "page": "content/Folklore/difference-lemma.md",
+   "slug": "difference-lemma",
+   "graphSlug": "Folklore/difference-lemma",
+   "anchor": "#fundamental-lemma-of-game-playing",
+   "of": "difference-lemma",
+   "title": "Fundamental lemma of game playing",
+   "aliases": [],
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "IOM.fundamental_lemma",
+     "prove2me": "8a67e693-616e-4330-82a1-520651d4d9c5"
+    }
+   ]
+  },
+  {
    "id": "fuzzy-extractor",
    "kind": "object",
    "type": "primitive",
@@ -3974,7 +3994,24 @@
     "LHL",
     "Leftover hash lemma"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "FuzzyExtractors.Hamming.lemma_2_1",
+     "prove2me": "51b25cb3-57b1-4ff1-b985-3a002f6e528a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "FuzzyExtractors.Hamming.lemma_2_4",
+     "prove2me": "3ad5fbf8-c4d7-4a77-9f35-0bf1653f5832"
+    },
+    {
+     "kind": "theorem",
+     "lean": "HILL.PRG.lemma_4_8",
+     "prove2me": "0d655459-ea71-432d-b377-a9a49c03a0ce"
+    }
+   ]
   },
   {
    "id": "length-flexible-additively-homomorphic-encryption",
@@ -5784,7 +5821,19 @@
    "of": "ske",
    "title": "Perfect secrecy",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "ShannonSecrecy.perfect_secrecy_iff_msgToCrypto_eq_cryptoProb",
+     "prove2me": "6a66c9d5-ca92-4391-bdde-22a656652c3c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "ShannonSecrecy.perfect_secrecy_card_msg_le_card_key",
+     "prove2me": "9f724ce3-3f08-4ec3-9ca3-eb8e9ed9a154"
+    }
+   ]
   },
   {
    "id": "ph",
@@ -7175,7 +7224,19 @@
    "of": "fuzzy-extractor",
    "title": "Secure sketches",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "FuzzyExtractors.Hamming.theorem_5_1",
+     "prove2me": "f31a8cd3-19b0-4f53-9404-3ad76e5f1d7f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "FuzzyExtractors.EditSketch.theorem_6_3",
+     "prove2me": "4911a92e-7267-4130-9546-342e76517eff"
+    }
+   ]
   },
   {
    "id": "selective-ds",
@@ -8431,7 +8492,14 @@
    "aliases": [
     "Switching Lemma"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "IOM.switching_lemma",
+     "prove2me": "8e33ad1e-d92f-49f6-9d19-4c84e995bc04"
+    }
+   ]
   },
   {
    "id": "sxdh",
@@ -10843,6 +10911,17 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Only the perfect properties of the DLIN commitment and its 0/1 proofs (Theorem 4 of the journal version of GOS06a and GOS06b) are formalized; the decisional linear step and the zap built on verifiable keys are not."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "GOSNIZK.DLINCommit.theorem_4",
+     "prove2me": "a8f7269d-5787-4c80-94ab-a5418224f705",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/bilinear-pairing-and-dlin-to-zap-gos06.md",
    "slug": "bilinear-pairing-and-dlin-to-zap-gos06",
@@ -14781,8 +14860,17 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "model": "The conclusion BQP is defined by quantum polynomial-time algorithms, and the cited discrete-logarithm algorithms are quantum."
+    "model": "The conclusion BQP is defined by quantum polynomial-time algorithms, and the cited discrete-logarithm algorithms are quantum.",
+    "formal": "Only one bound is formalized: in $\\ZZ_p^*$, one run of the discrete-logarithm circuit measures a good Fourier sample, satisfying Shor97 (6.10) and (6.11), with probability at least $1/480$. A good sample gives a congruence whose coefficient need not be invertible, and recovering the logarithm from repeated samples is not formalized; neither are other groups or the circuit's size."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "ShorAlgorithms.DiscreteLog.good_output_prob_ge",
+     "prove2me": "986beb3b-a80b-4734-aee4-039d67b0b5aa",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/bqp-to-dlog-shor97.md",
    "slug": "bqp-to-dlog-shor97",
@@ -15899,6 +15987,22 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Only the success-probability analysis is formalized: a uniformly random unit modulo $N$ yields a factor with probability at least $1 - 2^{1-k}$ for $k$ distinct prime factors, and order finding recovers the order $r$ with probability at least $\\varphi(r)/(3r)$; the quantum circuit and its gate count are not."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "ShorAlgorithms.Reduction.factor_prob_ge",
+     "prove2me": "10d88a2b-4f48-4e69-b9c6-bbb60b855ba6",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "ShorAlgorithms.OrderFinding.order_recovered_prob_ge",
+     "prove2me": "699bec31-38a5-45ee-b6c4-31b00a8fc9ad"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/fac-to-bqp-shor97.md",
    "slug": "fac-to-bqp-shor97",
@@ -16155,6 +16259,22 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Only the success-probability analysis is formalized: a uniformly random unit modulo $N$ yields a factor with probability at least $1 - 2^{1-k}$ for $k$ distinct prime factors, and order finding recovers the order $r$ with probability at least $\\varphi(r)/(3r)$; the quantum circuit and its gate count are not."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "ShorAlgorithms.Reduction.factor_prob_ge",
+     "prove2me": "10d88a2b-4f48-4e69-b9c6-bbb60b855ba6",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "ShorAlgorithms.OrderFinding.order_recovered_prob_ge",
+     "prove2me": "699bec31-38a5-45ee-b6c4-31b00a8fc9ad"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/factoring-blum-integers-to-bqp-shor97.md",
    "slug": "factoring-blum-integers-to-bqp-shor97",
@@ -16563,8 +16683,17 @@
    "heuristic": false,
    "securityLoss": "none",
    "rationale": {
-    "class": "The construction is the identity on schemes, and the reduction forwards any forger unchanged."
+    "class": "The construction is the identity on schemes, and the reduction forwards any forger unchanged.",
+    "formal": "Only perfect correctness is formalized: for $n$ the prime secp256k1 group order, any $\\ZZ_n$-module, identifiers in $S$ below $n$ (so distinct modulo $n$), and a polynomial of degree below $|S|$, responses that pass the share checks with the Lagrange coefficients over $S$ aggregate to a valid response for the key $f(0)G$. Unforgeability is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "BitcoinMuSig.frost_correct",
+     "prove2me": "0d65ecc7-5933-4013-8bc0-fd2cee42cb9f",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/frost-to-threshold-signature.md",
    "slug": "frost-to-threshold-signature",
@@ -20506,8 +20635,22 @@
    "heuristic": false,
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary on the LWE samples as public key, whose advantage is at most twice the LWE advantage plus the statistical leftover-hash term $\\sqrt{q^{n+1}/2^m}$",
    "rationale": {
-    "class": "One fixed construction uses only LWE samples, and the reduction runs the IND-CPA adversary once as an oracle on a public key that is either LWE samples or uniform, the leftover hash lemma bounding its advantage in the uniform case."
+    "class": "One fixed construction uses only LWE samples, and the reduction runs the IND-CPA adversary once as an oracle on a public key that is either LWE samples or uniform, the leftover hash lemma bounding its advantage in the uniform case.",
+    "formal": "Only Reg05 Lemma 5.1 and Claim 5.3 are formalized. Lemma 5.1 is conditional: if for every $k \\le m$ the sum of $k$ independent samples of the error distribution has distance less than $\\lfloor p/2 \\rfloor / 2$ from $0$ with probability greater than $1 - \\delta$, then decryption errs with probability at most $\\delta$; that this premise holds for the Gaussian error of the Statement (Claim 5.2) is not formalized. Claim 5.3 is the subset-sum lemma used for security; the reduction from decision LWE to CPA security is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "RegevLWE.Correctness.lemma_5_1",
+     "prove2me": "372c2ee4-3a66-4998-824d-787044393416",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "RegevLWE.SubsetSum.claim_5_3",
+     "prove2me": "f329af65-b825-4695-8504-66179acf49b3"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/lwe-to-pke-reg05.md",
    "slug": "lwe-to-pke-reg05",
@@ -21391,8 +21534,17 @@
    "heuristic": false,
    "securityLoss": "none",
    "rationale": {
-    "class": "The construction is the identity on schemes, and the reduction forwards any forger unchanged."
+    "class": "The construction is the identity on schemes, and the reduction forwards any forger unchanged.",
+    "formal": "Only perfect correctness is formalized, as the BIP327 aggregation identity (with key tweaks) over any module; unforgeability is not."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "BitcoinMuSig.musig2_correct",
+     "prove2me": "c68a8233-1ade-4c64-b1f8-d9d9917ddb5d",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/musig2-to-multi-signature.md",
    "slug": "musig2-to-multi-signature",
@@ -23155,8 +23307,17 @@
    "securityLoss": "polynomial: a distinguisher of time $T$ and advantage $\\varepsilon$ yields an inverter of time-success ratio $\\poly(n, T/\\varepsilon)$, but the seed is polynomially longer than the input length $n$ of $f$, so the generator's security at seed length $m$ rests on that of $f$ at input length $m^{\\Omega(1)}$",
    "rationale": {
     "class": "The construction calls the one-way function only as an oracle, and one fixed reduction inverts it given oracle access to any PRG distinguisher (hybrid argument plus Goldreich–Levin decoding); HRV10 treat HILL as the reference fully-black-box construction.",
-    "securityLoss": "The seed holds many independent inputs to $f$ together with the hashing keys, and the hybrid over the copies and the Goldreich–Levin decoding each lose a polynomial factor."
+    "securityLoss": "The seed holds many independent inputs to $f$ together with the hashing keys, and the hybrid over the copies and the Goldreich–Levin decoding each lose a polynomial factor.",
+    "formal": "Only the existential equivalence of HILL99 Theorem 6.3 is formalized: one-way functions exist iff PRGs exist, for uniform polynomial-time functions and uniform PPT adversaries. Its PRG witness need not be built from a given $f$, so it does not state the construction from each $f$ that the Statement describes, nor its fully-black-box reduction."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "HILL.PRG.theorem_6_3",
+     "prove2me": "6b5367e0-e7e1-4977-8b6a-f8f7eaaf0203",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/owf-to-prg-hill99.md",
    "slug": "owf-to-prg-hill99",
@@ -28803,8 +28964,22 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "class": "The theorem is information-theoretic: the sketch's guarantee is an entropy bound, not a game against an adversary, so there is no hardness assumption for a black-box reduction to break."
+    "class": "The theorem is information-theoretic: the sketch's guarantee is an entropy bound, not a game against an adversary, so there is no hardness assumption for a black-box reduction to break.",
+    "formal": "The Lean theorem assumes an average-case secure sketch (DORS08 Definition 4), which is stronger than the worst-case sketch of the Statement, and a hash family whose collision probability is exactly $2^{-\\ell}$; it concludes an average-case fuzzy extractor with the same key length."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "FuzzyExtractors.Hamming.lemma_4_3_avg",
+     "prove2me": "af1dc6df-b3d8-46e2-9760-2885421c7fe0",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "FuzzyExtractors.Hamming.lemma_4_1_avg",
+     "prove2me": "8e5ca6e4-49fe-4630-a747-196b8f19823d"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/secure-sketch-to-fuzzy-extractor-dors08.md",
    "slug": "secure-sketch-to-fuzzy-extractor-dors08",
@@ -31227,6 +31402,27 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Only the perfect properties are formalized: the BGN commitment and its 0/1 proofs, perfect completeness and soundness of the Circuit-SAT proof on binding keys, and perfect zero knowledge on hiding keys; the step from subgroup decision to indistinguishable keys is not."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "GOSNIZK.BGNCommit.theorem_2",
+     "prove2me": "c7174ce7-6dd2-4f3b-894d-98f3cad14275",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "GOSNIZK.CircuitSound.theorem_6",
+     "prove2me": "41367cc5-27c2-4d1a-b9a8-859792ee30a7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "GOSNIZK.CircuitZK.lemma_8",
+     "prove2me": "c3e0d880-b3c2-4eb2-b0aa-f5253b8743a2"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/subgroup-decision-to-nonadaptive-nizk-argument-for-np-gos06a.md",
    "slug": "subgroup-decision-to-nonadaptive-nizk-argument-for-np-gos06a",
@@ -35771,8 +35967,17 @@
    ],
    "rationale": {
     "class": "GO96's counting bound holds for every statistically secure balls-and-bins ORAM whatever its construction, so every reduction is ruled out.",
-    "strength": "The hypothesis holds unconditionally via the linear-scan ORAM."
+    "strength": "The hypothesis holds unconditionally via the linear-scan ORAM.",
+    "formal": "GO96 Theorem 6.1 is proved for perfectly oblivious balls-and-bins players with client capacity a constant $b$ serving $t$ requests over $t$ balls, which make at least $c\\,t \\log t$ accesses; the statistically secure case is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "ObliviousRAM.LowerBound.theorem_6_1",
+     "prove2me": "a519ede4-a4e7-460b-a3dc-5932b5ae6d76",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-oram-to-sublogarithmic-balls-and-bins-oram-go96.md",
    "slug": "no-oram-to-sublogarithmic-balls-and-bins-oram-go96",

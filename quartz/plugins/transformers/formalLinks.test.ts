@@ -114,6 +114,18 @@ test("reduction line: first entry linked, joint status, theorems counted", () =>
   assert.strictEqual(parts.at(-2), formalPart(fm, status));
   assert.match(parts.at(-1)!, /^security loss/);
   assert.strictEqual(formalPart({ type: "reduction" }, status), "");
+  // A barrier's line ends with the link, after its sources.
+  const barrier = {
+    type: "barrier",
+    strength: "unconditional",
+    source: [
+      "[[GO96 - Software Protection and Simulation on Oblivious RAMs|GO96]]",
+    ],
+    formal: [{ theorem: ROM, prove2me: T, covers: "part" }],
+  };
+  const bparts = relationMetaParts(barrier, new Map(), {}, status);
+  assert.strictEqual(bparts.at(-1), formalPart(barrier, status));
+  assert.match(bparts.at(-1)!, /^\[Lean: part, proved\]/);
 });
 
 test("object page: a line under the H1 and under the variant's heading", async () => {

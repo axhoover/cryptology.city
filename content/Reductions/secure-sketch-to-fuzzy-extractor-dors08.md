@@ -16,6 +16,13 @@ via:
 security-loss: ""
 rationale:
   class: "The theorem is information-theoretic: the sketch's guarantee is an entropy bound, not a game against an adversary, so there is no hardness assumption for a black-box reduction to break."
+  formal: "The Lean theorem assumes an average-case secure sketch (DORS08 Definition 4), which is stronger than the worst-case sketch of the Statement, and a hash family whose collision probability is exactly $2^{-\\ell}$; it concludes an average-case fuzzy extractor with the same key length."
+formal:
+  - theorem: FuzzyExtractors.Hamming.lemma_4_3_avg
+    prove2me: af1dc6df-b3d8-46e2-9760-2885421c7fe0
+    covers: part
+  - theorem: FuzzyExtractors.Hamming.lemma_4_1_avg
+    prove2me: 8e5ca6e4-49fe-4630-a747-196b8f19823d
 ---
 
 # Secure sketch ⇒ Fuzzy extractor

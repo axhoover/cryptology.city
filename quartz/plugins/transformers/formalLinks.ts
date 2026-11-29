@@ -144,7 +144,7 @@ export function jointStatus(
 
 /**
  * The visible text of a link: "Lean: part, proved". `covers: part` (first
- * entry of a reduction page) adds "part"; `joint` is the status to show.
+ * entry of a reduction or barrier page) adds "part"; `joint` is the status to show.
  */
 export function formalLabel(e: FormalEntry, joint?: string): string {
   if (e.kind === "definition") return "Formal definition";
@@ -161,7 +161,7 @@ export function formalTitle(e: FormalEntry, more: number): string {
 }
 
 /**
- * The part of a reduction page's metadata line: a markdown link to the first
+ * The part of a reduction or barrier page's metadata line: a markdown link to the first
  * entry, titled with its Lean name and the number of further theorems. The
  * status is the joint status of every theorem the page lists, since `covers`
  * describes what they prove together: one open or unknown milestone keeps the
@@ -237,8 +237,8 @@ const variantAnchor = (v: unknown) =>
       : undefined;
 
 /**
- * Inserts the formalization lines on object pages. Reduction pages carry them
- * in RelationMeta's line instead; barriers carry none.
+ * Inserts the formalization lines on object pages. Reduction and barrier pages
+ * carry them in RelationMeta's line instead.
  */
 export const FormalLinks: QuartzTransformerPlugin<Partial<Options>> = (
   userOpts,

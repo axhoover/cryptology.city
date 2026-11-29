@@ -12,6 +12,14 @@ model: quantum
 source:
   - "[[Shor97 - Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer|Shor97]]"
 security-loss: ""
+rationale:
+  formal: "Only the success-probability analysis is formalized: a uniformly random unit modulo $N$ yields a factor with probability at least $1 - 2^{1-k}$ for $k$ distinct prime factors, and order finding recovers the order $r$ with probability at least $\\varphi(r)/(3r)$; the quantum circuit and its gate count are not."
+formal:
+  - theorem: ShorAlgorithms.Reduction.factor_prob_ge
+    prove2me: 10d88a2b-4f48-4e69-b9c6-bbb60b855ba6
+    covers: part
+  - theorem: ShorAlgorithms.OrderFinding.order_recovered_prob_ge
+    prove2me: 699bec31-38a5-45ee-b6c4-31b00a8fc9ad
 ---
 
 # FAC ∈ BQP (Shor)

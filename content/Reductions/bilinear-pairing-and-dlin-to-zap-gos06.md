@@ -12,6 +12,12 @@ model: standard
 source:
   - "[[GOS06 - Non-interactive Zaps and New Techniques for NIZK|GOS06b]]"
 security-loss: ""
+rationale:
+  formal: "Only the perfect properties of the DLIN commitment and its 0/1 proofs (Theorem 4 of the journal version of GOS06a and GOS06b) are formalized; the decisional linear step and the zap built on verifiable keys are not."
+formal:
+  - theorem: GOSNIZK.DLINCommit.theorem_4
+    prove2me: a8f7269d-5787-4c80-94ab-a5418224f705
+    covers: part
 ---
 
 # Verifiable Type 1 pairing + DLIN ⇒ Zaps (non-interactive)

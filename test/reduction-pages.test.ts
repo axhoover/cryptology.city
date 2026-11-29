@@ -542,6 +542,7 @@ test("rationaleRecord: record field names, record order, omitted when absent", (
     "conditional-on",
     "oracle",
     "source",
+    "formal",
   ]);
 });
 

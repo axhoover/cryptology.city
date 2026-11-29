@@ -6,6 +6,13 @@ aliases:
   - Leftover hash lemma
 title: Leftover hash lemma
 id: leftover-hash-lemma
+formal:
+  - theorem: FuzzyExtractors.Hamming.lemma_2_1
+    prove2me: 51b25cb3-57b1-4ff1-b985-3a002f6e528a
+  - theorem: FuzzyExtractors.Hamming.lemma_2_4
+    prove2me: 3ad5fbf8-c4d7-4a77-9f35-0bf1653f5832
+  - theorem: HILL.PRG.lemma_4_8
+    prove2me: 0d655459-ea71-432d-b377-a9a49c03a0ce
 ---
 
 # Leftover hash lemma

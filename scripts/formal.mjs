@@ -14,7 +14,8 @@
 // Each entry names exactly one Lean `theorem` or `definition` and its
 // prove2.me item id. On a reduction page the first entry also says whether the
 // listed items together formalize the whole Statement (`covers: statement`) or
-// only a part of it (`covers: part`); the site shows that entry, so the reader
+// only a part of it (`covers: part`), and so does the first entry of a barrier
+// page; the site shows that entry, so the reader
 // is never told a page is formalized when only special soundness is. An entry
 // on an object page may name one of the page's `variants`, and then belongs to
 // that section rather than to the page.
@@ -56,7 +57,8 @@ const EXAMPLE = `formal:
 
 /**
  * Problems with a page's `formal` list, as messages. Which page types may
- * carry `formal` at all (reductions and object pages) is the caller's check.
+ * carry `formal` at all (reductions, barriers and object pages) is the
+ * caller's check.
  */
 export function formalProblems(fm) {
   if (!fm || fm.formal === undefined) return [];
@@ -78,7 +80,7 @@ export function formalProblems(fm) {
     for (const k of Object.keys(e))
       if (!ENTRY_KEYS.has(k))
         out.push(
-          `${at}: unknown key "${k}". An entry takes theorem or definition, prove2me, covers (first entry of a reduction page only) and, on an object page, variant.`,
+          `${at}: unknown key "${k}". An entry takes theorem or definition, prove2me, covers (first entry of a reduction or barrier page only) and, on an object page, variant.`,
         );
     const kinds = ["theorem", "definition"].filter((k) => e[k] !== undefined);
     if (kinds.length !== 1)
@@ -102,19 +104,20 @@ export function formalProblems(fm) {
         );
       seen.add(key);
     }
-    if (fm.type === "reduction" && i === 0) {
+    const relation = fm.type === "reduction" || fm.type === "barrier";
+    if (relation && i === 0) {
       if (!COVERS.includes(e.covers))
         out.push(
           `${at}.covers must be "statement" (the listed items together formalize the page's whole Statement) or "part" (they formalize a part of it, e.g. special soundness of a protocol whose Statement claims active security); got ${JSON.stringify(e.covers)}.`,
         );
     } else if (e.covers !== undefined)
       out.push(
-        `${at}.covers belongs only on the first entry of a reduction page, where it says how much of the Statement the listed items formalize together. Remove it here.`,
+        `${at}.covers belongs only on the first entry of a reduction or barrier page, where it says how much of the Statement the listed items formalize together. Remove it here.`,
       );
     if (e.variant !== undefined) {
-      if (fm.type === "reduction")
+      if (relation)
         out.push(
-          `${at}.variant applies only to object pages. A reduction page's entries all belong to its Statement.`,
+          `${at}.variant applies only to object pages. A ${fm.type} page's entries all belong to its Statement.`,
         );
       else if (
         typeof e.variant !== "string" ||

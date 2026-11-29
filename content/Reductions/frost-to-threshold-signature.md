@@ -13,6 +13,11 @@ source: folklore
 security-loss: "none"
 rationale:
   class: "The construction is the identity on schemes, and the reduction forwards any forger unchanged."
+  formal: "Only perfect correctness is formalized: for $n$ the prime secp256k1 group order, any $\\ZZ_n$-module, identifiers in $S$ below $n$ (so distinct modulo $n$), and a polynomial of degree below $|S|$, responses that pass the share checks with the Lagrange coefficients over $S$ aggregate to a valid response for the key $f(0)G$. Unforgeability is not formalized."
+formal:
+  - theorem: BitcoinMuSig.frost_correct
+    prove2me: 0d65ecc7-5933-4013-8bc0-fd2cee42cb9f
+    covers: part
 ---
 
 # FROST ⇒ Threshold signature

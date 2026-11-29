@@ -232,8 +232,9 @@ theorem keeps the id. The commit that retires an id names it
 
 A page whose result or definition is machine-checked on
 [prove2.me](https://prove2.me) lists the prove2.me items in `formal`, the item
-its Statement is about first. Reduction pages and object pages may carry it;
-barriers and references may not. `scripts/formal.mjs` holds the rules, which
+its Statement is about first. Reduction, barrier and object pages may carry
+it; references may not. A barrier page links the theorem its Statement rests
+on, such as the lower bound or the oracle separation. `scripts/formal.mjs` holds the rules, which
 the lint enforces (`formal`).
 
 ```yaml
@@ -252,12 +253,12 @@ formal:
     variant: schnorr-signature
 ```
 
-| Key        | Means                                                                                                                                                               |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `theorem`  | the Lean theorem name; or `definition`, the Lean definition file's name. Exactly one of the two                                                                     |
-| `prove2me` | the item's prove2.me id, a lower-case UUID; its page is `https://prove2.me/theorems/<id>` for theorems and definitions                                              |
-| `covers`   | first entry of a reduction page only, required there: `statement` if the listed items together formalize the whole Statement, `part` if they formalize a part of it |
-| `variant`  | object pages only, optional: one of the page's `variants`, whose section the entry belongs to                                                                       |
+| Key        | Means                                                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `theorem`  | the Lean theorem name; or `definition`, the Lean definition file's name. Exactly one of the two                                                                                |
+| `prove2me` | the item's prove2.me id, a lower-case UUID; its page is `https://prove2.me/theorems/<id>` for theorems and definitions                                                         |
+| `covers`   | first entry of a reduction or barrier page only, required there: `statement` if the listed items together formalize the whole Statement, `part` if they formalize a part of it |
+| `variant`  | object pages only, optional: one of the page's `variants`, whose section the entry belongs to                                                                                  |
 
 `covers: part` is what keeps a link honest: the Okamoto page claims security
 under active attack, and only special soundness is formalized, so its line
@@ -522,7 +523,7 @@ modelling gap goes to `TODO_SUMMARY.md`. The lint checks all of this
 | Page type   | Keys                                                                              |
 | ----------- | --------------------------------------------------------------------------------- |
 | `reduction` | `kind`, `class`, `model`, `source`, `via`, `heuristic`, `security-loss`, `formal` |
-| `barrier`   | `class`, `strength`, `conditional-on`, `oracle`, `source`                         |
+| `barrier`   | `class`, `strength`, `conditional-on`, `oracle`, `source`, `formal`               |
 
 ```yaml
 model: rom

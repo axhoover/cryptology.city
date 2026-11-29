@@ -15,6 +15,41 @@
       "kind": "definition",
       "lean": "CryptologyCity_DLogGames"
     },
+    "0d655459-ea71-432d-b377-a9a49c03a0ce": {
+      "kind": "theorem",
+      "lean": "HILL.PRG.lemma_4_8",
+      "status": "Proved"
+    },
+    "0d65ecc7-5933-4013-8bc0-fd2cee42cb9f": {
+      "kind": "theorem",
+      "lean": "BitcoinMuSig.frost_correct",
+      "status": "Proved"
+    },
+    "10d88a2b-4f48-4e69-b9c6-bbb60b855ba6": {
+      "kind": "theorem",
+      "lean": "ShorAlgorithms.Reduction.factor_prob_ge",
+      "status": "Proved"
+    },
+    "372c2ee4-3a66-4998-824d-787044393416": {
+      "kind": "theorem",
+      "lean": "RegevLWE.Correctness.lemma_5_1",
+      "status": "Proved"
+    },
+    "3ad5fbf8-c4d7-4a77-9f35-0bf1653f5832": {
+      "kind": "theorem",
+      "lean": "FuzzyExtractors.Hamming.lemma_2_4",
+      "status": "Proved"
+    },
+    "41367cc5-27c2-4d1a-b9a8-859792ee30a7": {
+      "kind": "theorem",
+      "lean": "GOSNIZK.CircuitSound.theorem_6",
+      "status": "Proved"
+    },
+    "4911a92e-7267-4130-9546-342e76517eff": {
+      "kind": "theorem",
+      "lean": "FuzzyExtractors.EditSketch.theorem_6_3",
+      "status": "Proved"
+    },
     "49e3c29b-ec15-5d09-af7d-88e432f1f7c8": {
       "kind": "theorem",
       "lean": "CryptologyCity.schnorr_correct",
@@ -39,6 +74,11 @@
       "kind": "definition",
       "lean": "CryptologyCity_SchnorrROM"
     },
+    "51b25cb3-57b1-4ff1-b985-3a002f6e528a": {
+      "kind": "theorem",
+      "lean": "FuzzyExtractors.Hamming.lemma_2_1",
+      "status": "Proved"
+    },
     "60f917de-51ec-5fd6-8915-5ed737628c52": {
       "kind": "theorem",
       "lean": "CryptologyCity.schnorr_sim_bound",
@@ -48,6 +88,21 @@
       "kind": "theorem",
       "lean": "CryptologyCity.cdh_to_dlog",
       "status": "Proved"
+    },
+    "699bec31-38a5-45ee-b6c4-31b00a8fc9ad": {
+      "kind": "theorem",
+      "lean": "ShorAlgorithms.OrderFinding.order_recovered_prob_ge",
+      "status": "Proved"
+    },
+    "6a66c9d5-ca92-4391-bdde-22a656652c3c": {
+      "kind": "theorem",
+      "lean": "ShannonSecrecy.perfect_secrecy_iff_msgToCrypto_eq_cryptoProb",
+      "status": "Proved"
+    },
+    "6b5367e0-e7e1-4977-8b6a-f8f7eaaf0203": {
+      "kind": "theorem",
+      "lean": "HILL.PRG.theorem_6_3",
+      "status": "Open"
     },
     "73015a2a-8613-5846-b2c2-e7d878869842": {
       "kind": "theorem",
@@ -63,9 +118,24 @@
       "lean": "CryptologyCity.pedersen_binding",
       "status": "Proved"
     },
+    "8a67e693-616e-4330-82a1-520651d4d9c5": {
+      "kind": "theorem",
+      "lean": "IOM.fundamental_lemma",
+      "status": "Proved"
+    },
     "8d7d854d-8d83-48c2-8d7e-eed7697179ee": {
       "kind": "theorem",
       "lean": "CryptologyCity.schnorr_reset",
+      "status": "Proved"
+    },
+    "8e33ad1e-d92f-49f6-9d19-4c84e995bc04": {
+      "kind": "theorem",
+      "lean": "IOM.switching_lemma",
+      "status": "Proved"
+    },
+    "8e5ca6e4-49fe-4630-a747-196b8f19823d": {
+      "kind": "theorem",
+      "lean": "FuzzyExtractors.Hamming.lemma_4_1_avg",
       "status": "Proved"
     },
     "933b8658-1272-56a0-b125-eaca7517b02d": {
@@ -78,9 +148,24 @@
       "lean": "CryptologyCity.omdl_to_prime_order_dlog",
       "status": "Proved"
     },
+    "986beb3b-a80b-4734-aee4-039d67b0b5aa": {
+      "kind": "theorem",
+      "lean": "ShorAlgorithms.DiscreteLog.good_output_prob_ge",
+      "status": "Proved"
+    },
+    "9f724ce3-3f08-4ec3-9ca3-eb8e9ed9a154": {
+      "kind": "theorem",
+      "lean": "ShannonSecrecy.perfect_secrecy_card_msg_le_card_key",
+      "status": "Proved"
+    },
     "a2116c31-7349-5f74-89c9-f88fabe7590a": {
       "kind": "theorem",
       "lean": "CryptologyCity.schnorr_rom_security",
+      "status": "Proved"
+    },
+    "a519ede4-a4e7-460b-a3dc-5932b5ae6d76": {
+      "kind": "theorem",
+      "lean": "ObliviousRAM.LowerBound.theorem_6_1",
       "status": "Proved"
     },
     "a77ae9ad-eb48-55d7-a7dd-a92f925eb503": {
@@ -93,9 +178,19 @@
       "lean": "CryptologyCity.okamoto_correct",
       "status": "Proved"
     },
+    "a8f7269d-5787-4c80-94ab-a5418224f705": {
+      "kind": "theorem",
+      "lean": "GOSNIZK.DLINCommit.theorem_4",
+      "status": "Proved"
+    },
     "a9c970a7-b9e8-51e4-a258-b39548bc1324": {
       "kind": "theorem",
       "lean": "CryptologyCity.pedersen_two_openings",
+      "status": "Proved"
+    },
+    "af1dc6df-b3d8-46e2-9760-2885421c7fe0": {
+      "kind": "theorem",
+      "lean": "FuzzyExtractors.Hamming.lemma_4_3_avg",
       "status": "Proved"
     },
     "b85705f5-4ec3-4475-98ec-040c7793b928": {
@@ -108,9 +203,24 @@
       "lean": "CryptologyCity.okamoto_commitment_uniform",
       "status": "Proved"
     },
+    "c3e0d880-b3c2-4eb2-b0aa-f5253b8743a2": {
+      "kind": "theorem",
+      "lean": "GOSNIZK.CircuitZK.lemma_8",
+      "status": "Proved"
+    },
     "c46dc786-5ba5-54ca-8352-f18540a92496": {
       "kind": "theorem",
       "lean": "CryptologyCity.kr00_trapdoor_collision",
+      "status": "Proved"
+    },
+    "c68a8233-1ade-4c64-b1f8-d9d9917ddb5d": {
+      "kind": "theorem",
+      "lean": "BitcoinMuSig.musig2_correct",
+      "status": "Proved"
+    },
+    "c7174ce7-6dd2-4f3b-894d-98f3cad14275": {
+      "kind": "theorem",
+      "lean": "GOSNIZK.BGNCommit.theorem_2",
       "status": "Proved"
     },
     "ca870db9-aa56-5fdb-a009-d60126783983": {
@@ -121,6 +231,16 @@
     "e6d894dc-606a-5841-9415-6f04080a6bab": {
       "kind": "theorem",
       "lean": "CryptologyCity.schnorr_commitment_uniform",
+      "status": "Proved"
+    },
+    "f31a8cd3-19b0-4f53-9404-3ad76e5f1d7f": {
+      "kind": "theorem",
+      "lean": "FuzzyExtractors.Hamming.theorem_5_1",
+      "status": "Proved"
+    },
+    "f329af65-b825-4695-8504-66179acf49b3": {
+      "kind": "theorem",
+      "lean": "RegevLWE.SubsetSum.claim_5_3",
       "status": "Proved"
     },
     "f67b7900-8de7-5248-9c4e-58866a546203": {
