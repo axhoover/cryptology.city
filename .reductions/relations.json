@@ -14861,7 +14861,7 @@
    "securityLoss": "",
    "rationale": {
     "model": "The conclusion BQP is defined by quantum polynomial-time algorithms, and the cited discrete-logarithm algorithms are quantum.",
-    "formal": "Only the success probability of the discrete-logarithm circuit in $\\ZZ_p^*$, at least $1/480$, is formalized; other groups and the circuit's size are not."
+    "formal": "Only one bound is formalized: in $\\ZZ_p^*$, one run of the discrete-logarithm circuit measures a good Fourier sample, satisfying Shor97 (6.10) and (6.11), with probability at least $1/480$. A good sample gives a congruence whose coefficient need not be invertible, and recovering the logarithm from repeated samples is not formalized; neither are other groups or the circuit's size."
    },
    "formal": [
     {
@@ -16684,7 +16684,7 @@
    "securityLoss": "none",
    "rationale": {
     "class": "The construction is the identity on schemes, and the reduction forwards any forger unchanged.",
-    "formal": "Only perfect correctness is formalized, as the aggregation identity for Shamir-shared keys over any $\\ZZ_n$-module; unforgeability is not."
+    "formal": "Only perfect correctness is formalized: for $n$ the prime secp256k1 group order, any $\\ZZ_n$-module, identifiers in $S$ below $n$ (so distinct modulo $n$), and a polynomial of degree below $|S|$, responses that pass the share checks with the Lagrange coefficients over $S$ aggregate to a valid response for the key $f(0)G$. Unforgeability is not formalized."
    },
    "formal": [
     {
@@ -20636,7 +20636,7 @@
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary on the LWE samples as public key, whose advantage is at most twice the LWE advantage plus the statistical leftover-hash term $\\sqrt{q^{n+1}/2^m}$",
    "rationale": {
     "class": "One fixed construction uses only LWE samples, and the reduction runs the IND-CPA adversary once as an oracle on a public key that is either LWE samples or uniform, the leftover hash lemma bounding its advantage in the uniform case.",
-    "formal": "Only correctness (Reg05 Lemma 5.1, for every error distribution on $\\ZZ_p$) and the subset-sum lemma used for security (Claim 5.3) are formalized; the reduction from decision LWE to CPA security is not."
+    "formal": "Only Reg05 Lemma 5.1 and Claim 5.3 are formalized. Lemma 5.1 is conditional: if for every $k \\le m$ the sum of $k$ independent samples of the error distribution has distance less than $\\lfloor p/2 \\rfloor / 2$ from $0$ with probability greater than $1 - \\delta$, then decryption errs with probability at most $\\delta$; that this premise holds for the Gaussian error of the Statement (Claim 5.2) is not formalized. Claim 5.3 is the subset-sum lemma used for security; the reduction from decision LWE to CPA security is not formalized."
    },
    "formal": [
     {
@@ -23308,14 +23308,14 @@
    "rationale": {
     "class": "The construction calls the one-way function only as an oracle, and one fixed reduction inverts it given oracle access to any PRG distinguisher (hybrid argument plus Goldreich–Levin decoding); HRV10 treat HILL as the reference fully-black-box construction.",
     "securityLoss": "The seed holds many independent inputs to $f$ together with the hashing keys, and the hybrid over the copies and the Goldreich–Levin decoding each lose a polynomial factor.",
-    "formal": "HILL99 Theorem 6.3 states that one-way functions exist iff PRGs exist, for uniform polynomial-time functions and uniform PPT adversaries; its forward direction is the Statement."
+    "formal": "Only the existential equivalence of HILL99 Theorem 6.3 is formalized: one-way functions exist iff PRGs exist, for uniform polynomial-time functions and uniform PPT adversaries. Its PRG witness need not be built from a given $f$, so it does not state the construction from each $f$ that the Statement describes, nor its fully-black-box reduction."
    },
    "formal": [
     {
      "kind": "theorem",
      "lean": "HILL.PRG.theorem_6_3",
      "prove2me": "6b5367e0-e7e1-4977-8b6a-f8f7eaaf0203",
-     "covers": "statement"
+     "covers": "part"
     }
    ],
    "status": "draft",

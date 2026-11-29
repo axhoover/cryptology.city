@@ -18,11 +18,11 @@ security-loss: "polynomial: a distinguisher of time $T$ and advantage $\\varepsi
 rationale:
   class: "The construction calls the one-way function only as an oracle, and one fixed reduction inverts it given oracle access to any PRG distinguisher (hybrid argument plus Goldreich–Levin decoding); HRV10 treat HILL as the reference fully-black-box construction."
   security-loss: "The seed holds many independent inputs to $f$ together with the hashing keys, and the hybrid over the copies and the Goldreich–Levin decoding each lose a polynomial factor."
-  formal: "HILL99 Theorem 6.3 states that one-way functions exist iff PRGs exist, for uniform polynomial-time functions and uniform PPT adversaries; its forward direction is the Statement."
+  formal: "Only the existential equivalence of HILL99 Theorem 6.3 is formalized: one-way functions exist iff PRGs exist, for uniform polynomial-time functions and uniform PPT adversaries. Its PRG witness need not be built from a given $f$, so it does not state the construction from each $f$ that the Statement describes, nor its fully-black-box reduction."
 formal:
   - theorem: HILL.PRG.theorem_6_3
     prove2me: 6b5367e0-e7e1-4977-8b6a-f8f7eaaf0203
-    covers: statement
+    covers: part
 ---
 
 # OWF ⇒ PRG

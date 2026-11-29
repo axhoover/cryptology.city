@@ -14,7 +14,7 @@ source:
 security-loss: ""
 rationale:
   model: "The conclusion BQP is defined by quantum polynomial-time algorithms, and the cited discrete-logarithm algorithms are quantum."
-  formal: "Only the success probability of the discrete-logarithm circuit in $\\ZZ_p^*$, at least $1/480$, is formalized; other groups and the circuit's size are not."
+  formal: "Only one bound is formalized: in $\\ZZ_p^*$, one run of the discrete-logarithm circuit measures a good Fourier sample, satisfying Shor97 (6.10) and (6.11), with probability at least $1/480$. A good sample gives a congruence whose coefficient need not be invertible, and recovering the logarithm from repeated samples is not formalized; neither are other groups or the circuit's size."
 formal:
   - theorem: ShorAlgorithms.DiscreteLog.good_output_prob_ge
     prove2me: 986beb3b-a80b-4734-aee4-039d67b0b5aa
