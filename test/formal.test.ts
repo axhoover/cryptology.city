@@ -101,6 +101,26 @@ test("variant: object pages only, and must be one of the page's variants", () =>
   assert.ok(onReduction.some((m: string) => /only to object pages/.test(m)));
 });
 
+test("a barrier entry takes covers on its first entry and no variant", () => {
+  const barrier = (formal: unknown) => ({ type: "barrier", formal });
+  assert.deepStrictEqual(
+    formalProblems(
+      barrier([
+        { theorem: "A.lower_bound", prove2me: ID, covers: "statement" },
+      ]),
+    ),
+    [],
+  );
+  assert.match(
+    formalProblems(barrier([{ theorem: "A.b", prove2me: ID }]))[0],
+    /formal\[0\]\.covers must be/,
+  );
+  const withVariant = formalProblems(
+    barrier([{ theorem: "A.b", prove2me: ID, covers: "part", variant: "x" }]),
+  );
+  assert.ok(withVariant.some((m: string) => /only to object pages/.test(m)));
+});
+
 test("entries normalise to relations.json records", () => {
   const entries = formalEntries({
     formal: [

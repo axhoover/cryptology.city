@@ -150,7 +150,7 @@ exactly one hypothesis.
 
 ### `formal`
 
-`formal`, on a reduction, an object or a variant, lists the items on
+`formal`, on a reduction, a barrier, an object or a variant, lists the items on
 [prove2.me](https://prove2.me) that machine-check it, from the page's
 frontmatter `formal` (`schema/README.md` § Formalizations). The key is omitted
 when there are none.
@@ -161,7 +161,7 @@ when there are none.
     "kind": "theorem", // theorem | definition
     "lean": "CryptologyCity.okamoto_special_soundness", // Lean theorem name, or definition file name
     "prove2me": "f67b7900-8de7-5248-9c4e-58866a546203", // https://prove2.me/theorems/<id>
-    "covers": "part", // reductions, first entry only: statement | part
+    "covers": "part", // reductions and barriers, first entry only: statement | part
   },
 ],
 ```
@@ -188,9 +188,9 @@ and barrier pages).
   none: a stock case (`class: unstated` with nothing more known, `class: free`
   on a complexity-class containment) never gets one.
 - Keys are the record's own field names, in the record's field order:
-  `kind`, `class`, `model`, `source`, `via`, `heuristic`, `securityLoss` on a
-  reduction; `class`, `strength`, `conditionalOn`, `oracle`, `source` on a
-  barrier. `oracle` is the one key with no field of the same name in the
+  `kind`, `class`, `model`, `source`, `via`, `heuristic`, `securityLoss`,
+  `formal` on a reduction; `class`, `strength`, `conditionalOn`, `oracle`,
+  `source`, `formal` on a barrier. `oracle` is the one key with no field of the same name in the
   record. The endpoints, `consequences` and `circumventedBy` never carry one.
 - Each value is a single-line string. It explains a recorded value; it never
   changes what the value means, so a consumer reasoning over the graph can
@@ -227,6 +227,7 @@ the general case, `Q = P ≠ NP`. One type covers both.
     // optional, as on reductions
     "class": "A construction and security proof that hold relative to every oracle hold relative to IR89's, under which one-way permutations exist and key agreement does not.",
   },
+  "formal": [], // optional: prove2.me formalizations of the barrier theorem (§ formal)
   "status": "draft",
   "page": "content/Barriers/no-owp-to-ke-ir89.md",
   "slug": "no-owp-to-ke-ir89",

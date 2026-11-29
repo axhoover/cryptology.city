@@ -5,6 +5,9 @@ aliases:
   - Switching Lemma
 title: Switching Lemma
 id: switching-lemma
+formal:
+  - theorem: IOM.switching_lemma
+    prove2me: 8e33ad1e-d92f-49f6-9d19-4c84e995bc04
 ---
 
 # Switching Lemma

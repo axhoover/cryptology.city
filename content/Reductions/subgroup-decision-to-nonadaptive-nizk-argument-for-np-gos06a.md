@@ -12,6 +12,16 @@ model: crs
 source:
   - "[[GOS06a - Perfect Non-Interactive Zero Knowledge for NP|GOS06a]]"
 security-loss: ""
+rationale:
+  formal: "Only the perfect properties are formalized: the BGN commitment and its 0/1 proofs, perfect completeness and soundness of the Circuit-SAT proof on binding keys, and perfect zero knowledge on hiding keys; the step from subgroup decision to indistinguishable keys is not."
+formal:
+  - theorem: GOSNIZK.BGNCommit.theorem_2
+    prove2me: c7174ce7-6dd2-4f3b-894d-98f3cad14275
+    covers: part
+  - theorem: GOSNIZK.CircuitSound.theorem_6
+    prove2me: 41367cc5-27c2-4d1a-b9a8-859792ee30a7
+  - theorem: GOSNIZK.CircuitZK.lemma_8
+    prove2me: c3e0d880-b3c2-4eb2-b0aa-f5253b8743a2
 ---
 
 # Subgroup decision ⇒ Perfect NIZK arguments for NP

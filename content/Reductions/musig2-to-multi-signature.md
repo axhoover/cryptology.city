@@ -13,6 +13,11 @@ source: folklore
 security-loss: "none"
 rationale:
   class: "The construction is the identity on schemes, and the reduction forwards any forger unchanged."
+  formal: "Only perfect correctness is formalized, as the BIP327 aggregation identity (with key tweaks) over any module; unforgeability is not."
+formal:
+  - theorem: BitcoinMuSig.musig2_correct
+    prove2me: c68a8233-1ade-4c64-b1f8-d9d9917ddb5d
+    covers: part
 ---
 
 # MuSig2 ⇒ Multi-signature

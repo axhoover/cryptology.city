@@ -14,6 +14,11 @@ source:
 security-loss: ""
 rationale:
   model: "The conclusion BQP is defined by quantum polynomial-time algorithms, and the cited discrete-logarithm algorithms are quantum."
+  formal: "Only the success probability of the discrete-logarithm circuit in $\\ZZ_p^*$, at least $1/480$, is formalized; other groups and the circuit's size are not."
+formal:
+  - theorem: ShorAlgorithms.DiscreteLog.good_output_prob_ge
+    prove2me: 986beb3b-a80b-4734-aee4-039d67b0b5aa
+    covers: part
 ---
 
 # DLOG ⊆ BQP

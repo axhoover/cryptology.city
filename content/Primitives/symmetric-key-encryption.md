@@ -17,6 +17,13 @@ variants:
   perfectly-secret-ske: "#perfect-secrecy"
   long-message-ske: "#messages-longer-than-the-key"
   one-time-cca-ske: "#one-time-cca-security"
+formal:
+  - theorem: ShannonSecrecy.perfect_secrecy_iff_msgToCrypto_eq_cryptoProb
+    prove2me: 6a66c9d5-ca92-4391-bdde-22a656652c3c
+    variant: perfectly-secret-ske
+  - theorem: ShannonSecrecy.perfect_secrecy_card_msg_le_card_key
+    prove2me: 9f724ce3-3f08-4ec3-9ca3-eb8e9ed9a154
+    variant: perfectly-secret-ske
 ---
 
 # Symmetric key encryption

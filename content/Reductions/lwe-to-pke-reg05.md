@@ -16,6 +16,13 @@ via:
 security-loss: "tight up to a factor 2: one run of the CPA adversary on the LWE samples as public key, whose advantage is at most twice the LWE advantage plus the statistical leftover-hash term $\\sqrt{q^{n+1}/2^m}$"
 rationale:
   class: "One fixed construction uses only LWE samples, and the reduction runs the IND-CPA adversary once as an oracle on a public key that is either LWE samples or uniform, the leftover hash lemma bounding its advantage in the uniform case."
+  formal: "Only correctness (Reg05 Lemma 5.1, for every error distribution on $\\ZZ_p$) and the subset-sum lemma used for security (Claim 5.3) are formalized; the reduction from decision LWE to CPA security is not."
+formal:
+  - theorem: RegevLWE.Correctness.lemma_5_1
+    prove2me: 372c2ee4-3a66-4998-824d-787044393416
+    covers: part
+  - theorem: RegevLWE.SubsetSum.claim_5_3
+    prove2me: f329af65-b825-4695-8504-66179acf49b3
 ---
 
 # LWE with polynomial ratio ⇒ CPA-secure PKE (Regev)

@@ -6,6 +6,12 @@ aliases:
   - Fundamental lemma of game playing
 title: Difference lemma
 id: difference-lemma
+variants:
+  fundamental-lemma-of-game-playing: "#fundamental-lemma-of-game-playing"
+formal:
+  - theorem: IOM.fundamental_lemma
+    prove2me: 8a67e693-616e-4330-82a1-520651d4d9c5
+    variant: fundamental-lemma-of-game-playing
 ---
 
 # Difference lemma

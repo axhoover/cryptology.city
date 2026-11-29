@@ -17,6 +17,11 @@ source:
 rationale:
   class: "GO96's counting bound holds for every statistically secure balls-and-bins ORAM whatever its construction, so every reduction is ruled out."
   strength: "The hypothesis holds unconditionally via the linear-scan ORAM."
+  formal: "GO96 Theorem 6.1 is proved for perfectly oblivious balls-and-bins players with client capacity a constant $b$ serving $t$ requests over $t$ balls, which make at least $c\\,t \\log t$ accesses; the statistically secure case is not formalized."
+formal:
+  - theorem: ObliviousRAM.LowerBound.theorem_6_1
+    prove2me: a519ede4-a4e7-460b-a3dc-5932b5ae6d76
+    covers: part
 ---
 
 # No reduction from ORAM to sublogarithmic-overhead balls-and-bins ORAM

@@ -13,6 +13,11 @@ source: folklore
 security-loss: "none"
 rationale:
   class: "The construction is the identity on schemes, and the reduction forwards any forger unchanged."
+  formal: "Only perfect correctness is formalized, as the aggregation identity for Shamir-shared keys over any $\\ZZ_n$-module; unforgeability is not."
+formal:
+  - theorem: BitcoinMuSig.frost_correct
+    prove2me: 0d65ecc7-5933-4013-8bc0-fd2cee42cb9f
+    covers: part
 ---
 
 # FROST ⇒ Threshold signature

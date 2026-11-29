@@ -12,7 +12,7 @@ import { FormalStatus, formalPart, loadFormalStatus } from "./formalLinks";
 //   # RSA ⇔ FAC
 //   Equivalence · free reduction · non-standard model · DLO24
 //
-// A reduction with a prove2.me formalization (frontmatter `formal`) also links
+// A reduction or barrier with a prove2.me formalization (frontmatter `formal`) also links
 // it, after the sources: "· Lean: proved" (quartz/plugins/transformers/formalLinks.ts).
 //
 // The line is built from the page's frontmatter (the relation fields the lint
@@ -341,6 +341,8 @@ export function relationMetaParts(
     );
     if (assumed.length) parts.push(`assuming ${assumed.join(", ")}`);
     if (sources.length) parts.push(sources.join(", "));
+    const formal = formalPart(fm, formalStatus);
+    if (formal) parts.push(formal);
   }
   if (parts.length) parts[0] = capitalizeFirst(parts[0]);
   return parts;
