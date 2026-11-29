@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-08-21T00:00:00Z",
-  "updated_at_sha": "370800c335216f3a8a9ca930e7f0c5e8e7082ef0",
+  "updated_at": "2026-11-29T00:00:00Z",
+  "updated_at_sha": "1befad89e43de5456eebce8cd2c9b4e281755b2c",
   "pages": {
     "content/Primitives/attribute-based-encryption.md": {
       "status": "bot_flagged",
@@ -13,7 +13,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Symmetric CP-ABE IND-CCA2 game: both oracles take the secret key as adversary-supplied input — \"\\State $\\calO_{\\mathrm{enc}}(\\sk_x, f, m) := \\Enc(\\sk_x, f, m)$\" and \"\\State $\\calO_{\\mathrm{dec}}(\\sk_x, c) := \\Dec(\\sk_x, c)$\". Since $\\Enc$ and $\\Dec$ are efficient public algorithms and $\\calO_{\\mathrm{enc}}$'s comment requires \"$\\sk_x$ must be a prior output of $\\calO_{\\mathrm{key}}$\" (a key the adversary already holds), both oracles add no power and the game degenerates to the key-oracle-only game; a meaningful CCA2/encryption oracle should use challenger-held keys the adversary does NOT receive. $\\calO_{\\mathrm{dec}}$ has no constraint at all on where $\\sk_x$ comes from. Additionally the challenge line \"\\State $\\sk_{x_e} \\gets \\KeyGen(\\msk, x_e)$ \\Comment{Challenger-chosen $x_e \\subseteq \\calU$ with $f^*(x_e) = 1$}\" leaves the distribution of $x_e$ unspecified, which changes the meaning of the definition.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Symmetric CP-ABE IND-CCA2 game: both oracles take the secret key as adversary-supplied input \u2014 \"\\State $\\calO_{\\mathrm{enc}}(\\sk_x, f, m) := \\Enc(\\sk_x, f, m)$\" and \"\\State $\\calO_{\\mathrm{dec}}(\\sk_x, c) := \\Dec(\\sk_x, c)$\". Since $\\Enc$ and $\\Dec$ are efficient public algorithms and $\\calO_{\\mathrm{enc}}$'s comment requires \"$\\sk_x$ must be a prior output of $\\calO_{\\mathrm{key}}$\" (a key the adversary already holds), both oracles add no power and the game degenerates to the key-oracle-only game; a meaningful CCA2/encryption oracle should use challenger-held keys the adversary does NOT receive. $\\calO_{\\mathrm{dec}}$ has no constraint at all on where $\\sk_x$ comes from. Additionally the challenge line \"\\State $\\sk_{x_e} \\gets \\KeyGen(\\msk, x_e)$ \\Comment{Challenger-chosen $x_e \\subseteq \\calU$ with $f^*(x_e) = 1$}\" leaves the distribution of $x_e$ unspecified, which changes the meaning of the definition.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -22,7 +22,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] ### Selective Security: \"complexity leveraging converts one to the other at a polynomial cost in $|\\calU|$ for KP-ABE\". The leveraging loss is the number of possible challenge attribute sets, $2^{|\\calU|}$ — exponential in $|\\calU|$, not polynomial. Compare the sibling page hierarchical-identity-based-encryption.md which (correctly) speaks of exponential loss. Relatedly, identity-based-encryption.md says \"the converse requires a complexity-leveraging argument that incurs a polynomial security loss in $|\\calI|$\" — the loss factor is $|\\calI|$ itself, which is exponential in $\\secpar$ for arbitrary-string identity spaces; the phrasing 'polynomial security loss' is at best misleading (leveraging requires subexponential hardness).",
+          "description": "[schema-cleanup audit 2026-08-21, medium] ### Selective Security: \"complexity leveraging converts one to the other at a polynomial cost in $|\\calU|$ for KP-ABE\". The leveraging loss is the number of possible challenge attribute sets, $2^{|\\calU|}$ \u2014 exponential in $|\\calU|$, not polynomial. Compare the sibling page hierarchical-identity-based-encryption.md which (correctly) speaks of exponential loss. Relatedly, identity-based-encryption.md says \"the converse requires a complexity-leveraging argument that incurs a polynomial security loss in $|\\calI|$\" \u2014 the loss factor is $|\\calI|$ itself, which is exponential in $\\secpar$ for arbitrary-string identity spaces; the phrasing 'polynomial security loss' is at best misleading (leveraging requires subexponential hardness).",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -31,7 +31,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Intro: \"Policies are typically expressed as monotone Boolean formulas (or equivalently, as Linear Secret-Sharing Schemes (LSSS))\" — these are not equivalent: monotone formulas embed into LSSS/monotone span programs, but MSPs are strictly more expressive (known separations). Also intro type mismatch: \"The decryption relation is a pair $(f, x) \\in \\calF \\times \\calU^*$\" but everywhere else $x \\subseteq \\calU$ (i.e., $x \\in 2^{\\calU}$, not a string in $\\calU^*$).",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Intro: \"Policies are typically expressed as monotone Boolean formulas (or equivalently, as Linear Secret-Sharing Schemes (LSSS))\" \u2014 these are not equivalent: monotone formulas embed into LSSS/monotone span programs, but MSPs are strictly more expressive (known separations). Also intro type mismatch: \"The decryption relation is a pair $(f, x) \\in \\calF \\times \\calU^*$\" but everywhere else $x \\subseteq \\calU$ (i.e., $x \\in 2^{\\calU}$, not a string in $\\calU^*$).",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -91,7 +91,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] 'Statistically hiding COM is equivalent to [[statistical-zero-knowledge|SZK]] $\\ne$ [[bounded-error-probabilistic-polynomial-time|BPP]] — standard': no such standard equivalence exists (statistically hiding commitments follow from OWFs, Haitner et al.; SZK characterizations concern instance-dependent commitments). The '— standard' label is also misused for a specific attributable theorem claim. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] 'Statistically hiding COM is equivalent to [[statistical-zero-knowledge|SZK]] $\\ne$ [[bounded-error-probabilistic-polynomial-time|BPP]] \u2014 standard': no such standard equivalence exists (statistically hiding commitments follow from OWFs, Haitner et al.; SZK characterizations concern instance-dependent commitments). The '\u2014 standard' label is also misused for a specific attributable theorem claim. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -100,7 +100,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] The '**Note:**' paragraph is internally inconsistent: it says 'Perfect (simultaneously statistically hiding and statistically binding) commitment schemes are impossible', conflating perfect with statistical, then the four-regime list marks only regime '(4) perfectly binding / perfectly hiding — which is impossible', implying statistically-hiding + statistically-binding (regime not listed) might be fine — but that combination is also impossible. Regimes (1)-(3) also omit the standard stat-binding/comp-hiding regime. An automated contributor could draw the wrong conclusion. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] The '**Note:**' paragraph is internally inconsistent: it says 'Perfect (simultaneously statistically hiding and statistically binding) commitment schemes are impossible', conflating perfect with statistical, then the four-regime list marks only regime '(4) perfectly binding / perfectly hiding \u2014 which is impossible', implying statistically-hiding + statistically-binding (regime not listed) might be fine \u2014 but that combination is also impossible. Regimes (1)-(3) also omit the standard stat-binding/comp-hiding regime. An automated contributor could draw the wrong conclusion. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -109,7 +109,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] Correctness: '$(c, d) \\gets \\Com(\\pp, m; r)$ with $r \\getsr \\bits^*$' — uniform sampling from the infinite set $\\bits^*$ is not well-defined; randomness space should be $\\bits^{\\poly(\\secpar)}$ or left implicit. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, low] Correctness: '$(c, d) \\gets \\Com(\\pp, m; r)$ with $r \\getsr \\bits^*$' \u2014 uniform sampling from the infinite set $\\bits^*$ is not well-defined; randomness space should be $\\bits^{\\poly(\\secpar)}$ or left implicit. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -146,7 +146,7 @@
           "description": "BLS signatures are described and security is asserted ('EUF-CMA under co-CDH in the random oracle model') but no reference is given. The standard citation is Boneh-Lynn-Shacham, 'Short Signatures from the Weil Pairing' (Asiacrypt 2001 / J. Cryptology 17(4):297-319, 2004). Persists from 2026-04-25 run; requires new reference file.",
           "suggested_fix": "Add a [[BLS01 - Short Signatures from the Weil Pairing|BLS01]] citation and create the corresponding reference file.",
           "sources_consulted": [
-            "Boneh-Shoup, A Graduate Course in Applied Cryptography v0.6, §15.5 (BLS signatures)"
+            "Boneh-Shoup, A Graduate Course in Applied Cryptography v0.6, \u00a715.5 (BLS signatures)"
           ]
         },
         {
@@ -157,16 +157,16 @@
           "sources_consulted": [
             "Sch91 reference note",
             "FS86 reference note",
-            "Katz-Lindell 3rd ed. §13.5.1"
+            "Katz-Lindell 3rd ed. \u00a713.5.1"
           ]
         },
         {
           "severity": "missing_citation",
           "location": "Other results / final bullet (line 179)",
-          "description": "The claim 'Digital signatures imply OWFs' is asserted without citation. The canonical reference is Rompel, 'One-way functions are necessary and sufficient for secure signatures' (STOC 1990), which proves the converse direction (OWF ⇒ DS). The implication DS ⇒ OWF is folklore but the page's argument ('the signing algorithm is a one-way function') is informal and slightly misstates the OWF candidate; cleaner: r ↦ vk where (sk, vk) = KeyGen(r). Persists from 2026-04-25 run.",
-          "suggested_fix": "Cite Rompel90 and tighten the argument to use r ↦ vk as the OWF candidate.",
+          "description": "The claim 'Digital signatures imply OWFs' is asserted without citation. The canonical reference is Rompel, 'One-way functions are necessary and sufficient for secure signatures' (STOC 1990), which proves the converse direction (OWF \u21d2 DS). The implication DS \u21d2 OWF is folklore but the page's argument ('the signing algorithm is a one-way function') is informal and slightly misstates the OWF candidate; cleaner: r \u21a6 vk where (sk, vk) = KeyGen(r). Persists from 2026-04-25 run.",
+          "suggested_fix": "Cite Rompel90 and tighten the argument to use r \u21a6 vk as the OWF candidate.",
           "sources_consulted": [
-            "Goldreich, Foundations of Cryptography Vol. 2, §6.4 (Rompel's theorem)"
+            "Goldreich, Foundations of Cryptography Vol. 2, \u00a76.4 (Rompel's theorem)"
           ]
         },
         {
@@ -180,27 +180,27 @@
           "severity": "nit",
           "location": "Sign signature output (line 25)",
           "description": "Sign is described as outputting `c` in prose ('$\\Sign(\\sk, m) \\to c,$') but the variable is then immediately renamed to `\\sigma`. Persists from 2026-04-25 run.",
-          "suggested_fix": "Change `\\Sign(\\sk, m) \\to c,` → `\\Sign(\\sk, m) \\to \\sigma,`. Proposed as a suggested-fix commit in this run's PR.",
+          "suggested_fix": "Change `\\Sign(\\sk, m) \\to c,` \u2192 `\\Sign(\\sk, m) \\to \\sigma,`. Proposed as a suggested-fix commit in this run's PR.",
           "sources_consulted": []
         },
         {
           "severity": "nit",
           "location": "SU-CMA naming (line 126)",
-          "description": "Section heading says 'Strong Unforgeability' and game macro is `\\sufcma` (rendering `suf-cma`) but the prose label says '**SU-CMA unforgeable**' — inconsistent abbreviation. Persists from 2026-04-25 run.",
+          "description": "Section heading says 'Strong Unforgeability' and game macro is `\\sufcma` (rendering `suf-cma`) but the prose label says '**SU-CMA unforgeable**' \u2014 inconsistent abbreviation. Persists from 2026-04-25 run.",
           "suggested_fix": "Use **SUF-CMA unforgeable** (matching the macro and section heading). Proposed as a suggested-fix commit in this run's PR.",
           "sources_consulted": []
         },
         {
           "severity": "nit",
           "location": "Existential Unforgeability intro (line 50)",
-          "description": "Prose ends mid-sentence: '...even given many samples' — missing trailing period and the noun is unclear (samples of what?). Persists from 2026-04-25 run.",
+          "description": "Prose ends mid-sentence: '...even given many samples' \u2014 missing trailing period and the noun is unclear (samples of what?). Persists from 2026-04-25 run.",
           "suggested_fix": "Reword to: '...even given oracle access to signatures on adversarially-chosen messages.' Proposed as a suggested-fix commit in this run's PR.",
           "sources_consulted": []
         },
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] '# Other results' Merkle bullet has the sizes reversed: 'authenticating a collection of one-time verification keys using a Merkle hash tree, giving $O(\\secpar)$-size signatures with a $\\poly(\\secpar)$-size public key — [[Mer89 ...]]'. Merkle trees give an $O(\\secpar)$-size public key (the root hash) and poly-size signatures (one-time key + authentication path). Also under '## Hash-based signatures': 'Lamport signatures (one-time): sign one bit per hash chain; $O(\\secpar)$-size signatures' — Lamport uses no hash chains (that is Winternitz) and Lamport signatures are $\\Theta(\\secpar^2)$ bits. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] '# Other results' Merkle bullet has the sizes reversed: 'authenticating a collection of one-time verification keys using a Merkle hash tree, giving $O(\\secpar)$-size signatures with a $\\poly(\\secpar)$-size public key \u2014 [[Mer89 ...]]'. Merkle trees give an $O(\\secpar)$-size public key (the root hash) and poly-size signatures (one-time key + authentication path). Also under '## Hash-based signatures': 'Lamport signatures (one-time): sign one bit per hash chain; $O(\\secpar)$-size signatures' \u2014 Lamport uses no hash chains (that is Winternitz) and Lamport signatures are $\\Theta(\\secpar^2)$ bits. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -209,7 +209,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] BLS section: 'Aggregatable: $n$ signatures on different messages can be aggregated into one signature verifiable with $n$ pairings' — verifying an aggregate over $n$ distinct messages takes $n+1$ pairings ($e(\\sigma, g_2) = \\prod_i e(H(m_i), \\pk_i)$). Also 'Digital signatures imply [[hash-function|OWFs]]: ... the signing algorithm is a one-way function (knowing the message and signature reveals nothing useful about the key)' — the parenthetical is not the actual argument (standard proof is via Rompel/OWF equivalence) and the bullet is uncited. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, low] BLS section: 'Aggregatable: $n$ signatures on different messages can be aggregated into one signature verifiable with $n$ pairings' \u2014 verifying an aggregate over $n$ distinct messages takes $n+1$ pairings ($e(\\sigma, g_2) = \\prod_i e(H(m_i), \\pk_i)$). Also 'Digital signatures imply [[hash-function|OWFs]]: ... the signing algorithm is a one-way function (knowing the message and signature reveals nothing useful about the key)' \u2014 the parenthetical is not the actual argument (standard proof is via Rompel/OWF equivalence) and the bullet is uncited. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -325,7 +325,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] The Correctness display '$$\\Gen(\\epsilon, |\\calC|) = (k, x_1, \\ldots, x_n) \\implies \\Pr[\\mathsf{Trace}(y, x_1, \\ldots, x_n) \\in \\calC] \\geq 1 - \\epsilon$$' has several problems: (a) a randomized algorithm is used in an equality inside a logical implication with no quantification over its randomness; (b) $y \\in \\mathsf{desc}(\\{x_i: i \\in \\calC\\})$ is quantified BEFORE the $x_i$ are generated by $\\Gen$; (c) $\\mathsf{Trace}$ never receives the key $k$ that $\\Gen$ outputs; (d) the following prose refers to 'The first condition in the probability' and 'The second condition' but the displayed probability contains a single condition ($\\in \\calC$) — the false-accusation vs. must-accuse decomposition it describes is absent from the formula.",
+          "description": "[schema-cleanup audit 2026-08-21, high] The Correctness display '$$\\Gen(\\epsilon, |\\calC|) = (k, x_1, \\ldots, x_n) \\implies \\Pr[\\mathsf{Trace}(y, x_1, \\ldots, x_n) \\in \\calC] \\geq 1 - \\epsilon$$' has several problems: (a) a randomized algorithm is used in an equality inside a logical implication with no quantification over its randomness; (b) $y \\in \\mathsf{desc}(\\{x_i: i \\in \\calC\\})$ is quantified BEFORE the $x_i$ are generated by $\\Gen$; (c) $\\mathsf{Trace}$ never receives the key $k$ that $\\Gen$ outputs; (d) the following prose refers to 'The first condition in the probability' and 'The second condition' but the displayed probability contains a single condition ($\\in \\calC$) \u2014 the false-accusation vs. must-accuse decomposition it describes is absent from the formula.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -334,7 +334,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] The descendants-function definition in '## Syntax' is garbled and never actually defined: 'Formally, if index $i$ as character $\\sigma$, then there must be some $x_j$ which also has that character at index $i$.' The sentence is missing its subject (presumably 'if the word $y$ has at index $i$ character $\\sigma$') and $x_j$'s membership in the colluding set is not stated, so $\\mathsf{desc}(\\cdot)$ — on which Correctness depends — has no formal definition.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] The descendants-function definition in '## Syntax' is garbled and never actually defined: 'Formally, if index $i$ as character $\\sigma$, then there must be some $x_j$ which also has that character at index $i$.' The sentence is missing its subject (presumably 'if the word $y$ has at index $i$ character $\\sigma$') and $x_j$'s membership in the colluding set is not stated, so $\\mathsf{desc}(\\cdot)$ \u2014 on which Correctness depends \u2014 has no formal definition.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -394,7 +394,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] Intro: collision resistance 'implies one-wayness'; '### Collision resistance' prose: 'Collision resistant hash functions are strictly stronger than preimage resistance.' CR implies preimage resistance only for compressing functions (e.g. the identity on equal-length domains is CR but not one-way), and 'strictly stronger' additionally asserts a separation — stated with no citation and no folklore flag. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, low] Intro: collision resistance 'implies one-wayness'; '### Collision resistance' prose: 'Collision resistant hash functions are strictly stronger than preimage resistance.' CR implies preimage resistance only for compressing functions (e.g. the identity on equal-length domains is CR but not one-way), and 'strictly stronger' additionally asserts a separation \u2014 stated with no citation and no folklore flag. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -428,7 +428,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Both attribute-hiding games omit the clause that if any queried key satisfies the predicate on both challenge attributes, then $m_0 = m_1$. HVE game comment: \"For all queried $v$: $v$ matches $x_0$ iff $v$ matches $x_1$\"; IPPE game comment: \"For all queried $v$: $\\langle v, x_0 \\rangle = 0$ iff $\\langle v, x_1 \\rangle = 0$ (mod $p$)\". As written, an adversary may query a key matching BOTH $x_0$ and $x_1$ (constraint satisfied), decrypt $c^*$, and compare against $m_0, m_1$ — the game is trivially winnable, so no scheme satisfies the definition. KSW08's full attribute-hiding definition adds: if some queried predicate evaluates to 1 on both, then $m_0 = m_1$. Consequently HVE's remark \"Attribute-hiding strictly implies payload-hiding (take $(x_0, m_0) = (x^*, m_0)$ and $(x_1, m_1) = (x^*, m_1)$)\" is also broken under the written game: with $x_0 = x_1 = x^*$ the constraint is vacuous and does not enforce payload-hiding admissibility.",
+          "description": "[schema-cleanup audit 2026-08-21, high] Both attribute-hiding games omit the clause that if any queried key satisfies the predicate on both challenge attributes, then $m_0 = m_1$. HVE game comment: \"For all queried $v$: $v$ matches $x_0$ iff $v$ matches $x_1$\"; IPPE game comment: \"For all queried $v$: $\\langle v, x_0 \\rangle = 0$ iff $\\langle v, x_1 \\rangle = 0$ (mod $p$)\". As written, an adversary may query a key matching BOTH $x_0$ and $x_1$ (constraint satisfied), decrypt $c^*$, and compare against $m_0, m_1$ \u2014 the game is trivially winnable, so no scheme satisfies the definition. KSW08's full attribute-hiding definition adds: if some queried predicate evaluates to 1 on both, then $m_0 = m_1$. Consequently HVE's remark \"Attribute-hiding strictly implies payload-hiding (take $(x_0, m_0) = (x^*, m_0)$ and $(x_1, m_1) = (x^*, m_1)$)\" is also broken under the written game: with $x_0 = x_1 = x^*$ the constraint is vacuous and does not enforce payload-hiding admissibility.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -479,7 +479,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] ### Security: \"(CCA security is incompatible with homomorphism.)\" — only IND-CCA2 is incompatible; IND-CCA1-secure homomorphic (even somewhat-homomorphic FHE-style) schemes exist. The claim is also uncited and unflagged. Additionally, ## Syntax intro says \"one can produce $\\Enc(f(m_1, m_2))$ for some function class $f$\" — $f$ is a function, the class is $\\calF$; and '## Compact FHE' says \"compact if the ciphertext and the evaluation circuit's output have bounded size, independent of the circuit being evaluated\" — the evaluated ciphertext IS the output, and the bound should be polynomial in $\\secpar$; as written 'bounded size' is vacuous.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] ### Security: \"(CCA security is incompatible with homomorphism.)\" \u2014 only IND-CCA2 is incompatible; IND-CCA1-secure homomorphic (even somewhat-homomorphic FHE-style) schemes exist. The claim is also uncited and unflagged. Additionally, ## Syntax intro says \"one can produce $\\Enc(f(m_1, m_2))$ for some function class $f$\" \u2014 $f$ is a function, the class is $\\calF$; and '## Compact FHE' says \"compact if the ciphertext and the evaluation circuit's output have bounded size, independent of the circuit being evaluated\" \u2014 the evaluated ciphertext IS the output, and the bound should be polynomial in $\\secpar$; as written 'bounded size' is vacuous.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -564,7 +564,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Both attribute-hiding games omit the clause that if any queried key satisfies the predicate on both challenge attributes, then $m_0 = m_1$. HVE game comment: \"For all queried $v$: $v$ matches $x_0$ iff $v$ matches $x_1$\"; IPPE game comment: \"For all queried $v$: $\\langle v, x_0 \\rangle = 0$ iff $\\langle v, x_1 \\rangle = 0$ (mod $p$)\". As written, an adversary may query a key matching BOTH $x_0$ and $x_1$ (constraint satisfied), decrypt $c^*$, and compare against $m_0, m_1$ — the game is trivially winnable, so no scheme satisfies the definition. KSW08's full attribute-hiding definition adds: if some queried predicate evaluates to 1 on both, then $m_0 = m_1$. Consequently HVE's remark \"Attribute-hiding strictly implies payload-hiding (take $(x_0, m_0) = (x^*, m_0)$ and $(x_1, m_1) = (x^*, m_1)$)\" is also broken under the written game: with $x_0 = x_1 = x^*$ the constraint is vacuous and does not enforce payload-hiding admissibility.",
+          "description": "[schema-cleanup audit 2026-08-21, high] Both attribute-hiding games omit the clause that if any queried key satisfies the predicate on both challenge attributes, then $m_0 = m_1$. HVE game comment: \"For all queried $v$: $v$ matches $x_0$ iff $v$ matches $x_1$\"; IPPE game comment: \"For all queried $v$: $\\langle v, x_0 \\rangle = 0$ iff $\\langle v, x_1 \\rangle = 0$ (mod $p$)\". As written, an adversary may query a key matching BOTH $x_0$ and $x_1$ (constraint satisfied), decrypt $c^*$, and compare against $m_0, m_1$ \u2014 the game is trivially winnable, so no scheme satisfies the definition. KSW08's full attribute-hiding definition adds: if some queried predicate evaluates to 1 on both, then $m_0 = m_1$. Consequently HVE's remark \"Attribute-hiding strictly implies payload-hiding (take $(x_0, m_0) = (x^*, m_0)$ and $(x_1, m_1) = (x^*, m_1)$)\" is also broken under the written game: with $x_0 = x_1 = x^*$ the constraint is vacuous and does not enforce payload-hiding admissibility.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -598,7 +598,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] The '## KEM-DEM hybrid encryption' section claims: \"Given an IND-CCA KEM and an IND-CPA SKE (DEM), the following construction achieves IND-CCA [[public-key-encryption|PKE]]\" and \"This achieves IND-CCA security as long as the KEM is IND-CCA secure and the DEM is IND-CPA secure (or even OT-secure for a one-time pad).\" This is false as stated: an IND-CPA (malleable) DEM breaks CCA security of the hybrid — the adversary mauls $c_2$ and queries decryption on $(c_1, c_2')$. The standard theorem (Cramer–Shoup) requires the DEM to be one-time IND-CCA / authenticated encryption. The same error is repeated in # Other results: \"KEM-DEM achieves IND-CCA PKE from IND-CCA KEM + IND-CPA SKE — standard\".",
+          "description": "[schema-cleanup audit 2026-08-21, high] The '## KEM-DEM hybrid encryption' section claims: \"Given an IND-CCA KEM and an IND-CPA SKE (DEM), the following construction achieves IND-CCA [[public-key-encryption|PKE]]\" and \"This achieves IND-CCA security as long as the KEM is IND-CCA secure and the DEM is IND-CPA secure (or even OT-secure for a one-time pad).\" This is false as stated: an IND-CPA (malleable) DEM breaks CCA security of the hybrid \u2014 the adversary mauls $c_2$ and queries decryption on $(c_1, c_2')$. The standard theorem (Cramer\u2013Shoup) requires the DEM to be one-time IND-CCA / authenticated encryption. The same error is repeated in # Other results: \"KEM-DEM achieves IND-CCA PKE from IND-CCA KEM + IND-CPA SKE \u2014 standard\".",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -607,7 +607,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Several # Other results bullets misstate facts: (a) \"The Fujisaki-Okamoto (FO) transform converts any IND-CPA KEM to an IND-CCA KEM in the random oracle model; used in all NIST PQC KEM standards (Kyber, NTRU) — standard\" — FO converts an IND-CPA PKE (not KEM) into an IND-CCA KEM, and NTRU is not a NIST PQC standard (NIST standardized ML-KEM/Kyber, and later HQC); (b) \"KEM implies [[key-exchange|key exchange]]: running Encap with the sender's public key gives an authenticated key exchange — standard\" — Encap runs on the receiver's public key, and a plain KEM yields a passively secure (unauthenticated) key exchange, not an AKE; (c) \"KEM with re-randomizable ciphertexts gives anonymous PKE — standard\" — re-randomizability does not imply key privacy/anonymity in general. Also '## RSA-KEM / RSAES-OAEP' says \"RSA-based KEM using OAEP padding\" — RSA-KEM specifically uses no padding (it encrypts a random element and hashes it); RSAES-OAEP is a PKE, not a KEM.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Several # Other results bullets misstate facts: (a) \"The Fujisaki-Okamoto (FO) transform converts any IND-CPA KEM to an IND-CCA KEM in the random oracle model; used in all NIST PQC KEM standards (Kyber, NTRU) \u2014 standard\" \u2014 FO converts an IND-CPA PKE (not KEM) into an IND-CCA KEM, and NTRU is not a NIST PQC standard (NIST standardized ML-KEM/Kyber, and later HQC); (b) \"KEM implies [[key-exchange|key exchange]]: running Encap with the sender's public key gives an authenticated key exchange \u2014 standard\" \u2014 Encap runs on the receiver's public key, and a plain KEM yields a passively secure (unauthenticated) key exchange, not an AKE; (c) \"KEM with re-randomizable ciphertexts gives anonymous PKE \u2014 standard\" \u2014 re-randomizability does not imply key privacy/anonymity in general. Also '## RSA-KEM / RSAES-OAEP' says \"RSA-based KEM using OAEP padding\" \u2014 RSA-KEM specifically uses no padding (it encrypts a random element and hashes it); RSAES-OAEP is a PKE, not a KEM.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -616,7 +616,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] '## Lattice-based KEM (Kyber / ML-KEM)': \"Kyber is an IND-CCA KEM based on [[learning-with-errors|Module LWE]] (rank-3 module over a polynomial ring)\" — the module rank is parameter-set dependent (2 for Kyber-512, 3 for Kyber-768, 4 for Kyber-1024); stating 'rank-3' flatly is inaccurate for two of the three parameter sets.",
+          "description": "[schema-cleanup audit 2026-08-21, low] '## Lattice-based KEM (Kyber / ML-KEM)': \"Kyber is an IND-CCA KEM based on [[learning-with-errors|Module LWE]] (rank-3 module over a polynomial ring)\" \u2014 the module rank is parameter-set dependent (2 for Kyber-512, 3 for Kyber-768, 4 for Kyber-1024); stating 'rank-3' flatly is inaccurate for two of the three parameter sets.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -650,7 +650,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Two # Other results bullets misstate known results: (a) \"Any KE protocol from a random oracle requires $\\Omega(n)$ queries; Merkle puzzles achieve $O(n^2)$ security and are optimal — [[BM09 ...|BM09]]\" — the BM09 theorem is that any KE in which the parties make $n$ oracle queries can be broken by an eavesdropper making $O(n^2)$ queries (Merkle puzzles show this quadratic gap is optimal); 'requires $\\Omega(n)$ queries' is not the statement. (b) \"KE implies [[public-key-encryption|PKE]] (the session key can be used with a symmetric cipher) — [[DH76 ...|DH76]]\" — only 2-message key exchange is equivalent to PKE; general multi-round KE does not directly give (non-interactive) PKE, and the parenthetical describes hybrid usage, not the implication.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Two # Other results bullets misstate known results: (a) \"Any KE protocol from a random oracle requires $\\Omega(n)$ queries; Merkle puzzles achieve $O(n^2)$ security and are optimal \u2014 [[BM09 ...|BM09]]\" \u2014 the BM09 theorem is that any KE in which the parties make $n$ oracle queries can be broken by an eavesdropper making $O(n^2)$ queries (Merkle puzzles show this quadratic gap is optimal); 'requires $\\Omega(n)$ queries' is not the statement. (b) \"KE implies [[public-key-encryption|PKE]] (the session key can be used with a symmetric cipher) \u2014 [[DH76 ...|DH76]]\" \u2014 only 2-message key exchange is equivalent to PKE; general multi-round KE does not directly give (non-interactive) PKE, and the parenthetical describes hybrid usage, not the implication.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -735,7 +735,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] \"NIZK for all NP from trapdoor permutations (hence from [[rsa-assumption|RSA]] or [[discrete-logarithm|DL]]) in the CRS model — [[BFM88 - Non-interactive zero-knowledge and its applications|BFM88]]\": NIZK from TDPs is Feige-Lapidot-Shamir (FLS90), not BFM88 (which used quadratic residuosity); and discrete log is not known to yield a trapdoor permutation, so \"hence from DL\" is unsupported.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] \"NIZK for all NP from trapdoor permutations (hence from [[rsa-assumption|RSA]] or [[discrete-logarithm|DL]]) in the CRS model \u2014 [[BFM88 - Non-interactive zero-knowledge and its applications|BFM88]]\": NIZK from TDPs is Feige-Lapidot-Shamir (FLS90), not BFM88 (which used quadratic residuosity); and discrete log is not known to yield a trapdoor permutation, so \"hence from DL\" is unsupported.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -744,7 +744,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Soundness statement has an unbound variable: \"For all efficient $P^*$: $\\Pr[\\Vrfy(\\crs, x, P^*(\\crs, x)) = 1 \\wedge x \\notin L] \\le \\negl(\\secpar).$\" — $x$ is never quantified or output by $P^*$ (adaptive soundness would have $P^*(\\crs)$ output $(x, \\pi)$), and the sampling of $\\crs$ is not stated. The heading \"### Soundness / Argument\" is also a nonstandard compound heading.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Soundness statement has an unbound variable: \"For all efficient $P^*$: $\\Pr[\\Vrfy(\\crs, x, P^*(\\crs, x)) = 1 \\wedge x \\notin L] \\le \\negl(\\secpar).$\" \u2014 $x$ is never quantified or output by $P^*$ (adaptive soundness would have $P^*(\\crs)$ output $(x, \\pi)$), and the sampling of $\\crs$ is not stated. The heading \"### Soundness / Argument\" is also a nonstandard compound heading.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -795,7 +795,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] \"# Other results\" bullet: \"OT can be constructed from [[public-key-encryption|PKE]]\" — false as a general claim and uncited. GKM+00 (cited on trapdoor-permutation.md as \"The relationship between public key encryption and oblivious transfer\") shows a black-box separation between PKE and OT; OT requires PKE with extra structure. The adjacent bullet \"OT implies [[commitment-scheme|commitment schemes]]\" is also uncited with no folklore flag.",
+          "description": "[schema-cleanup audit 2026-08-21, high] \"# Other results\" bullet: \"OT can be constructed from [[public-key-encryption|PKE]]\" \u2014 false as a general claim and uncited. GKM+00 (cited on trapdoor-permutation.md as \"The relationship between public key encryption and oblivious transfer\") shows a black-box separation between PKE and OT; OT requires PKE with extra structure. The adjacent bullet \"OT implies [[commitment-scheme|commitment schemes]]\" is also uncited with no folklore flag.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -863,7 +863,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] \"# Other results\" bullet: \"Any polynomial commitment with $O(1)$ proof size implies the existence of a succinct NIZK for NP — standard\" — dubious under a folklore flag: a PCS alone yields neither NP-completeness nor zero-knowledge; a SNARK additionally needs arithmetization/IOP and Fiat-Shamir, and ZK needs more. The neighboring bullet \"Polynomial commitments are equivalent to vector commitments with position-binding under certain reductions — standard\" is similarly vague (\"under certain reductions\") for a flagged-folklore claim.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] \"# Other results\" bullet: \"Any polynomial commitment with $O(1)$ proof size implies the existence of a succinct NIZK for NP \u2014 standard\" \u2014 dubious under a folklore flag: a PCS alone yields neither NP-completeness nor zero-knowledge; a SNARK additionally needs arithmetization/IOP and Fiat-Shamir, and ZK needs more. The neighboring bullet \"Polynomial commitments are equivalent to vector commitments with position-binding under certain reductions \u2014 standard\" is similarly vague (\"under certain reductions\") for a flagged-folklore claim.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -967,7 +967,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] pseudorandom-permutation.md: 'PRPs imply the existence of large-domain [[pseudorandom-function|PRFs]] (and in fact these are invertible PRFs) — [[switching-lemma|Switching Lemma]]'; pseudorandom-function.md: '[[pseudorandom-permutation|PRP]]s over large domains are iPRFs'. The iPRF security game gives the adversary an inversion oracle, so plain PRP security does not suffice — strong PRP (sPRP) security is needed, and the two-sided (inverse-oracle) variant of the switching lemma. The stated Switching Lemma covers only the forward-oracle case. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, low] pseudorandom-permutation.md: 'PRPs imply the existence of large-domain [[pseudorandom-function|PRFs]] (and in fact these are invertible PRFs) \u2014 [[switching-lemma|Switching Lemma]]'; pseudorandom-function.md: '[[pseudorandom-permutation|PRP]]s over large domains are iPRFs'. The iPRF security game gives the adversary an inversion oracle, so plain PRP security does not suffice \u2014 strong PRP (sPRP) security is needed, and the two-sided (inverse-oracle) variant of the switching lemma. The stated Switching Lemma covers only the forward-oracle case. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1010,7 +1010,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] Trapdoor PRG completeness has a broken/double-bound quantifier: '$(1-\\varepsilon)$-**complete**: meaning $k \\in \\calK,$ $$\\Pr[\\Invert(t, \\Eval(t,k)) = 1 : (t,k) \\getsr \\Gen(1^{\\secpar})] \\ge 1 - \\varepsilon$$' — $k$ appears both as an (incompletely stated) universal quantifier and as sampled inside the probability. Also '$\\Eval(t,k) \\to r$' makes evaluation require the trapdoor, which is unusual for a trapdoor primitive — possibly intended, report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, low] Trapdoor PRG completeness has a broken/double-bound quantifier: '$(1-\\varepsilon)$-**complete**: meaning $k \\in \\calK,$ $$\\Pr[\\Invert(t, \\Eval(t,k)) = 1 : (t,k) \\getsr \\Gen(1^{\\secpar})] \\ge 1 - \\varepsilon$$' \u2014 $k$ appears both as an (incompletely stated) universal quantifier and as sampled inside the probability. Also '$\\Eval(t,k) \\to r$' makes evaluation require the trapdoor, which is unusual for a trapdoor primitive \u2014 possibly intended, report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1044,7 +1044,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] pseudorandom-permutation.md: 'PRPs imply the existence of large-domain [[pseudorandom-function|PRFs]] (and in fact these are invertible PRFs) — [[switching-lemma|Switching Lemma]]'; pseudorandom-function.md: '[[pseudorandom-permutation|PRP]]s over large domains are iPRFs'. The iPRF security game gives the adversary an inversion oracle, so plain PRP security does not suffice — strong PRP (sPRP) security is needed, and the two-sided (inverse-oracle) variant of the switching lemma. The stated Switching Lemma covers only the forward-oracle case. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, low] pseudorandom-permutation.md: 'PRPs imply the existence of large-domain [[pseudorandom-function|PRFs]] (and in fact these are invertible PRFs) \u2014 [[switching-lemma|Switching Lemma]]'; pseudorandom-function.md: '[[pseudorandom-permutation|PRP]]s over large domains are iPRFs'. The iPRF security game gives the adversary an inversion oracle, so plain PRP security does not suffice \u2014 strong PRP (sPRP) security is needed, and the two-sided (inverse-oracle) variant of the switching lemma. The stated Switching Lemma covers only the forward-oracle case. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1095,7 +1095,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Privacy definition reuses $s_1$ for two objects: \"any two secrets $s_0, s_1 \\in \\calS$: $\\left\\{(s_i)_{i \\in T} : (s_1, \\ldots, s_n) \\gets \\Share(s_0)\\right\\} = \\left\\{(s_i)_{i \\in T} : (s_1, \\ldots, s_n) \\gets \\Share(s_1)\\right\\}$\" — $s_1$ denotes both the second challenge secret and the first share, so $\\Share(s_1)$ is ambiguous.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Privacy definition reuses $s_1$ for two objects: \"any two secrets $s_0, s_1 \\in \\calS$: $\\left\\{(s_i)_{i \\in T} : (s_1, \\ldots, s_n) \\gets \\Share(s_0)\\right\\} = \\left\\{(s_i)_{i \\in T} : (s_1, \\ldots, s_n) \\gets \\Share(s_1)\\right\\}$\" \u2014 $s_1$ denotes both the second challenge secret and the first share, so $\\Share(s_1)$ is ambiguous.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1104,7 +1104,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] \"## Computational secret sharing\": \"Allows secret sharing below the information-theoretic threshold (e.g., $(1, n)$-sharing, i.e., encryption).\" — $(1,n)$ means any single party reconstructs, which has no privacy and is not encryption; encryption-as-sharing is 2-out-of-2 (key + ciphertext). The intended point (share size below the Shannon bound, à la Krawczyk) is garbled.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] \"## Computational secret sharing\": \"Allows secret sharing below the information-theoretic threshold (e.g., $(1, n)$-sharing, i.e., encryption).\" \u2014 $(1,n)$ means any single party reconstructs, which has no privacy and is not encryption; encryption-as-sharing is 2-out-of-2 (key + ciphertext). The intended point (share size below the Shannon bound, \u00e0 la Krawczyk) is garbled.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1138,7 +1138,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] \"# Other results\" bullet: \"[[commitment-scheme|COM]] is complete for two-party computation in the semi-honest model — [[GMW87 - How to play ANY mental game|GMW87]]\" — suspected false. Semi-honest 2PC for general functions requires OT (Cryptomania); commitments are Minicrypt, so they cannot be complete for it, and GMW87's semi-honest protocol is built from OT. In the semi-honest model commitments are not even needed.",
+          "description": "[schema-cleanup audit 2026-08-21, high] \"# Other results\" bullet: \"[[commitment-scheme|COM]] is complete for two-party computation in the semi-honest model \u2014 [[GMW87 - How to play ANY mental game|GMW87]]\" \u2014 suspected false. Semi-honest 2PC for general functions requires OT (Cryptomania); commitments are Minicrypt, so they cannot be complete for it, and GMW87's semi-honest protocol is built from OT. In the semi-honest model commitments are not even needed.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1223,7 +1223,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] '# Other results': 'the stream cipher $\\Enc(k,m) = \\PRF(k,r) \\oplus m$ (using a fresh nonce $r$) is CPA-secure' — as written the ciphertext omits $r$, so decryption is impossible; it should be $c = (r, \\PRF(k,r) \\oplus m)$. Also uses functional notation $\\PRF(k,r)$ where the PRF page defines evaluation as $\\Eval(k,\\cdot)$. Report-only.",
+          "description": "[schema-cleanup audit 2026-08-21, low] '# Other results': 'the stream cipher $\\Enc(k,m) = \\PRF(k,r) \\oplus m$ (using a fresh nonce $r$) is CPA-secure' \u2014 as written the ciphertext omits $r$, so decryption is impossible; it should be $c = (r, \\PRF(k,r) \\oplus m)$. Also uses functional notation $\\PRF(k,r)$ where the PRF page defines evaluation as $\\Eval(k,\\cdot)$. Report-only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1359,12 +1359,19 @@
       ]
     },
     "content/Complexity/arthur-merlin.md": {
-      "status": "unreviewed",
-      "blob_sha": "ebd2aa2b5f63c5168d7c1aca6978140283d02a70",
-      "verified_at_sha": null,
-      "last_checked_at": null,
-      "last_checked_by": null,
-      "findings": [],
+      "status": "bot_verified",
+      "blob_sha": "14329cf9056b816bed09dfee7d6481ad613cfe5d",
+      "verified_at_sha": "14329cf9056b816bed09dfee7d6481ad613cfe5d",
+      "last_checked_at": "2026-11-29T00:00:00Z",
+      "last_checked_by": "claude-factcheck",
+      "findings": [
+        {
+          "severity": "nit",
+          "location": "Known relationships",
+          "description": "Empty \"## Known relationships\" heading directly above generated Participates-in section; relationships live in intro prose.",
+          "sources_consulted": []
+        }
+      ],
       "history": [
         {
           "at": "2026-04-25T00:00:00Z",
@@ -1372,6 +1379,13 @@
           "action": "created",
           "sha": "ebd2aa2b5f63c5168d7c1aca6978140283d02a70",
           "note": "initial queue entry"
+        },
+        {
+          "at": "2026-11-29T00:00:00Z",
+          "by": "claude-factcheck",
+          "action": "verified",
+          "sha": "14329cf9056b816bed09dfee7d6481ad613cfe5d",
+          "note": "Checked against standard textbook statements (Gol08, Sipser, Arora-Barak) and the page's own cited results; no external sources fetched this run."
         }
       ]
     },
@@ -1385,7 +1399,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Under '## Relevance to cryptography': 'a PRG secure against all $\\classPpoly$ adversaries implies $\\classBPP = \\classP$'. A cryptographic PRG (poly-length seed) does not imply BPP = P; full derandomization needs Nisan–Wigderson-style PRGs with $O(\\log n)$ seed length. Cryptographic PRGs only give subexponential-time simulations. Claim is also uncited with no folklore flag.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Under '## Relevance to cryptography': 'a PRG secure against all $\\classPpoly$ adversaries implies $\\classBPP = \\classP$'. A cryptographic PRG (poly-length seed) does not imply BPP = P; full derandomization needs Nisan\u2013Wigderson-style PRGs with $O(\\log n)$ seed length. Cryptographic PRGs only give subexponential-time simulations. Claim is also uncited with no folklore flag.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1419,7 +1433,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Dubious and uncited: 'Simon's problem is in $\\classBQP$ but not in $\\classNP$ relative to a random oracle'. Simon's problem is the standard BQP-vs-BPP oracle separation; the BQP-vs-NP/PH separations use different problems (e.g. Forrelation, Raz–Tal). No citation and no TODO flag on this line.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Dubious and uncited: 'Simon's problem is in $\\classBQP$ but not in $\\classNP$ relative to a random oracle'. Simon's problem is the standard BQP-vs-BPP oracle separation; the BQP-vs-NP/PH separations use different problems (e.g. Forrelation, Raz\u2013Tal). No citation and no TODO flag on this line.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1453,7 +1467,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Garbled collapse statement: '...so if GI were NP-complete then $\\classNP \\subseteq \\classcoAM$, collapsing AM to $\\mathbf{\\Sigma_2^P}$'. The Boppana–Håstad–Zachos result collapses PH to $\\Sigma_2^P$; 'collapsing AM to $\\Sigma_2^P$' is not the statement (AM is already inside $\\Pi_2^P$).",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Garbled collapse statement: '...so if GI were NP-complete then $\\classNP \\subseteq \\classcoAM$, collapsing AM to $\\mathbf{\\Sigma_2^P}$'. The Boppana\u2013H\u00e5stad\u2013Zachos result collapses PH to $\\Sigma_2^P$; 'collapsing AM to $\\Sigma_2^P$' is not the statement (AM is already inside $\\Pi_2^P$).",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1504,7 +1518,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Overbroad claim: 'any constant-round proof system for an NP-complete language with black-box zero-knowledge simulation implies NP ⊆ BPP — [[GK96 - On the Composition of Zero-Knowledge Proof Systems|GK96]]'. GK96 proves this for 3-round protocols and for constant-round PUBLIC-COIN protocols; Goldreich–Kahan give a constant-round (5-round) black-box ZK proof for NP, contradicting the claim as stated. The follow-up 'This explains why practical ZK protocols (e.g., Sigma protocols) require a super-constant number of rounds' is also dubious (Sigma protocols are 3-round).",
+          "description": "[schema-cleanup audit 2026-08-21, high] Overbroad claim: 'any constant-round proof system for an NP-complete language with black-box zero-knowledge simulation implies NP \u2286 BPP \u2014 [[GK96 - On the Composition of Zero-Knowledge Proof Systems|GK96]]'. GK96 proves this for 3-round protocols and for constant-round PUBLIC-COIN protocols; Goldreich\u2013Kahan give a constant-round (5-round) black-box ZK proof for NP, contradicting the claim as stated. The follow-up 'This explains why practical ZK protocols (e.g., Sigma protocols) require a super-constant number of rounds' is also dubious (Sigma protocols are 3-round).",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1546,11 +1560,11 @@
       ]
     },
     "content/Complexity/interactive-proof-systems.md": {
-      "status": "unreviewed",
-      "blob_sha": "01bb84ba5e2f7cf105dba38efab28518c718ca1f",
-      "verified_at_sha": null,
-      "last_checked_at": null,
-      "last_checked_by": null,
+      "status": "bot_verified",
+      "blob_sha": "566a9a34ac999eecb49fc9a8a2230bf0265f5afd",
+      "verified_at_sha": "566a9a34ac999eecb49fc9a8a2230bf0265f5afd",
+      "last_checked_at": "2026-11-29T00:00:00Z",
+      "last_checked_by": "claude-factcheck",
       "findings": [],
       "history": [
         {
@@ -1559,6 +1573,13 @@
           "action": "created",
           "sha": "01bb84ba5e2f7cf105dba38efab28518c718ca1f",
           "note": "initial queue entry"
+        },
+        {
+          "at": "2026-11-29T00:00:00Z",
+          "by": "claude-factcheck",
+          "action": "verified",
+          "sha": "566a9a34ac999eecb49fc9a8a2230bf0265f5afd",
+          "note": "Checked against standard textbook statements (Gol08, Sipser, Arora-Barak) and the page's own cited results; no external sources fetched this run."
         }
       ]
     },
@@ -1572,7 +1593,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] MA ⊆ AM justification is wrong as stated: 'any MA protocol can be converted to an AM protocol by having Arthur send random coins first (Merlin's optimal strategy is independent of those coins for a constant-round protocol)'. Merlin's strategy CAN depend on coins he sees; the actual proof first amplifies the MA error so a union bound over coins works. The parenthetical is not a correct reason.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] MA \u2286 AM justification is wrong as stated: 'any MA protocol can be converted to an AM protocol by having Arthur send random coins first (Merlin's optimal strategy is independent of those coins for a constant-round protocol)'. Merlin's strategy CAN depend on coins he sees; the actual proof first amplifies the MA error so a union bound over coins works. The parenthetical is not a correct reason.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1623,7 +1644,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Garbled claim under '## Relevance to cryptography': 'The existence of one-way functions implies $\\classP \\neq \\classPpoly \\cap \\classNP$ in a certain oracle-relativized sense (one-way functions separate uniform and non-uniform worlds)'. As written this is not a recognizable theorem (P/poly ∩ NP vs P, 'oracle-relativized sense' unspecified); uncited and unfalsifiable as stated.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Garbled claim under '## Relevance to cryptography': 'The existence of one-way functions implies $\\classP \\neq \\classPpoly \\cap \\classNP$ in a certain oracle-relativized sense (one-way functions separate uniform and non-uniform worlds)'. As written this is not a recognizable theorem (P/poly \u2229 NP vs P, 'oracle-relativized sense' unspecified); uncited and unfalsifiable as stated.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1648,11 +1669,11 @@
       ]
     },
     "content/Complexity/polynomial-space.md": {
-      "status": "unreviewed",
-      "blob_sha": "12aa61b187ec2b4c5a9a742c0ddc31dfe12ee450",
-      "verified_at_sha": null,
-      "last_checked_at": null,
-      "last_checked_by": null,
+      "status": "bot_verified",
+      "blob_sha": "bec87cb5f17129bf872cc98d897aea9862ff8c69",
+      "verified_at_sha": "bec87cb5f17129bf872cc98d897aea9862ff8c69",
+      "last_checked_at": "2026-11-29T00:00:00Z",
+      "last_checked_by": "claude-factcheck",
       "findings": [],
       "history": [
         {
@@ -1661,15 +1682,22 @@
           "action": "created",
           "sha": "12aa61b187ec2b4c5a9a742c0ddc31dfe12ee450",
           "note": "initial queue entry"
+        },
+        {
+          "at": "2026-11-29T00:00:00Z",
+          "by": "claude-factcheck",
+          "action": "verified",
+          "sha": "bec87cb5f17129bf872cc98d897aea9862ff8c69",
+          "note": "Checked against standard textbook statements (Gol08, Sipser, Arora-Barak) and the page's own cited results; no external sources fetched this run."
         }
       ]
     },
     "content/Complexity/polynomial-time-hierarchy.md": {
-      "status": "unreviewed",
-      "blob_sha": "89d1c081a0a3cb9ab3b5f56035a6b4426b3ca634",
-      "verified_at_sha": null,
-      "last_checked_at": null,
-      "last_checked_by": null,
+      "status": "bot_verified",
+      "blob_sha": "c0a5783bcf0595775b21e889a21bce723b6077c2",
+      "verified_at_sha": "c0a5783bcf0595775b21e889a21bce723b6077c2",
+      "last_checked_at": "2026-11-29T00:00:00Z",
+      "last_checked_by": "claude-factcheck",
       "findings": [],
       "history": [
         {
@@ -1678,6 +1706,13 @@
           "action": "created",
           "sha": "89d1c081a0a3cb9ab3b5f56035a6b4426b3ca634",
           "note": "initial queue entry"
+        },
+        {
+          "at": "2026-11-29T00:00:00Z",
+          "by": "claude-factcheck",
+          "action": "verified",
+          "sha": "c0a5783bcf0595775b21e889a21bce723b6077c2",
+          "note": "Checked against standard textbook statements (Gol08, Sipser, Arora-Barak) and the page's own cited results; no external sources fetched this run."
         }
       ]
     },
@@ -1742,7 +1777,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] '$\\classQIP(2)$ ... strictly contains $\\classSZK$ and is believed to contain problems outside $\\classAM$ — TODO citation'. Containment QIP(2) ⊇ SZK is known; STRICT containment is not known unconditionally. 'strictly' should be verified or dropped.",
+          "description": "[schema-cleanup audit 2026-08-21, low] '$\\classQIP(2)$ ... strictly contains $\\classSZK$ and is believed to contain problems outside $\\classAM$ \u2014 TODO citation'. Containment QIP(2) \u2287 SZK is known; STRICT containment is not known unconditionally. 'strictly' should be verified or dropped.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1776,18 +1811,18 @@
         {
           "severity": "error",
           "location": "Known relationships (line 28)",
-          "description": "The page states 'QMA is closed under complement: coQMA = QMA. This uses the quantum error reduction technique (applying the swap test).' This is wrong on two counts. (1) Whether QMA = coQMA is an OPEN problem, analogous to NP vs coNP. The literature treats this as a conditional (e.g., Bookatz 2012 phrases results as 'cannot be in QMA unless QMA = coQMA'), and Mendonça-Hyland-Markham 2021 'Characterising the intersection of QMA and coQMA' explicitly studies QMA ∩ coQMA as a non-trivial subclass. (2) Marriott-Watrous's swap-test technique gives error-reduction (amplification) and closure under intersection, NOT under complement — the swap test compares two purportedly-equal states; it does not flip a verifier's answer.",
-          "suggested_fix": "Replace the claim with: 'QMA is closed under intersection (Marriott-Watrous error reduction via the swap test). Closure under complement — i.e., whether QMA = coQMA — is open, analogous to NP vs coNP.' Proposed as a suggested-fix commit in this run's PR.",
+          "description": "The page states 'QMA is closed under complement: coQMA = QMA. This uses the quantum error reduction technique (applying the swap test).' This is wrong on two counts. (1) Whether QMA = coQMA is an OPEN problem, analogous to NP vs coNP. The literature treats this as a conditional (e.g., Bookatz 2012 phrases results as 'cannot be in QMA unless QMA = coQMA'), and Mendon\u00e7a-Hyland-Markham 2021 'Characterising the intersection of QMA and coQMA' explicitly studies QMA \u2229 coQMA as a non-trivial subclass. (2) Marriott-Watrous's swap-test technique gives error-reduction (amplification) and closure under intersection, NOT under complement \u2014 the swap test compares two purportedly-equal states; it does not flip a verifier's answer.",
+          "suggested_fix": "Replace the claim with: 'QMA is closed under intersection (Marriott-Watrous error reduction via the swap test). Closure under complement \u2014 i.e., whether QMA = coQMA \u2014 is open, analogous to NP vs coNP.' Proposed as a suggested-fix commit in this run's PR.",
           "sources_consulted": [
-            "Marriott-Watrous, 'Quantum Arthur-Merlin Games' (Computational Complexity 14(2):122-152, 2005; arXiv:cs/0506068) — amplification + QMA ⊆ PP",
-            "Mendonça-Hyland-Markham, 'Characterising the intersection of QMA and coQMA', Quantum Inf. Process. 20(11):396, 2021 (arXiv:2102.03108)",
+            "Marriott-Watrous, 'Quantum Arthur-Merlin Games' (Computational Complexity 14(2):122-152, 2005; arXiv:cs/0506068) \u2014 amplification + QMA \u2286 PP",
+            "Mendon\u00e7a-Hyland-Markham, 'Characterising the intersection of QMA and coQMA', Quantum Inf. Process. 20(11):396, 2021 (arXiv:2102.03108)",
             "Bookatz, 'QMA-complete problems', arXiv:1212.6312"
           ]
         },
         {
           "severity": "missing_citation",
           "location": "Notable problems / Local Hamiltonian (line 21)",
-          "description": "Local Hamiltonian QMA-completeness is asserted with explicit 'TODO citation (Kitaev 1999)' marker. Standard reference: Kitaev's original argument appeared in his 1999 lectures and was first published in Kitaev-Shen-Vyalyi, 'Classical and Quantum Computation', AMS Graduate Studies in Mathematics 47, 2002 (§14.4).",
+          "description": "Local Hamiltonian QMA-completeness is asserted with explicit 'TODO citation (Kitaev 1999)' marker. Standard reference: Kitaev's original argument appeared in his 1999 lectures and was first published in Kitaev-Shen-Vyalyi, 'Classical and Quantum Computation', AMS Graduate Studies in Mathematics 47, 2002 (\u00a714.4).",
           "suggested_fix": "Replace 'TODO citation (Kitaev 1999)' with a [[KSV02 - Classical and Quantum Computation|KSV02]] wikilink and create the reference file.",
           "sources_consulted": [
             "Bookatz, 'QMA-complete problems', arXiv:1212.6312 (survey citing KSV02 as the original Local Hamiltonian QMA-completeness reference)"
@@ -1804,8 +1839,8 @@
         },
         {
           "severity": "missing_citation",
-          "location": "Known relationships / QMA ⊆ PP (line 27)",
-          "description": "QMA ⊆ PP is attributed to '(Marriott-Watrous — TODO citation)'. The reference is Marriott-Watrous, 'Quantum Arthur-Merlin Games', Computational Complexity 14(2):122-152, 2005 (arXiv:cs/0506068).",
+          "location": "Known relationships / QMA \u2286 PP (line 27)",
+          "description": "QMA \u2286 PP is attributed to '(Marriott-Watrous \u2014 TODO citation)'. The reference is Marriott-Watrous, 'Quantum Arthur-Merlin Games', Computational Complexity 14(2):122-152, 2005 (arXiv:cs/0506068).",
           "suggested_fix": "Replace 'TODO citation' with [[MW05 - Quantum Arthur-Merlin Games|MW05]] and create the reference file.",
           "sources_consulted": [
             "arXiv:cs/0506068 (Marriott-Watrous), abstract states their work yields 'a simple proof that QMA is contained in PP'"
@@ -1821,8 +1856,8 @@
         {
           "severity": "nit",
           "location": "BFL+24 phrasing (line 38)",
-          "description": "Page says QMA_IS is 'strictly less powerful than QMA(2), assuming EXP ≠ NEXP'. The actual paper proves QMA_IS ⊆ EXP and QMA_IS(2) = NEXP, giving the strict separation between QMA_IS and QMA_IS(2) (not between QMA_IS and QMA(2)). Both formulations are technically correct under EXP ≠ NEXP since QMA_IS(2) ⊆ QMA(2), but the cleaner / paper-faithful statement is the QMA_IS vs QMA_IS(2) one.",
-          "suggested_fix": "Optionally restate as 'QMA_IS is strictly less powerful than its two-prover variant QMA_IS(2), assuming EXP ≠ NEXP (the paper shows QMA_IS ⊆ EXP and QMA_IS(2) = NEXP).' (Flagging only.)",
+          "description": "Page says QMA_IS is 'strictly less powerful than QMA(2), assuming EXP \u2260 NEXP'. The actual paper proves QMA_IS \u2286 EXP and QMA_IS(2) = NEXP, giving the strict separation between QMA_IS and QMA_IS(2) (not between QMA_IS and QMA(2)). Both formulations are technically correct under EXP \u2260 NEXP since QMA_IS(2) \u2286 QMA(2), but the cleaner / paper-faithful statement is the QMA_IS vs QMA_IS(2) one.",
+          "suggested_fix": "Optionally restate as 'QMA_IS is strictly less powerful than its two-prover variant QMA_IS(2), assuming EXP \u2260 NEXP (the paper shows QMA_IS \u2286 EXP and QMA_IS(2) = NEXP).' (Flagging only.)",
           "sources_consulted": [
             "BFL+24 reference note (in-repo)",
             "arXiv:2410.19152 abstract (search result)"
@@ -1831,7 +1866,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Internal contradiction: under '## Known relationships' the page says 'It is not even known whether QMA(2) $\\subseteq$ NEXP.' but under '## Variants' the BFM24 bullet says '(since $\\mathbf{QMA}(2) \\subseteq \\mathbf{NEXP}$, removing phase collapses the class further than removing entanglement might)'. These cannot both hold; QMA(2) ⊆ NEXP is in fact known (Kobayashi–Matsumoto–Yamakami), so the 'not even known' line appears to be the error.",
+          "description": "[schema-cleanup audit 2026-08-21, high] Internal contradiction: under '## Known relationships' the page says 'It is not even known whether QMA(2) $\\subseteq$ NEXP.' but under '## Variants' the BFM24 bullet says '(since $\\mathbf{QMA}(2) \\subseteq \\mathbf{NEXP}$, removing phase collapses the class further than removing entanglement might)'. These cannot both hold; QMA(2) \u2286 NEXP is in fact known (Kobayashi\u2013Matsumoto\u2013Yamakami), so the 'not even known' line appears to be the error.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1840,7 +1875,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, low] Questionable justification: 'QMA is closed under intersection: this uses Marriott-Watrous error reduction (applying the swap test to two independent witnesses) — TODO citation.' Closure under intersection follows by concatenating witnesses and verifying both; the swap test is not the standard tool here (it belongs to QMA(2)-style arguments). The parenthetical looks confabulated.",
+          "description": "[schema-cleanup audit 2026-08-21, low] Questionable justification: 'QMA is closed under intersection: this uses Marriott-Watrous error reduction (applying the swap test to two independent witnesses) \u2014 TODO citation.' Closure under intersection follows by concatenating witnesses and verifying both; the swap test is not the standard tool here (it belongs to QMA(2)-style arguments). The parenthetical looks confabulated.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1906,12 +1941,40 @@
       ]
     },
     "content/Complexity/sharp-p.md": {
-      "status": "unreviewed",
-      "blob_sha": "a9529048de0541fe9c04e28ee538c196752e60cb",
+      "status": "bot_flagged",
+      "blob_sha": "f75f15fa07c328e91a203949860d0291012bbf58",
       "verified_at_sha": null,
-      "last_checked_at": null,
-      "last_checked_by": null,
-      "findings": [],
+      "last_checked_at": "2026-11-29T00:00:00Z",
+      "last_checked_by": "claude-factcheck",
+      "findings": [
+        {
+          "severity": "missing_citation",
+          "location": "Notable problems, permanent",
+          "description": "Valiant (1979) permanent #P-completeness has TODO citation; no Val79 reference page exists.",
+          "suggested_fix": "Add reference page Val79 (The complexity of computing the permanent, TCS 1979) and cite it.",
+          "sources_consulted": []
+        },
+        {
+          "severity": "missing_citation",
+          "location": "Known relationships, approximate counting",
+          "description": "JVV86 (approximate counting reduces to almost-uniform sampling for self-reducible relations) has TODO citation; claim is correct as stated.",
+          "suggested_fix": "Add reference page JVV86 (Random generation of combinatorial structures from a uniform distribution, TCS 1986).",
+          "sources_consulted": []
+        },
+        {
+          "severity": "missing_citation",
+          "location": "Notable problems, #SAT and #Perfect matchings",
+          "description": "#P-completeness of #SAT and of counting perfect matchings (general graphs) is uncited; both are in Valiant 1979 (enumeration/reliability paper and permanent paper).",
+          "suggested_fix": "Cite Val79 / Val79b.",
+          "sources_consulted": []
+        },
+        {
+          "severity": "nit",
+          "location": "Toda bullet",
+          "description": "\"remarkable collapse\" is a marketing adjective (editor lane).",
+          "sources_consulted": []
+        }
+      ],
       "history": [
         {
           "at": "2026-04-25T00:00:00Z",
@@ -1919,6 +1982,13 @@
           "action": "created",
           "sha": "a9529048de0541fe9c04e28ee538c196752e60cb",
           "note": "initial queue entry"
+        },
+        {
+          "at": "2026-11-29T00:00:00Z",
+          "by": "claude-factcheck",
+          "action": "flagged",
+          "sha": "f75f15fa07c328e91a203949860d0291012bbf58",
+          "note": "Checked against standard textbook statements (Gol08, Sipser, Arora-Barak) and the page's own cited results; no external sources fetched this run."
         }
       ]
     },
@@ -1932,7 +2002,7 @@
         {
           "severity": "missing_citation",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Wrong citation: 'SZK is closed under complement — [[GS86 - Private Coins versus Public Coins in Interactive Proof Systems|GS86]]'. GS86 is the private-vs-public-coins paper; closure of SZK under complement is due to Okamoto (1996) (see also Sahai–Vadhan). The GS86 attribution is a substantive miscitation, not a formatting issue.",
+          "description": "[schema-cleanup audit 2026-08-21, high] Wrong citation: 'SZK is closed under complement \u2014 [[GS86 - Private Coins versus Public Coins in Interactive Proof Systems|GS86]]'. GS86 is the private-vs-public-coins paper; closure of SZK under complement is due to Okamoto (1996) (see also Sahai\u2013Vadhan). The GS86 attribution is a substantive miscitation, not a formatting issue.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -1975,7 +2045,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Direction reversed: 'Hardness of PPAD is the basis for cryptographic constructions of collision-resistant hash functions from worst-case assumptions — TODO citation'. The known results go the other way: cryptographic assumptions (iO, FHE-related) are used to construct hard PPAD instances; PPAD-hardness is not a known basis for building CRHFs.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Direction reversed: 'Hardness of PPAD is the basis for cryptographic constructions of collision-resistant hash functions from worst-case assumptions \u2014 TODO citation'. The known results go the other way: cryptographic assumptions (iO, FHE-related) are used to construct hard PPAD instances; PPAD-hardness is not a known basis for building CRHFs.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2043,7 +2113,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Known Results line 32: \"BDDH → short signatures (Boneh-Lynn-Shacham BLS), VRFs, and anonymous credential schemes — standard\". BLS signatures are proven under co-CDH/gap-Diffie-Hellman in gap groups, not BDDH. Also flagged \"— standard\" although BLS01 is an attributable origin.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Known Results line 32: \"BDDH \u2192 short signatures (Boneh-Lynn-Shacham BLS), VRFs, and anonymous credential schemes \u2014 standard\". BLS signatures are proven under co-CDH/gap-Diffie-Hellman in gap groups, not BDDH. Also flagged \"\u2014 standard\" although BLS01 is an attributable origin.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2052,7 +2122,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Internal contradiction on DLIN. Line 34: \"DLIN (Decision Linear) assumption: a generalization of BDDH\", but the page's own \"$k$-Linear assumption\" section (line 45) says \"For $k = 1$: DDH; for $k = 2$: DLIN\" — DLIN generalizes/weakens DDH, not BDDH.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Internal contradiction on DLIN. Line 34: \"DLIN (Decision Linear) assumption: a generalization of BDDH\", but the page's own \"$k$-Linear assumption\" section (line 45) says \"For $k = 1$: DDH; for $k = 2$: DLIN\" \u2014 DLIN generalizes/weakens DDH, not BDDH.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2061,7 +2131,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Line 33: \"BDH is implied by [[computational-diffie-hellman|CDH]] in the generic group model, but no standard-model reduction is known\" — uncited, and the direction is at best unclear: the elementary known relation is BDH-hardness ⟹ CDH-hardness in $\\GG$ (a CDH solver yields $g^{ab}$, then $e(g^{ab}, g^c) = e(g,g)^{abc}$).",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Line 33: \"BDH is implied by [[computational-diffie-hellman|CDH]] in the generic group model, but no standard-model reduction is known\" \u2014 uncited, and the direction is at best unclear: the elementary known relation is BDH-hardness \u27f9 CDH-hardness in $\\GG$ (a CDH solver yields $g^{ab}$, then $e(g^{ab}, g^c) = e(g,g)^{abc}$).",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2095,7 +2165,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Mirrored intro claims invert assumption strength. CDH line 10: \"It is a natural strengthening of the [[decisional-diffie-hellman|DDH]] assumption\"; DLOG line 10: \"It is a natural strengthening of the [[computational-diffie-hellman|CDH]] assumption.\" As assumptions these are weakenings (DDH hard ⟹ CDH hard ⟹ DLOG hard). Each intro's next sentence (\"an adversary which can solve the X problem can also solve Y\") proves exactly the opposite of \"strengthening\".",
+          "description": "[schema-cleanup audit 2026-08-21, high] Mirrored intro claims invert assumption strength. CDH line 10: \"It is a natural strengthening of the [[decisional-diffie-hellman|DDH]] assumption\"; DLOG line 10: \"It is a natural strengthening of the [[computational-diffie-hellman|CDH]] assumption.\" As assumptions these are weakenings (DDH hard \u27f9 CDH hard \u27f9 DLOG hard). Each intro's next sentence (\"an adversary which can solve the X problem can also solve Y\") proves exactly the opposite of \"strengthening\".",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2129,7 +2199,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] ## Known Results: \"Low-complexity PRG in $\\mathrm{NC}^1$ is required by the iO construction from well-founded assumptions — [[JLS21 ...]]\". JLS21 uses a Boolean PRG in $\\mathrm{NC}^0$ (constant locality), not $\\mathrm{NC}^1$. Report only.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] ## Known Results: \"Low-complexity PRG in $\\mathrm{NC}^1$ is required by the iO construction from well-founded assumptions \u2014 [[JLS21 ...]]\". JLS21 uses a Boolean PRG in $\\mathrm{NC}^0$ (constant locality), not $\\mathrm{NC}^1$. Report only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2163,7 +2233,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] decisional-composite-residuosity.md lines 28-29: \"DCR follows from [[factoring|factoring hardness]] — Pai99\" then \"The converse is open: it is not known whether DCR implies factoring\". The two directions are exactly swapped: DCR ⟹ factoring is the trivial known direction (factoring breaks DCR, as the page's own Attacks section says); factoring ⟹ DCR is open. Same wrong direction repeated in factoring.md line 29 (\"The DCR assumption (Paillier) follows from factoring hardness — Pai99\").",
+          "description": "[schema-cleanup audit 2026-08-21, high] decisional-composite-residuosity.md lines 28-29: \"DCR follows from [[factoring|factoring hardness]] \u2014 Pai99\" then \"The converse is open: it is not known whether DCR implies factoring\". The two directions are exactly swapped: DCR \u27f9 factoring is the trivial known direction (factoring breaks DCR, as the page's own Attacks section says); factoring \u27f9 DCR is open. Same wrong direction repeated in factoring.md line 29 (\"The DCR assumption (Paillier) follows from factoring hardness \u2014 Pai99\").",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2172,7 +2242,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Advantage definition (lines 17-21) is mathematically wrong: \"$\\Adv^{\\mathrm{dcr}}_{\\calA}(\\secpar) := \\left|2\\Pr\\!\\left[\\calA(1^\\secpar, n, g, c) = 1\\right] - 1\\right|$, where $c$ is either a uniformly random $n$-th power ... or a uniformly random element of $\\ZZ_{n^2}^*$, each with probability $1/2$.\" With Pr taken over the mixture, an adversary that always outputs 1 attains \"advantage\" |2·1−1| = 1. The |2Pr−1| form requires a Game whose output checks b'=b (house convention), or the difference-of-probabilities form. Also, $g$ (\"a random element of $\\ZZ_{n^2}^*$ of order $n \\lambda(n)$\") is given to the adversary but plays no role in the challenge, and a random element does not generally have that order.",
+          "description": "[schema-cleanup audit 2026-08-21, high] Advantage definition (lines 17-21) is mathematically wrong: \"$\\Adv^{\\mathrm{dcr}}_{\\calA}(\\secpar) := \\left|2\\Pr\\!\\left[\\calA(1^\\secpar, n, g, c) = 1\\right] - 1\\right|$, where $c$ is either a uniformly random $n$-th power ... or a uniformly random element of $\\ZZ_{n^2}^*$, each with probability $1/2$.\" With Pr taken over the mixture, an adversary that always outputs 1 attains \"advantage\" |2\u00b71\u22121| = 1. The |2Pr\u22121| form requires a Game whose output checks b'=b (house convention), or the difference-of-probabilities form. Also, $g$ (\"a random element of $\\ZZ_{n^2}^*$ of order $n \\lambda(n)$\") is given to the adversary but plays no role in the challenge, and a random element does not generally have that order.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2206,7 +2276,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Intro (line 10): \"It is implied by the [[computational-diffie-hellman|CDH]] assumption. In other words, an adversary which can solve the CDH problem can also solve DDH in the same group.\" The implication is backwards: a CDH solver breaking DDH means DDH hardness implies CDH hardness, not the reverse. CDH hardness does NOT imply DDH hardness — the page's own Attacks section notes DDH is easy in Type-1 pairing groups where CDH is believed hard.",
+          "description": "[schema-cleanup audit 2026-08-21, high] Intro (line 10): \"It is implied by the [[computational-diffie-hellman|CDH]] assumption. In other words, an adversary which can solve the CDH problem can also solve DDH in the same group.\" The implication is backwards: a CDH solver breaking DDH means DDH hardness implies CDH hardness, not the reverse. CDH hardness does NOT imply DDH hardness \u2014 the page's own Attacks section notes DDH is easy in Type-1 pairing groups where CDH is believed hard.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2240,7 +2310,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Mirrored intro claims invert assumption strength. CDH line 10: \"It is a natural strengthening of the [[decisional-diffie-hellman|DDH]] assumption\"; DLOG line 10: \"It is a natural strengthening of the [[computational-diffie-hellman|CDH]] assumption.\" As assumptions these are weakenings (DDH hard ⟹ CDH hard ⟹ DLOG hard). Each intro's next sentence (\"an adversary which can solve the X problem can also solve Y\") proves exactly the opposite of \"strengthening\".",
+          "description": "[schema-cleanup audit 2026-08-21, high] Mirrored intro claims invert assumption strength. CDH line 10: \"It is a natural strengthening of the [[decisional-diffie-hellman|DDH]] assumption\"; DLOG line 10: \"It is a natural strengthening of the [[computational-diffie-hellman|CDH]] assumption.\" As assumptions these are weakenings (DDH hard \u27f9 CDH hard \u27f9 DLOG hard). Each intro's next sentence (\"an adversary which can solve the X problem can also solve Y\") proves exactly the opposite of \"strengthening\".",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2274,7 +2344,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] factoring.md line 27: \"The [[rsa-assumption|RSA assumption]] (hardness of computing $e$-th roots mod $N$) is implied by the factoring assumption — RSA78; the converse is open (factoring may be harder than RSA)\". Directions are swapped: the known direction is RSA-hardness ⟹ factoring-hardness (factoring N breaks RSA); factoring ⟹ RSA is the open one. This also contradicts rsa-assumption.md line 45 (\"The converse direction — whether factoring reduces to RSA for a _fixed_ $e$ — is not known\"). RSA78 does not prove the claimed implication.",
+          "description": "[schema-cleanup audit 2026-08-21, high] factoring.md line 27: \"The [[rsa-assumption|RSA assumption]] (hardness of computing $e$-th roots mod $N$) is implied by the factoring assumption \u2014 RSA78; the converse is open (factoring may be harder than RSA)\". Directions are swapped: the known direction is RSA-hardness \u27f9 factoring-hardness (factoring N breaks RSA); factoring \u27f9 RSA is the open one. This also contradicts rsa-assumption.md line 45 (\"The converse direction \u2014 whether factoring reduces to RSA for a _fixed_ $e$ \u2014 is not known\"). RSA78 does not prove the claimed implication.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2283,7 +2353,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Both pages state \"QR ... follows from factoring hardness\" (factoring.md line 28: \"The [[quadratic-residuosity|QR assumption]] follows from factoring hardness — GM84\"; quadratic-residuosity.md line 50: \"QR follows from [[factoring|factoring hardness]]: knowing $p$ and $q$ allows computing the Legendre symbols...\"). Direction is backwards: the cited justification (factoring N lets you decide residuosity) proves QR-hardness ⟹ factoring-hardness; whether factoring hardness implies QR hardness is open.",
+          "description": "[schema-cleanup audit 2026-08-21, high] Both pages state \"QR ... follows from factoring hardness\" (factoring.md line 28: \"The [[quadratic-residuosity|QR assumption]] follows from factoring hardness \u2014 GM84\"; quadratic-residuosity.md line 50: \"QR follows from [[factoring|factoring hardness]]: knowing $p$ and $q$ allows computing the Legendre symbols...\"). Direction is backwards: the cited justification (factoring N lets you decide residuosity) proves QR-hardness \u27f9 factoring-hardness; whether factoring hardness implies QR hardness is open.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2292,7 +2362,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] decisional-composite-residuosity.md lines 28-29: \"DCR follows from [[factoring|factoring hardness]] — Pai99\" then \"The converse is open: it is not known whether DCR implies factoring\". The two directions are exactly swapped: DCR ⟹ factoring is the trivial known direction (factoring breaks DCR, as the page's own Attacks section says); factoring ⟹ DCR is open. Same wrong direction repeated in factoring.md line 29 (\"The DCR assumption (Paillier) follows from factoring hardness — Pai99\").",
+          "description": "[schema-cleanup audit 2026-08-21, high] decisional-composite-residuosity.md lines 28-29: \"DCR follows from [[factoring|factoring hardness]] \u2014 Pai99\" then \"The converse is open: it is not known whether DCR implies factoring\". The two directions are exactly swapped: DCR \u27f9 factoring is the trivial known direction (factoring breaks DCR, as the page's own Attacks section says); factoring \u27f9 DCR is open. Same wrong direction repeated in factoring.md line 29 (\"The DCR assumption (Paillier) follows from factoring hardness \u2014 Pai99\").",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2369,7 +2439,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] ### Noise Level: \"**Mid-noise**: $\\varepsilon = 1/k^\\gamma$ for every $\\gamma < 1$\" — 'for every' is garbled (a single $\\varepsilon$ cannot equal $1/k^\\gamma$ for every $\\gamma$), and as written the mid-noise range subsumes rather than sits between high-noise ($0<\\gamma<1/2$) and low-noise. Probably intended: 'for some $1/2 \\le \\gamma < 1$'. Report only.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] ### Noise Level: \"**Mid-noise**: $\\varepsilon = 1/k^\\gamma$ for every $\\gamma < 1$\" \u2014 'for every' is garbled (a single $\\varepsilon$ cannot equal $1/k^\\gamma$ for every $\\gamma$), and as written the mid-noise range subsumes rather than sits between high-noise ($0<\\gamma<1/2$) and low-noise. Probably intended: 'for some $1/2 \\le \\gamma < 1$'. Report only.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2403,7 +2473,7 @@
         {
           "severity": "missing_citation",
           "location": "Reduction to lattice problems (line 86)",
-          "description": "Page says 'Classical reductions (without quantum steps) are known for certain parameter regimes — see subsequent work by Peikert' without an explicit citation. The standard references are Peikert, 'Public-key cryptosystems from the worst-case shortest vector problem' (STOC 2009) and Brakerski-Langlois-Peikert-Regev-Stehlé, 'Classical hardness of learning with errors' (STOC 2013). Persists from 2026-04-25 run.",
+          "description": "Page says 'Classical reductions (without quantum steps) are known for certain parameter regimes \u2014 see subsequent work by Peikert' without an explicit citation. The standard references are Peikert, 'Public-key cryptosystems from the worst-case shortest vector problem' (STOC 2009) and Brakerski-Langlois-Peikert-Regev-Stehl\u00e9, 'Classical hardness of learning with errors' (STOC 2013). Persists from 2026-04-25 run.",
           "suggested_fix": "Add citations [[Pei09 ...|Pei09]] and [[BLPRS13 - Classical hardness of learning with errors|BLPRS13]]; create the corresponding reference files.",
           "sources_consulted": [
             "Reg05 reference note (notes that classical reductions came in subsequent work)"
@@ -2412,7 +2482,7 @@
         {
           "severity": "notation",
           "location": "Section structure (lines 80, 88, 92, 94)",
-          "description": "CLAUDE.md mandates assumption pages follow the order: ## Assumption → ## Known Results → # Variations → # Attacks. This page has: ## Assumption → ## Known Results → # Reduction to lattice problems (top-level, should be ## under Known Results) → ## Cryptographic constructions (orphan ## under a #-level section) → # Attacks → # Variations (Variations and Attacks are reversed). Persists from 2026-04-25 run.",
+          "description": "CLAUDE.md mandates assumption pages follow the order: ## Assumption \u2192 ## Known Results \u2192 # Variations \u2192 # Attacks. This page has: ## Assumption \u2192 ## Known Results \u2192 # Reduction to lattice problems (top-level, should be ## under Known Results) \u2192 ## Cryptographic constructions (orphan ## under a #-level section) \u2192 # Attacks \u2192 # Variations (Variations and Attacks are reversed). Persists from 2026-04-25 run.",
           "suggested_fix": "(a) Demote `# Reduction to lattice problems` to `## Reduction to lattice problems` under Known Results. (b) Move `## Cryptographic constructions` somewhere coherent. (c) Put `# Variations` before `# Attacks`.",
           "sources_consulted": [
             "CLAUDE.md, Page structure for Assumption pages"
@@ -2420,8 +2490,8 @@
         },
         {
           "severity": "nit",
-          "location": "Header level for Search–Decision equivalence (line 73)",
-          "description": "`### Search–Decision equivalence` is the only ### subsection inside Known Results and reads slightly odd as a single subhead under ##. Acceptable but worth promoting/folding for readability. Persists from 2026-04-25 run.",
+          "location": "Header level for Search\u2013Decision equivalence (line 73)",
+          "description": "`### Search\u2013Decision equivalence` is the only ### subsection inside Known Results and reads slightly odd as a single subhead under ##. Acceptable but worth promoting/folding for readability. Persists from 2026-04-25 run.",
           "suggested_fix": null,
           "sources_consulted": []
         },
@@ -2455,7 +2525,7 @@
         {
           "severity": "missing_citation",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] \"### Search–Decision equivalence\" has no citation and no folklore/standard flag anywhere: \"The search and decision variants of LWE are equivalent — breaking one suffices to break the other\", including the concrete claim \"Running over all $n \\cdot q$ pairs uses $O(q \\cdot n \\cdot m)$ samples in total\" (Reg05 or a folklore flag is needed). Also \"Classical reductions (without quantum steps) are known for certain parameter regimes — see subsequent work by Peikert\" names no [[KEY - Title|KEY]] citation (Pei09 missing from References).",
+          "description": "[schema-cleanup audit 2026-08-21, high] \"### Search\u2013Decision equivalence\" has no citation and no folklore/standard flag anywhere: \"The search and decision variants of LWE are equivalent \u2014 breaking one suffices to break the other\", including the concrete claim \"Running over all $n \\cdot q$ pairs uses $O(q \\cdot n \\cdot m)$ samples in total\" (Reg05 or a folklore flag is needed). Also \"Classical reductions (without quantum steps) are known for certain parameter regimes \u2014 see subsequent work by Peikert\" names no [[KEY - Title|KEY]] citation (Pei09 missing from References).",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2520,7 +2590,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] Both pages state \"QR ... follows from factoring hardness\" (factoring.md line 28: \"The [[quadratic-residuosity|QR assumption]] follows from factoring hardness — GM84\"; quadratic-residuosity.md line 50: \"QR follows from [[factoring|factoring hardness]]: knowing $p$ and $q$ allows computing the Legendre symbols...\"). Direction is backwards: the cited justification (factoring N lets you decide residuosity) proves QR-hardness ⟹ factoring-hardness; whether factoring hardness implies QR hardness is open.",
+          "description": "[schema-cleanup audit 2026-08-21, high] Both pages state \"QR ... follows from factoring hardness\" (factoring.md line 28: \"The [[quadratic-residuosity|QR assumption]] follows from factoring hardness \u2014 GM84\"; quadratic-residuosity.md line 50: \"QR follows from [[factoring|factoring hardness]]: knowing $p$ and $q$ allows computing the Legendre symbols...\"). Direction is backwards: the cited justification (factoring N lets you decide residuosity) proves QR-hardness \u27f9 factoring-hardness; whether factoring hardness implies QR hardness is open.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2529,7 +2599,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Lines 12 and 16 claim information-theoretic hiding: \"The Jacobi symbol restriction ensures that quadratic residuosity is information-theoretically hidden\" and \"so membership is information-theoretically hidden\". Membership in $\\QR_N$ is fully determined by $(N, a)$, so it is not information-theoretically hidden; the correct statement is that the Jacobi symbol reveals nothing (the two cases are equinumerous in $\\J_N$). Separately, line 49 calls Goldwasser-Micali \"multiplicatively homomorphic: $\\Enc(b_1) \\cdot \\Enc(b_2) = \\Enc(b_1 \\oplus b_2 \\bmod 2)$\" — the homomorphism is XOR (the ciphertext-side operation is multiplication), the \"=\" overstates (the product decrypts to $b_1 \\oplus b_2$), and \"$\\bmod 2$\" after $\\oplus$ is redundant.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Lines 12 and 16 claim information-theoretic hiding: \"The Jacobi symbol restriction ensures that quadratic residuosity is information-theoretically hidden\" and \"so membership is information-theoretically hidden\". Membership in $\\QR_N$ is fully determined by $(N, a)$, so it is not information-theoretically hidden; the correct statement is that the Jacobi symbol reveals nothing (the two cases are equinumerous in $\\J_N$). Separately, line 49 calls Goldwasser-Micali \"multiplicatively homomorphic: $\\Enc(b_1) \\cdot \\Enc(b_2) = \\Enc(b_1 \\oplus b_2 \\bmod 2)$\" \u2014 the homomorphism is XOR (the ciphertext-side operation is multiplication), the \"=\" overstates (the product decrypts to $b_1 \\oplus b_2$), and \"$\\bmod 2$\" after $\\oplus$ is redundant.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2563,7 +2633,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, high] factoring.md line 27: \"The [[rsa-assumption|RSA assumption]] (hardness of computing $e$-th roots mod $N$) is implied by the factoring assumption — RSA78; the converse is open (factoring may be harder than RSA)\". Directions are swapped: the known direction is RSA-hardness ⟹ factoring-hardness (factoring N breaks RSA); factoring ⟹ RSA is the open one. This also contradicts rsa-assumption.md line 45 (\"The converse direction — whether factoring reduces to RSA for a _fixed_ $e$ — is not known\"). RSA78 does not prove the claimed implication.",
+          "description": "[schema-cleanup audit 2026-08-21, high] factoring.md line 27: \"The [[rsa-assumption|RSA assumption]] (hardness of computing $e$-th roots mod $N$) is implied by the factoring assumption \u2014 RSA78; the converse is open (factoring may be harder than RSA)\". Directions are swapped: the known direction is RSA-hardness \u27f9 factoring-hardness (factoring N breaks RSA); factoring \u27f9 RSA is the open one. This also contradicts rsa-assumption.md line 45 (\"The converse direction \u2014 whether factoring reduces to RSA for a _fixed_ $e$ \u2014 is not known\"). RSA78 does not prove the claimed implication.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2572,7 +2642,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Known Results line 47: \"Search–decision equivalence: distinguishing RSA outputs from uniform reduces to inverting RSA.\" For $x \\getsr \\ZZ_n^*$, $x \\mapsto x^e$ is a permutation of $\\ZZ_n^*$, so $y = x^e$ is exactly uniform — the decision problem as stated is information-theoretically vacuous. The claim is also uncited.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Known Results line 47: \"Search\u2013decision equivalence: distinguishing RSA outputs from uniform reduces to inverting RSA.\" For $x \\getsr \\ZZ_n^*$, $x \\mapsto x^e$ is a permutation of $\\ZZ_n^*$, so $y = x^e$ is exactly uniform \u2014 the decision problem as stated is information-theoretically vacuous. The claim is also uncited.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2581,7 +2651,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Known Results line 45: \"**Factoring reduces to RSA**: an algorithm that inverts $x^e \\bmod n$ for _all_ $e$ can be used to factor $n$.\" Uncited, and it is unclear which theorem is intended (computing $d$ from $e$ is equivalent to factoring, which is different from an all-$e$ inverter). It also directly conflicts with factoring.md's (mis-stated) claim about the same relationship — the two pages disagree.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Known Results line 45: \"**Factoring reduces to RSA**: an algorithm that inverts $x^e \\bmod n$ for _all_ $e$ can be used to factor $n$.\" Uncited, and it is unclear which theorem is intended (computing $d$ from $e$ is equivalent to factoring, which is different from an all-$e$ inverter). It also directly conflicts with factoring.md's (mis-stated) claim about the same relationship \u2014 the two pages disagree.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2615,7 +2685,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] The SIDH problem statement (line 16) mixes torsion orders: \"the image curve $E' = E / \\langle P \\rangle$ where $P$ is a random $\\ell$-torsion point, and auxiliary torsion-point images $\\phi(Q)$ for a basis $\\{P, Q\\}$ of the $\\ell^n$-torsion subgroup\" — $P$ is called an $\\ell$-torsion point but sits in a basis of the $\\ell^n$-torsion; in actual SIDH the revealed images are of the basis of the *other* prime-power torsion ($\\phi_A(P_B), \\phi_A(Q_B)$), not of the same-basis $Q$. Step 2's \"secret $\\ell_A$-isogeny\" uses undefined $\\ell_A$ (only $2^{e_A} 3^{e_B}$ was introduced), and step 4 applies isogenies to curves: \"$j(E_{AB}) = j(\\phi_B(E_A)) = j(\\phi_A(E_B))$\".",
+          "description": "[schema-cleanup audit 2026-08-21, medium] The SIDH problem statement (line 16) mixes torsion orders: \"the image curve $E' = E / \\langle P \\rangle$ where $P$ is a random $\\ell$-torsion point, and auxiliary torsion-point images $\\phi(Q)$ for a basis $\\{P, Q\\}$ of the $\\ell^n$-torsion subgroup\" \u2014 $P$ is called an $\\ell$-torsion point but sits in a basis of the $\\ell^n$-torsion; in actual SIDH the revealed images are of the basis of the *other* prime-power torsion ($\\phi_A(P_B), \\phi_A(Q_B)$), not of the same-basis $Q$. Step 2's \"secret $\\ell_A$-isogeny\" uses undefined $\\ell_A$ (only $2^{e_A} 3^{e_B}$ was introduced), and step 4 applies isogenies to curves: \"$j(E_{AB}) = j(\\phi_B(E_A)) = j(\\phi_A(E_B))$\".",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2624,7 +2694,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Two Known Results/Attacks claims are wrong as stated. Line 27: \"SIDH is not broken by quantum computers (unlike [[discrete-logarithm|discrete log]] or [[factoring|factoring]] assumptions) — JDF11\" — present tense, yet the page itself records a classical polynomial-time break (CD22); SIDH IS broken. Line 45: \"**Quantum sub-exponential attack on CSIDH**: Ciphertext-only quantum attack using the hidden shift problem structure; runs in quantum time $\\tilde{O}(p^{1/4})$\" — $\\tilde{O}(p^{1/4})$ is exponential in $\\log p$, contradicting \"sub-exponential\" (Kuperberg-style hidden-shift attacks are $L_p[1/2]$-type); \"ciphertext-only\" is also out of place for a key-exchange assumption. Both uncited.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Two Known Results/Attacks claims are wrong as stated. Line 27: \"SIDH is not broken by quantum computers (unlike [[discrete-logarithm|discrete log]] or [[factoring|factoring]] assumptions) \u2014 JDF11\" \u2014 present tense, yet the page itself records a classical polynomial-time break (CD22); SIDH IS broken. Line 45: \"**Quantum sub-exponential attack on CSIDH**: Ciphertext-only quantum attack using the hidden shift problem structure; runs in quantum time $\\tilde{O}(p^{1/4})$\" \u2014 $\\tilde{O}(p^{1/4})$ is exponential in $\\log p$, contradicting \"sub-exponential\" (Kuperberg-style hidden-shift attacks are $L_p[1/2]$-type); \"ciphertext-only\" is also out of place for a key-exchange assumption. Both uncited.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2718,7 +2788,7 @@
         {
           "severity": "broken_link",
           "location": "Barak-Mahmoody strengthening (line 69)",
-          "description": "Wikilink `[[Mer78]]` points to a reference file `content/References/Mer78.md` (or any file with alias `Mer78`) that does not exist. The intended source is Ralph Merkle, \"Secure communications over insecure channels\", CACM 21(4):294–299, 1978.",
+          "description": "Wikilink `[[Mer78]]` points to a reference file `content/References/Mer78.md` (or any file with alias `Mer78`) that does not exist. The intended source is Ralph Merkle, \"Secure communications over insecure channels\", CACM 21(4):294\u2013299, 1978.",
           "suggested_fix": "Create `content/References/Mer78 - Secure communications over insecure channels.md` (with alias `Mer78`) and update the wikilink to `[[Mer78 - Secure communications over insecure channels|Mer78]]`. Also update the same broken `[[Mer78]]` wikilink in `content/References/BM09 - Merkle Puzzles Are Optimal An O(n2)-Query Attack on Any Key Exchange from a Random Oracle.md`.",
           "sources_consulted": [
             "content/References/BM09 ...md (which references Merkle's 1978 paper)",
@@ -2745,7 +2815,7 @@
         {
           "severity": "notation",
           "location": "Theorem statement (line 52)",
-          "description": "`(KA)` is rendered in plain text rather than via a macro. The site does not currently define a `\\KA` macro, but the rest of the page uses `\\PRF`, `\\PRG`, `\\OT` — using uppercase plain text for one primitive and macros for others is inconsistent.",
+          "description": "`(KA)` is rendered in plain text rather than via a macro. The site does not currently define a `\\KA` macro, but the rest of the page uses `\\PRF`, `\\PRG`, `\\OT` \u2014 using uppercase plain text for one primitive and macros for others is inconsistent.",
           "suggested_fix": "Either add a `\\KA` macro or wrap occurrences in `\\mathsf{KA}` for consistency.",
           "sources_consulted": ["macros.ts"]
         }
@@ -2794,7 +2864,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Maurer's formulation may be misdescribed: \"A group of order $p$ is presented to the adversary via a surjective group homomorphism $\\phi: \\ZZ_p^n \\to \\GG$ ... The adversary sees only labels (elements of $\\ZZ_p^n$)\". In Maurer's model the adversary receives no element representations at all — it manipulates opaque registers via operation queries and receives only equality-check bits; 'sees only labels in $\\ZZ_p^n$' describes something closer to the algebraic/label-free characterization used in later unifying work. Report only — verify against Mau05/MPZ20.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Maurer's formulation may be misdescribed: \"A group of order $p$ is presented to the adversary via a surjective group homomorphism $\\phi: \\ZZ_p^n \\to \\GG$ ... The adversary sees only labels (elements of $\\ZZ_p^n$)\". In Maurer's model the adversary receives no element representations at all \u2014 it manipulates opaque registers via operation queries and receives only equality-check bits; 'sees only labels in $\\ZZ_p^n$' describes something closer to the algebraic/label-free characterization used in later unifying work. Report only \u2014 verify against Mau05/MPZ20.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2828,7 +2898,7 @@
         {
           "severity": "error",
           "location": "see description",
-          "description": "[schema-cleanup audit 2026-08-21, medium] Final line: \"Note: A protocol secure against malicious parties implies security against semi-honest parties.\" This folklore-sounding claim is false in general — malicious security implies security against *augmented* semi-honest adversaries, not plain semi-honest ones (a maliciously secure protocol can fail semi-honest security because the semi-honest adversary must use prescribed randomness). It is also uncited and carries no '— folklore/standard' flag, and starts with the 'Note:' throat-clearing anti-pattern.",
+          "description": "[schema-cleanup audit 2026-08-21, medium] Final line: \"Note: A protocol secure against malicious parties implies security against semi-honest parties.\" This folklore-sounding claim is false in general \u2014 malicious security implies security against *augmented* semi-honest adversaries, not plain semi-honest ones (a maliciously secure protocol can fail semi-honest security because the semi-honest adversary must use prescribed randomness). It is also uncited and carries no '\u2014 folklore/standard' flag, and starts with the 'Note:' throat-clearing anti-pattern.",
           "suggested_fix": "Human review required. Flagged report-only by the cleanup/schema audit; verify against the cited sources before changing any mathematical content.",
           "sources_consulted": [
             "cleanup/schema Phase-1 audit (model knowledge; not verified against primary sources)"
@@ -2935,7 +3005,7 @@
           "by": "claude",
           "action": "created",
           "sha": null,
-          "note": "initial queue entry — new assumption page for planted clique conjecture"
+          "note": "initial queue entry \u2014 new assumption page for planted clique conjecture"
         },
         {
           "at": "2026-08-21T00:00:00Z",
@@ -2969,7 +3039,7 @@
           "by": "claude",
           "action": "created",
           "sha": null,
-          "note": "initial queue entry — new assumption page for noisy k-LIN over expanders (GHJS25 Conjecture 4.3)"
+          "note": "initial queue entry \u2014 new assumption page for noisy k-LIN over expanders (GHJS25 Conjecture 4.3)"
         },
         {
           "at": "2026-08-21T00:00:00Z",
