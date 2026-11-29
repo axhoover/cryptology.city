@@ -17,6 +17,9 @@ variants:
   sxdh: "#sxdh-symmetric-external-diffie-hellman"
   subexponential-sxdh: "#sub-exponential-sxdh"
   jls21-common-prime-assumptions: "#sxdh-lwe-and-lpn-over-a-common-prime"
+formal:
+  - definition: CryptologyCity_DLogGames
+    prove2me: 07cbb16e-e56f-4604-b934-1edbd7b8697c
 ---
 
 # Decisional Diffie-Hellman

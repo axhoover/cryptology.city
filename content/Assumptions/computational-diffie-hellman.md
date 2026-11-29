@@ -8,6 +8,9 @@ title: Computational Diffie-Hellman
 id: cdh
 variants:
   prime-order-cdh: "#cdh-in-prime-order-groups"
+formal:
+  - definition: CryptologyCity_DLogGames
+    prove2me: 07cbb16e-e56f-4604-b934-1edbd7b8697c
 ---
 
 # Computational Diffie-Hellman

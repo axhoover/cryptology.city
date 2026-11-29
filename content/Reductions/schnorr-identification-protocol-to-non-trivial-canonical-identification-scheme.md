@@ -13,6 +13,13 @@ source: folklore
 security-loss: "none"
 rationale:
   class: "Identity construction; the reduction forwards any passive impersonator unchanged."
+  formal: "Correctness and the uniformity of the commitment are proved; passive security, which carries over unchanged, has no separate formal statement."
+formal:
+  - theorem: CryptologyCity.schnorr_correct
+    prove2me: 49e3c29b-ec15-5d09-af7d-88e432f1f7c8
+    covers: part
+  - theorem: CryptologyCity.schnorr_commitment_uniform
+    prove2me: e6d894dc-606a-5841-9415-6f04080a6bab
 ---
 
 # Schnorr identification protocol ⇒ Non-trivial canonical ID

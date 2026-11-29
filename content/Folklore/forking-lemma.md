@@ -6,6 +6,9 @@ aliases:
   - General forking lemma
 title: Forking lemma
 id: forking-lemma
+formal:
+  - theorem: CryptologyCity.general_forking_lemma
+    prove2me: ca870db9-aa56-5fdb-a009-d60126783983
 ---
 
 # Forking lemma

@@ -12,6 +12,13 @@ variants:
   okamoto-identification-protocol: "#okamoto-identification-protocol"
   non-trivial-canonical-identification-scheme: "#non-trivial-canonical-identification-schemes"
 unlisted: true
+formal:
+  - definition: CryptologyCity_DLogIdentification
+    prove2me: 746d45a8-132a-53e3-a4d0-4f80e6e3b8f6
+    variant: schnorr-identification-protocol
+  - definition: CryptologyCity_DLogIdentification
+    prove2me: 746d45a8-132a-53e3-a4d0-4f80e6e3b8f6
+    variant: okamoto-identification-protocol
 ---
 
 # Identification scheme

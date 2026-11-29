@@ -18,6 +18,15 @@ security-loss: "factor $\\Theta(q_H)$ in the time-to-success ratio for $q_H$ ran
 rationale:
   class: "The construction is fixed and uses only the group operation and the hash; the Pointcheval-Stern reduction runs the forger only as an oracle, simulating signatures and forking it by rerunning it with a reprogrammed random oracle."
   model: "The Fiat-Shamir hash is a random oracle, which the reduction programs to simulate signatures and reprograms to fork the forger."
+  formal: "Proved for a fixed group of prime order p and a lazily sampled random oracle: a forger with success probability ε making at most q_H hash and q_S signing queries yields DLOG advantage at least (max(ε − q_S(q_H + q_S)/p, 0))²/(q_H + 1) − 1/|C|."
+formal:
+  - theorem: CryptologyCity.schnorr_rom_security
+    prove2me: a2116c31-7349-5f74-89c9-f88fabe7590a
+    covers: statement
+  - theorem: CryptologyCity.schnorr_sim_bound
+    prove2me: 60f917de-51ec-5fd6-8915-5ed737628c52
+  - theorem: CryptologyCity.schnorr_fork_extract
+    prove2me: 03503cd1-a3da-510a-8d29-cf0a912c17fa
 ---
 
 # DLOG ⇒ Schnorr signatures
