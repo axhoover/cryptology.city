@@ -18568,15 +18568,16 @@
     "other"
    ],
    "source": [
-    "[[EM91 - A Construction of a Cipher From a Single Pseudorandom Permutation|EM91]]"
+    "[[EM91 - A Construction of a Cipher From a Single Pseudorandom Permutation|EM91]]",
+    "[[KR96 - How to Protect DES Against Exhaustive Key Search|KR96]]"
    ],
    "via": [],
    "heuristic": false,
-   "securityLoss": "advantage $O(pq/2^n)$ for $q$ queries to the cipher and $p$ queries to the public permutation",
+   "securityLoss": "distinguishing advantage at most $2pq/2^n$ for $q$ queries to the cipher and $p$ queries to the public permutation",
    "rationale": {
     "class": "The hypothesis is a model of computation rather than a primitive, so no black-box class applies; the bound holds for every adversary that makes few oracle queries, which is the free class scoped by the model.",
     "model": "The random permutation model, one public uniformly random permutation queried in both directions, is the ideal cipher model with a single key and none of the named models.",
-    "formal": "Proved for blocks in a finite abelian group $X$ ($X = \\bits^n$ under XOR gives the Statement): every adversary making $q$ cipher and $p$ permutation queries, each in either direction, has advantage at most $2pq/|X|$ against two-key and single-key Even–Mansour; dropping either key gives advantage at least $1 - 1/(|X| - 1)$ with two queries of each kind, and on $\\bits^n$ some adversary making $2 \\cdot 2^j + 1$ cipher and $2 \\cdot 2^i + 1$ permutation queries has advantage at least $2^{i+j}/2^{n+1}$."
+    "formal": "Proved for blocks in a finite abelian group $X$ ($X = \\bits^n$ under XOR gives the Statement): every adversary making $q$ cipher and $p$ permutation queries, each in either direction, has advantage at most $2pq/|X|$ against two-key and single-key Even–Mansour; dropping either key gives advantage at least $1 - 1/(|X| - 1)$ with two queries of each kind, and on $\\bits^n$, for all $i, j$ with $2 \\le i + j \\le n - 3$, some adversary making $2 \\cdot 2^j + 1$ cipher and $2 \\cdot 2^i + 1$ permutation queries has advantage at least $2^{i+j}/2^{n+1}$ against both."
    },
    "formal": [
     {
