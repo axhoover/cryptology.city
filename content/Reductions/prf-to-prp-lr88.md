@@ -16,6 +16,17 @@ via:
 security-loss: "sum of the round PRF advantages plus additive $O(q^2/2^n)$ for $q$ queries"
 rationale:
   class: "The Feistel network calls the round PRFs only as oracles, each hybrid's reduction runs the distinguisher only as an oracle, and the random-function core is bounded information-theoretically."
+  formal: "Proved for a keyed family on a finite abelian group $G$ with blocks in $G \\times G$ ($G = \\bits^n$ under XOR gives the Statement): explicit hybrid reductions $\\calB_1, \\calB_2, \\calB_3$, each making at most $q$ queries, give $\\Adv^{\\mathrm{prp}} \\le \\sum_i \\Adv^{\\mathrm{prf}}_{\\calB_i} + q(q-1)/|G| + q(q-1)/(2|G|^2)$, and for $|G| \\ge 8$ and $q(q-1) \\le |G|$ some $q$-query distinguisher has advantage at least $q(q-1)/(4|G|)$ against three random rounds."
+formal:
+  - theorem: LubyRackoff.main_red
+    prove2me: 65c1e781-d7b7-583c-bf16-41ae967816ab
+    covers: statement
+  - theorem: LubyRackoff.three_round
+    prove2me: 5149a819-bab9-5c93-b370-b10cf931d43e
+  - theorem: LubyRackoff.hcoeff
+    prove2me: 2696cb5b-a03d-5270-bc4a-c0ac63fc91ad
+  - theorem: LubyRackoff.birthday_attack
+    prove2me: f0b745b5-2ad2-5990-bc4f-2be142e7e36a
 ---
 
 # Length-preserving PRF ⇒ PRP on bit strings

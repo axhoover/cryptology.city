@@ -26,6 +26,13 @@ variants:
   four-round-mpc: "#four-round-mpc"
   mpc-with-expected-time-simulation: "#expected-polynomial-time-simulation"
   two-party-computation-with-expected-time-simulation: "#2pc-with-expected-polynomial-time-simulation"
+formal:
+  - theorem: CityBGW.beaver_correct
+    prove2me: b12850cd-ec89-5a06-84c7-cfceda9da4bf
+    variant: mpc-with-preprocessing
+  - theorem: CityBGW.beaver_private
+    prove2me: 89a52257-99f6-57ff-a785-81e070ad3e41
+    variant: mpc-with-preprocessing
 ---
 
 # Secure multi-party computation

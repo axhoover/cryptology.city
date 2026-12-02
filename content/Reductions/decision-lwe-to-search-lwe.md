@@ -13,6 +13,13 @@ source: folklore
 security-loss: "tight: one run of the search solver, with additive loss $2e^{-\\secpar}$ for $m \\ge 32(n \\ln q + \\secpar)$"
 rationale:
   class: "The reduction runs any search-LWE solver once as an oracle on the decision instance and checks the residual, never using the solver's code."
+  formal: "Proved asymptotically, against polynomial-time machines, for dimension $n$, a polynomial-time computable prime modulus $q \\le \\poly(n)$ and every error distribution $\\chi$, not only the discrete Gaussian: if decision LWE is hard for every polynomial-time computable number of samples, so is search LWE; the Statement's concrete bound for a fixed $m$ is not formalized."
+formal:
+  - theorem: CityLWE.decisionHard_implies_searchHard
+    prove2me: 9984d232-a8e3-40e4-bcd2-85393451782c
+    covers: part
+  - theorem: CityLWE.prime_search_decision_equivalence
+    prove2me: d3dcfbda-3b79-497f-a590-7c8a107b5afc
 ---
 
 # Decision LWE ⇒ Search LWE

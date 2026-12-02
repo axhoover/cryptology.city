@@ -14,6 +14,13 @@ source:
 security-loss: "polynomial: from a distinguisher of advantage $\\varepsilon$ on $m$ samples the search algorithm makes $\\poly(n, q, m, 1/\\varepsilon)$ calls to it and uses $\\poly(n, q, m, 1/\\varepsilon)$ samples, testing each of the $nq$ guesses $s_i = \\ell$"
 rationale:
   class: "The search algorithm runs an arbitrary decision distinguisher only as an oracle on re-randomized samples and never uses its code."
+  formal: "Proved asymptotically, against polynomial-time machines, for dimension $n$, a polynomial-time computable prime modulus $q \\le \\poly(n)$ and every error distribution $\\chi$: if search LWE is hard for every polynomial-time computable number of samples, so is decision LWE; the Statement's sample and call counts are not formalized."
+formal:
+  - theorem: CityLWE.searchHard_implies_decisionHard
+    prove2me: e187ff66-c6e5-5d8c-9a78-4753de86228c
+    covers: part
+  - theorem: CityLWE.prime_search_decision_equivalence
+    prove2me: d3dcfbda-3b79-497f-a590-7c8a107b5afc
 ---
 
 # Search LWE ⇒ Decision LWE

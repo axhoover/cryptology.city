@@ -12,6 +12,20 @@ model: standard
 source:
   - "[[HPPY25 - Plinko Single-Server PIR with Efficient Updates via Invertible PRFs|HPPY25]]"
 security-loss: ""
+rationale:
+  formal: "Only the information-theoretic core is formalized: inversion is exact for every key, and with a uniformly random permutation and exact binomial coins the iPRF is exactly a uniformly random function; the step to a PRF-derived permutation and coins, and the running times, are not formalized."
+formal:
+  - theorem: Plinko.main
+    prove2me: 1b552f8e-c27f-5bc7-b5b2-5fa54efb2314
+    covers: part
+  - theorem: Plinko.iprf_uniform
+    prove2me: a4e70f87-76bc-57b5-b47d-606ced17e8a2
+  - theorem: Plinko.sampler_inverse
+    prove2me: 2e27f075-7a84-52d2-9277-18066b3fe309
+  - theorem: Plinko.sampler_multinomial
+    prove2me: f8bc17c3-2732-5b69-a6c6-efb80a2242a1
+  - theorem: Plinko.perm_compose_uniform
+    prove2me: fa9b00bd-dba6-5bcc-afcd-581290387e02
 ---
 
 # PRF ⇒ iPRF

@@ -14,6 +14,13 @@ source:
 security-loss: "additive $\\sigma^2/2^n$ for queries totaling $\\sigma$ blocks, plus the PRF advantages of three adversaries, one per key, the first making $\\sigma$ queries and the others $q$"
 rationale:
   class: "ECBC calls the PRF only as an oracle under three keys, each hybrid reduction runs the distinguisher once as an oracle, and the random-function case is bounded information-theoretically."
+  formal: "Only the two-key core is formalized, for blocks in a finite abelian group $G$ and messages of at most $\\ell$ whole blocks, the empty message included: $F_{k_2}(\\mathrm{CBC}_{k_1}(M))$ against a distinguisher making $q$ distinct queries has advantage at most the two-key PRF advantage of a reduction fixed before $F$ and making $q(\\ell+1)$ queries, plus $q(\\ell+1)(q(\\ell+1)-1)/(2|G|)$; the $10^j$ padding, the third key and the MAC step are not formalized."
+formal:
+  - theorem: CityCBC.ecbc_main
+    prove2me: 090c6164-8640-5dda-8b67-cfe48abaa3ba
+    covers: part
+  - theorem: CityCBC.ecbc_rf
+    prove2me: eb751b6f-09a2-5285-88cd-b6e69c405dd1
 ---
 
 # Length-preserving PRF ⇒ arbitrary-length SUF-CMA MAC (ECBC)

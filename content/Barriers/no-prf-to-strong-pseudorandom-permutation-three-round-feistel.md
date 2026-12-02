@@ -18,6 +18,11 @@ source: folklore
 rationale:
   strength: "The distinguisher refutes the construction instantiated with a length-preserving PRF, so the barrier assumes one exists; without one the implication holds vacuously."
   class: "The attack refutes the three-round Feistel network on keyed round functions and does not rule out building a strong PRP on bit strings from a length-preserving PRF otherwise, as four rounds do."
+  formal: "Proved only for independent uniformly random round functions on a finite abelian group $G$ with $|G| \\ge 2$: some distinguisher making three forward or inverse queries has advantage at least $1 - 2/|G|$, the Statement's bound for $G = \\bits^n$; the bound for every choice of round functions is not formalized."
+formal:
+  - theorem: LubyRackoff.three_round_not_strong
+    prove2me: 928d2b1c-d98f-5cbd-bdea-7f3141057bcf
+    covers: part
 ---
 
 # No fixed-construction reduction from length-preserving PRF to Strong PRP on bit strings (three-round Feistel)

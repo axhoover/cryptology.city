@@ -4668,7 +4668,19 @@
    "of": "mpc",
    "title": "MPC with preprocessing",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityBGW.beaver_correct",
+     "prove2me": "b12850cd-ec89-5a06-84c7-cfceda9da4bf"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBGW.beaver_private",
+     "prove2me": "89a52257-99f6-57ff-a785-81e070ad3e41"
+    }
+   ]
   },
   {
    "id": "multi-party-key-exchange",
@@ -9262,7 +9274,24 @@
    "of": "ss",
    "title": "Verifiable secret sharing (VSS)",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CryptologyCity.VSS.feldman_binding",
+     "prove2me": "934ebd45-4497-5cd4-85a9-85351d243c90"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CryptologyCity.VSS.feldman_consistent",
+     "prove2me": "a82bcbe3-32c9-56ca-8102-e6842ce3c2ce"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CryptologyCity.VSS.feldman_hiding",
+     "prove2me": "cb115cfb-6a74-5fdf-aa5b-4e92d1aa0caf"
+    }
+   ]
   },
   {
    "id": "verifiable-type-1-pairing",
@@ -13031,6 +13060,42 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Proved for a perfectly correct one-round PIR on $n$-bit databases whose answers have $\\ell < n$ bits, with no bound on the query length: the $k$-run construction is a perfectly correct bit OT, statistically sender-private against honest-but-curious receivers with advantage at most $e^{-k/(n-1)}$, and receiver-private with advantage at most the sum of the PIR privacy advantages of $k$ fixed reductions; security against malicious parties and the completeness of OT are not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityDMO.main",
+     "prove2me": "c0b6baab-4961-5ac2-92a8-81df91309768",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityDMO.correct",
+     "prove2me": "c2ab9bd6-0b97-57ba-be9b-aecf018e0cdb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityDMO.sender_private",
+     "prove2me": "1c168ba5-2989-51e9-84ba-dd9568246acd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityDMO.receiver_private",
+     "prove2me": "813dc044-b044-537c-af3f-f960b7f8b2d7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityDMO.guess_bound",
+     "prove2me": "73ca17fb-9188-566f-8268-96dcfc91d2c7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityDMO.no_statistical",
+     "prove2me": "9255c633-adae-5230-8609-7b690c0ec6be"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/cpir-to-ot-dmo00.md",
    "slug": "cpir-to-ot-dmo00",
@@ -13107,8 +13172,32 @@
    "heuristic": false,
    "securityLoss": "none on collisions shorter than 2^b: the collision finder succeeds whenever the adversary does, after at most (|x| + |x'|)/b + 4 compression-function calls",
    "rationale": {
-    "class": "The iteration calls the compression function only as an oracle, and the collision finder runs any adversary once as an oracle and then evaluates the iteration on its two outputs."
+    "class": "The iteration calls the compression function only as an oracle, and the collision finder runs any adversary once as an oracle and then evaluates the iteration on its two outputs.",
+    "formal": "Proved for any keyed compression family, initial value and suffix-free padding, and in particular for MD-strengthening padding (a $1$, then $0$s, then an $\\ell$-bit length field, on $w$-bit blocks, for messages shorter than $2^\\ell$ bits) in place of the Statement's padding: one fixed collision finder making at most $|\\mathrm{pad}(x)| + |\\mathrm{pad}(x')|$ compression calls has collision advantage at least that of every adversary; the preliminary step to $b \\ge \\secpar$ is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityMD.main",
+     "prove2me": "3d2e5010-eecd-58a2-94d4-a9add5602525",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMD.cr",
+     "prove2me": "b9a2e6f4-cbc7-5aaa-b67e-01c310130183"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMD.extract",
+     "prove2me": "eed6b2ff-bfe6-56fe-b5e2-ae35b9bbfc5d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMD.shaPad_suffixFree",
+     "prove2me": "22b762b4-892d-5a09-a40b-66ecbbf227ef"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/crhf-to-arbitrary-length-crhf.md",
    "slug": "crhf-to-arbitrary-length-crhf",
@@ -14482,8 +14571,22 @@
    "heuristic": false,
    "securityLoss": "tight: one run of the search solver, with additive loss $2e^{-\\secpar}$ for $m \\ge 32(n \\ln q + \\secpar)$",
    "rationale": {
-    "class": "The reduction runs any search-LWE solver once as an oracle on the decision instance and checks the residual, never using the solver's code."
+    "class": "The reduction runs any search-LWE solver once as an oracle on the decision instance and checks the residual, never using the solver's code.",
+    "formal": "Proved asymptotically, against polynomial-time machines, for dimension $n$, a polynomial-time computable prime modulus $q \\le \\poly(n)$ and every error distribution $\\chi$, not only the discrete Gaussian: if decision LWE is hard for every polynomial-time computable number of samples, so is search LWE; the Statement's concrete bound for a fixed $m$ is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLWE.decisionHard_implies_searchHard",
+     "prove2me": "9984d232-a8e3-40e4-bcd2-85393451782c",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLWE.prime_search_decision_equivalence",
+     "prove2me": "d3dcfbda-3b79-497f-a590-7c8a107b5afc"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/decision-lwe-to-search-lwe.md",
    "slug": "decision-lwe-to-search-lwe",
@@ -17173,8 +17276,22 @@
    "securityLoss": "success probability $O(q^2/p)$ for $q$ queries, $p$ the prime group order",
    "rationale": {
     "class": "The hypothesis is a model of computation rather than a primitive, so no black-box class applies; Sho97 bounds every generic algorithm unconditionally, which is the free class scoped by the model.",
-    "model": "Sho97's bound holds only for generic algorithms; nothing is claimed in the standard model."
+    "model": "Sho97's bound holds only for generic algorithms; nothing is claimed in the standard model.",
+    "formal": "Proved in Maurer's generic model, with group operations and equality queries on handles, for groups of prime order $p$ only: an algorithm making $m$ group operations and $e$ equality queries solves CDH with probability at most $(\\min(e, \\binom{m+4}{2}) + 2)/p$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGG.cdh",
+     "prove2me": "7a5a8445-0ae0-5515-8d7f-24d210fa290b",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGG.sim",
+     "prove2me": "95706885-be9d-5c04-85f1-2695a2b23791"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ggm-to-cdh-sho97.md",
    "slug": "ggm-to-cdh-sho97",
@@ -17201,8 +17318,22 @@
    "securityLoss": "advantage $O(q^2/p)$ for $q$ queries, $p$ the prime group order",
    "rationale": {
     "class": "The hypothesis is a model of computation rather than a primitive, so no black-box class applies; Sho97 bounds every generic algorithm unconditionally, which is the free class scoped by the model.",
-    "model": "Sho97's bound holds only for generic algorithms; nothing is claimed in the standard model."
+    "model": "Sho97's bound holds only for generic algorithms; nothing is claimed in the standard model.",
+    "formal": "Proved in Maurer's generic model, with group operations and equality queries on handles, for groups of prime order $p$ only: an algorithm making $m$ group operations and $e$ equality queries distinguishes DDH tuples from random tuples with advantage at most $3\\min(e, \\binom{m+5}{2})/p$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGG.ddh",
+     "prove2me": "7fd15683-ecca-50d6-918a-0e244df220e0",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGG.sim",
+     "prove2me": "95706885-be9d-5c04-85f1-2695a2b23791"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ggm-to-ddh-sho97.md",
    "slug": "ggm-to-ddh-sho97",
@@ -17229,8 +17360,32 @@
    "securityLoss": "success probability $O(q^2/p)$ for $q$ queries, $p$ the largest prime factor of the group order",
    "rationale": {
     "class": "The hypothesis is a model of computation rather than a primitive, so no black-box class applies; Sho97 bounds every generic algorithm unconditionally, which is the free class scoped by the model.",
-    "model": "Sho97's bound holds only for generic algorithms; nothing is claimed in the standard model."
+    "model": "Sho97's bound holds only for generic algorithms; nothing is claimed in the standard model.",
+    "formal": "Proved in Maurer's generic model, with group operations and equality queries on handles, for groups of prime order $p$ only: an algorithm making $m$ group operations and $e$ equality queries outputs the logarithm with probability at most $(\\min(e, \\binom{m+3}{2}) + 1)/p$, so success probability $1/2$ needs $p \\le (m+3)^2$, and for every $e < p$ some algorithm with $e + 1$ group operations and $e$ equality queries succeeds with probability exactly $(e+1)/p$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGG.main",
+     "prove2me": "acd82e49-cd83-5d71-b852-9287cedc2356",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGG.dlog",
+     "prove2me": "cd9091d8-5e69-58f9-9800-78191b33a6b9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGG.dlog_tight",
+     "prove2me": "5383b591-a869-5990-b853-4db6cd48b275"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGG.sim",
+     "prove2me": "95706885-be9d-5c04-85f1-2695a2b23791"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ggm-to-dlog-sho97.md",
    "slug": "ggm-to-dlog-sho97",
@@ -18399,6 +18554,69 @@
    "slug": "id-and-rom-to-ds",
    "graphSlug": "Reductions/id-and-rom-to-ds",
    "title": "ID ⇒ DS"
+  },
+  {
+   "id": "red-ideal-cipher-model-to-strong-bit-string-prp-em91",
+   "kind": "implication",
+   "hypotheses": [
+    "ideal-cipher-model"
+   ],
+   "conclusion": "strong-bit-string-prp",
+   "class": "free",
+   "model": "other",
+   "models": [
+    "other"
+   ],
+   "source": [
+    "[[EM91 - A Construction of a Cipher From a Single Pseudorandom Permutation|EM91]]",
+    "[[KR96 - How to Protect DES Against Exhaustive Key Search|KR96]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "distinguishing advantage at most $2pq/2^n$ for $q$ queries to the cipher and $p$ queries to the public permutation",
+   "rationale": {
+    "class": "The hypothesis is a model of computation rather than a primitive, so no black-box class applies; the bound holds for every adversary that makes few oracle queries, which is the free class scoped by the model.",
+    "model": "The random permutation model, one public uniformly random permutation queried in both directions, is the ideal cipher model with a single key and none of the named models.",
+    "formal": "Proved for blocks in a finite abelian group $X$ ($X = \\bits^n$ under XOR gives the Statement): every adversary making $q$ cipher and $p$ permutation queries, each in either direction, has advantage at most $2pq/|X|$ against two-key and single-key Even–Mansour; dropping either key gives advantage at least $1 - 1/(|X| - 1)$ with two queries of each kind, and on $\\bits^n$, for all $i, j$ with $2 \\le i + j \\le n - 3$, some adversary making $2 \\cdot 2^j + 1$ cipher and $2 \\cdot 2^i + 1$ permutation queries has advantage at least $2^{i+j}/2^{n+1}$ against both."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityEM.main",
+     "prove2me": "cbc38c4e-8fba-574b-8d2c-7c17237e7e1b",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEM.two_key",
+     "prove2me": "c0479f83-d94c-5219-8afb-41bc8524eccb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEM.one_key",
+     "prove2me": "1e48e7f5-00c0-58e8-ae66-0873cc384b10"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEM.key_dist",
+     "prove2me": "af35fcb4-52fe-5de4-9e4f-7ac0a7f79691"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEM.whitening_needed",
+     "prove2me": "bab7d505-c021-575c-8649-d5f7341ec642"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEM.daemen_attack",
+     "prove2me": "681cbb84-05e9-596b-8931-8c92be199757"
+    }
+   ],
+   "status": "draft",
+   "page": "content/Reductions/ideal-cipher-model-to-strong-bit-string-prp-em91.md",
+   "slug": "ideal-cipher-model-to-strong-bit-string-prp-em91",
+   "graphSlug": "Reductions/ideal-cipher-model-to-strong-bit-string-prp-em91",
+   "title": "Random permutation model ⇒ Strong PRP on bit strings (Even–Mansour)"
   },
   {
    "id": "red-ideal-svp-poly-factor-quantum-to-ideal-svp-poly-factor",
@@ -25373,8 +25591,22 @@
    "heuristic": false,
    "securityLoss": "additive $\\sigma^2/2^n$ for queries totaling $\\sigma$ blocks, plus the PRF advantages of three adversaries, one per key, the first making $\\sigma$ queries and the others $q$",
    "rationale": {
-    "class": "ECBC calls the PRF only as an oracle under three keys, each hybrid reduction runs the distinguisher once as an oracle, and the random-function case is bounded information-theoretically."
+    "class": "ECBC calls the PRF only as an oracle under three keys, each hybrid reduction runs the distinguisher once as an oracle, and the random-function case is bounded information-theoretically.",
+    "formal": "Only the two-key core is formalized, for blocks in a finite abelian group $G$ and messages of at most $\\ell$ whole blocks, the empty message included: $F_{k_2}(\\mathrm{CBC}_{k_1}(M))$ against a distinguisher making $q$ distinct queries has advantage at most the two-key PRF advantage of a reduction fixed before $F$ and making $q(\\ell+1)$ queries, plus $q(\\ell+1)(q(\\ell+1)-1)/(2|G|)$; the $10^j$ padding, the third key and the MAC step are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCBC.ecbc_main",
+     "prove2me": "090c6164-8640-5dda-8b67-cfe48abaa3ba",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCBC.ecbc_rf",
+     "prove2me": "eb751b6f-09a2-5285-88cd-b6e69c405dd1"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prf-to-arbitrary-length-suf-cma-mac-br05.md",
    "slug": "prf-to-arbitrary-length-suf-cma-mac-br05",
@@ -25426,6 +25658,37 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Only the information-theoretic core is formalized: inversion is exact for every key, and with a uniformly random permutation and exact binomial coins the iPRF is exactly a uniformly random function; the step to a PRF-derived permutation and coins, and the running times, are not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "Plinko.main",
+     "prove2me": "1b552f8e-c27f-5bc7-b5b2-5fa54efb2314",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "Plinko.iprf_uniform",
+     "prove2me": "a4e70f87-76bc-57b5-b47d-606ced17e8a2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "Plinko.sampler_inverse",
+     "prove2me": "2e27f075-7a84-52d2-9277-18066b3fe309"
+    },
+    {
+     "kind": "theorem",
+     "lean": "Plinko.sampler_multinomial",
+     "prove2me": "f8bc17c3-2732-5b69-a6c6-efb80a2242a1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "Plinko.perm_compose_uniform",
+     "prove2me": "fa9b00bd-dba6-5bcc-afcd-581290387e02"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prf-to-invertible-prf-hppy25.md",
    "slug": "prf-to-invertible-prf-hppy25",
@@ -25533,8 +25796,27 @@
    "heuristic": false,
    "securityLoss": "for a forger making $q$ tag queries, the PRF distinguisher makes $(q+1)\\ell$ queries, plus additive $O((q+1)^2\\ell^2/2^n)$",
    "rationale": {
-    "class": "CBC-MAC calls the PRF only as an oracle, the reduction runs the distinguisher once as an oracle, and the random-function core is bounded information-theoretically."
+    "class": "CBC-MAC calls the PRF only as an oracle, the reduction runs the distinguisher once as an oracle, and the random-function core is bounded information-theoretically.",
+    "formal": "Only the PRF bound is formalized, for blocks in a finite abelian group $G$ ($G = \\bits^n$ under XOR gives the Statement) and messages of at most $\\ell$ blocks: for every distinguisher making $q$ nonempty queries none of which is a prefix of another, as $q$ distinct messages of exactly $\\ell \\ge 1$ blocks are, a reduction fixed before the keyed function and making $q\\ell$ queries gives advantage at most its PRF advantage plus $q\\ell(q\\ell-1)/(2|G|)$; the step to a UF-CMA MAC is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCBC.main",
+     "prove2me": "49240ee1-f6e2-5b59-b355-de43decd7a20",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCBC.rf_prefixFree",
+     "prove2me": "0d6bb055-de4b-59c6-9583-4ec0d5c75994"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCBC.collision",
+     "prove2me": "fce69ff7-3001-5601-83ea-0e2cf680c3c7"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prf-to-mac-bkr94.md",
    "slug": "prf-to-mac-bkr94",
@@ -25721,8 +26003,32 @@
    "heuristic": false,
    "securityLoss": "sum of the round PRF advantages plus additive $O(q^2/2^n)$ for $q$ queries",
    "rationale": {
-    "class": "The Feistel network calls the round PRFs only as oracles, each hybrid's reduction runs the distinguisher only as an oracle, and the random-function core is bounded information-theoretically."
+    "class": "The Feistel network calls the round PRFs only as oracles, each hybrid's reduction runs the distinguisher only as an oracle, and the random-function core is bounded information-theoretically.",
+    "formal": "Proved for a keyed family on a finite abelian group $G$ with blocks in $G \\times G$ ($G = \\bits^n$ under XOR gives the Statement): explicit hybrid reductions $\\calB_1, \\calB_2, \\calB_3$, each making at most $q$ queries, give $\\Adv^{\\mathrm{prp}} \\le \\sum_i \\Adv^{\\mathrm{prf}}_{\\calB_i} + q(q-1)/|G| + q(q-1)/(2|G|^2)$, and for $|G| \\ge 8$ and $q(q-1) \\le |G|$ some $q$-query distinguisher has advantage at least $q(q-1)/(4|G|)$ against three random rounds."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.main_red",
+     "prove2me": "65c1e781-d7b7-583c-bf16-41ae967816ab",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.three_round",
+     "prove2me": "5149a819-bab9-5c93-b370-b10cf931d43e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.hcoeff",
+     "prove2me": "2696cb5b-a03d-5270-bc4a-c0ac63fc91ad"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.birthday_attack",
+     "prove2me": "f0b745b5-2ad2-5990-bc4f-2be142e7e36a"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prf-to-prp-lr88.md",
    "slug": "prf-to-prp-lr88",
@@ -25775,8 +26081,27 @@
    "heuristic": false,
    "securityLoss": "sum of the round PRF advantages plus additive $O(q^2/2^n)$ for $q$ queries",
    "rationale": {
-    "class": "The Feistel network calls the round PRFs only as oracles, each hybrid's reduction runs the distinguisher only as an oracle, and the random-function core is bounded information-theoretically."
+    "class": "The Feistel network calls the round PRFs only as oracles, each hybrid's reduction runs the distinguisher only as an oracle, and the random-function core is bounded information-theoretically.",
+    "formal": "Proved for a keyed family on a finite abelian group $G$ with blocks in $G \\times G$ ($G = \\bits^n$ under XOR gives the Statement): explicit hybrid reductions $\\calB_1, \\ldots, \\calB_4$, each making at most $q$ queries, give $\\Adv^{\\mathrm{sprp}} \\le \\sum_i \\Adv^{\\mathrm{prf}}_{\\calB_i} + q(q-1)/|G| + q(q-1)/(2|G|^2)$ for $q$ forward or inverse queries."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.main_red",
+     "prove2me": "65c1e781-d7b7-583c-bf16-41ae967816ab",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.four_round",
+     "prove2me": "87f40bf2-cad4-5f11-a6d9-3b04410125ac"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.hcoeff",
+     "prove2me": "2696cb5b-a03d-5270-bc4a-c0ac63fc91ad"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prf-to-strong-pseudorandom-permutation-lr88.md",
    "slug": "prf-to-strong-pseudorandom-permutation-lr88",
@@ -28828,8 +29153,22 @@
    "heuristic": false,
    "securityLoss": "polynomial: from a distinguisher of advantage $\\varepsilon$ on $m$ samples the search algorithm makes $\\poly(n, q, m, 1/\\varepsilon)$ calls to it and uses $\\poly(n, q, m, 1/\\varepsilon)$ samples, testing each of the $nq$ guesses $s_i = \\ell$",
    "rationale": {
-    "class": "The search algorithm runs an arbitrary decision distinguisher only as an oracle on re-randomized samples and never uses its code."
+    "class": "The search algorithm runs an arbitrary decision distinguisher only as an oracle on re-randomized samples and never uses its code.",
+    "formal": "Proved asymptotically, against polynomial-time machines, for dimension $n$, a polynomial-time computable prime modulus $q \\le \\poly(n)$ and every error distribution $\\chi$: if search LWE is hard for every polynomial-time computable number of samples, so is decision LWE; the Statement's sample and call counts are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLWE.searchHard_implies_decisionHard",
+     "prove2me": "e187ff66-c6e5-5d8c-9a78-4753de86228c",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLWE.prime_search_decision_equivalence",
+     "prove2me": "d3dcfbda-3b79-497f-a590-7c8a107b5afc"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/search-lwe-to-decision-lwe.md",
    "slug": "search-lwe-to-decision-lwe",
@@ -35937,8 +36276,37 @@
    ],
    "rationale": {
     "class": "CDH20's bound holds for every one-round non-duplicating balls-in-bins ORAM whatever its construction, so every reduction is ruled out.",
-    "strength": "The hypothesis holds unconditionally via the linear-scan ORAM."
+    "strength": "The hypothesis holds unconditionally via the linear-scan ORAM.",
+    "formal": "Proved for one-round balls-in-bins schemes that never duplicate balls, with $|B_1| \\ge N_1 \\ge 10^6$ for the block set $B_1$, correctness error below $0.001$ and obliviousness advantage below $0.4$: worst-case overhead $1 \\le p < C\\sqrt{N_1}$ forces client state of $s$ bits with $p \\cdot s \\ge C N_1$, for an absolute constant $C > 0$, with variants for amortized overhead, for partition-restricted multi-round schemes and for static schemes."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "OneRoundORAM.main",
+     "prove2me": "e85adb99-f7f5-4c73-acc8-804cf9c9e02f",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "OneRoundORAM.amortized",
+     "prove2me": "d7aca044-dbef-5335-9ba6-2abbb474988b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "OneRoundORAM.partition_restricted",
+     "prove2me": "9e9b39bd-e71f-58b7-a489-1bf84e1cc89a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "OneRoundORAM.static_bounded",
+     "prove2me": "b479f3b0-f5bf-52c7-8d34-70e70b8fd38f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "OneRoundORAM.static_unbounded",
+     "prove2me": "0085ea32-6867-522e-bac1-c1b7bb675d48"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-oram-to-sub-square-root-one-round-oram-cdh20.md",
    "slug": "no-oram-to-sub-square-root-one-round-oram-cdh20",
@@ -36710,8 +37078,17 @@
    ],
    "rationale": {
     "class": "The forgery refutes only plain CBC-MAC on messages of varying length; other constructions of an arbitrary-length MAC from a length-preserving PRF are not ruled out.",
-    "strength": "The forgery applies to CBC-MAC over a given length-preserving PRF, so the barrier assumes one exists; without one, the implication for this construction holds vacuously."
+    "strength": "The forgery applies to CBC-MAC over a given length-preserving PRF, so the barrier assumes one exists; without one, the implication for this construction holds vacuously.",
+    "formal": "Formalized as a distinguishing attack rather than a forgery: for blocks in a finite abelian group $G$ and messages of at most $\\ell \\ge 2$ blocks, one two-query distinguisher, querying $x$ and then $x \\,\\|\\, (x - t)$ for the answer $t$, tells CBC-MAC under every keyed function from a uniformly random function with advantage at least $1 - 1/|G|$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCBC.length_extension",
+     "prove2me": "cd28b54a-0741-5428-bd14-a2903295bf8f",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-prf-to-arbitrary-length-suf-cma-mac.md",
    "slug": "no-prf-to-arbitrary-length-suf-cma-mac",
@@ -36776,8 +37153,17 @@
    ],
    "rationale": {
     "class": "The attack refutes the two-round Feistel network on keyed round functions and does not rule out building a PRP on bit strings from a length-preserving PRF otherwise, as three rounds do.",
-    "strength": "The distinguisher refutes the construction instantiated with a length-preserving PRF, so the barrier assumes one exists; without one the implication holds vacuously."
+    "strength": "The distinguisher refutes the construction instantiated with a length-preserving PRF, so the barrier assumes one exists; without one the implication holds vacuously.",
+    "formal": "Proved only for independent uniformly random round functions on a finite abelian group $G$ with $|G| \\ge 2$: some two-query distinguisher has advantage at least $1 - 2/|G|$; the Statement's exact advantage for every choice of round functions is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.two_round_attack",
+     "prove2me": "dedf786e-df36-5fd0-9041-bc4f79d5904d",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-prf-to-prp-two-round-feistel.md",
    "slug": "no-prf-to-prp-two-round-feistel",
@@ -36810,8 +37196,17 @@
    ],
    "rationale": {
     "class": "The attack refutes the three-round Feistel network on keyed round functions and does not rule out building a strong PRP on bit strings from a length-preserving PRF otherwise, as four rounds do.",
-    "strength": "The distinguisher refutes the construction instantiated with a length-preserving PRF, so the barrier assumes one exists; without one the implication holds vacuously."
+    "strength": "The distinguisher refutes the construction instantiated with a length-preserving PRF, so the barrier assumes one exists; without one the implication holds vacuously.",
+    "formal": "Proved only for independent uniformly random round functions on a finite abelian group $G$ with $|G| \\ge 2$: some distinguisher making three forward or inverse queries has advantage at least $1 - 2/|G|$, the Statement's bound for $G = \\bits^n$; the bound for every choice of round functions is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.three_round_not_strong",
+     "prove2me": "928d2b1c-d98f-5cbd-bdea-7f3141057bcf",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-prf-to-strong-pseudorandom-permutation-three-round-feistel.md",
    "slug": "no-prf-to-strong-pseudorandom-permutation-three-round-feistel",
@@ -37598,8 +37993,27 @@
    "heuristic": false,
    "securityLoss": "none: hiding is perfect, and two sets of accepted shares interpolating different secrets yield $\\log_g h$",
    "rationale": {
-    "model": "The public generator $h$ must be chosen so that no party, the dealer included, knows $\\log_g h$: a dealer that knows it can open its commitments to inconsistent shares, so $h$ is a common reference string from a trusted setup rather than the dealer's choice."
+    "model": "The public generator $h$ must be chosen so that no party, the dealer included, knows $\\log_g h$: a dealer that knows it can open its commitments to inconsistent shares, so $h$ is a common reference string from a trusted setup rather than the dealer's choice.",
+    "formal": "Proved for a fixed group of prime order $p$ generated by $g$ and sharings of degree $t = k - 1$ at distinct nonzero points: for every $h \\ne 1$ the commitments together with the shares of any $t$ parties have a distribution independent of the secret, and a dealer that makes two sets of $t + 1$ accepted shares reconstruct different secrets succeeds with probability at most the DLOG advantage of an explicit adversary built from it."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CryptologyCity.VSS.main",
+     "prove2me": "44745296-43ab-43e2-9629-bd1ddbe7f524",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CryptologyCity.VSS.pedersen_hiding",
+     "prove2me": "8256d938-7353-5e7f-8272-f0af21b684c4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CryptologyCity.VSS.pedersen_binding",
+     "prove2me": "2d5a43e1-13a2-42ce-9bac-5ec831c46355"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/com-and-ss-to-verifiable-secret-sharing-vss.md",
    "slug": "com-and-ss-to-verifiable-secret-sharing-vss",
@@ -37959,8 +38373,32 @@
    "heuristic": false,
    "securityLoss": "none (perfect security)",
    "rationale": {
-    "class": "The theorem is unconditional and information-theoretic in the secure-channels model, so there is no hardness assumption for a black-box reduction to break."
+    "class": "The theorem is unconditional and information-theoretic in the secure-channels model, so there is no hardness assumption for a black-box reduction to break.",
+    "formal": "Only the multiplication gate is formalized, in the re-sharing form of the Sketch, over a finite field with $n \\ge 2t + 1$ distinct nonzero points: it maps degree-$t$ sharings of $a$ and $b$ to a degree-$t$ sharing of $ab$, the view of any $t$ parties is simulated from their input and output shares jointly with all outputs, and for $n \\le 2t$ the local products do not determine $ab$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityBGW.mult_secure",
+     "prove2me": "f09cfbd0-343d-5106-b3bb-101c68e2b067",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBGW.mult_correct",
+     "prove2me": "5f878c4b-de4e-5c0e-b4ec-522ef3f90360"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBGW.recombine",
+     "prove2me": "36fca0de-2164-5676-abc5-a228aa0ca97f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBGW.product_ambiguous",
+     "prove2me": "bd985bf9-c22b-56ec-8c82-cbb66e2f3571"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/secure-channels-to-semi-honest-honest-majority-t-lt-n-over-2-bgw88.md",
    "slug": "secure-channels-to-semi-honest-honest-majority-t-lt-n-over-2-bgw88",
