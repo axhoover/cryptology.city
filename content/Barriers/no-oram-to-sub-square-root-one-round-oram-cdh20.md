@@ -17,6 +17,19 @@ source:
 rationale:
   class: "CDH20's bound holds for every one-round non-duplicating balls-in-bins ORAM whatever its construction, so every reduction is ruled out."
   strength: "The hypothesis holds unconditionally via the linear-scan ORAM."
+  formal: "Proved for one-round balls-in-bins schemes that never duplicate balls, with $|B_1| \\ge N_1 \\ge 10^6$ for the block set $B_1$, correctness error below $0.001$ and obliviousness advantage below $0.4$: worst-case overhead $1 \\le p < C\\sqrt{N_1}$ forces client state of $s$ bits with $p \\cdot s \\ge C N_1$, for an absolute constant $C > 0$, with variants for amortized overhead, for partition-restricted multi-round schemes and for static schemes."
+formal:
+  - theorem: OneRoundORAM.main
+    prove2me: e85adb99-f7f5-4c73-acc8-804cf9c9e02f
+    covers: part
+  - theorem: OneRoundORAM.amortized
+    prove2me: d7aca044-dbef-5335-9ba6-2abbb474988b
+  - theorem: OneRoundORAM.partition_restricted
+    prove2me: 9e9b39bd-e71f-58b7-a489-1bf84e1cc89a
+  - theorem: OneRoundORAM.static_bounded
+    prove2me: b479f3b0-f5bf-52c7-8d34-70e70b8fd38f
+  - theorem: OneRoundORAM.static_unbounded
+    prove2me: 0085ea32-6867-522e-bac1-c1b7bb675d48
 ---
 
 # No reduction from ORAM to sub-square-root one-round balls-and-bins ORAM

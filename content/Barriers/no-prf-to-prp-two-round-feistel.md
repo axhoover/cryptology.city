@@ -18,6 +18,11 @@ source: folklore
 rationale:
   strength: "The distinguisher refutes the construction instantiated with a length-preserving PRF, so the barrier assumes one exists; without one the implication holds vacuously."
   class: "The attack refutes the two-round Feistel network on keyed round functions and does not rule out building a PRP on bit strings from a length-preserving PRF otherwise, as three rounds do."
+  formal: "Proved only for independent uniformly random round functions on a finite abelian group $G$ with $|G| \\ge 2$: some two-query distinguisher has advantage at least $1 - 2/|G|$; the Statement's exact advantage for every choice of round functions is not formalized."
+formal:
+  - theorem: LubyRackoff.two_round_attack
+    prove2me: dedf786e-df36-5fd0-9041-bc4f79d5904d
+    covers: part
 ---
 
 # No fixed-construction reduction from length-preserving PRF to PRP on bit strings (two-round Feistel)

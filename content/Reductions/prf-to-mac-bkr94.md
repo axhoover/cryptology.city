@@ -15,6 +15,15 @@ source:
 security-loss: "for a forger making $q$ tag queries, the PRF distinguisher makes $(q+1)\\ell$ queries, plus additive $O((q+1)^2\\ell^2/2^n)$"
 rationale:
   class: "CBC-MAC calls the PRF only as an oracle, the reduction runs the distinguisher once as an oracle, and the random-function core is bounded information-theoretically."
+  formal: "Only the PRF bound is formalized, for blocks in a finite abelian group $G$ ($G = \\bits^n$ under XOR gives the Statement) and messages of at most $\\ell$ blocks: for every distinguisher making $q$ nonempty queries none of which is a prefix of another, as $q$ distinct messages of exactly $\\ell \\ge 1$ blocks are, a reduction fixed before the keyed function and making $q\\ell$ queries gives advantage at most its PRF advantage plus $q\\ell(q\\ell-1)/(2|G|)$; the step to a UF-CMA MAC is not formalized."
+formal:
+  - theorem: CityCBC.main
+    prove2me: 49240ee1-f6e2-5b59-b355-de43decd7a20
+    covers: part
+  - theorem: CityCBC.rf_prefixFree
+    prove2me: 0d6bb055-de4b-59c6-9583-4ec0d5c75994
+  - theorem: CityCBC.collision
+    prove2me: fce69ff7-3001-5601-83ea-0e2cf680c3c7
 ---
 
 # Length-preserving PRF ⇒ MAC (CBC-MAC)

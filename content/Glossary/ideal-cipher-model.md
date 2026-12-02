@@ -27,3 +27,13 @@ As for random oracles ([[CGH98 - The Random Oracle Methodology Revisited|CGH98]]
 - **Key whitening.** $\mathrm{DESX}_{k, k_1, k_2}(x) = k_2 \oplus E_k(x \oplus k_1)$ has effective key length at least $\kappa + n - 1 - \log_2 m$ against an adversary that obtains $m$ plaintext–ciphertext pairs — [[KR96 - How to Protect DES Against Exhaustive Key Search|KR96]].
 - **Password-authenticated key exchange.** The two-flow protocol at the core of Encrypted Key Exchange is a secure [[password-authenticated-key-exchange|PAKE]] in an ideal-cipher model, assuming [[computational-diffie-hellman|CDH]] is hard in the underlying group — [[BPR00 - Authenticated Key Exchange Secure against Dictionary Attacks|BPR00]].
 - **Ring signatures.** The Rivest–Shamir–Tauman [[ring-signature|ring signature]] is proved with the symmetric cipher modeled as an ideal cipher and the hash function as a random oracle — [[RST01 - How to Leak a Secret|RST01]] ([[tdp-to-fixed-ring-ring-signature-rst01|TDP over bit strings ⇒ Ring signatures with fixed-ring unforgeability]]).
+
+<!-- BEGIN GENERATED participates-in 9d4a8ecb42d9 -->
+
+## Participates in
+
+**Builds on Ideal cipher model**
+
+- [[ideal-cipher-model-to-strong-bit-string-prp-em91|Random permutation model ⇒ Strong PRP on bit strings (Even–Mansour)]]
+
+<!-- END GENERATED participates-in -->

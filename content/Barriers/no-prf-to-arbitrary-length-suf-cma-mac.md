@@ -18,6 +18,11 @@ source: folklore
 rationale:
   strength: "The forgery applies to CBC-MAC over a given length-preserving PRF, so the barrier assumes one exists; without one, the implication for this construction holds vacuously."
   class: "The forgery refutes only plain CBC-MAC on messages of varying length; other constructions of an arbitrary-length MAC from a length-preserving PRF are not ruled out."
+  formal: "Formalized as a distinguishing attack rather than a forgery: for blocks in a finite abelian group $G$ and messages of at most $\\ell \\ge 2$ blocks, one two-query distinguisher, querying $x$ and then $x \\,\\|\\, (x - t)$ for the answer $t$, tells CBC-MAC under every keyed function from a uniformly random function with advantage at least $1 - 1/|G|$."
+formal:
+  - theorem: CityCBC.length_extension
+    prove2me: cd28b54a-0741-5428-bd14-a2903295bf8f
+    covers: part
 ---
 
 # No fixed-construction reduction from length-preserving PRF to arbitrary-length SUF-CMA MAC (plain CBC-MAC)

@@ -15,6 +15,13 @@ security-loss: "advantage $O(q^2/p)$ for $q$ queries, $p$ the prime group order"
 rationale:
   class: "The hypothesis is a model of computation rather than a primitive, so no black-box class applies; Sho97 bounds every generic algorithm unconditionally, which is the free class scoped by the model."
   model: "Sho97's bound holds only for generic algorithms; nothing is claimed in the standard model."
+  formal: "Proved in Maurer's generic model, with group operations and equality queries on handles, for groups of prime order $p$ only: an algorithm making $m$ group operations and $e$ equality queries distinguishes DDH tuples from random tuples with advantage at most $3\\min(e, \\binom{m+5}{2})/p$."
+formal:
+  - theorem: CityGG.ddh
+    prove2me: 7fd15683-ecca-50d6-918a-0e244df220e0
+    covers: part
+  - theorem: CityGG.sim
+    prove2me: 95706885-be9d-5c04-85f1-2695a2b23791
 ---
 
 # GGM ⇒ DDH

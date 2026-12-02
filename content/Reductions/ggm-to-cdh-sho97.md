@@ -15,6 +15,13 @@ security-loss: "success probability $O(q^2/p)$ for $q$ queries, $p$ the prime gr
 rationale:
   class: "The hypothesis is a model of computation rather than a primitive, so no black-box class applies; Sho97 bounds every generic algorithm unconditionally, which is the free class scoped by the model."
   model: "Sho97's bound holds only for generic algorithms; nothing is claimed in the standard model."
+  formal: "Proved in Maurer's generic model, with group operations and equality queries on handles, for groups of prime order $p$ only: an algorithm making $m$ group operations and $e$ equality queries solves CDH with probability at most $(\\min(e, \\binom{m+4}{2}) + 2)/p$."
+formal:
+  - theorem: CityGG.cdh
+    prove2me: 7a5a8445-0ae0-5515-8d7f-24d210fa290b
+    covers: part
+  - theorem: CityGG.sim
+    prove2me: 95706885-be9d-5c04-85f1-2695a2b23791
 ---
 
 # GGM ⇒ CDH

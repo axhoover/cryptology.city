@@ -14,6 +14,17 @@ source:
 security-loss: "none (perfect security)"
 rationale:
   class: "The theorem is unconditional and information-theoretic in the secure-channels model, so there is no hardness assumption for a black-box reduction to break."
+  formal: "Only the multiplication gate is formalized, in the re-sharing form of the Sketch, over a finite field with $n \\ge 2t + 1$ distinct nonzero points: it maps degree-$t$ sharings of $a$ and $b$ to a degree-$t$ sharing of $ab$, the view of any $t$ parties is simulated from their input and output shares jointly with all outputs, and for $n \\le 2t$ the local products do not determine $ab$."
+formal:
+  - theorem: CityBGW.mult_secure
+    prove2me: f09cfbd0-343d-5106-b3bb-101c68e2b067
+    covers: part
+  - theorem: CityBGW.mult_correct
+    prove2me: 5f878c4b-de4e-5c0e-b4ec-522ef3f90360
+  - theorem: CityBGW.recombine
+    prove2me: 36fca0de-2164-5676-abc5-a228aa0ca97f
+  - theorem: CityBGW.product_ambiguous
+    prove2me: bd985bf9-c22b-56ec-8c82-cbb66e2f3571
 ---
 
 # Secure channels ⇒ Semi-honest MPC with honest majority ($t < n/2$) (BGW)

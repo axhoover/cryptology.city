@@ -16,6 +16,17 @@ source:
 security-loss: "none on collisions shorter than 2^b: the collision finder succeeds whenever the adversary does, after at most (|x| + |x'|)/b + 4 compression-function calls"
 rationale:
   class: "The iteration calls the compression function only as an oracle, and the collision finder runs any adversary once as an oracle and then evaluates the iteration on its two outputs."
+  formal: "Proved for any keyed compression family, initial value and suffix-free padding, and in particular for MD-strengthening padding (a $1$, then $0$s, then an $\\ell$-bit length field, on $w$-bit blocks, for messages shorter than $2^\\ell$ bits) in place of the Statement's padding: one fixed collision finder making at most $|\\mathrm{pad}(x)| + |\\mathrm{pad}(x')|$ compression calls has collision advantage at least that of every adversary; the preliminary step to $b \\ge \\secpar$ is not formalized."
+formal:
+  - theorem: CityMD.main
+    prove2me: 3d2e5010-eecd-58a2-94d4-a9add5602525
+    covers: part
+  - theorem: CityMD.cr
+    prove2me: b9a2e6f4-cbc7-5aaa-b67e-01c310130183
+  - theorem: CityMD.extract
+    prove2me: eed6b2ff-bfe6-56fe-b5e2-ae35b9bbfc5d
+  - theorem: CityMD.shaPad_suffixFree
+    prove2me: 22b762b4-892d-5a09-a40b-66ecbbf227ef
 ---
 
 # CRHF ⇒ Arbitrary-length CRHF (Merkle–Damgård)

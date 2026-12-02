@@ -125,7 +125,7 @@ A [[tweakable-block-cipher|tweakable block cipher]] takes a public tweak $t$ as 
 
 - [[prf-to-prp-lr88|Length-preserving PRF ⇒ PRP on bit strings]]
 - [[prp-to-prf|PRP ⇒ PRF]]
-- **Even–Mansour.** In the [[ideal-cipher-model|random permutation model]], let $P$ be a uniformly random permutation of $\bits^n$ that every party, the adversary included, can query in both directions. The cipher $E_{k_1,k_2}(x) := k_2 \oplus P(x \oplus k_1)$ with $k_1, k_2 \getsr \bits^n$ is broken by every attack making $q$ queries to $E_{k_1,k_2}^{\pm 1}$ and $p$ queries to $P^{\pm 1}$ with probability at most $O(pq/2^n)$ — [[EM91 - A Construction of a Cipher From a Single Pseudorandom Permutation|EM91]]. The single-key variant $E_k(x) := k \oplus P(x \oplus k)$ has the same bound — [[DKS12 - Minimalism in Cryptography The Even-Mansour Scheme Revisited|DKS12]].
+- **Even–Mansour.** In the [[ideal-cipher-model|random permutation model]], let $P$ be a uniformly random permutation of $\bits^n$ that every party, the adversary included, can query in both directions. The cipher $E_{k_1,k_2}(x) := k_2 \oplus P(x \oplus k_1)$ with $k_1, k_2 \getsr \bits^n$ is broken by every attack making $q$ queries to $E_{k_1,k_2}^{\pm 1}$ and $p$ queries to $P^{\pm 1}$ with probability at most $O(pq/2^n)$ ([[ideal-cipher-model-to-strong-bit-string-prp-em91|Random permutation model ⇒ Strong PRP on bit strings (Even–Mansour)]]) — [[EM91 - A Construction of a Cipher From a Single Pseudorandom Permutation|EM91]]. The single-key variant $E_k(x) := k \oplus P(x \oplus k)$ has the same bound — [[DKS12 - Minimalism in Cryptography The Even-Mansour Scheme Revisited|DKS12]].
 - The Even–Mansour bound is tight: with $D$ queries to the cipher and $T$ evaluations of $P$, the key is recovered once $DT \approx 2^n$, from chosen plaintexts ([[Dae91 - Limitations of the Even-Mansour Construction (Rump Session)|Dae91]]) and, by the slidex attack, from known plaintexts ([[DKS12 - Minimalism in Cryptography The Even-Mansour Scheme Revisited|DKS12]]).
 
 ## Feistel networks
@@ -147,7 +147,7 @@ the second identity inverting round $i$, so $\Psi$ is a permutation of $\bits^{2
 
 For a block cipher $E : \bits^\kappa \times \bits^n \to \bits^n$, double encryption $E_{k_2}(E_{k_1}(x))$ with independent keys has a $2\kappa$-bit key, but a meet-in-the-middle attack recovers it from $t$ known pairs $(x_j, y_j)$ with about $t \cdot 2^{\kappa+1}$ evaluations of $E$ and $2^\kappa$ table entries: tabulate $(E_{k_1}(x_1), \ldots, E_{k_1}(x_t))$ for every $k_1$, compute $(E^{-1}_{k_2}(y_1), \ldots, E^{-1}_{k_2}(y_t))$ for every $k_2$, and look it up. Each wrong key pair matches a known pair with probability about $2^{-n}$ when $E$ is an ideal cipher, so about $2^{2\kappa - tn}$ wrong pairs survive and $t > 2\kappa/n$ pairs isolate the key; three-key triple encryption $E_{k_3}(E_{k_2}(E_{k_1}(x)))$ falls to the same attack, tabulating the $k_1$ side and searching $(k_2, k_3)$ with $E^{-1}_{k_3}(y_j)$ computed once per $k_3$, with about $t \cdot 2^{2\kappa}$ evaluations, $2^\kappa$ table entries and $t > 3\kappa/n$ pairs. TODO: cite the meet-in-the-middle attacks on double and triple encryption (Diffie–Hellman, Computer 1977; Merkle–Hellman, CACM 1981) once the passages are read. The security of triple encryption in the ideal-cipher model is under [[ideal-cipher-model#results-in-the-model|results in the model]].
 
-<!-- BEGIN GENERATED participates-in 8d9bbf360421 -->
+<!-- BEGIN GENERATED participates-in 0926effa30aa -->
 
 ## Participates in
 
@@ -171,6 +171,7 @@ For a block cipher $E : \bits^\kappa \times \bits^n \to \bits^n$, double encrypt
 **Produces Pseudorandom permutation**
 
 - [[bit-string-prp-to-prp|PRP on bit strings ⇒ PRP]]
+- [[ideal-cipher-model-to-strong-bit-string-prp-em91|Random permutation model ⇒ Strong PRP on bit strings (Even–Mansour)]] (via [[pseudorandom-permutation#strong-prps-on-bit-strings|Strong PRPs on bit strings]])
 - [[prf-to-prp-lr88|Length-preserving PRF ⇒ PRP on bit strings]] (via [[pseudorandom-permutation#prps-on-bit-strings|PRPs on bit strings]])
 - [[prf-to-strong-pseudorandom-permutation-lr88|Length-preserving PRF ⇒ Strong PRP on bit strings]] (via [[pseudorandom-permutation#strong-prps-on-bit-strings|Strong PRPs on bit strings]])
 - [[prp-to-small-domain-prp-br02|PRP on bit strings ⇒ Small-domain PRP (prefix cipher)]] (via [[pseudorandom-permutation#small-domain-prps|Small-domain PRPs]])
