@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-08-21T00:00:00Z",
-  "updated_at_sha": "370800c335216f3a8a9ca930e7f0c5e8e7082ef0",
+  "updated_at": "2026-12-05T11:16:58Z",
+  "updated_at_sha": "cee0aeb2fa1d28b3f12f3d1e695ae90535f9536c",
   "pages": {
     "content/Primitives/attribute-based-encryption.md": {
       "status": "bot_flagged",
@@ -1036,10 +1036,10 @@
     },
     "content/Primitives/pseudorandom-permutation.md": {
       "status": "bot_flagged",
-      "blob_sha": "2b24e8d88cae664251d9017fef7c8ef2a8a99fd8",
+      "blob_sha": "7bbad727dac0d4989fd8f12e0162805a5547a68a",
       "verified_at_sha": null,
-      "last_checked_at": "2026-08-21T00:00:00Z",
-      "last_checked_by": "claude-schema-cleanup",
+      "last_checked_at": "2026-12-05T11:16:58Z",
+      "last_checked_by": "claude-factcheck",
       "findings": [
         {
           "severity": "error",
@@ -1065,6 +1065,13 @@
           "action": "flagged",
           "sha": "0fda82862477875dae819566398781e7c5c17a5d",
           "note": "schema-cleanup audit attached 1 suspected-error finding(s)"
+        },
+        {
+          "at": "2026-12-05T11:16:58Z",
+          "by": "claude-factcheck",
+          "action": "flagged",
+          "sha": "7bbad727dac0d4989fd8f12e0162805a5547a68a",
+          "note": "Even-Mansour edit (2pq/2^n distinguishing advantage attributed to KR96, EM91 as origin) is internally consistent with the reduction page; cited papers not re-read this run. Prior findings not re-adjudicated."
         }
       ]
     },
@@ -1087,10 +1094,10 @@
     },
     "content/Primitives/secret-sharing.md": {
       "status": "bot_flagged",
-      "blob_sha": "14d629d75d0615a222613851345963aba9af3771",
+      "blob_sha": "aa9b513454e2029327ce19a01e4d4c4e7e8448ce",
       "verified_at_sha": null,
-      "last_checked_at": "2026-08-21T00:00:00Z",
-      "last_checked_by": "claude-schema-cleanup",
+      "last_checked_at": "2026-12-05T11:16:58Z",
+      "last_checked_by": "claude-factcheck",
       "findings": [
         {
           "severity": "error",
@@ -1125,15 +1132,22 @@
           "action": "flagged",
           "sha": "287a57fc66b4d3b663754f912ddabc09bedcca9b",
           "note": "schema-cleanup audit attached 2 suspected-error finding(s)"
+        },
+        {
+          "at": "2026-12-05T11:16:58Z",
+          "by": "claude-factcheck",
+          "action": "flagged",
+          "sha": "aa9b513454e2029327ce19a01e4d4c4e7e8448ce",
+          "note": "Feldman VSS addition (g^{a_j} commitments, unique polynomial, hiding only under DLOG, not indistinguishability) is mathematically correct; Fel87 not re-read. Prior findings not re-adjudicated."
         }
       ]
     },
     "content/Primitives/secure-multi-party-computation.md": {
       "status": "bot_flagged",
-      "blob_sha": "95ece8dad6d0221310af916a3402ecc809cb079e",
+      "blob_sha": "f88616876d0fe203213c783a1ee1873e0ab0b677",
       "verified_at_sha": null,
-      "last_checked_at": "2026-08-21T00:00:00Z",
-      "last_checked_by": "claude-schema-cleanup",
+      "last_checked_at": "2026-12-05T11:16:58Z",
+      "last_checked_by": "claude-factcheck",
       "findings": [
         {
           "severity": "error",
@@ -1159,6 +1173,13 @@
           "action": "flagged",
           "sha": "540ce2f8aa65f97993d479ca11e60a90f457ea42",
           "note": "schema-cleanup audit attached 1 suspected-error finding(s)"
+        },
+        {
+          "at": "2026-12-05T11:16:58Z",
+          "by": "claude-factcheck",
+          "action": "flagged",
+          "sha": "f88616876d0fe203213c783a1ee1873e0ab0b677",
+          "note": "Only frontmatter formal links added; no claim changed. Prior findings not re-adjudicated."
         }
       ]
     },
@@ -3048,6 +3069,23 @@
           "note": "added missing queue entry during schema cleanup"
         }
       ]
+    },
+    "content/Glossary/ideal-cipher-model.md": {
+      "status": "bot_partial",
+      "verified_at_sha": null,
+      "findings": [],
+      "history": [
+        {
+          "at": "2026-12-05T11:16:58Z",
+          "by": "claude-factcheck",
+          "action": "partial",
+          "sha": "5a8c552da664751b21bad9e5b77af7b131b039f3",
+          "note": "Offline pass (no web fetch tool available this run): ICM/RPM definition, KR96 DESX-bound specialisation (kappa=0 gives 2pq/2^n, consistent with the reduction page), and CDMP05/HKT11 equivalence statements are consistent with the reduction page and standard knowledge; cited papers not re-read. Needs source tracing."
+        }
+      ],
+      "blob_sha": "5a8c552da664751b21bad9e5b77af7b131b039f3",
+      "last_checked_at": "2026-12-05T11:16:58Z",
+      "last_checked_by": "claude-factcheck"
     }
   }
 }
