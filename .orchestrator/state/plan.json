@@ -1,10 +1,35 @@
 {
-  "run_count": 22,
-  "head_sha": "b74b860c9bbf1aaf891934b963c6395e1ad38304",
-  "previous_sha": "aea8233166c84f9b9f5cb37dfd54abb73cb3fa6b",
-  "timestamp": "2026-11-29T17:31:36.400Z",
-  "days_since_last_run": 0.009644837962962963,
-  "changed_files": [],
+  "run_count": 23,
+  "head_sha": "4cde61e2ef6fd892006510dea7b61c4f0a84cf97",
+  "previous_sha": "b74b860c9bbf1aaf891934b963c6395e1ad38304",
+  "timestamp": "2026-12-05T11:16:01.368Z",
+  "days_since_last_run": 5.739177002314815,
+  "changed_files": [
+    "content/Barriers/no-oram-to-sub-square-root-one-round-oram-cdh20.md",
+    "content/Barriers/no-prf-to-arbitrary-length-suf-cma-mac.md",
+    "content/Barriers/no-prf-to-prp-two-round-feistel.md",
+    "content/Barriers/no-prf-to-strong-pseudorandom-permutation-three-round-feistel.md",
+    "content/Glossary/ideal-cipher-model.md",
+    "content/Primitives/pseudorandom-permutation.md",
+    "content/Primitives/secret-sharing.md",
+    "content/Primitives/secure-multi-party-computation.md",
+    "content/Reductions/com-and-ss-to-verifiable-secret-sharing-vss.md",
+    "content/Reductions/cpir-to-ot-dmo00.md",
+    "content/Reductions/crhf-to-arbitrary-length-crhf.md",
+    "content/Reductions/decision-lwe-to-search-lwe.md",
+    "content/Reductions/ggm-to-cdh-sho97.md",
+    "content/Reductions/ggm-to-ddh-sho97.md",
+    "content/Reductions/ggm-to-dlog-sho97.md",
+    "content/Reductions/ideal-cipher-model-to-strong-bit-string-prp-em91.md",
+    "content/Reductions/prf-to-arbitrary-length-suf-cma-mac-br05.md",
+    "content/Reductions/prf-to-invertible-prf-hppy25.md",
+    "content/Reductions/prf-to-mac-bkr94.md",
+    "content/Reductions/prf-to-prp-lr88.md",
+    "content/Reductions/prf-to-strong-pseudorandom-permutation-lr88.md",
+    "content/Reductions/search-lwe-to-decision-lwe.md",
+    "content/Reductions/secure-channels-to-semi-honest-honest-majority-t-lt-n-over-2-bgw88.md",
+    "content/References/DKO13 - Non-malleable Codes from Two-Source Extractors.md"
+  ],
   "queue_summary": {
     "exists": false,
     "counts": {},
@@ -13,25 +38,60 @@
   "open_todos": 638,
   "bots": {
     "editor": {
-      "run": false,
-      "scope": [],
-      "reason": "no content changes since last run"
+      "run": true,
+      "scope": [
+        "content/Barriers/no-oram-to-sub-square-root-one-round-oram-cdh20.md",
+        "content/Barriers/no-prf-to-arbitrary-length-suf-cma-mac.md",
+        "content/Barriers/no-prf-to-prp-two-round-feistel.md",
+        "content/Barriers/no-prf-to-strong-pseudorandom-permutation-three-round-feistel.md",
+        "content/Glossary/ideal-cipher-model.md",
+        "content/Primitives/pseudorandom-permutation.md",
+        "content/Primitives/secret-sharing.md",
+        "content/Primitives/secure-multi-party-computation.md",
+        "content/Reductions/com-and-ss-to-verifiable-secret-sharing-vss.md",
+        "content/Reductions/cpir-to-ot-dmo00.md",
+        "content/Reductions/crhf-to-arbitrary-length-crhf.md",
+        "content/Reductions/decision-lwe-to-search-lwe.md",
+        "content/Reductions/ggm-to-cdh-sho97.md",
+        "content/Reductions/ggm-to-ddh-sho97.md",
+        "content/Reductions/ggm-to-dlog-sho97.md",
+        "content/Reductions/ideal-cipher-model-to-strong-bit-string-prp-em91.md",
+        "content/Reductions/prf-to-arbitrary-length-suf-cma-mac-br05.md",
+        "content/Reductions/prf-to-invertible-prf-hppy25.md",
+        "content/Reductions/prf-to-mac-bkr94.md",
+        "content/Reductions/prf-to-prp-lr88.md",
+        "content/Reductions/prf-to-strong-pseudorandom-permutation-lr88.md",
+        "content/Reductions/search-lwe-to-decision-lwe.md",
+        "content/Reductions/secure-channels-to-semi-honest-honest-majority-t-lt-n-over-2-bgw88.md",
+        "content/References/DKO13 - Non-malleable Codes from Two-Source Extractors.md"
+      ],
+      "reason": "24 content file(s) changed since last run"
     },
     "reference_fixer": {
-      "run": false,
+      "run": true,
       "mode": "diff-scoped",
-      "scope": [],
-      "reason": "no reference-touching changes"
+      "scope": [
+        "content/Glossary/ideal-cipher-model.md",
+        "content/Primitives/pseudorandom-permutation.md",
+        "content/Primitives/secret-sharing.md",
+        "content/Reductions/ideal-cipher-model-to-strong-bit-string-prp-em91.md"
+      ],
+      "reason": "4 reference-touching change(s)"
     },
     "skeptical_checker": {
       "run": true,
-      "scope": [],
-      "reason": "bootstrapping fact-check queue"
+      "scope": [
+        "content/Glossary/ideal-cipher-model.md",
+        "content/Primitives/pseudorandom-permutation.md",
+        "content/Primitives/secret-sharing.md",
+        "content/Primitives/secure-multi-party-computation.md"
+      ],
+      "reason": "4 deep-content file(s) changed"
     },
     "refactor_simplifier": {
       "run": false,
       "scope": "oldest-pages",
-      "reason": "no content changes in 0 days"
+      "reason": "recent activity and verifications are fresh"
     },
     "todo_triage": {
       "run": true,
@@ -46,6 +106,6 @@
   },
   "llm": {
     "used": false,
-    "notes": "skipped: ANTHROPIC_API_KEY not set"
+    "notes": null
   }
 }
