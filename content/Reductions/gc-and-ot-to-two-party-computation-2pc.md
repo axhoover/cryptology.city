@@ -15,6 +15,13 @@ source:
 security-loss: "additive: the garbling-privacy advantage plus, by a hybrid over the evaluator's $n$ input bits, $n$ times the OT simulation advantage"
 rationale:
   class: "The protocol uses the garbling scheme and OT only through their interfaces, and the LP09 simulators and hybrid reductions run the view distinguisher only as an oracle, as the modular garbling treatment of BHR12 makes explicit."
+  formal: "Proved for Yao's point-and-permute garbling from a PRF, not for an arbitrary garbling scheme, and with an ideal OT: both parties output $C(x_1 \\| x_2)$ with certainty, the garbler's view is distributed exactly as a simulation from its input and the output, and a distinguisher between the evaluator's view and a simulation from its input and the output has advantage at most a sum of PRF advantages of fixed reductions. Composition with an OT protocol is not formalized."
+formal:
+  - theorem: CityYao.twopc_secure
+    prove2me: 506b6bc4-2d22-505a-9f84-feefb8cc6510
+    covers: part
+  - theorem: CityYao.twopc_correct
+    prove2me: 10358cad-80ec-5453-8cbf-5f1d64d7d8b8
 ---
 
 # GC + String OT ⇒ Semi-honest 2PC (Yao)

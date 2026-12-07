@@ -15,6 +15,28 @@ variants:
   pk-depir-sublinear-key: "#pk-depir-with-a-sublinear-key"
   passive-sk-depir: "#passive-server-sk-depir"
   passive-sk-depir-independent-key: "#passive-server-sk-depir-with-a-database-independent-key"
+formal:
+  - theorem: CityOLDC.chr_rm
+    prove2me: 00123f4c-330a-59aa-bf4d-ed2056fba959
+    variant: sk-depir
+  - theorem: CityOLDC.chr_bounded
+    prove2me: eb148ce7-9b5c-5cec-b4a7-8479d96cf2ca
+    variant: sk-depir
+  - theorem: CityOLDC.lemma1
+    prove2me: b26c8437-203f-543f-940c-30c0fa8734f1
+    variant: sk-depir
+  - theorem: CityOLDC.lemma2
+    prove2me: 60a3c8dd-ff70-5f94-8ca8-c73ca85a5019
+    variant: sk-depir
+  - theorem: CityOLDC.curve_smooth
+    prove2me: cdb673b5-1048-5116-a568-180fb1ada3d6
+    variant: sk-depir
+  - theorem: CityOLDC.hpn_depir
+    prove2me: 571ef86c-be6c-5d16-8fbc-1a689c37cc32
+    variant: sk-depir
+  - theorem: CityOLDC.hpn_correct
+    prove2me: bae294ed-0194-5d95-bc75-4582b01d5159
+    variant: sk-depir
 ---
 
 # Doubly-efficient PIR

@@ -16,6 +16,15 @@ via:
 security-loss: "polynomial: receiver privacy is statistical, and a sender-privacy distinguisher with advantage $\\varepsilon$ predicts the hard-core bit of an obliviously sampled image, from which the Goldreich–Levin decoder inverts the permutation with probability $\\Omega(\\varepsilon)$ in time $\\poly(\\secpar, 1/\\varepsilon)$"
 rationale:
   class: "The EGL protocol uses the TDP only through its generation, evaluation, inversion and domain-sampling algorithms, and the sender-privacy reduction turns any receiver-view distinguisher, used only as an oracle, into an inverter via the black-box Goldreich–Levin decoder."
+  formal: "Only the step from a hard-core predicate to the protocol is formalized, for a correct trapdoor permutation family on a finite domain with a predicate $h$ and semi-honest parties: the receiver outputs $x_c$, the sender's view has the same distribution for both choice bits, and the advantage of every distinguisher on the receiver's view, between the two values of $x_{1-c}$, is exactly twice the advantage of a fixed reduction in predicting $h$ at the preimage of a uniform image. Oblivious domain sampling and the Goldreich–Levin theorem are not formalized."
+formal:
+  - theorem: CityOT.egl_sender
+    prove2me: a7770902-34a8-5d47-84d7-2e86ff3fcdd7
+    covers: part
+  - theorem: CityOT.egl_correct
+    prove2me: 7b30f27e-f58c-53e2-9207-72d7179c3479
+  - theorem: CityOT.egl_receiver
+    prove2me: cb709f3c-073e-557c-ac36-0c4ccce9d515
 ---
 
 # Enhanced trapdoor permutations ⇒ OT

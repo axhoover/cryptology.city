@@ -14,6 +14,17 @@ source:
 security-loss: ""
 rationale:
   class: "The scheme calls the PRF only as an oracle, through a dual-key cipher, and the privacy reduction runs any adversary as an oracle to distinguish the PRF from a random function."
+  formal: "Proved for Yao's garbling with point-and-permute, with the dual-key cipher $F(k_a, \\cdot) \\oplus F(k_b, \\cdot)$, of every well-formed circuit with $n$ input wires and $G$ gates: evaluation is perfectly correct, and for every input $x$ a distinguisher between the garbling of $x$ and a simulation from the circuit and its output has advantage at most the sum of the PRF advantages of $n + G$ fixed reductions, each making $8G$ non-adaptive queries. The circuit is side information; obliviousness and authenticity are not formalized."
+formal:
+  - theorem: CityYao.yao_private
+    prove2me: 05f9987f-5e07-5639-9314-b10a4b99d1d4
+    covers: part
+  - theorem: CityYao.yao_correct
+    prove2me: 98cddcca-6402-51fa-b990-8b0c20845e88
+  - theorem: CityYao.hyb_step
+    prove2me: 5bcc007f-9bba-569e-afb0-e0183dc4249f
+  - theorem: CityYao.hyb_last
+    prove2me: 6946d20f-c9e3-5a0d-b14d-8353fb472323
 ---
 
 # PRF ⇒ Garbled circuits (BHR)

@@ -14,6 +14,13 @@ source:
 security-loss: "hiding: at most twice the PRG advantage of the length-tripling $G$, and stretching a given PRG to $G$ adds its own loss; binding: statistical, error at most $2^{-\\secpar}$"
 rationale:
   class: "The committer calls the PRG only as an oracle, the hiding reduction runs any distinguisher as an oracle in two PRG hybrids, and binding is statistical and needs no reduction."
+  formal: "Proved for any $G : S \\to V$ into a finite abelian group $V$ ($S = \\bits^\\secpar$, $V = \\bits^{3\\secpar}$ under XOR gives the Statement), with unbounded parties and explicit black-box reductions: a committer opens one commitment to both bits with probability at most $|S|^2/|V|$ over the receiver's uniform $\\pp$, and a receiver that chooses $\\pp$ has hiding advantage at most the sum of the PRG advantages of two fixed reductions; stretching a PRG to $G$ is not part of these theorems."
+formal:
+  - theorem: CityCoin.naor_binding
+    prove2me: b0c58459-51ee-5814-97d8-22249ee1549e
+    covers: statement
+  - theorem: CityCoin.naor_hiding
+    prove2me: ce7d27cb-8ac6-569c-8cde-883e67e2d5e4
 ---
 
 # PRG ⇒ COM

@@ -15,6 +15,13 @@ source:
 security-loss: "the bias is at most the hiding advantage plus the binding advantage"
 rationale:
   class: "The protocol uses the commitment scheme only as an oracle, and the reduction runs any biasing party only as an oracle against hiding or binding."
+  formal: "Proved for any bit commitment with unbounded parties: against an honest committer the bias of the output is exactly half the hiding advantage of the receiver, which chooses $\\pp$ and whose abort is modelled as sending a fixed bit; against an honest receiver, for each bit $\\beta$ the committer opens validly with output $\\beta$ with probability at most $1/2$ plus half the binding advantage of a fixed rewinding reduction."
+formal:
+  - theorem: CityCoin.blum_receiver
+    prove2me: d2bbcffa-404f-5bfe-9f74-e386214bf375
+    covers: statement
+  - theorem: CityCoin.blum_committer
+    prove2me: ec264d62-3b8a-5294-b599-ebaf702085fd
 ---
 
 # COM ⇒ Coin flipping (Blum)

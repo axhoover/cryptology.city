@@ -14,6 +14,13 @@ source:
 security-loss: "none: the FHE public key is the SHE public key with encryptions of its own secret-key bits, so the FHE IND-CPA game is the circular-security game"
 rationale:
   class: "Bootstrapping homomorphically evaluates the SHE scheme's own augmented decryption circuit, so the construction depends on the scheme's code and no black-box class applies."
+  formal: "Proved for an abstract bit-encryption scheme whose secret keys are bit strings: if the key is bootstrappable, the scheme that publishes encryptions of the secret-key bits evaluates every NAND formula correctly, with ciphertexts of the base scheme's type, and the CPA advantage of every adversary is at most two circular-security advantages plus one CPA advantage of fixed reductions against the base scheme. Bootstrappability is a hypothesis on the key; running times are not formalized."
+formal:
+  - theorem: CityFHE.boot_cpa
+    prove2me: 817f0634-6073-5c35-8b2f-52ac96190a13
+    covers: statement
+  - theorem: CityFHE.boot_correct
+    prove2me: 3dd335b4-33ef-539f-a942-ba08d73ea134
 ---
 
 # Circular-secure bootstrappable SHE ⇒ Compact FHE

@@ -6,6 +6,9 @@ aliases:
   - Garbled circuit
 title: Garbled circuit
 id: garbled-circuits
+formal:
+  - theorem: CityYao.freexor_correct
+    prove2me: b44f36a8-d7ce-5582-8582-a9a61881457e
 ---
 
 # Garbled circuit

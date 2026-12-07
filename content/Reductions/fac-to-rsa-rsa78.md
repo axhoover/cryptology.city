@@ -14,6 +14,13 @@ source:
 security-loss: "tight: one factoring call; the factoring advantage on the factoring game is within Pr[p = q], which is negligible, of the RSA advantage for GrGen_R"
 rationale:
   class: "The fixed reduction calls the factoring algorithm once as an oracle and never uses its code."
+  formal: "Proved for every fixed key $(n, e, d)$ with $n = pq$ for distinct primes: a fixed inverter that calls a factoring algorithm once inverts $x^e$ for a uniform unit $x$ exactly as often as the algorithm factors $n$, and $(p, q)$ is computed from $n$ and $\\phi(n)$. The modulus is fixed, not sampled, so the comparison of $\\GrGen_R$ with the factoring game is not formalized."
+formal:
+  - theorem: CityRSA.fac_red
+    prove2me: 648a3819-caa8-5c23-bcdd-6a39c10c4c6c
+    covers: part
+  - theorem: CityRSA.phi_factor
+    prove2me: 04c41b6c-b3a6-5b20-be29-d6f7236fb5e3
 ---
 
 # RSA ⇒ FAC

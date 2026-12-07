@@ -14,6 +14,13 @@ source:
 security-loss: "polynomial: a factor $m$ for $m$ output bits from the next-bit hybrid, composed with the polynomial loss of recovering the discrete logarithm from a predictor for the half-interval bit, plus the negligible statistical distance of the sampled $x_0$ from uniform"
 rationale:
   class: "The generator samples $(P, g)$ with the group generator from part of its seed and computes only in $\\ZZ_P^*$, and the reduction runs the distinguisher only as an oracle, turning it into a next-bit predictor and the predictor into a DLOG solver."
+  formal: "Only the step from a hard-core predicate to the generator is formalized, for any permutation $f$ of a finite set and any predicate $h$: a distinguisher for $m$ output bits has advantage at most the sum over the $m$ positions of the hard-core advantages of fixed reductions, each predicting $h(x)$ from $f(x)$. That the half-interval bit is hard-core for $x \\mapsto g^x \\bmod P$ under DLOG, and the sampling of $(P, g)$ and $x_0$ from the seed, are not formalized."
+formal:
+  - theorem: CityPRG.bm_prg
+    prove2me: f7ca6562-2090-5b43-8d4f-ca743848bca5
+    covers: part
+  - theorem: CityPRG.bm_nb
+    prove2me: 6d5df7d9-73d4-50d5-af12-3bcb9d52c655
 ---
 
 # DLOG ⇒ PRG

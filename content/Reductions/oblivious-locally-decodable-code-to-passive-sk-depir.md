@@ -13,6 +13,13 @@ source: folklore
 security-loss: "none"
 rationale:
   class: "The construction runs the OLDC's algorithms as oracles, and the reduction runs any secret-key privacy adversary as an oracle, answering it with a uniformly random encoding and the OLDC's positions."
+  formal: "The formalized compiler encrypts each codeword symbol under a symmetric encryption scheme rather than a one-time pad: for a fixed database, fixed non-challenge indices and a challenge pair $(i_0, i_1)$, the passive-server advantage is at most two encryption advantages plus one OLDC obliviousness advantage of fixed reductions, and a correct OLDC with a correct encryption scheme gives a correct scheme. The one-time-pad compiler of the Statement, with no loss, and the efficiency claims are not formalized."
+formal:
+  - theorem: CityOLDC.oldc_depir
+    prove2me: d66b4c3a-5d15-51f0-bd2b-2070beb4e0c8
+    covers: part
+  - theorem: CityOLDC.compile_correct
+    prove2me: a0cb4432-ecdf-50a2-9b72-9b76a8dae67d
 ---
 
 # OLDC ⇒ Passive-server SK-DEPIR

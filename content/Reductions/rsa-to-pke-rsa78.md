@@ -12,6 +12,12 @@ model: standard
 source:
   - "[[ACGS88 - RSA and Rabin Functions Certain Parts are as Hard as the Whole|ACGS88]]"
 security-loss: "polynomial: a CPA adversary with advantage $\\varepsilon$ predicts the least-significant bit of $x$ from $(n, e, x^e \\bmod n)$ with the same advantage, and ACGS88 turn such a predictor into an RSA inverter running in time $\\poly(\\log n, 1/\\varepsilon)$"
+rationale:
+  formal: "Only the step from a hard-core predicate to the scheme is formalized, for every fixed key and every predicate $h$ on $\\ZZ_n$: decryption inverts encryption, and the CPA advantage of every adversary is exactly twice the advantage of a fixed reduction in predicting $h(x)$ from $x^e$ for a uniform unit $x$. That the least-significant bit is hard-core under the RSA assumption is not formalized."
+formal:
+  - theorem: CityRSA.bit_pke
+    prove2me: b4941c9d-e576-5647-84eb-497be5b341e3
+    covers: part
 ---
 
 # RSA ⇒ CPA-secure PKE

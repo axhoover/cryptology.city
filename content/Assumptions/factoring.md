@@ -11,6 +11,21 @@ title: Factoring assumption
 id: fac
 variants:
   factoring-blum-integers: "#factoring-blum-integers"
+formal:
+  - theorem: CitySieve.nfs_heuristic
+    prove2me: 544a8545-047a-56c5-b166-6ffc7bf1d9eb
+  - theorem: CitySieve.exponent_dependency
+    prove2me: 1d2dddef-5a16-5848-95e1-0338cdd0a3d8
+  - theorem: CitySieve.square_dependency
+    prove2me: 21cf2f39-791e-5189-ac91-163f60fad213
+  - theorem: CitySieve.dixon_half
+    prove2me: be8dd318-82a2-5756-b72a-ad86d75ca115
+  - theorem: CitySieve.qs_root_count
+    prove2me: 2460a534-3c44-5cd0-bc46-929d8d7d6256
+  - theorem: CitySieve.derivative_mul_mem_adjoin
+    prove2me: 142450bd-d8c2-5d5f-8fa4-eb318cc67bb1
+  - theorem: CitySieve.nfs_value_bound
+    prove2me: 4ceda6b0-6bf4-5665-99a0-74f8bc73ef77
 ---
 
 # Factoring assumption

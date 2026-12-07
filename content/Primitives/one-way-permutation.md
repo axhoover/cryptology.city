@@ -7,6 +7,13 @@ aliases:
   - One-way permutations
 title: One-way permutations
 id: owp
+formal:
+  - theorem: CityGT.main
+    prove2me: e2365930-f89f-5b08-bcb4-2c0c96f21a8e
+  - theorem: CityGT.compress
+    prove2me: 50ead09f-3ec1-5dc4-aaea-96b482e91414
+  - theorem: CityGT.one_way
+    prove2me: b2fb4dcd-03b8-5340-9f83-fdf5a8779ff4
 ---
 
 # One-way permutations

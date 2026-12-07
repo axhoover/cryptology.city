@@ -16,6 +16,19 @@ security-loss: "additive: of order κ q / 2^κ for q random-oracle queries, plus
 rationale:
   class: "The extension calls the base OT and the hash only as oracles, and the simulation runs any semi-honest adversary only as an oracle."
   model: "The hash is modelled as a random oracle; IKNP03 also state the result for a correlation-robust hash function in the standard model."
+  formal: "Proved for semi-honest parties with ideal base transfers: the receiver outputs its chosen strings, the sender's view has the same distribution for any two choice vectors, the advantage of a distinguisher on the receiver's view equals the correlation-robustness advantage of a fixed reduction against the hash, a uniform random function is correlation robust up to $q/2^\\kappa$ for $q$ queries, and with a random oracle every distinguisher making at most $q$ queries has advantage at most $(q + m)/2^\\kappa$. The base-OT protocol, its advantage term and the efficiency claims are not formalized."
+formal:
+  - theorem: CityOT.iknp_ro
+    prove2me: 18a133f3-ab4e-5c59-9a5d-f4ad981eac3c
+    covers: part
+  - theorem: CityOT.iknp_correct
+    prove2me: f4d61913-5fb2-54aa-a054-5e0cae518dbd
+  - theorem: CityOT.iknp_receiver
+    prove2me: 06290f91-e763-5483-9179-4147dbf35fea
+  - theorem: CityOT.iknp_sender
+    prove2me: 9a968478-4b49-5bac-b46e-cc54e7f74ebe
+  - theorem: CityOT.ro_cr
+    prove2me: de8d260b-9423-5494-bf9d-09ca01570833
 ---
 
 # String OT ⇒ OT extension (IKNP)
