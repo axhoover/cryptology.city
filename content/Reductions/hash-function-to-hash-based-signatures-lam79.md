@@ -14,6 +14,11 @@ source:
 security-loss: "a factor 2ℓ, from guessing which of the 2ℓ key slots the forgery opens"
 rationale:
   class: "Key generation and verification evaluate the one-way function only as an oracle, and the reduction runs any forger once as an oracle, planting its inversion challenge at a random key slot."
+  formal: "Proved for a fixed unkeyed function $f : X \\to Y$ on a finite set $X$ and $\\ell \\ge 1$, with unbounded parties: every one-time forger has advantage at most $2\\ell$ times the inversion advantage, on $f(x)$ for uniform $x$, of a reduction fixed before $f$ that runs the forger as a black box. Correctness is not formalized."
+formal:
+  - theorem: CityHBS.lamport
+    prove2me: 14302707-b15d-5f2e-8ed5-bbb02e83964f
+    covers: part
 ---
 
 # OWF ⇒ One-time signatures (Lamport)

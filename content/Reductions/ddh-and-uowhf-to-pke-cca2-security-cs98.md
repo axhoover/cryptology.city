@@ -15,6 +15,17 @@ source:
 security-loss: "additive: the CCA advantage is at most twice the sum of the DDH and target-collision advantages, plus O(Q/q) for Q decryption queries"
 rationale:
   class: "The scheme uses only the group operations and the hash as an oracle, and the reduction answers decryption queries with a secret key it samples itself, running any CCA adversary once as an oracle on a challenge built from its DDH tuple."
+  formal: "Proved for a fixed group of prime order $q$ with $g_1 = g \\ne 1$ fixed and $g_2 = g^w$ for uniform $w$, any keyed hash $\\GG^3 \\to \\ZZ_q$, a single challenge and a decryption budget $q_D$ enforced by the challenger: $\\Adv^{\\mathrm{cca}}_{\\calA} \\le 2\\Adv^{\\mathrm{ddh}}_{\\calB_1} + 2\\Adv^{\\mathrm{tcr}}_{\\calB_2} + (8q_D + 4)/q$ for two fixed reductions that run $\\calA$ as a black box, and decryption inverts encryption. Ciphertexts are typed group elements, so the membership test of $\\Dec$ is not modelled."
+formal:
+  - theorem: CityCS.cs_cca
+    prove2me: a497cb47-a961-5671-a7f6-2cf08ae6b542
+    covers: statement
+  - theorem: CityCS.cs_correct
+    prove2me: f8eb5383-d52e-5523-9952-3cb177039d72
+  - theorem: CityCS.cs_real
+    prove2me: 172d9f99-7edc-5931-8878-8722f946e14b
+  - theorem: CityCS.cs_rand
+    prove2me: 94c04670-3079-51f6-a8c5-0dfb52f0a9cb
 ---
 
 # DDH + UOWHF ⇒ CCA-secure PKE (Cramer–Shoup)

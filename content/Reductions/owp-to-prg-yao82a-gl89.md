@@ -19,6 +19,13 @@ via:
 security-loss: "a factor ℓ (the output length) from the hybrid argument, plus the polynomial loss of Goldreich–Levin decoding"
 rationale:
   class: "The generator evaluates the permutation only as an oracle, and the reduction turns any distinguisher, used only as an oracle, into a predictor for the inner-product bit and then, by Goldreich–Levin decoding, into an inverter."
+  formal: "Only the step from a hard-core predicate to the generator is formalized: for a permutation $f$ of a finite set $X$, any $h : X \\to \\bits$ and any $m$, a distinguisher for the $m$ bits $h(f^j(x))$, output in the order that makes each unpredictable from those before it, has advantage at most the sum over the $m$ positions of the hard-core advantages of fixed reductions, each predicting $h(x)$ from $f(x)$. The generator outputs neither $\\pi^\\ell(x)$ nor $r$, and the Goldreich–Levin theorem is not formalized."
+formal:
+  - theorem: CityPRG.bm_prg
+    prove2me: f7ca6562-2090-5b43-8d4f-ca743848bca5
+    covers: part
+  - theorem: CityPRG.bm_nb
+    prove2me: 6d5df7d9-73d4-50d5-af12-3bcb9d52c655
 ---
 
 # OWP ⇒ PRG (Blum–Micali–Yao)

@@ -15,6 +15,15 @@ security-loss: "none in the privacy term; factor $q_V$ in the integrity term: an
 rationale:
   class: "Encrypt-then-MAC calls the SKE and MAC algorithms only as oracles; the CPA reduction runs any adversary as an oracle and tags ciphertexts under a key it samples, and the forger runs it as an oracle and outputs a uniformly chosen one of its verification queries."
   security-loss: "The SUF-CMA game takes one final forgery and has no verification oracle, so the forger answers verification queries on outputs of the encryption oracle by decrypting under the SKE key it samples and all others with 0, and guesses which query is the first valid one the encryption oracle did not output."
+  formal: "Proved for a perfectly correct $\\SKE$ and a deterministic $\\MAC$ whose honest tags verify, with query budgets enforced by the challenger and fixed black-box reductions: the CPA advantage against Encrypt-then-MAC equals the CPA advantage of a reduction against $\\SKE$, the INT-CTXT advantage with $q_V$ verification queries is at most $q_V$ times the single-forgery SUF-CMA advantage of a reduction, and composing with CPA + INT-CTXT ⇒ CCA gives $\\Adv^{\\mathrm{cca}} \\le \\Adv^{\\mathrm{cpa}}_{\\SKE} + 2 q_D \\cdot \\Adv^{\\mathrm{suf\\text{-}cma}}_{\\MAC}$. Schemes with correctness error are not covered."
+formal:
+  - theorem: CityEtM.etm_cpa
+    prove2me: 3cdb3c6c-2c77-5774-96d7-1e85fdb602ab
+    covers: part
+  - theorem: CityEtM.etm_int
+    prove2me: 99e2f24d-121f-5e47-a6ce-5fc0cc42686d
+  - theorem: CityEtM.etm_cca
+    prove2me: 364b54de-7fc7-5a3d-a9b9-2522eb5e3b52
 ---
 
 # CPA-secure SKE + arbitrary-length SUF-CMA MAC ⇒ AE (Encrypt-then-MAC)

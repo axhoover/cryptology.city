@@ -2363,7 +2363,44 @@
     "Factoring assumption",
     "IFP"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySieve.nfs_heuristic",
+     "prove2me": "544a8545-047a-56c5-b166-6ffc7bf1d9eb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySieve.exponent_dependency",
+     "prove2me": "1d2dddef-5a16-5848-95e1-0338cdd0a3d8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySieve.square_dependency",
+     "prove2me": "21cf2f39-791e-5189-ac91-163f60fad213"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySieve.dixon_half",
+     "prove2me": "be8dd318-82a2-5756-b72a-ad86d75ca115"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySieve.qs_root_count",
+     "prove2me": "2460a534-3c44-5cd0-bc46-929d8d7d6256"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySieve.derivative_mul_mem_adjoin",
+     "prove2me": "142450bd-d8c2-5d5f-8fa4-eb318cc67bb1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySieve.nfs_value_bound",
+     "prove2me": "4ceda6b0-6bf4-5665-99a0-74f8bc73ef77"
+    }
+   ]
   },
   {
    "id": "factoring-blum-integers",
@@ -2849,7 +2886,14 @@
     "GC",
     "Garbled circuit"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityYao.freexor_correct",
+     "prove2me": "b44f36a8-d7ce-5582-8582-a9a61881457e"
+    }
+   ]
   },
   {
    "id": "garbled-ram",
@@ -3715,7 +3759,29 @@
     "IT-PIR",
     "Multi-server Private Information Retrieval"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.lee_six",
+     "prove2me": "3df306bb-1842-54ad-968b-f88ad83338f4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.lee_answer_bound",
+     "prove2me": "913cb465-2370-56d6-863d-64f60d2b2892"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.kt_query_bound",
+     "prove2me": "3704001b-5d1c-5791-a909-3b34e333cb6b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.single_server",
+     "prove2me": "0983e838-fbf5-5a2c-ab02-b4db0047620d"
+    }
+   ]
   },
   {
    "id": "jls21-common-prime-assumptions",
@@ -5613,7 +5679,24 @@
     "One-way permutation",
     "One-way permutations"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGT.main",
+     "prove2me": "e2365930-f89f-5b08-bcb4-2c0c96f21a8e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGT.compress",
+     "prove2me": "50ead09f-3ec1-5dc4-aaea-96b482e91414"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGT.one_way",
+     "prove2me": "b2fb4dcd-03b8-5340-9f83-fdf5a8779ff4"
+    }
+   ]
   },
   {
    "id": "p",
@@ -6259,7 +6342,29 @@
     "PRG",
     "Pseudorandom generator"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPRG.yao",
+     "prove2me": "7d5720c7-0d4d-5ca0-89a4-4cd4a16b4d49"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRG.nb_converse",
+     "prove2me": "167986e1-4373-502a-bc99-76f15680bbd2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRG.stretch",
+     "prove2me": "d6ce39ee-84e1-550e-98f4-fe9d8da48ad3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRG.hybrid",
+     "prove2me": "b55ce8ff-15e1-5e1a-83ea-7c26206358ea"
+    }
+   ]
   },
   {
    "id": "prg-in-nc0",
@@ -7013,7 +7118,29 @@
     "RSA",
     "RSA assumption"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.rsr",
+     "prove2me": "99469692-bceb-592e-bfd8-677e45e8192a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.amplify",
+     "prove2me": "3d936d91-6473-552c-a662-94d06741952a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.miller",
+     "prove2me": "855152e7-1731-5acb-af0b-171c2313d55d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.hastad_attack",
+     "prove2me": "1d7a4918-86df-52a5-b389-60a8b393b788"
+    }
+   ]
   },
   {
    "id": "rsa-safe-primes",
@@ -7600,7 +7727,44 @@
    "of": "depir",
    "title": "Secret-key DEPIR",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.chr_rm",
+     "prove2me": "00123f4c-330a-59aa-bf4d-ed2056fba959"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.chr_bounded",
+     "prove2me": "eb148ce7-9b5c-5cec-b4a7-8479d96cf2ca"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.lemma1",
+     "prove2me": "b26c8437-203f-543f-940c-30c0fa8734f1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.lemma2",
+     "prove2me": "60a3c8dd-ff70-5f94-8ca8-c73ca85a5019"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.curve_smooth",
+     "prove2me": "cdb673b5-1048-5116-a568-180fb1ada3d6"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.hpn_depir",
+     "prove2me": "571ef86c-be6c-5d16-8fbc-1a689c37cc32"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.hpn_correct",
+     "prove2me": "bae294ed-0194-5d95-bc75-4582b01d5159"
+    }
+   ]
   },
   {
    "id": "ske",
@@ -7731,7 +7895,19 @@
     "Symmetric private information retrieval (Multi-server)",
     "Symmetric private information retrieval"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.spir_batch",
+     "prove2me": "573fa7cc-40d9-54cf-b6de-41e112e76898"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.spir_randomness",
+     "prove2me": "c7c2b258-889d-5164-ae3e-7fe876fc16fa"
+    }
+   ]
   },
   {
    "id": "split-state-non-malleable-code",
@@ -9561,7 +9737,39 @@
     "ZK",
     "ZK proofs"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySigma.or_shvzk",
+     "prove2me": "db04fc46-0353-5a4b-a4a9-113194762e4a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigma.or_complete",
+     "prove2me": "36dfd5bc-2cb2-5ba6-8135-b1b30953d0bc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigma.or_special_sound",
+     "prove2me": "7d9fd7cb-0ac7-5a93-9b96-20957c399735"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigma.and_sigma",
+     "prove2me": "df9fc7b1-d8f7-562a-aea0-441900c2026c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigma.fs_sound",
+     "prove2me": "082d1399-ac57-511f-868a-207e71002cf1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigma.fs_sound_d",
+     "prove2me": "004a19e3-1755-551f-a2ce-a2ae9de15d6f"
+    }
+   ]
   },
   {
    "id": "zp-star-dlog",
@@ -10369,8 +10577,17 @@
    "heuristic": false,
    "securityLoss": "factor 2 in the integrity term: the CCA advantage is at most the CPA advantage plus twice the INT-CTXT advantage, at the same numbers of encryption and decryption queries",
    "rationale": {
-    "class": "The construction is the scheme itself, and both reductions run any CCA adversary as an oracle and answer its decryption queries with ⊥, the INT-CTXT adversary also forwarding each of them to its verification oracle."
+    "class": "The construction is the scheme itself, and both reductions run any CCA adversary as an oracle and answer its decryption queries with ⊥, the INT-CTXT adversary also forwarding each of them to its verification oracle.",
+    "formal": "Proved for every symmetric encryption scheme with finite key and coin spaces and all budgets $q_E, q_D$, enforced by the challenger: $\\Adv^{\\mathrm{cca}}_{\\calA} \\le \\Adv^{\\mathrm{cpa}}_{\\calB} + 2\\Adv^{\\mathrm{int\\text{-}ctxt}}_{\\calC}$ for reductions $\\calB, \\calC$ fixed before the scheme that run $\\calA$ as a black box. A decryption query on a challenge ciphertext returns $\\bot$ rather than being forbidden; running times are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityEtM.ae_cca",
+     "prove2me": "1715de3c-e97d-5496-8cd5-1668d2d1df00",
+     "covers": "statement"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/authenticated-encryption-to-cca-secure-symmetric-key-encryption-bn00.md",
    "slug": "authenticated-encryption-to-cca-secure-symmetric-key-encryption-bn00",
@@ -11205,8 +11422,27 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "class": "BIPW17 argue security directly from a conjecture about the scheme's own query distribution, so there is no reduction separate from the construction to classify."
+    "class": "BIPW17 argue security directly from a conjecture about the scheme's own query distribution, so there is no reduction separate from the construction to classify.",
+    "formal": "Proved for the permuted Reed–Muller code over any finite field $\\FF$ with $D + 1$ curve points, $D \\ge d \\cdot e$ for curve degree $e$: decoding is perfectly correct, and an obliviousness adversary with oracle budget $B$ has advantage at most the sum of the advantages against Conjecture 4.2 with budget $B + 1$ of two fixed reductions. The parameter setting, the communication bound and the running times are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.bipw_secure",
+     "prove2me": "525d7234-5d98-5b71-b8a7-8fa8598ead2c",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.rm_correct",
+     "prove2me": "b2935fee-b774-5c43-af4c-4468fd33819c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.curve_decode",
+     "prove2me": "5daf33a2-e949-5553-884a-c36218c9a681"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/permuted-puzzles-to-depir-bipw17.md",
    "slug": "permuted-puzzles-to-depir-bipw17",
@@ -12076,8 +12312,22 @@
    "heuristic": false,
    "securityLoss": "none: the FHE public key is the SHE public key with encryptions of its own secret-key bits, so the FHE IND-CPA game is the circular-security game",
    "rationale": {
-    "class": "Bootstrapping homomorphically evaluates the SHE scheme's own augmented decryption circuit, so the construction depends on the scheme's code and no black-box class applies."
+    "class": "Bootstrapping homomorphically evaluates the SHE scheme's own augmented decryption circuit, so the construction depends on the scheme's code and no black-box class applies.",
+    "formal": "Proved for an abstract bit-encryption scheme whose secret keys are bit strings: if the key is bootstrappable, the scheme that publishes encryptions of the secret-key bits evaluates every NAND formula correctly, with ciphertexts of the base scheme's type, and the CPA advantage of every adversary is at most two circular-security advantages plus one CPA advantage of fixed reductions against the base scheme. Bootstrappability is a hypothesis on the key; running times are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFHE.boot_cpa",
+     "prove2me": "817f0634-6073-5c35-8b2f-52ac96190a13",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFHE.boot_correct",
+     "prove2me": "3dd335b4-33ef-539f-a942-ba08d73ea134"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/circular-security-and-somewhat-homomorphic-encryption-she-to-he-gen09.md",
    "slug": "circular-security-and-somewhat-homomorphic-encryption-she-to-he-gen09",
@@ -12449,8 +12699,22 @@
    "heuristic": false,
    "securityLoss": "the bias is at most the hiding advantage plus the binding advantage",
    "rationale": {
-    "class": "The protocol uses the commitment scheme only as an oracle, and the reduction runs any biasing party only as an oracle against hiding or binding."
+    "class": "The protocol uses the commitment scheme only as an oracle, and the reduction runs any biasing party only as an oracle against hiding or binding.",
+    "formal": "Proved for any bit commitment with unbounded parties: against an honest committer the bias of the output is exactly half the hiding advantage of the receiver, which chooses $\\pp$ and whose abort is modelled as sending a fixed bit; against an honest receiver, for each bit $\\beta$ the committer opens validly with output $\\beta$ with probability at most $1/2$ plus half the binding advantage of a fixed rewinding reduction."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCoin.blum_receiver",
+     "prove2me": "d2bbcffa-404f-5bfe-9f74-e386214bf375",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCoin.blum_committer",
+     "prove2me": "ec264d62-3b8a-5294-b599-ebaf702085fd"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/com-to-coin-flipping-blu81.md",
    "slug": "com-to-coin-flipping-blu81",
@@ -12928,8 +13192,27 @@
    "securityLoss": "none in the privacy term; factor $q_V$ in the integrity term: an INT-CTXT adversary making $q_E$ encryption and $q_V$ verification queries has advantage at most $q_V$ times the SUF-CMA advantage of a forger making $q_E$ tag queries",
    "rationale": {
     "class": "Encrypt-then-MAC calls the SKE and MAC algorithms only as oracles; the CPA reduction runs any adversary as an oracle and tags ciphertexts under a key it samples, and the forger runs it as an oracle and outputs a uniformly chosen one of its verification queries.",
-    "securityLoss": "The SUF-CMA game takes one final forgery and has no verification oracle, so the forger answers verification queries on outputs of the encryption oracle by decrypting under the SKE key it samples and all others with 0, and guesses which query is the first valid one the encryption oracle did not output."
+    "securityLoss": "The SUF-CMA game takes one final forgery and has no verification oracle, so the forger answers verification queries on outputs of the encryption oracle by decrypting under the SKE key it samples and all others with 0, and guesses which query is the first valid one the encryption oracle did not output.",
+    "formal": "Proved for a perfectly correct $\\SKE$ and a deterministic $\\MAC$ whose honest tags verify, with query budgets enforced by the challenger and fixed black-box reductions: the CPA advantage against Encrypt-then-MAC equals the CPA advantage of a reduction against $\\SKE$, the INT-CTXT advantage with $q_V$ verification queries is at most $q_V$ times the single-forgery SUF-CMA advantage of a reduction, and composing with CPA + INT-CTXT ⇒ CCA gives $\\Adv^{\\mathrm{cca}} \\le \\Adv^{\\mathrm{cpa}}_{\\SKE} + 2 q_D \\cdot \\Adv^{\\mathrm{suf\\text{-}cma}}_{\\MAC}$. Schemes with correctness error are not covered."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityEtM.etm_cpa",
+     "prove2me": "3cdb3c6c-2c77-5774-96d7-1e85fdb602ab",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEtM.etm_int",
+     "prove2me": "99e2f24d-121f-5e47-a6ce-5fc0cc42686d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEtM.etm_cca",
+     "prove2me": "364b54de-7fc7-5a3d-a9b9-2522eb5e3b52"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/cpa-security-and-suf-cma-mac-to-authenticated-encryption-bn00.md",
    "slug": "cpa-security-and-suf-cma-mac-to-authenticated-encryption-bn00",
@@ -14159,8 +14442,32 @@
    "heuristic": false,
    "securityLoss": "additive: the CCA advantage is at most twice the sum of the DDH and target-collision advantages, plus O(Q/q) for Q decryption queries",
    "rationale": {
-    "class": "The scheme uses only the group operations and the hash as an oracle, and the reduction answers decryption queries with a secret key it samples itself, running any CCA adversary once as an oracle on a challenge built from its DDH tuple."
+    "class": "The scheme uses only the group operations and the hash as an oracle, and the reduction answers decryption queries with a secret key it samples itself, running any CCA adversary once as an oracle on a challenge built from its DDH tuple.",
+    "formal": "Proved for a fixed group of prime order $q$ with $g_1 = g \\ne 1$ fixed and $g_2 = g^w$ for uniform $w$, any keyed hash $\\GG^3 \\to \\ZZ_q$, a single challenge and a decryption budget $q_D$ enforced by the challenger: $\\Adv^{\\mathrm{cca}}_{\\calA} \\le 2\\Adv^{\\mathrm{ddh}}_{\\calB_1} + 2\\Adv^{\\mathrm{tcr}}_{\\calB_2} + (8q_D + 4)/q$ for two fixed reductions that run $\\calA$ as a black box, and decryption inverts encryption. Ciphertexts are typed group elements, so the membership test of $\\Dec$ is not modelled."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCS.cs_cca",
+     "prove2me": "a497cb47-a961-5671-a7f6-2cf08ae6b542",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCS.cs_correct",
+     "prove2me": "f8eb5383-d52e-5523-9952-3cb177039d72"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCS.cs_real",
+     "prove2me": "172d9f99-7edc-5931-8878-8722f946e14b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCS.cs_rand",
+     "prove2me": "94c04670-3079-51f6-a8c5-0dfb52f0a9cb"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ddh-and-uowhf-to-pke-cca2-security-cs98.md",
    "slug": "ddh-and-uowhf-to-pke-cca2-security-cs98",
@@ -15211,8 +15518,22 @@
    "heuristic": false,
    "securityLoss": "polynomial: a factor $m$ for $m$ output bits from the next-bit hybrid, composed with the polynomial loss of recovering the discrete logarithm from a predictor for the half-interval bit, plus the negligible statistical distance of the sampled $x_0$ from uniform",
    "rationale": {
-    "class": "The generator samples $(P, g)$ with the group generator from part of its seed and computes only in $\\ZZ_P^*$, and the reduction runs the distinguisher only as an oracle, turning it into a next-bit predictor and the predictor into a DLOG solver."
+    "class": "The generator samples $(P, g)$ with the group generator from part of its seed and computes only in $\\ZZ_P^*$, and the reduction runs the distinguisher only as an oracle, turning it into a next-bit predictor and the predictor into a DLOG solver.",
+    "formal": "Only the step from a hard-core predicate to the generator is formalized, for any permutation $f$ of a finite set and any predicate $h$: a distinguisher for $m$ output bits has advantage at most the sum over the $m$ positions of the hard-core advantages of fixed reductions, each predicting $h(x)$ from $f(x)$. That the half-interval bit is hard-core for $x \\mapsto g^x \\bmod P$ under DLOG, and the sampling of $(P, g)$ and $x_0$ from the seed, are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPRG.bm_prg",
+     "prove2me": "f7ca6562-2090-5b43-8d4f-ca743848bca5",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRG.bm_nb",
+     "prove2me": "6d5df7d9-73d4-50d5-af12-3bcb9d52c655"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/dlog-to-prg-bm84.md",
    "slug": "dlog-to-prg-bm84",
@@ -15935,8 +16256,27 @@
    "heuristic": false,
    "securityLoss": "polynomial: receiver privacy is statistical, and a sender-privacy distinguisher with advantage $\\varepsilon$ predicts the hard-core bit of an obliviously sampled image, from which the Goldreich–Levin decoder inverts the permutation with probability $\\Omega(\\varepsilon)$ in time $\\poly(\\secpar, 1/\\varepsilon)$",
    "rationale": {
-    "class": "The EGL protocol uses the TDP only through its generation, evaluation, inversion and domain-sampling algorithms, and the sender-privacy reduction turns any receiver-view distinguisher, used only as an oracle, into an inverter via the black-box Goldreich–Levin decoder."
+    "class": "The EGL protocol uses the TDP only through its generation, evaluation, inversion and domain-sampling algorithms, and the sender-privacy reduction turns any receiver-view distinguisher, used only as an oracle, into an inverter via the black-box Goldreich–Levin decoder.",
+    "formal": "Only the step from a hard-core predicate to the protocol is formalized, for a correct trapdoor permutation family on a finite domain with a predicate $h$ and semi-honest parties: the receiver outputs $x_c$, the sender's view has the same distribution for both choice bits, and the advantage of every distinguisher on the receiver's view, between the two values of $x_{1-c}$, is exactly twice the advantage of a fixed reduction in predicting $h$ at the preimage of a uniform image. Oblivious domain sampling and the Goldreich–Levin theorem are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOT.egl_sender",
+     "prove2me": "a7770902-34a8-5d47-84d7-2e86ff3fcdd7",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOT.egl_correct",
+     "prove2me": "7b30f27e-f58c-53e2-9207-72d7179c3479"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOT.egl_receiver",
+     "prove2me": "cb709f3c-073e-557c-ac36-0c4ccce9d515"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/enhanced-trapdoor-permutations-to-ot-gkm-00.md",
    "slug": "enhanced-trapdoor-permutations-to-ot-gkm-00",
@@ -17220,8 +17560,22 @@
    "heuristic": false,
    "securityLoss": "additive: the garbling-privacy advantage plus, by a hybrid over the evaluator's $n$ input bits, $n$ times the OT simulation advantage",
    "rationale": {
-    "class": "The protocol uses the garbling scheme and OT only through their interfaces, and the LP09 simulators and hybrid reductions run the view distinguisher only as an oracle, as the modular garbling treatment of BHR12 makes explicit."
+    "class": "The protocol uses the garbling scheme and OT only through their interfaces, and the LP09 simulators and hybrid reductions run the view distinguisher only as an oracle, as the modular garbling treatment of BHR12 makes explicit.",
+    "formal": "Proved for Yao's point-and-permute garbling from a PRF, not for an arbitrary garbling scheme, and with an ideal OT: both parties output $C(x_1 \\| x_2)$ with certainty, the garbler's view is distributed exactly as a simulation from its input and the output, and a distinguisher between the evaluator's view and a simulation from its input and the output has advantage at most a sum of PRF advantages of fixed reductions. Composition with an OT protocol is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityYao.twopc_secure",
+     "prove2me": "506b6bc4-2d22-505a-9f84-feefb8cc6510",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityYao.twopc_correct",
+     "prove2me": "10358cad-80ec-5453-8cbf-5f1d64d7d8b8"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/gc-and-ot-to-two-party-computation-2pc.md",
    "slug": "gc-and-ot-to-two-party-computation-2pc",
@@ -17605,8 +17959,22 @@
    "heuristic": false,
    "securityLoss": "additive: the collision-finding advantage plus $2^h$ times the one-time-signature advantage, from planting the one-time challenge key at a uniformly random one of the $2^h$ leaves",
    "rationale": {
-    "class": "The construction calls the one-time signature scheme and the hash function only as oracles, and the reduction runs any forger as an oracle and outputs a hash collision at some tree node or a one-time forgery."
+    "class": "The construction calls the one-time signature scheme and the hash function only as oracles, and the reduction runs any forger as an oracle and outputs a hash collision at some tree node or a one-time forgery.",
+    "formal": "Proved for an abstract one-time scheme $\\Sigma$, a fixed unkeyed node hash $Y \\times Y \\to Y$, a fixed leaf hash of one-time verification keys and every height: a forger against the $2^h$-leaf scheme, whose signing queries use distinct leaves, has advantage at most $2^h$ times the one-time advantage of a fixed reduction plus the probability that a second fixed reduction outputs a collision of the node or leaf hash; honest authentication paths recompute the root, and any other leaf value with a path to the root yields a collision of the node hash. The hashes are unkeyed, so collision resistance is stated through the explicit collision finder, and correctness of $\\DS$ beyond authentication paths is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityHBS.merkle_sig",
+     "prove2me": "2966ffd0-a984-5101-b416-ef475bf748e0",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHBS.merkle_tree",
+     "prove2me": "6a30b3b3-3934-50ca-b684-12f692bee63f"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/hash-function-and-hash-based-signatures-to-ds-mer89.md",
    "slug": "hash-function-and-hash-based-signatures-to-ds-mer89",
@@ -17828,8 +18196,17 @@
    "heuristic": false,
    "securityLoss": "a factor 2ℓ, from guessing which of the 2ℓ key slots the forgery opens",
    "rationale": {
-    "class": "Key generation and verification evaluate the one-way function only as an oracle, and the reduction runs any forger once as an oracle, planting its inversion challenge at a random key slot."
+    "class": "Key generation and verification evaluate the one-way function only as an oracle, and the reduction runs any forger once as an oracle, planting its inversion challenge at a random key slot.",
+    "formal": "Proved for a fixed unkeyed function $f : X \\to Y$ on a finite set $X$ and $\\ell \\ge 1$, with unbounded parties: every one-time forger has advantage at most $2\\ell$ times the inversion advantage, on $f(x)$ for uniform $x$, of a reduction fixed before $f$ that runs the forger as a black box. Correctness is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityHBS.lamport",
+     "prove2me": "14302707-b15d-5f2e-8ed5-bbb02e83964f",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/hash-function-to-hash-based-signatures-lam79.md",
    "slug": "hash-function-to-hash-based-signatures-lam79",
@@ -17934,8 +18311,42 @@
    "heuristic": false,
    "securityLoss": "polynomial: soundness is statistical, and zero knowledge reduces to commitment hiding by a hybrid over the polynomially many unopened commitments, on top of the polynomial loss of the commitment from the one-way function",
    "rationale": {
-    "class": "The protocol uses the commitment, and through HILL99 and Naor91 the one-way function, only as oracles, but the zero-knowledge reduction hard-wires the instance and a 3-coloring of it as non-uniform advice, and the vocabulary has no non-uniform class."
+    "class": "The protocol uses the commitment, and through HILL99 and Naor91 the one-way function, only as oracles, but the zero-knowledge reduction hard-wires the instance and a 3-coloring of it as non-uniform advice, and the vocabulary has no non-uniform class.",
+    "formal": "Only the 3-colorability protocol is formalized, over an abstract commitment and a graph with $m \\ge 1$ edges: the honest prover with a proper coloring is accepted with probability $1$; with a perfectly binding commitment, every prover for a graph that is not 3-colorable passes $k$ sequential rounds with probability at most $(1 - 1/m)^k$; and for every verifier, distinguisher and $t \\ge 0$, a simulator making $t$ attempts, fixed before the verifier, has error at most $2(1 - 1/m)^t$ plus a multiple of the hiding advantages of two fixed reductions that hard-wire the coloring. The commitment from a one-way function, which is statistically and not perfectly binding, and the reduction of $\\classNP$ to 3-colorability are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGMW.gmw_zk_hide",
+     "prove2me": "ce1d9fb9-ba3a-5996-a9f6-1b4b36978fa9",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGMW.gmw_sound",
+     "prove2me": "8f9490f8-a0e5-504b-9f93-16c342504135"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGMW.gmw_complete",
+     "prove2me": "23dd9998-55e5-5ae9-a442-db53ace35ce1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGMW.gmw_catch",
+     "prove2me": "d74f3ef0-3ac7-5011-905b-ad463be2026e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGMW.gmw_zk",
+     "prove2me": "ea31a6bf-1861-58f5-aba6-dd51d60091a8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGMW.vhide_hybrid",
+     "prove2me": "748d8a50-5377-5eac-aa34-c9f6ebddeb25"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/hash-function-to-zkp-gmw91.md",
    "slug": "hash-function-to-zkp-gmw91",
@@ -20601,8 +21012,67 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "class": "The conclusion carries an efficiency requirement, sublinear server time after preprocessing, that lies outside the RTV04 axes."
+    "class": "The conclusion carries an efficiency requirement, sublinear server time after preprocessing, that lies outside the RTV04 axes.",
+    "formal": "Proved with explicit parameters and no running times. For prime $d$, $N \\le d^m$, an algebraic somewhat homomorphic encryption scheme correct for $d^m$ terms and total degree $D > m(d-1)$, and a correct preprocessing scheme for polynomial evaluation reading at most $t$ cells, the DEPIR of Algorithm 4.3 is perfectly correct, each answer depends on at most $t$ cells, and the $k$-query advantage of an adaptive adversary equals $k$ times the CPA advantage of a fixed reduction. With the Brakerski–Vaikuntanathan scheme over $\\ZZ_q[Z]/(Z^n + 1)$, a $\\beta$-bounded error distribution and $2 d^{m+1} (dn(\\beta+1))^D < q$, the advantage is at most $k$ times the sum of two Ring-LWE advantages. The preprocessing data structure and the bounds on preprocessing and query time are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.depir_rlwe",
+     "prove2me": "1f0c350b-125e-5fd0-9dd0-93ea1b0381bc",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.depir_main",
+     "prove2me": "c08362b9-bb39-5c32-af2c-9de0d714000b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.depir_correct",
+     "prove2me": "dcc25985-51e7-571a-8ed8-c242c37f5281"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.depir_secure",
+     "prove2me": "722176ec-eb48-5eaa-af28-c9fb30dcd26e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.depir_hybrid",
+     "prove2me": "9a3f48d7-b613-5a4e-afb3-00c29ff82bb2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.bv_correct",
+     "prove2me": "26692cd3-022f-50bb-a0e0-db959a0a7c10"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.bv_secure",
+     "prove2me": "e3cd7570-6ffe-5aae-8d36-2a1cd8670625"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.interp_spec",
+     "prove2me": "fa636159-6211-5024-8474-385896838df2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.to_poly",
+     "prove2me": "eb11c04a-c64a-57af-ba8f-888e69690625"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.option_a",
+     "prove2me": "03b0b51e-5964-5650-8f3e-3ce786d52ab3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW.negacyclic_norm",
+     "prove2me": "6587b57d-bd80-5926-8590-22cf2aaa0192"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/lwe-to-depir-lmw23.md",
    "slug": "lwe-to-depir-lmw23",
@@ -22530,8 +23000,22 @@
    "heuristic": false,
    "securityLoss": "none",
    "rationale": {
-    "class": "The construction runs the OLDC's algorithms as oracles, and the reduction runs any secret-key privacy adversary as an oracle, answering it with a uniformly random encoding and the OLDC's positions."
+    "class": "The construction runs the OLDC's algorithms as oracles, and the reduction runs any secret-key privacy adversary as an oracle, answering it with a uniformly random encoding and the OLDC's positions.",
+    "formal": "The formalized compiler encrypts each codeword symbol under a symmetric encryption scheme rather than a one-time pad: for a fixed database, fixed non-challenge indices and a challenge pair $(i_0, i_1)$, the passive-server advantage is at most two encryption advantages plus one OLDC obliviousness advantage of fixed reductions, and a correct OLDC with a correct encryption scheme gives a correct scheme. The one-time-pad compiler of the Statement, with no loss, and the efficiency claims are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.oldc_depir",
+     "prove2me": "d66b4c3a-5d15-51f0-bd2b-2070beb4e0c8",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOLDC.compile_correct",
+     "prove2me": "a0cb4432-ecdf-50a2-9b72-9b76a8dae67d"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/oblivious-locally-decodable-code-to-passive-sk-depir.md",
    "slug": "oblivious-locally-decodable-code-to-passive-sk-depir",
@@ -23179,8 +23663,37 @@
    "securityLoss": "additive: of order κ q / 2^κ for q random-oracle queries, plus κ times the base-OT advantage",
    "rationale": {
     "class": "The extension calls the base OT and the hash only as oracles, and the simulation runs any semi-honest adversary only as an oracle.",
-    "model": "The hash is modelled as a random oracle; IKNP03 also state the result for a correlation-robust hash function in the standard model."
+    "model": "The hash is modelled as a random oracle; IKNP03 also state the result for a correlation-robust hash function in the standard model.",
+    "formal": "Proved for semi-honest parties with ideal base transfers: the receiver outputs its chosen strings, the sender's view has the same distribution for any two choice vectors, the advantage of a distinguisher on the receiver's view equals the correlation-robustness advantage of a fixed reduction against the hash, a uniform random function is correlation robust up to $q/2^\\kappa$ for $q$ queries, and with a random oracle every distinguisher making at most $q$ queries has advantage at most $(q + m)/2^\\kappa$. The base-OT protocol, its advantage term and the efficiency claims are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOT.iknp_ro",
+     "prove2me": "18a133f3-ab4e-5c59-9a5d-f4ad981eac3c",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOT.iknp_correct",
+     "prove2me": "f4d61913-5fb2-54aa-a054-5e0cae518dbd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOT.iknp_receiver",
+     "prove2me": "06290f91-e763-5483-9179-4147dbf35fea"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOT.iknp_sender",
+     "prove2me": "9a968478-4b49-5bac-b46e-cc54e7f74ebe"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOT.ro_cr",
+     "prove2me": "de8d260b-9423-5494-bf9d-09ca01570833"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ot-to-ot-extension-iknp03.md",
    "slug": "ot-to-ot-extension-iknp03",
@@ -23829,8 +24342,22 @@
    "heuristic": false,
    "securityLoss": "a factor ℓ (the output length) from the hybrid argument, plus the polynomial loss of Goldreich–Levin decoding",
    "rationale": {
-    "class": "The generator evaluates the permutation only as an oracle, and the reduction turns any distinguisher, used only as an oracle, into a predictor for the inner-product bit and then, by Goldreich–Levin decoding, into an inverter."
+    "class": "The generator evaluates the permutation only as an oracle, and the reduction turns any distinguisher, used only as an oracle, into a predictor for the inner-product bit and then, by Goldreich–Levin decoding, into an inverter.",
+    "formal": "Only the step from a hard-core predicate to the generator is formalized: for a permutation $f$ of a finite set $X$, any $h : X \\to \\bits$ and any $m$, a distinguisher for the $m$ bits $h(f^j(x))$, output in the order that makes each unpredictable from those before it, has advantage at most the sum over the $m$ positions of the hard-core advantages of fixed reductions, each predicting $h(x)$ from $f(x)$. The generator outputs neither $\\pi^\\ell(x)$ nor $r$, and the Goldreich–Levin theorem is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPRG.bm_prg",
+     "prove2me": "f7ca6562-2090-5b43-8d4f-ca743848bca5",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRG.bm_nb",
+     "prove2me": "6d5df7d9-73d4-50d5-af12-3bcb9d52c655"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/owp-to-prg-yao82a-gl89.md",
    "slug": "owp-to-prg-yao82a-gl89",
@@ -24108,6 +24635,42 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Proved with concrete bounds for the scheme of CHKV25 over an abstract linearly homomorphic encryption scheme: the advantage of every adversary is at most the sum, over the challenge bit, of one advantage against the linearly homomorphic scheme, two key-dependent-message advantages for sparse LPN, whose key-dependent-message security (Lemma 2.4) is taken as an assumption, and one sparse-LPN advantage of fixed reductions (Theorem 3.1); and compacting and decrypting a sum of $M$ products of $d$ independent $(t, \\varepsilon)$-good ciphertexts, each product taking a fresh left operand, fails with probability at most $M\\varepsilon\\sum_{j<d} t^j$ (Claim B.5). The parameter setting that gives $O(\\log\\secpar/\\log\\log\\secpar)$ multiplications and the ciphertext length are not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySHE.she_secure",
+     "prove2me": "58815de5-3f36-50c1-905e-7a66b6f0316b",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySHE.she_correct",
+     "prove2me": "280efbc5-7ec4-5c90-825c-a179b122abbe"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySHE.fresh_err",
+     "prove2me": "368a151b-efd8-5768-b949-32ef9b5620aa"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySHE.fresh_good",
+     "prove2me": "78d86d23-adc2-5a31-864f-ca157e926b0f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySHE.good_closure",
+     "prove2me": "87b75ba8-20a4-56f9-93c7-c63f059a7588"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySHE.chain_good",
+     "prove2me": "f209885b-abc2-560d-af5b-3173f4841273"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/partially-homomorphic-encryption-phe-and-sparse-learning-parity-with-noise-to-somewhat-homomorphic-encryption-she-chkv25.md",
    "slug": "partially-homomorphic-encryption-phe-and-sparse-learning-parity-with-noise-to-somewhat-homomorphic-encryption-she-chkv25",
@@ -25632,8 +26195,32 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "class": "The scheme calls the PRF only as an oracle, through a dual-key cipher, and the privacy reduction runs any adversary as an oracle to distinguish the PRF from a random function."
+    "class": "The scheme calls the PRF only as an oracle, through a dual-key cipher, and the privacy reduction runs any adversary as an oracle to distinguish the PRF from a random function.",
+    "formal": "Proved for Yao's garbling with point-and-permute, with the dual-key cipher $F(k_a, \\cdot) \\oplus F(k_b, \\cdot)$, of every well-formed circuit with $n$ input wires and $G$ gates: evaluation is perfectly correct, and for every input $x$ a distinguisher between the garbling of $x$ and a simulation from the circuit and its output has advantage at most the sum of the PRF advantages of $n + G$ fixed reductions, each making $8G$ non-adaptive queries. The circuit is side information; obliviousness and authenticity are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityYao.yao_private",
+     "prove2me": "05f9987f-5e07-5639-9314-b10a4b99d1d4",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityYao.yao_correct",
+     "prove2me": "98cddcca-6402-51fa-b990-8b0c20845e88"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityYao.hyb_step",
+     "prove2me": "5bcc007f-9bba-569e-afb0-e0183dc4249f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityYao.hyb_last",
+     "prove2me": "6946d20f-c9e3-5a0d-b14d-8353fb472323"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prf-to-garbled-circuits-bhr12.md",
    "slug": "prf-to-garbled-circuits-bhr12",
@@ -26208,8 +26795,22 @@
    "heuristic": false,
    "securityLoss": "hiding: at most twice the PRG advantage of the length-tripling $G$, and stretching a given PRG to $G$ adds its own loss; binding: statistical, error at most $2^{-\\secpar}$",
    "rationale": {
-    "class": "The committer calls the PRG only as an oracle, the hiding reduction runs any distinguisher as an oracle in two PRG hybrids, and binding is statistical and needs no reduction."
+    "class": "The committer calls the PRG only as an oracle, the hiding reduction runs any distinguisher as an oracle in two PRG hybrids, and binding is statistical and needs no reduction.",
+    "formal": "Proved for any $G : S \\to V$ into a finite abelian group $V$ ($S = \\bits^\\secpar$, $V = \\bits^{3\\secpar}$ under XOR gives the Statement), with unbounded parties and explicit black-box reductions: a committer opens one commitment to both bits with probability at most $|S|^2/|V|$ over the receiver's uniform $\\pp$, and a receiver that chooses $\\pp$ has hiding advantage at most the sum of the PRG advantages of two fixed reductions; stretching a PRG to $G$ is not part of these theorems."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCoin.naor_binding",
+     "prove2me": "b0c58459-51ee-5814-97d8-22249ee1549e",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCoin.naor_hiding",
+     "prove2me": "ce7d27cb-8ac6-569c-8cde-883e67e2d5e4"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prg-to-com-naor91.md",
    "slug": "prg-to-com-naor91",
@@ -26451,8 +27052,27 @@
    "securityLoss": "tight up to an additive term from a signing salt colliding with an earlier H-query, negligible when 2^{-k} is",
    "rationale": {
     "class": "The scheme is fixed, and the reduction runs the forger once as an oracle and programs the random oracle.",
-    "model": "The reduction programs the random oracles to embed the CDH instance and to simulate signatures."
+    "model": "The reduction programs the random oracles to embed the CDH instance and to simulate signatures.",
+    "formal": "Proved for a fixed group of prime order $p$, a finite salt set $R$, every nonempty challenge set $C \\subseteq \\ZZ_p$ and lazily sampled random oracles: a forger making at most $q_1$ queries to $H$, $q_2$ queries to the challenge oracle and $q_S$ signing queries has advantage at most $\\Adv^{\\mathrm{cdh}}_{\\calB} + q_S(q_1 + q_S)/|R| + q_S(q_2 + q_S)/p + (q_2 + 1)/|C|$ for a reduction $\\calB$ fixed before the forger that runs it once."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityEDL.edl_security",
+     "prove2me": "68908500-436c-58ca-aad1-d95c2ef63e77",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEDL.edl_sim_bound",
+     "prove2me": "97ffc428-1a47-567d-8233-2281c95011cb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityEDL.edl_extract",
+     "prove2me": "b0d5c981-69e3-50f1-a1e3-e77881d5c04d"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prime-order-cdh-to-edl-signature-gj03.md",
    "slug": "prime-order-cdh-to-edl-signature-gj03",
@@ -26533,8 +27153,42 @@
    "securityLoss": "tight",
    "rationale": {
     "class": "The scheme is fixed, and the distinguisher runs the forger once as an oracle and programs the random oracle.",
-    "model": "The distinguisher programs the random oracle to simulate signatures."
+    "model": "The distinguisher programs the random oracle to simulate signatures.",
+    "formal": "Proved for a fixed group of prime order $p$, every nonempty challenge set $C \\subseteq \\ZZ_p$ and a lazily sampled random oracle: a forger making at most $q_H$ hash and $q_S$ signing queries has advantage at most $\\Adv^{\\mathrm{ddh}}_{\\calB} + q_S(q_H + q_S)/p + 1/p + (q_H + 1)/|C|$ for a distinguisher $\\calB$ fixed before the forger that runs it once."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityKW.kw_security",
+     "prove2me": "ab9335e1-aadc-5f0d-8ff1-9b45e9efe2f1",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKW.kw_sim_bound",
+     "prove2me": "ceb0bf99-88ee-58b4-8f20-f7e660a8d044"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKW.kw_nonDH_bound",
+     "prove2me": "ef8b6f8d-f81d-515a-b1ff-fca61535cccc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKW.cp_special_soundness",
+     "prove2me": "0f8f4c9d-b2a5-5345-9d0e-38e10abebaf8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKW.cp_hvzk",
+     "prove2me": "716b4dd4-dd4b-5867-a79c-d08df6a3746a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKW.cp_soundness",
+     "prove2me": "450f5053-649c-5703-bd73-45ae4b37cb78"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prime-order-ddh-to-katz-wang-signature-kw03.md",
    "slug": "prime-order-ddh-to-katz-wang-signature-kw03",
@@ -26912,14 +27566,39 @@
    "securityLoss": "impersonation advantage $\\varepsilon \\ge 1/|C|$ yields DLOG advantage at least $(1 - 1/p)(\\varepsilon - 1/|C|)^2$",
    "rationale": {
     "class": "The protocol is fixed and uses only the group operation, and the reduction plays the honest prover with a key it knows and runs the impersonator only as an oracle, rewinding it.",
-    "formal": "Only special soundness is proved; security against impersonation under active attack is not formalized."
+    "formal": "Proved for a fixed cyclic group of prime order $p$ generated by $g$ and every nonempty challenge set $C \\subseteq \\ZZ_p$: an active impersonator with advantage $\\varepsilon$ yields DLOG advantage at least $(1 - 1/p)(\\varepsilon^2 - \\varepsilon/|C|)$ for a reduction fixed before the impersonator that rewinds it once."
    },
    "formal": [
     {
      "kind": "theorem",
+     "lean": "CityOkamoto.okamoto_active_security",
+     "prove2me": "e9111d28-9d51-5a6e-a0fb-389791319aa7",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
      "lean": "CryptologyCity.okamoto_special_soundness",
-     "prove2me": "f67b7900-8de7-5248-9c4e-58866a546203",
-     "covers": "part"
+     "prove2me": "f67b7900-8de7-5248-9c4e-58866a546203"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOkamoto.okamoto_wi",
+     "prove2me": "6e3f0e25-5e1e-5adb-8b1f-043235e31ffb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOkamoto.okamoto_hvzk",
+     "prove2me": "66e52af1-f76b-526e-aaf3-517fc243d726"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOkamoto.witness_collision",
+     "prove2me": "dc859ba4-32f4-5863-aa30-774fb47a9321"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOkamoto.okamoto_reset",
+     "prove2me": "81fa64ce-9972-5404-ae6a-8d10a4917372"
     }
    ],
    "status": "draft",
@@ -28221,8 +28900,27 @@
    "heuristic": false,
    "securityLoss": "the random OT's correctness error, and a factor $2$ in each privacy advantage (left-or-right OT games against real-or-random random-OT games); none beyond them",
    "rationale": {
-    "class": "The protocol runs the random OT once as a black box, and each privacy reduction runs the OT adversary only as an oracle against the matching random-OT game."
+    "class": "The protocol runs the random OT once as a black box, and each privacy reduction runs the OT adversary only as an oracle against the matching random-OT game.",
+    "formal": "Proved given the random-OT correlation, with $(r_0, r_1)$ and $c'$ uniform, for semi-honest parties: the receiver outputs $x_c$, the sender's view has the same distribution for both choice bits, and the receiver's view has the same distribution for any two sender inputs that agree on $x_c$. The composition with a random-OT protocol is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOT.beaver_sender",
+     "prove2me": "281e2172-edbe-5354-aa3a-4976dea75028",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOT.beaver_correct",
+     "prove2me": "991862e0-8f30-5434-99b0-83c4e08009c9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOT.beaver_receiver",
+     "prove2me": "11c8a197-0b08-58bf-8576-01ae4d2fe388"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/random-ot-to-ot.md",
    "slug": "random-ot-to-ot",
@@ -28786,8 +29484,22 @@
    "heuristic": false,
    "securityLoss": "tight: one factoring call; the factoring advantage on the factoring game is within Pr[p = q], which is negligible, of the RSA advantage for GrGen_R",
    "rationale": {
-    "class": "The fixed reduction calls the factoring algorithm once as an oracle and never uses its code."
+    "class": "The fixed reduction calls the factoring algorithm once as an oracle and never uses its code.",
+    "formal": "Proved for every fixed key $(n, e, d)$ with $n = pq$ for distinct primes: a fixed inverter that calls a factoring algorithm once inverts $x^e$ for a uniform unit $x$ exactly as often as the algorithm factors $n$, and $(p, q)$ is computed from $n$ and $\\phi(n)$. The modulus is fixed, not sampled, so the comparison of $\\GrGen_R$ with the factoring game is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.fac_red",
+     "prove2me": "648a3819-caa8-5c23-bcdd-6a39c10c4c6c",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.phi_factor",
+     "prove2me": "04c41b6c-b3a6-5b20-be29-d6f7236fb5e3"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/fac-to-rsa-rsa78.md",
    "slug": "fac-to-rsa-rsa78",
@@ -28867,6 +29579,17 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "polynomial: a CPA adversary with advantage $\\varepsilon$ predicts the least-significant bit of $x$ from $(n, e, x^e \\bmod n)$ with the same advantage, and ACGS88 turn such a predictor into an RSA inverter running in time $\\poly(\\log n, 1/\\varepsilon)$",
+   "rationale": {
+    "formal": "Only the step from a hard-core predicate to the scheme is formalized, for every fixed key and every predicate $h$ on $\\ZZ_n$: decryption inverts encryption, and the CPA advantage of every adversary is exactly twice the advantage of a fixed reduction in predicting $h(x)$ from $x^e$ for a uniform unit $x$. That the least-significant bit is hard-core under the RSA assumption is not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.bit_pke",
+     "prove2me": "b4941c9d-e576-5647-84eb-497be5b341e3",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/rsa-to-pke-rsa78.md",
    "slug": "rsa-to-pke-rsa78",
@@ -28892,8 +29615,22 @@
    "heuristic": false,
    "securityLoss": "none: an inverter for the family is an RSA solver with the same advantage",
    "rationale": {
-    "class": "The family uses only the modulus generator and arithmetic modulo the sampled modulus, and the reduction passes its RSA challenge unchanged to any inverter, called once as an oracle."
+    "class": "The family uses only the modulus generator and arithmetic modulo the sampled modulus, and the reduction passes its RSA challenge unchanged to any inverter, called once as an oracle.",
+    "formal": "Only the permutation structure is formalized, for distinct primes $p, q$: $m \\mapsto m^e$ is a bijection of $\\ZZ_{pq}$ iff $\\gcd(e, \\lambda(pq)) = 1$, and $(m^e)^d = m$ for all $m \\in \\ZZ_{pq}$ iff $ed \\equiv 1 \\pmod{\\lambda(pq)}$, which $ed \\equiv 1 \\pmod{\\phi(pq)}$ implies. The domain sampler and the identification of one-wayness with the RSA assumption are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.perm_iff",
+     "prove2me": "9544e2db-de67-5b3d-a6d0-782f8451b1e9",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.correct_iff",
+     "prove2me": "179fc69b-33cf-5cae-9e31-e6ee32aceda2"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/rsa-to-tdp-rsa78.md",
    "slug": "rsa-to-tdp-rsa78",
@@ -30051,8 +30788,27 @@
    "heuristic": false,
    "securityLoss": "factor $O(\\ell d)$ for depth $d$ and $\\ell$-bit secret keys, from the hybrid over the bitwise encryptions of the secret keys along the chain",
    "rationale": {
-    "class": "Bootstrapping homomorphically evaluates the SHE scheme's own augmented decryption circuit, so the construction depends on the scheme's code and no black-box class applies."
+    "class": "Bootstrapping homomorphically evaluates the SHE scheme's own augmented decryption circuit, so the construction depends on the scheme's code and no black-box class applies.",
+    "formal": "Proved for an abstract bit-encryption scheme whose secret keys are $\\ell$-bit strings and a chain of $L$ independent key pairs: if the keys are bootstrappable, every layered NAND circuit of depth $d \\le L$ is evaluated correctly, and the CPA advantage of every adversary on $k$-bit messages is at most the sum of $2L$ advantages on $\\ell$-bit messages and one on $k$-bit messages of fixed reductions against the base scheme, each of which a hybrid bounds by single-bit advantages. Circuits that are not layered need padding, which is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFHE.lev_cpa",
+     "prove2me": "37b76201-108b-5d59-a8e6-2271c0e68e36",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFHE.lev_correct",
+     "prove2me": "7125b695-5232-5492-bf2c-4f445aec8f4c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFHE.vec_hybrid",
+     "prove2me": "6583f24f-d8bd-5775-aa27-c110e0619e46"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/somewhat-homomorphic-encryption-she-to-he-gen09.md",
    "slug": "somewhat-homomorphic-encryption-she-to-he-gen09",
@@ -32685,8 +33441,17 @@
    "rationale": {
     "class": "The scheme evaluates and inverts the permutation only as an oracle, and the reduction runs any forger once as an oracle, planting its challenge in one random-oracle answer.",
     "model": "The reduction programs the hash onto the permutation's domain, answering every other query with the image of a point it chose.",
-    "securityLoss": "The inverter guesses which of the forger's at most $q_H$ hash queries on new messages, or its unhashed forged message, carries the challenge, and each of the at most $q_H + q_S$ hash points it samples itself costs $\\nu$."
+    "securityLoss": "The inverter guesses which of the forger's at most $q_H$ hash queries on new messages, or its unhashed forged message, carries the challenge, and each of the at most $q_H + q_S$ hash points it samples itself costs $\\nu$.",
+    "formal": "Proved only for the RSA permutation on $\\ZZ_n^*$ under a fixed key, with a uniform random oracle on a finite message space and Coron's partitioning in place of guessing a hash query: a forger making at most $q_S$ signing queries and any number of hash queries has advantage at most $e(q_S + 1)$, with $e$ the base of the natural logarithm, times the RSA advantage of a fixed reduction that runs it once. A general trapdoor permutation with an imperfect domain sampler is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityRSA.fdh",
+     "prove2me": "850c2906-90b7-5c09-896a-fb6a163e6e0e",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/tdp-to-ds-br93.md",
    "slug": "tdp-to-ds-br93",
@@ -34724,8 +35489,22 @@
     "[[Cle86 - Limits on the security of coin flips when half the processors are faulty|Cle86]]"
    ],
    "rationale": {
-    "class": "Cleve's fail-stop adversary breaks every coin-flipping protocol over authenticated channels whatever its assumptions or proof, so every reduction is ruled out."
+    "class": "Cleve's fail-stop adversary breaks every coin-flipping protocol over authenticated channels whatever its assumptions or proof, so every reduction is ruled out.",
+    "formal": "Proved for two-party protocols of $r \\ge 1$ messages whose honest parties always output the same bit: one of $4r-1$ fail-stop attacks, fixed before the protocol and evaluating only the protocol's own functions, biases the other party's output by at least $1/(8r-2)$; the biases of the $4r-1$ attacks sum to at least $1/2$. Protocols whose honest parties may disagree are not covered."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCoin.cleve",
+     "prove2me": "ff3863a9-b01c-51ce-bd49-1bd7bbe41cf3",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCoin.cleve_sum",
+     "prove2me": "a33ca326-0e28-5e40-9c77-879ac8c04527"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-authenticated-channels-to-fair-coin-flipping-cle86.md",
    "slug": "no-authenticated-channels-to-fair-coin-flipping-cle86",
@@ -37497,8 +38276,67 @@
     "[[HPY26 - Lower Bounds for PIR with Preprocessing from Blackbox Cryptography|HPY26]]"
    ],
    "rationale": {
-    "class": "HPY26 rule out constructions whose key generation and database encoding make no oracle queries, a restriction on the construction that the vocabulary has no class for."
+    "class": "HPY26 rule out constructions whose key generation and database encoding make no oracle queries, a restriction on the construction that the vocabulary has no class for.",
+    "formal": "Proved for schemes with a cryptographic oracle whose key generation and database encoding make no oracle queries, with privacy required only against adversaries making as many oracle queries as the honest server. A family that is $\\varepsilon$-correct for $k$ queries with an $s$-bit key, $s = \\omega(\\log(n + \\ell))$, $27s \\le k \\le 0.19n$, $\\varepsilon \\ge 2^{4-s}$ and server views of $o(n)$ bits is not $\\delta$-private for $\\delta \\le \\varepsilon/3$; and for large $n$ no scheme with an empty key that is $9/10$-correct with a server view of fewer than $n/100$ bits is $1/20$-private. Virtual black-box obfuscation is not modelled separately from the oracle."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.main",
+     "prove2me": "fc0d1529-2915-52aa-b6cb-afa53b2769a0",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.no_depir",
+     "prove2me": "92f6bc1a-672e-5cb0-90ab-d8d05481bd50"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.no_pir",
+     "prove2me": "da618454-2264-5768-8308-7618483c5dc8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.no_pir_comm",
+     "prove2me": "087822f0-9e1f-5fb7-8312-c19122e5194d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.no_pir_perfect",
+     "prove2me": "18f57b38-2f5e-5f2b-acfa-2d89a279a931"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.compress",
+     "prove2me": "a09e8076-1b30-50a0-9c77-e3675d26f0d3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.compress_perfect",
+     "prove2me": "c4b49f25-050c-5f9e-99e8-1c2ca5d026d7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.guess_hint",
+     "prove2me": "3e06f761-251d-5021-ad3d-06b555eab514"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.subkey_bound",
+     "prove2me": "33a110b2-c992-5a8d-841b-b788c2574882"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.dual_pir_bound",
+     "prove2me": "ac78bc36-9780-5ca2-98bf-c16bc9ad6766"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PIRLB.index_bound",
+     "prove2me": "8958cd12-d1dd-5e12-b233-b8fbb7f7b853"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-rom-to-pk-depir-hpy26.md",
    "slug": "no-rom-to-pk-depir-hpy26",

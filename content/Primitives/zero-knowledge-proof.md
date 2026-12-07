@@ -23,6 +23,19 @@ variants:
   four-message-zk-argument: "#four-message-zero-knowledge-arguments"
   concurrent-zk-argument: "#concurrent-zero-knowledge-arguments"
   concurrent-zk-proof: "#concurrent-zero-knowledge-proofs"
+formal:
+  - theorem: CitySigma.or_shvzk
+    prove2me: db04fc46-0353-5a4b-a4a9-113194762e4a
+  - theorem: CitySigma.or_complete
+    prove2me: 36dfd5bc-2cb2-5ba6-8135-b1b30953d0bc
+  - theorem: CitySigma.or_special_sound
+    prove2me: 7d9fd7cb-0ac7-5a93-9b96-20957c399735
+  - theorem: CitySigma.and_sigma
+    prove2me: df9fc7b1-d8f7-562a-aea0-441900c2026c
+  - theorem: CitySigma.fs_sound
+    prove2me: 082d1399-ac57-511f-868a-207e71002cf1
+  - theorem: CitySigma.fs_sound_d
+    prove2me: 004a19e3-1755-551f-a2ce-a2ae9de15d6f
 ---
 
 # Zero-knowledge proof

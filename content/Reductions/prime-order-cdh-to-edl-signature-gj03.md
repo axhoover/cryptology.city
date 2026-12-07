@@ -15,6 +15,15 @@ security-loss: "tight up to an additive term from a signing salt colliding with 
 rationale:
   class: "The scheme is fixed, and the reduction runs the forger once as an oracle and programs the random oracle."
   model: "The reduction programs the random oracles to embed the CDH instance and to simulate signatures."
+  formal: "Proved for a fixed group of prime order $p$, a finite salt set $R$, every nonempty challenge set $C \\subseteq \\ZZ_p$ and lazily sampled random oracles: a forger making at most $q_1$ queries to $H$, $q_2$ queries to the challenge oracle and $q_S$ signing queries has advantage at most $\\Adv^{\\mathrm{cdh}}_{\\calB} + q_S(q_1 + q_S)/|R| + q_S(q_2 + q_S)/p + (q_2 + 1)/|C|$ for a reduction $\\calB$ fixed before the forger that runs it once."
+formal:
+  - theorem: CityEDL.edl_security
+    prove2me: 68908500-436c-58ca-aad1-d95c2ef63e77
+    covers: statement
+  - theorem: CityEDL.edl_sim_bound
+    prove2me: 97ffc428-1a47-567d-8233-2281c95011cb
+  - theorem: CityEDL.edl_extract
+    prove2me: b0d5c981-69e3-50f1-a1e3-e77881d5c04d
 ---
 
 # Prime-order CDH ⇒ EDL signatures

@@ -16,6 +16,13 @@ source:
   - "[[Cle86 - Limits on the security of coin flips when half the processors are faulty|Cle86]]"
 rationale:
   class: "Cleve's fail-stop adversary breaks every coin-flipping protocol over authenticated channels whatever its assumptions or proof, so every reduction is ruled out."
+  formal: "Proved for two-party protocols of $r \\ge 1$ messages whose honest parties always output the same bit: one of $4r-1$ fail-stop attacks, fixed before the protocol and evaluating only the protocol's own functions, biases the other party's output by at least $1/(8r-2)$; the biases of the $4r-1$ attacks sum to at least $1/2$. Protocols whose honest parties may disagree are not covered."
+formal:
+  - theorem: CityCoin.cleve
+    prove2me: ff3863a9-b01c-51ce-bd49-1bd7bbe41cf3
+    covers: part
+  - theorem: CityCoin.cleve_sum
+    prove2me: a33ca326-0e28-5e40-9c77-879ac8c04527
 ---
 
 # No reduction from authenticated channels to fair coin flipping

@@ -14,6 +14,13 @@ source:
 security-loss: "additive: the collision-finding advantage plus $2^h$ times the one-time-signature advantage, from planting the one-time challenge key at a uniformly random one of the $2^h$ leaves"
 rationale:
   class: "The construction calls the one-time signature scheme and the hash function only as oracles, and the reduction runs any forger as an oracle and outputs a hash collision at some tree node or a one-time forgery."
+  formal: "Proved for an abstract one-time scheme $\\Sigma$, a fixed unkeyed node hash $Y \\times Y \\to Y$, a fixed leaf hash of one-time verification keys and every height: a forger against the $2^h$-leaf scheme, whose signing queries use distinct leaves, has advantage at most $2^h$ times the one-time advantage of a fixed reduction plus the probability that a second fixed reduction outputs a collision of the node or leaf hash; honest authentication paths recompute the root, and any other leaf value with a path to the root yields a collision of the node hash. The hashes are unkeyed, so collision resistance is stated through the explicit collision finder, and correctness of $\\DS$ beyond authentication paths is not formalized."
+formal:
+  - theorem: CityHBS.merkle_sig
+    prove2me: 2966ffd0-a984-5101-b416-ef475bf748e0
+    covers: part
+  - theorem: CityHBS.merkle_tree
+    prove2me: 6a30b3b3-3934-50ca-b684-12f692bee63f
 ---
 
 # Arbitrary-length CRHF + One-time signature ⇒ Stateful DS (Merkle)

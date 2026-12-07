@@ -8,6 +8,15 @@ title: Multi-server Private Information Retrieval
 id: it-pir
 variants:
   computational-multi-server-pir: "#computational-multi-server-pir"
+formal:
+  - theorem: CityITPIR.lee_six
+    prove2me: 3df306bb-1842-54ad-968b-f88ad83338f4
+  - theorem: CityITPIR.lee_answer_bound
+    prove2me: 913cb465-2370-56d6-863d-64f60d2b2892
+  - theorem: CityITPIR.kt_query_bound
+    prove2me: 3704001b-5d1c-5791-a909-3b34e333cb6b
+  - theorem: CityITPIR.single_server
+    prove2me: 0983e838-fbf5-5a2c-ab02-b4db0047620d
 ---
 
 # Multi-server Private Information Retrieval

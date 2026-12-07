@@ -15,6 +15,21 @@ security-loss: "tight"
 rationale:
   class: "The scheme is fixed, and the distinguisher runs the forger once as an oracle and programs the random oracle."
   model: "The distinguisher programs the random oracle to simulate signatures."
+  formal: "Proved for a fixed group of prime order $p$, every nonempty challenge set $C \\subseteq \\ZZ_p$ and a lazily sampled random oracle: a forger making at most $q_H$ hash and $q_S$ signing queries has advantage at most $\\Adv^{\\mathrm{ddh}}_{\\calB} + q_S(q_H + q_S)/p + 1/p + (q_H + 1)/|C|$ for a distinguisher $\\calB$ fixed before the forger that runs it once."
+formal:
+  - theorem: CityKW.kw_security
+    prove2me: ab9335e1-aadc-5f0d-8ff1-9b45e9efe2f1
+    covers: statement
+  - theorem: CityKW.kw_sim_bound
+    prove2me: ceb0bf99-88ee-58b4-8f20-f7e660a8d044
+  - theorem: CityKW.kw_nonDH_bound
+    prove2me: ef8b6f8d-f81d-515a-b1ff-fca61535cccc
+  - theorem: CityKW.cp_special_soundness
+    prove2me: 0f8f4c9d-b2a5-5345-9d0e-38e10abebaf8
+  - theorem: CityKW.cp_hvzk
+    prove2me: 716b4dd4-dd4b-5867-a79c-d08df6a3746a
+  - theorem: CityKW.cp_soundness
+    prove2me: 450f5053-649c-5703-bd73-45ae4b37cb78
 ---
 
 # Prime-order DDH ⇒ Katz–Wang signatures

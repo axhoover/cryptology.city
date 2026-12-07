@@ -13,6 +13,15 @@ variants:
   low-exponent-rsa: "#low-exponent-rsa"
   rsa-safe-primes: "#rsa-with-safe-prime-moduli"
   rsa-uniform-primes: "#rsa-with-uniform-prime-moduli"
+formal:
+  - theorem: CityRSA.rsr
+    prove2me: 99469692-bceb-592e-bfd8-677e45e8192a
+  - theorem: CityRSA.amplify
+    prove2me: 3d936d91-6473-552c-a662-94d06741952a
+  - theorem: CityRSA.miller
+    prove2me: 855152e7-1731-5acb-af0b-171c2313d55d
+  - theorem: CityRSA.hastad_attack
+    prove2me: 1d7a4918-86df-52a5-b389-60a8b393b788
 ---
 
 # RSA Assumption

@@ -16,6 +16,31 @@ source:
   - "[[HPY26 - Lower Bounds for PIR with Preprocessing from Blackbox Cryptography|HPY26]]"
 rationale:
   class: "HPY26 rule out constructions whose key generation and database encoding make no oracle queries, a restriction on the construction that the vocabulary has no class for."
+  formal: "Proved for schemes with a cryptographic oracle whose key generation and database encoding make no oracle queries, with privacy required only against adversaries making as many oracle queries as the honest server. A family that is $\\varepsilon$-correct for $k$ queries with an $s$-bit key, $s = \\omega(\\log(n + \\ell))$, $27s \\le k \\le 0.19n$, $\\varepsilon \\ge 2^{4-s}$ and server views of $o(n)$ bits is not $\\delta$-private for $\\delta \\le \\varepsilon/3$; and for large $n$ no scheme with an empty key that is $9/10$-correct with a server view of fewer than $n/100$ bits is $1/20$-private. Virtual black-box obfuscation is not modelled separately from the oracle."
+formal:
+  - theorem: PIRLB.main
+    prove2me: fc0d1529-2915-52aa-b6cb-afa53b2769a0
+    covers: part
+  - theorem: PIRLB.no_depir
+    prove2me: 92f6bc1a-672e-5cb0-90ab-d8d05481bd50
+  - theorem: PIRLB.no_pir
+    prove2me: da618454-2264-5768-8308-7618483c5dc8
+  - theorem: PIRLB.no_pir_comm
+    prove2me: 087822f0-9e1f-5fb7-8312-c19122e5194d
+  - theorem: PIRLB.no_pir_perfect
+    prove2me: 18f57b38-2f5e-5f2b-acfa-2d89a279a931
+  - theorem: PIRLB.compress
+    prove2me: a09e8076-1b30-50a0-9c77-e3675d26f0d3
+  - theorem: PIRLB.compress_perfect
+    prove2me: c4b49f25-050c-5f9e-99e8-1c2ca5d026d7
+  - theorem: PIRLB.guess_hint
+    prove2me: 3e06f761-251d-5021-ad3d-06b555eab514
+  - theorem: PIRLB.subkey_bound
+    prove2me: 33a110b2-c992-5a8d-841b-b788c2574882
+  - theorem: PIRLB.dual_pir_bound
+    prove2me: ac78bc36-9780-5ca2-98bf-c16bc9ad6766
+  - theorem: PIRLB.index_bound
+    prove2me: 8958cd12-d1dd-5e12-b233-b8fbb7f7b853
 ---
 
 # No oracle-free-encoding reduction from ROM to public-key DEPIR with a sublinear key

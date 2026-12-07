@@ -10,6 +10,15 @@ variants:
   non-uniform-prg: "#security-against-non-uniform-adversaries"
   trapdoor-pseudorandom-generator: "#trapdoor-pseudorandom-generators"
   co-nondeterministic-hsg: "#hitting-set-generators-against-co-nondeterministic-circuits"
+formal:
+  - theorem: CityPRG.yao
+    prove2me: 7d5720c7-0d4d-5ca0-89a4-4cd4a16b4d49
+  - theorem: CityPRG.nb_converse
+    prove2me: 167986e1-4373-502a-bc99-76f15680bbd2
+  - theorem: CityPRG.stretch
+    prove2me: d6ce39ee-84e1-550e-98f4-fe9d8da48ad3
+  - theorem: CityPRG.hybrid
+    prove2me: b55ce8ff-15e1-5e1a-83ea-7c26206358ea
 ---
 
 # Pseudorandom generator

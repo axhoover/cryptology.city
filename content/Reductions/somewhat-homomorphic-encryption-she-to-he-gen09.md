@@ -14,6 +14,15 @@ source:
 security-loss: "factor $O(\\ell d)$ for depth $d$ and $\\ell$-bit secret keys, from the hybrid over the bitwise encryptions of the secret keys along the chain"
 rationale:
   class: "Bootstrapping homomorphically evaluates the SHE scheme's own augmented decryption circuit, so the construction depends on the scheme's code and no black-box class applies."
+  formal: "Proved for an abstract bit-encryption scheme whose secret keys are $\\ell$-bit strings and a chain of $L$ independent key pairs: if the keys are bootstrappable, every layered NAND circuit of depth $d \\le L$ is evaluated correctly, and the CPA advantage of every adversary on $k$-bit messages is at most the sum of $2L$ advantages on $\\ell$-bit messages and one on $k$-bit messages of fixed reductions against the base scheme, each of which a hybrid bounds by single-bit advantages. Circuits that are not layered need padding, which is not formalized."
+formal:
+  - theorem: CityFHE.lev_cpa
+    prove2me: 37b76201-108b-5d59-a8e6-2271c0e68e36
+    covers: statement
+  - theorem: CityFHE.lev_correct
+    prove2me: 7125b695-5232-5492-bf2c-4f445aec8f4c
+  - theorem: CityFHE.vec_hybrid
+    prove2me: 6583f24f-d8bd-5775-aa27-c110e0619e46
 ---
 
 # Bootstrappable SHE ⇒ Leveled FHE

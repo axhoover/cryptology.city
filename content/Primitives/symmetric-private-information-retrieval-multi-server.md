@@ -9,6 +9,11 @@ aliases:
   - Symmetric private information retrieval
 title: Multi-server Symmetric private information retrieval
 id: spir
+formal:
+  - theorem: PIRLB.spir_batch
+    prove2me: 573fa7cc-40d9-54cf-b6de-41e112e76898
+  - theorem: PIRLB.spir_randomness
+    prove2me: c7c2b258-889d-5164-ae3e-7fe876fc16fa
 ---
 
 # Multi-server Symmetric private information retrieval

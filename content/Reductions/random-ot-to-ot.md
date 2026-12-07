@@ -14,6 +14,15 @@ source:
 security-loss: "the random OT's correctness error, and a factor $2$ in each privacy advantage (left-or-right OT games against real-or-random random-OT games); none beyond them"
 rationale:
   class: "The protocol runs the random OT once as a black box, and each privacy reduction runs the OT adversary only as an oracle against the matching random-OT game."
+  formal: "Proved given the random-OT correlation, with $(r_0, r_1)$ and $c'$ uniform, for semi-honest parties: the receiver outputs $x_c$, the sender's view has the same distribution for both choice bits, and the receiver's view has the same distribution for any two sender inputs that agree on $x_c$. The composition with a random-OT protocol is not formalized."
+formal:
+  - theorem: CityOT.beaver_sender
+    prove2me: 281e2172-edbe-5354-aa3a-4976dea75028
+    covers: part
+  - theorem: CityOT.beaver_correct
+    prove2me: 991862e0-8f30-5434-99b0-83c4e08009c9
+  - theorem: CityOT.beaver_receiver
+    prove2me: 11c8a197-0b08-58bf-8576-01ae4d2fe388
 ---
 
 # Random OT ⇒ OT

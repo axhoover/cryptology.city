@@ -15,6 +15,11 @@ source:
 security-loss: "factor 2 in the integrity term: the CCA advantage is at most the CPA advantage plus twice the INT-CTXT advantage, at the same numbers of encryption and decryption queries"
 rationale:
   class: "The construction is the scheme itself, and both reductions run any CCA adversary as an oracle and answer its decryption queries with ⊥, the INT-CTXT adversary also forwarding each of them to its verification oracle."
+  formal: "Proved for every symmetric encryption scheme with finite key and coin spaces and all budgets $q_E, q_D$, enforced by the challenger: $\\Adv^{\\mathrm{cca}}_{\\calA} \\le \\Adv^{\\mathrm{cpa}}_{\\calB} + 2\\Adv^{\\mathrm{int\\text{-}ctxt}}_{\\calC}$ for reductions $\\calB, \\calC$ fixed before the scheme that run $\\calA$ as a black box. A decryption query on a challenge ciphertext returns $\\bot$ rather than being forbidden; running times are not formalized."
+formal:
+  - theorem: CityEtM.ae_cca
+    prove2me: 1715de3c-e97d-5496-8cd5-1668d2d1df00
+    covers: statement
 ---
 
 # AE ⇒ CCA-secure SKE

@@ -18,6 +18,11 @@ rationale:
   class: "The scheme evaluates and inverts the permutation only as an oracle, and the reduction runs any forger once as an oracle, planting its challenge in one random-oracle answer."
   model: "The reduction programs the hash onto the permutation's domain, answering every other query with the image of a point it chose."
   security-loss: "The inverter guesses which of the forger's at most $q_H$ hash queries on new messages, or its unhashed forged message, carries the challenge, and each of the at most $q_H + q_S$ hash points it samples itself costs $\\nu$."
+  formal: "Proved only for the RSA permutation on $\\ZZ_n^*$ under a fixed key, with a uniform random oracle on a finite message space and Coron's partitioning in place of guessing a hash query: a forger making at most $q_S$ signing queries and any number of hash queries has advantage at most $e(q_S + 1)$, with $e$ the base of the natural logarithm, times the RSA advantage of a fixed reduction that runs it once. A general trapdoor permutation with an imperfect domain sampler is not formalized."
+formal:
+  - theorem: CityRSA.fdh
+    prove2me: 850c2906-90b7-5c09-896a-fb6a163e6e0e
+    covers: part
 ---
 
 # TDP ⇒ DS (full-domain hash, random oracle model)

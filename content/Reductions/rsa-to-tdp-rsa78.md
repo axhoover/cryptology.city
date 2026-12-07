@@ -14,6 +14,13 @@ source:
 security-loss: "none: an inverter for the family is an RSA solver with the same advantage"
 rationale:
   class: "The family uses only the modulus generator and arithmetic modulo the sampled modulus, and the reduction passes its RSA challenge unchanged to any inverter, called once as an oracle."
+  formal: "Only the permutation structure is formalized, for distinct primes $p, q$: $m \\mapsto m^e$ is a bijection of $\\ZZ_{pq}$ iff $\\gcd(e, \\lambda(pq)) = 1$, and $(m^e)^d = m$ for all $m \\in \\ZZ_{pq}$ iff $ed \\equiv 1 \\pmod{\\lambda(pq)}$, which $ed \\equiv 1 \\pmod{\\phi(pq)}$ implies. The domain sampler and the identification of one-wayness with the RSA assumption are not formalized."
+formal:
+  - theorem: CityRSA.perm_iff
+    prove2me: 9544e2db-de67-5b3d-a6d0-782f8451b1e9
+    covers: part
+  - theorem: CityRSA.correct_iff
+    prove2me: 179fc69b-33cf-5cae-9e31-e6ee32aceda2
 ---
 
 # RSA ⇒ TDP

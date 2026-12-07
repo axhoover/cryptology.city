@@ -14,6 +14,15 @@ source:
 security-loss: ""
 rationale:
   class: "BIPW17 argue security directly from a conjecture about the scheme's own query distribution, so there is no reduction separate from the construction to classify."
+  formal: "Proved for the permuted Reed–Muller code over any finite field $\\FF$ with $D + 1$ curve points, $D \\ge d \\cdot e$ for curve degree $e$: decoding is perfectly correct, and an obliviousness adversary with oracle budget $B$ has advantage at most the sum of the advantages against Conjecture 4.2 with budget $B + 1$ of two fixed reductions. The parameter setting, the communication bound and the running times are not formalized."
+formal:
+  - theorem: CityOLDC.bipw_secure
+    prove2me: 525d7234-5d98-5b71-b8a7-8fa8598ead2c
+    covers: part
+  - theorem: CityOLDC.rm_correct
+    prove2me: b2935fee-b774-5c43-af4c-4468fd33819c
+  - theorem: CityOLDC.curve_decode
+    prove2me: 5daf33a2-e949-5553-884a-c36218c9a681
 ---
 
 # Permuted puzzles ⇒ OLDC
