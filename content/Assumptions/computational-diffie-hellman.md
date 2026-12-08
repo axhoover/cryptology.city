@@ -11,6 +11,19 @@ variants:
 formal:
   - definition: CryptologyCity_DLogGames
     prove2me: 07cbb16e-e56f-4604-b934-1edbd7b8697c
+  - theorem: CityElGamal.ow_le_cdh
+    prove2me: ecb35fc7-02f0-5783-9203-67b5f0a328d5
+  - theorem: CityElGamal.cdh_le_ow
+    prove2me: afcc79c4-5239-5780-af98-2e32d583cf1f
+  - theorem: CityTwinDH.twin_dh
+    prove2me: ae10aed3-7260-5442-9739-fc164d3b05f8
+    variant: prime-order-cdh
+  - theorem: CityTwinDH.cdh_twin_equiv
+    prove2me: 33e14062-e0b6-586c-b3b1-84b4be266580
+    variant: prime-order-cdh
+  - theorem: CityTwinDH.trapdoor_test
+    prove2me: 0f820dc6-72c5-55ea-80bc-7547f025214c
+    variant: prime-order-cdh
 ---
 
 # Computational Diffie-Hellman

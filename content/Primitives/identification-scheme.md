@@ -19,6 +19,28 @@ formal:
   - definition: CryptologyCity_DLogIdentification
     prove2me: 746d45a8-132a-53e3-a4d0-4f80e6e3b8f6
     variant: okamoto-identification-protocol
+  - theorem: CityLyu.extract_sis
+    prove2me: e9667a7b-9d67-58ba-b177-04277e71cbb6
+  - theorem: CityLyu.extract_nonzero
+    prove2me: a9bc44b6-af70-5eca-91aa-503b6e67b2ad
+  - theorem: CityLyu.hvzk
+    prove2me: bc625777-add1-5613-8cd4-5740b790156d
+  - theorem: CityLyu.witness_indist
+    prove2me: 1fe9b436-dcb8-5fc9-b6f2-84930070d2c5
+  - theorem: CityLyu.completeness
+    prove2me: a9ca33e7-7b3c-5f6f-9d5f-51dead0c9c45
+  - theorem: CityLyu.second_key
+    prove2me: de4367f0-d64c-53bf-b35a-b2ef903f2b6b
+  - theorem: CityLyu.masks_of_bound
+    prove2me: 07fbae2b-cb21-5cfd-a922-2c3b2b35afe8
+  - theorem: CityLyu.rej_box
+    prove2me: 34bbf785-85e5-5ae1-ba4a-099f2d5c9deb
+  - theorem: CityLyu.rej_one_dim
+    prove2me: c2d3060f-e1a0-51e0-9c61-555289d9d887
+  - theorem: CityLPN.hb_passive
+    prove2me: e59365e4-01e1-5831-bef2-cb8cb1ab4d64
+  - theorem: CityLPN.hb_complete
+    prove2me: a5d1b4d8-bf14-5413-a3ef-64731985709b
 ---
 
 # Identification scheme

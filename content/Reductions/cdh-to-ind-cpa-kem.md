@@ -16,6 +16,11 @@ rationale:
   class: "The KEM uses only the group generator and the random oracle, and the fixed reduction runs any KEM adversary once as an oracle, answering its random-oracle queries itself."
   model: "The reduction simulates the random oracle and reads the adversary's queries to find the Diffie–Hellman value."
   security-loss: "Until the adversary queries the oracle at the Diffie–Hellman value its view is independent of the challenge bit, and the solver guesses which query that is."
+  formal: "Proved for the hashed ElGamal encryption scheme rather than the KEM, over a fixed finite group and messages in a finite abelian group $M$ masked by $H(X^y)$: every CPA adversary making at most $q_H$ answered hash queries has advantage at most $2 q_H$ times the CDH advantage of a fixed reduction that outputs a uniformly chosen logged query. Correctness is not formalized."
+formal:
+  - theorem: CityElGamal.heg_cpa
+    prove2me: 6814271d-8f0c-51aa-b7e7-f9cfadb3ca4c
+    covers: part
 ---
 
 # CDH ⇒ IND-CPA KEM (hashed ElGamal)

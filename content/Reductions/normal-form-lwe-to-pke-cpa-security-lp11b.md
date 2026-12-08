@@ -14,6 +14,13 @@ security-loss: "a factor $2\\ell$ on the public key, by a hybrid over its $\\ell
 rationale:
   class: "The scheme uses only uniform matrices and samples of the error distribution, and each fixed reduction embeds its normal-form LWE challenge in the public key or the challenge ciphertext and runs any CPA adversary once as an oracle."
   security-loss: "The public key holds ℓ normal-form instances with one matrix, which the first reduction replaces one at a time, while the ciphertext is a single instance with n + ℓ samples."
+  formal: "Proved for one-bit messages, any modulus $q$ and separate key and encryption error distributions $\\chi_k, \\chi_e$: $\\Adv^{\\mathrm{cpa}} \\le 2\\Adv^{\\mathrm{nflwe}}_{\\calB_1} + 2\\Adv^{\\mathrm{nflwe}}_{\\calB_2}$ for two fixed reductions, and decryption never errs when the samples of $\\chi_k$ and $\\chi_e$ are bounded by $B_k$ and $B_e$ with $2B_e((m+n)B_k + 1) < \\lfloor q/2 \\rfloor$. The $\\ell$-bit scheme, the hybrid over its columns and the Gaussian tail bound are not formalized."
+formal:
+  - theorem: CityRegev.lp_cpa
+    prove2me: cdacdae1-0eca-578c-b277-8f9356d3322d
+    covers: part
+  - theorem: CityRegev.lp_correct
+    prove2me: 92b14e0c-fd6a-5f9c-92b4-e3413923427b
 ---
 
 # Normal-form LWE ⇒ CPA-secure PKE (Lindner–Peikert)

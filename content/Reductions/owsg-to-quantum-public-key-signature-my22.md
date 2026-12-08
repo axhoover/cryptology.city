@@ -14,6 +14,11 @@ source:
 security-loss: "a factor 2 from one-way state generators to signatures; none in the other direction"
 rationale:
   model: "The public keys are quantum states and the adversaries are quantum."
+  formal: "Only the direction from one-way state generators to signatures is formalized, for pure generators verified by projection and the one-bit Lamport scheme: every one-time forger receiving $T$ copies of each public-key state succeeds with probability at most twice the OWSG advantage of a fixed $T$-copy inverter. The converse direction is not formalized."
+formal:
+  - theorem: CityPRS.owsg_ots
+    prove2me: 2dff2c29-fdd2-5b0b-98ed-cc14a1ec7a0a
+    covers: part
 ---
 
 # OWSG ⇔ one-time signatures with quantum public keys

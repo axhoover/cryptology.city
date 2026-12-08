@@ -18,6 +18,13 @@ rationale:
   class: "The scheme uses only the modulus generator and arithmetic modulo the modulus, and the fixed reduction runs any forger once as an oracle, answering its signing and random-oracle queries itself."
   model: "The reduction programs both random oracles so that each image point it defines is the challenge times the e-th power of a known unit for a hash query, or the e-th power of a known unit for a signing query."
   security-loss: "The challenge is embedded in every image point defined for a hash query, so no query is guessed and only seed and hash-value collisions, cut-off sampling loops and forgeries on an unqueried hash input are lost."
+  formal: "Proved for any automorphism $f$ of a finite abelian group $G$ in place of the RSA function, with a bijective encoding $G \\cong W \\times R_s \\times \\Gamma$ in place of the leading-zero encoding into $\\ZZ_N$: every forger making at most $q_S$ signing queries and $q_H$ queries to $h$ and $g$ together has EUF-CMA advantage at most the one-wayness advantage of a fixed inverter plus $3(q_S + q_H + 1)^2(1/|R_s| + 1/|W|)$, and every signature verifies. The inverter's running time is not formalized."
+formal:
+  - theorem: CityPSS.pss_tight
+    prove2me: acb2cd47-6c65-531a-ba21-3e12a4442cea
+    covers: part
+  - theorem: CityPSS.pss_correct
+    prove2me: e87627a4-4ff2-5e1d-b528-0fb2ebbef429
 ---
 
 # RSA ⇒ DS (RSA-PSS, random oracle model)

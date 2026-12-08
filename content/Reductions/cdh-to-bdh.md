@@ -14,6 +14,11 @@ source:
 security-loss: "tight: one CDH call and one pairing evaluation"
 rationale:
   class: "The group generator is unchanged, and the fixed reduction calls the CDH solver once as an oracle and then evaluates the pairing once."
+  formal: "Proved for a fixed symmetric pairing of prime order: every CDH solver $\\calA$ gives a fixed BDH solver, which pairs $\\calA$'s answer on $(g^a, g^b)$ with $g^c$, succeeding at least as often as $\\calA$."
+formal:
+  - theorem: CityPairing.bdh_cdh
+    prove2me: 712f27a7-c296-57fb-b2db-8ba71fd7aa36
+    covers: statement
 ---
 
 # BDH ⇒ CDH

@@ -14,6 +14,19 @@ source:
 security-loss: "Tight: one call to the collision finder, $\\Adv^{\\mathrm{cr}} \\le \\Adv^{\\mathrm{sis}}$."
 rationale:
   class: "One fixed construction, $\\mathbf{z} \\mapsto \\mathbf{A}\\mathbf{z} \\bmod q$ keyed by the uniform SIS matrix, and one fixed reduction that runs any collision finder once as an oracle and outputs the difference of the colliding inputs."
+  formal: "Proved for every $n$, $q$ and number of columns $m$ with collisions over $\\bits^m$: the collision advantage of every finder equals the advantage of a fixed reduction against SIS with $\\|\\mathbf{z}\\|_\\infty \\le 1$, which implies $\\|\\mathbf{z}\\|_2 \\le \\sqrt{m} \\le \\beta$, and conversely; every key has such a solution when $q^n < 2^m$, and $(\\mathbf{A}, \\mathbf{A}\\mathbf{z})$ is within $\\frac12\\sqrt{q^n/2^m}$ of uniform. The encoding of $\\ZZ_q^n$ into $\\bits^{m-1}$ is not formalized."
+formal:
+  - theorem: CitySIS.cr_eq_sis
+    prove2me: 5e94d9f1-0219-5e59-88e9-f453dffacb0b
+    covers: part
+  - theorem: CitySIS.sis_le_cr
+    prove2me: f44f57f4-df8c-50c8-9c34-5624dc8c2e0a
+  - theorem: CitySIS.sis_total
+    prove2me: 4641fb5f-84f0-5595-8949-834c3735f5bf
+  - theorem: CitySIS.ajtai_regular
+    prove2me: 3fba6c78-499e-5874-9012-83f812dbdd20
+  - theorem: CitySIS.ow_le_cr
+    prove2me: 44ca7e2e-ffea-5dde-81cf-54d891823d17
 ---
 
 # SIS ⇒ CRHF

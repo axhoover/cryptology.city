@@ -15,6 +15,43 @@ variants:
   inhomogeneous-sis: "#isis-inhomogeneous-sis"
   ring-sis: "#ring-sis"
   trapdoor-sampling-sis: "#sis-at-trapdoor-sampling-parameters"
+formal:
+  - theorem: CitySIS.isis_le_sis
+    prove2me: b8bf11d1-13e4-501f-9010-84f9211147be
+    variant: inhomogeneous-sis
+  - theorem: CitySIS.sis_le_lwe
+    prove2me: f3ee19f4-9e8d-534b-acc8-3d64833d2409
+  - theorem: CitySIS.com_binding
+    prove2me: fc6c6b8d-a139-508c-a0e1-910f8e7cc332
+  - theorem: CitySIS.com_hiding
+    prove2me: 78445682-a755-530c-a04e-f875b0f64e62
+  - theorem: CityGadget.trapdoor_uniform
+    prove2me: 86f996e1-c2dd-5e83-a5fe-49935ff607cb
+    variant: trapdoor-sampling-sis
+  - theorem: CityGadget.trapdoor_preimage
+    prove2me: 0e54cb8e-cd42-5bed-b973-23e0f3c0c73d
+    variant: trapdoor-sampling-sis
+  - theorem: CityGadget.trapdoor_short_kernel
+    prove2me: 451b7d15-9152-509f-94dc-ddb97a2d7727
+    variant: trapdoor-sampling-sis
+  - theorem: CityGadget.trapdoor_invert_lwe
+    prove2me: 0aebe4d7-a2d7-5c6c-83dd-7d224ad4519d
+    variant: trapdoor-sampling-sis
+  - theorem: CityGadget.trapdoor_identity
+    prove2me: 992f50e0-09f1-5c08-9611-1ae4f71dff10
+    variant: trapdoor-sampling-sis
+  - theorem: CityGadget.gadget_bitDecomp
+    prove2me: bfb611d0-256d-5bbd-ba46-338d0b85ecda
+    variant: trapdoor-sampling-sis
+  - theorem: CityGadget.gadget_decode
+    prove2me: 739efe16-75e0-5216-a427-96af7f9d4658
+    variant: trapdoor-sampling-sis
+  - theorem: CityGadget.lhl_matrix
+    prove2me: af46940f-5d06-5049-b820-f72a121ae061
+    variant: trapdoor-sampling-sis
+  - theorem: CityGadget.lhl_column
+    prove2me: 118d7cd3-762f-5c2c-a375-c592767677af
+    variant: trapdoor-sampling-sis
 ---
 
 # Shortest Integer Solution

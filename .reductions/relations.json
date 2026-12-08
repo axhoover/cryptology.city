@@ -633,7 +633,29 @@
     "AEAD",
     "Authenticated encryption with associated data"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySE.ae_from_prfs",
+     "prove2me": "9b51e172-f323-5a58-aedc-c3076bad7ab1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySE.mte_cpa",
+     "prove2me": "860ff148-e844-503c-b25a-cc955abb8a96"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySE.mte_not_cca",
+     "prove2me": "e5add296-c223-5557-b886-b5c1936355e5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySE.eam_not_cpa",
+     "prove2me": "d89b57c8-d214-5d38-9ae7-902d464ea005"
+    }
+   ]
   },
   {
    "id": "authenticated-key-exchange",
@@ -795,7 +817,14 @@
     "BDH assumption",
     "Bilinear Diffie-Hellman"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.ddh_pairing",
+     "prove2me": "b903026a-d811-52a1-99fb-5fb13a57b469"
+    }
+   ]
   },
   {
    "id": "be",
@@ -1001,7 +1030,14 @@
    "of": "blind-signature",
    "title": "Blind Schnorr signatures",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.blind_schnorr_ros",
+     "prove2me": "e8127137-7cb2-5eff-bfd6-e15fcbbe0fb6"
+    }
+   ]
   },
   {
    "id": "blind-signature",
@@ -1015,7 +1051,24 @@
     "Blind signature",
     "Blind signatures"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.blind_omuf",
+     "prove2me": "c244a998-632e-509b-9ea5-04edd05196bf"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.blind_rsa_blind",
+     "prove2me": "56c13fb0-222e-5a21-acc6-41d9e55ba86e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.blind_rsa_correct",
+     "prove2me": "0aa1db99-ff52-5e7f-945d-a906304dde73"
+    }
+   ]
   },
   {
    "id": "boneh-lynn-shacham-signature",
@@ -1169,6 +1222,16 @@
      "kind": "definition",
      "lean": "CryptologyCity_DLogGames",
      "prove2me": "07cbb16e-e56f-4604-b934-1edbd7b8697c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.ow_le_cdh",
+     "prove2me": "ecb35fc7-02f0-5783-9203-67b5f0a328d5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.cdh_le_ow",
+     "prove2me": "afcc79c4-5239-5780-af98-2e32d583cf1f"
     }
    ]
   },
@@ -1400,7 +1463,14 @@
     "Commitment scheme",
     "Commitment"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityROM.ro_commit",
+     "prove2me": "4922b8b4-1b95-52e8-b55a-c2d6615d11cf"
+    }
+   ]
   },
   {
    "id": "coma",
@@ -1781,7 +1851,14 @@
    "of": "hash-function",
    "title": "Collision resistance",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityMD.tree_extract",
+     "prove2me": "9c87e555-a1fc-58db-94d4-01c519e00c30"
+    }
+   ]
   },
   {
    "id": "csidh",
@@ -1875,7 +1952,14 @@
     "Paillier assumption",
     "Decisional composite residuosity"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.class_rsa",
+     "prove2me": "d6dfab2b-1adf-5de2-9b55-fef77c39523c"
+    }
+   ]
   },
   {
    "id": "dcr-safe-primes",
@@ -1909,6 +1993,11 @@
      "kind": "definition",
      "lean": "CryptologyCity_DLogGames",
      "prove2me": "07cbb16e-e56f-4604-b934-1edbd7b8697c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.ddh_rsr",
+     "prove2me": "b76023a9-c089-526f-881d-300d73c1ad57"
     }
    ]
   },
@@ -2170,7 +2259,24 @@
     "Digital signature",
     "Signature scheme"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityHBS2.hors",
+     "prove2me": "be9cead3-ed46-5195-8809-bd9f0eaf0d2e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHBS2.hors_cover",
+     "prove2me": "c0acbcc5-34dc-5a25-bd7e-70ce954d5e64"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHBS2.mss_wots",
+     "prove2me": "ebc1dabf-082e-5b0a-a788-ed801dd2973f"
+    }
+   ]
   },
   {
    "id": "ds-arbitrary-length",
@@ -2480,7 +2586,24 @@
     "Fiat-Shamir",
     "Fiat-Shamir Heuristic"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityBCS.fs_rbr",
+     "prove2me": "5c320c52-793b-5a24-893b-1e169cd10df4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBCS.fischlin_extract",
+     "prove2me": "0711129f-a50b-5bba-87ee-5f66f3333fea"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBCS.fischlin_complete",
+     "prove2me": "0faaa45b-3f52-51e6-a2bf-03096f5ff408"
+    }
+   ]
   },
   {
    "id": "five-round-two-party-computation",
@@ -3072,7 +3195,39 @@
    "of": "ds",
    "title": "Hash-and-sign signatures",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPSS.pfdh_tight",
+     "prove2me": "10e23fcd-73a2-5899-9fb1-2cea48fe6e8c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPSS.pfdh_cor",
+     "prove2me": "80cd2336-3e2b-50a2-82a0-f54c4a5f359c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPSS.pfdh_log_salt",
+     "prove2me": "e135a6ad-5494-5078-8409-ebce5a80d2f2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPSS.kw_bit",
+     "prove2me": "db54739e-faf6-59f9-b853-65413a16c2ab"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPSS.coron_optimal",
+     "prove2me": "34633028-34b2-598f-ba1c-f7134986aa69"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPSS.ideal_wins",
+     "prove2me": "042662b2-f5c7-59f0-ae40-11fa6a1ef93f"
+    }
+   ]
   },
   {
    "id": "hash-function",
@@ -3391,7 +3546,54 @@
     "Ideal cipher model",
     "Random permutation model"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityICM.dm_cr",
+     "prove2me": "5b3f03f5-9351-5dec-9ae2-f042ebd8abf3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityICM.dm_inv",
+     "prove2me": "c92f4914-7be5-5110-ad84-324617c16e4e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityICM.md_dm",
+     "prove2me": "75bedff4-22d1-5710-b03f-feb5407315f8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityICM.mmo_mp_cr",
+     "prove2me": "a56cf61f-9a19-5c07-8b44-d035ad455ea3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityICM.type1_cr",
+     "prove2me": "cb5d3570-9777-5b7b-b927-98a3e3a4ab34"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityICM.md_extract",
+     "prove2me": "895bf91f-5885-56b3-a2e5-9d96ebbdf1b9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityICM.no_feedforward_attack",
+     "prove2me": "2832d6f3-bf33-5e00-95b9-caad123ec589"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityICM.dm_fixed_point",
+     "prove2me": "40bafc97-9bec-520c-89e0-790d7244ed92"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityICM.ic_lazy",
+     "prove2me": "1575a2dc-bc93-5b66-9e58-6b2313d9a98b"
+    }
+   ]
   },
   {
    "id": "ideal-ot",
@@ -3471,7 +3673,64 @@
     "ID",
     "Identification scheme"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.extract_sis",
+     "prove2me": "e9667a7b-9d67-58ba-b177-04277e71cbb6"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.extract_nonzero",
+     "prove2me": "a9bc44b6-af70-5eca-91aa-503b6e67b2ad"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.hvzk",
+     "prove2me": "bc625777-add1-5613-8cd4-5740b790156d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.witness_indist",
+     "prove2me": "1fe9b436-dcb8-5fc9-b6f2-84930070d2c5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.completeness",
+     "prove2me": "a9ca33e7-7b3c-5f6f-9d5f-51dead0c9c45"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.second_key",
+     "prove2me": "de4367f0-d64c-53bf-b35a-b2ef903f2b6b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.masks_of_bound",
+     "prove2me": "07fbae2b-cb21-5cfd-a922-2c3b2b35afe8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.rej_box",
+     "prove2me": "34bbf785-85e5-5ae1-ba4a-099f2d5c9deb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLyu.rej_one_dim",
+     "prove2me": "c2d3060f-e1a0-51e0-9c61-555289d9d887"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLPN.hb_passive",
+     "prove2me": "e59365e4-01e1-5831-bef2-cb8cb1ab4d64"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLPN.hb_complete",
+     "prove2me": "a5d1b4d8-bf14-5413-a3ef-64731985709b"
+    }
+   ]
   },
   {
    "id": "identity-based-signature",
@@ -3512,7 +3771,39 @@
    "of": "kem",
    "title": "IND-CCA security",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFO.Uperp_cca",
+     "prove2me": "2182bb24-32c0-50c4-89fa-9a1bfefa7d88"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFO.fo_explicit",
+     "prove2me": "c229e42c-b576-5d87-89cd-28e4900e12de"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFO.fo_composite",
+     "prove2me": "2e8eb56e-830d-5d60-9ab2-46fd4d0db0fd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityTwinDH.twin_heg_cca",
+     "prove2me": "1fc411d1-9dfe-5d4c-978d-f7629b4ed495"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityTwinDH.twin_kem_stdh",
+     "prove2me": "068b062c-2d7d-5503-bef2-0ee1a83e5da9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityTwinDH.heg_cca_sdh",
+     "prove2me": "374775d4-1917-55d2-a4d5-fbdb9040ab43"
+    }
+   ]
   },
   {
    "id": "ind-cpa-kem",
@@ -3589,7 +3880,54 @@
     "Indifferentiability",
     "Indifferentiable"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.prefixfree_md",
+     "prove2me": "30884314-3c79-5f4c-9ebc-0a162b8adb1c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.chop_md",
+     "prove2me": "27e7241d-0144-53f4-95b5-9f680875f96f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.sponge_indiff",
+     "prove2me": "79042cdf-28df-5a97-8763-e100e05365da"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.md_not_indiff",
+     "prove2me": "729a721f-ad5b-5eec-9afb-5ac59a35e12b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.composition",
+     "prove2me": "6711f93d-9fb6-5f15-8845-227ea358fad9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.rss_storage",
+     "prove2me": "36bf4a9c-dae1-5fc3-b3ac-a10139fa09c7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.md_hybrid",
+     "prove2me": "90f83537-37cb-5811-8e2e-19b41c5f3570"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.chop_hybrid",
+     "prove2me": "a9b78079-72a3-55ea-bd23-42108e95a706"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIndiff.sponge_hybrid",
+     "prove2me": "7a1e4b52-42df-5611-892a-355259cb54c9"
+    }
+   ]
   },
   {
    "id": "indistinguishability",
@@ -3617,7 +3955,14 @@
    "of": "sis",
    "title": "ISIS (Inhomogeneous SIS)",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.isis_le_sis",
+     "prove2me": "b8bf11d1-13e4-501f-9010-84f9211147be"
+    }
+   ]
   },
   {
    "id": "injective-one-way-function",
@@ -3837,7 +4182,54 @@
     "DH key exchange",
     "Diffie-Hellman key exchange"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.kex_secure",
+     "prove2me": "a703b764-2afc-5d95-b045-c849e039775d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.kex_agree",
+     "prove2me": "5ff4c994-53c4-50ea-b0dc-3df534e1d20d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.kex_approx",
+     "prove2me": "8a3d80d6-b173-5638-8360-874efdba7568"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.recon_correct",
+     "prove2me": "a98edc1f-997b-5840-a4a7-eef1e6b68193"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.dbl_recon_correct",
+     "prove2me": "9aa1abda-36ff-5205-bca1-839ea7caaa9f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.dbl_uniform",
+     "prove2me": "42e9a43d-ffc6-5621-ae2e-9d61d0641f9a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.round_uniform_given_cross",
+     "prove2me": "474998c3-e393-5d14-a6fe-cafbe684624e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.dbl_round_uniform_given_cross",
+     "prove2me": "b0862b65-b48d-5a5e-a0c3-70a981ce9099"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityKEX.hint_necessary",
+     "prove2me": "1264f2f7-fbe0-5b22-b7ab-667f632f410d"
+    }
+   ]
   },
   {
    "id": "kea",
@@ -4142,7 +4534,54 @@
    "of": "he",
    "title": "Leveled fully homomorphic encryption",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.eval_correct",
+     "prove2me": "3dce4c57-38ed-5276-8744-71495c9a25fc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.gsw_cpa",
+     "prove2me": "00b9b42b-1775-5400-b4fe-b228eafbc3b5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.circuit_noise",
+     "prove2me": "ac48c827-fe60-5489-946e-10a0c95dd2dd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.chain_noise",
+     "prove2me": "3f2e4b39-7810-5a0b-977b-5a505d292782"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.mul_noise",
+     "prove2me": "b84180dc-2ee9-5601-8bfd-cb7359b5925e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.mul_error",
+     "prove2me": "3db02146-9ffe-521a-afd9-4fc4e4685b5e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.fresh_noise",
+     "prove2me": "0a96386e-e022-5c84-bfb1-d787d698f0e4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.dec_correct",
+     "prove2me": "8e2fbbfb-b97e-5ef9-bd4d-9a5c1d18024d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGSW.lhl_matrix",
+     "prove2me": "b4cac52b-d81d-55f3-9cae-8eb0f81e1c96"
+    }
+   ]
   },
   {
    "id": "linear-only-encryption",
@@ -4181,7 +4620,29 @@
    "of": "prs",
    "title": "PRS with output length linear in the key",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityMYCom.my_valid_hiding",
+     "prove2me": "88f4d4b2-d7b0-5004-a589-876c25562def"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMYCom.my_binding",
+     "prove2me": "3a6b5dba-0440-599a-b3ad-8626378e77ed"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMYCom.my_flip_hiding",
+     "prove2me": "86c8ffd5-6862-51c3-8da7-48e4ca05fdcc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMYCom.my_flip_binding",
+     "prove2me": "dd43f72b-2105-53a2-be3a-15fa942fa7e5"
+    }
+   ]
   },
   {
    "id": "linear-secret-sharing-scheme",
@@ -4289,7 +4750,24 @@
     "LPN",
     "Learning parity with noise"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLPN.piling_up",
+     "prove2me": "345b8723-5c8d-599b-af4d-e662a9d7e914"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLPN.bkw_step",
+     "prove2me": "735837d9-1e54-5c9e-8709-b2812cfe03e7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLPN.majority_chernoff",
+     "prove2me": "efb2726d-62ef-5ecc-9844-ebf41a1684c2"
+    }
+   ]
   },
   {
    "id": "lpn-constant-noise",
@@ -4387,7 +4865,24 @@
     "MLWE",
     "Module-LWE"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLWEForms.many_secrets",
+     "prove2me": "cc6b577f-a741-5119-a567-800e0f9cb2d7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLWEForms.drop_samples",
+     "prove2me": "41e87772-07b9-5560-8d4a-71c74c4df03d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLWEForms.modulus_switch",
+     "prove2me": "8013be9a-b961-50a7-8bae-6492a99ba86c"
+    }
+   ]
   },
   {
    "id": "lwr",
@@ -5242,7 +5737,24 @@
    "of": "lwe",
    "title": "Normal-form LWE",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLWEForms.normal_form",
+     "prove2me": "ea16d514-f5b8-56ce-a4ef-bed164be43e1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLWEForms.secret_rerand",
+     "prove2me": "232d46e7-3a6f-5367-8589-0f5b65062c37"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLWEForms.prob_invertible",
+     "prove2me": "2f50a8ad-489e-5b18-9563-a2c64159955a"
+    }
+   ]
   },
   {
    "id": "np",
@@ -5295,7 +5807,34 @@
    "aliases": [
     "NTRU"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.ntru_rlwe_secure",
+     "prove2me": "e54c490f-1a05-5e78-854d-c5b7d4eafeec"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.ntru_lattice",
+     "prove2me": "9cb06653-cc4c-5f1a-af34-284d23b904d0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.short_vector_decrypts",
+     "prove2me": "6892071d-dc94-5443-a32e-64d05339cb3a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.eval_one_leak",
+     "prove2me": "5c70885a-1331-52f2-a288-47854fc6dfb2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.fone_correct",
+     "prove2me": "bd5038ce-34a3-5515-bef0-0759ec9bc0d9"
+    }
+   ]
   },
   {
    "id": "ntru-ow-cpa",
@@ -5512,7 +6051,24 @@
    "of": "ds",
    "title": "One-time signatures",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityHBS2.wots_secure",
+     "prove2me": "b3464074-2dc9-5298-83cc-917acb4de4b3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHBS2.wots_checksum",
+     "prove2me": "ecd7b5e7-4e0f-5281-961c-6d5f11438899"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHBS2.tcr_sign",
+     "prove2me": "97b1850f-6634-5fe6-ab76-ca5fefbbd3a6"
+    }
+   ]
   },
   {
    "id": "one-way-key-exchange",
@@ -5570,7 +6126,19 @@
     "Oblivious PRF",
     "Oblivious pseudorandom function"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.oprf_2hashdh",
+     "prove2me": "ff7d7f19-07dc-5f50-be5b-797824e3a6ae"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.oprf_oblivious",
+     "prove2me": "200cb4c3-091a-582a-80bd-a9d1628d10ac"
+    }
+   ]
   },
   {
    "id": "optimally-fair-coin-flipping",
@@ -5996,7 +6564,19 @@
     "PKE",
     "Public key encryption"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.dual_cpa",
+     "prove2me": "efdf4111-35ba-5ddd-900b-7324944fbbc8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.dual_correct",
+     "prove2me": "d9b0cda3-0da9-5a5a-ac8e-95fdee19aadb"
+    }
+   ]
   },
   {
    "id": "pke-cca1-security",
@@ -6022,7 +6602,34 @@
    "of": "pke",
    "title": "CCA Security",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOAEP.oaepplus_cca",
+     "prove2me": "cd2f99d5-410a-5069-8bb4-8487b270bdd8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFO.react",
+     "prove2me": "dbfe1ddb-8f40-5fd1-8a28-cc38e78a277b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityTwinDH.twin_pke_cca",
+     "prove2me": "8f02ea69-5354-5df7-b0ab-65e014dd84bb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityTwinDH.dhies_cca",
+     "prove2me": "d8b10f38-11dc-557e-9431-aa8ffc751e31"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityROM.br_cca",
+     "prove2me": "09983b76-d2fc-5f05-8141-ac5354fe6530"
+    }
+   ]
   },
   {
    "id": "pke-cpa-security",
@@ -6035,7 +6642,19 @@
    "of": "pke",
    "title": "CPA Security",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOAEP.oaep_cpa",
+     "prove2me": "e4a89d8b-2a38-579d-afcd-c710f9a656dd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityROM.br_cpa",
+     "prove2me": "5048d953-7fe4-5eea-8132-dc664823e0c7"
+    }
+   ]
   },
   {
    "id": "pke-nm-cca2-security",
@@ -6404,7 +7023,24 @@
    "of": "cdh",
    "title": "CDH in prime-order groups",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityTwinDH.twin_dh",
+     "prove2me": "ae10aed3-7260-5442-9739-fc164d3b05f8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityTwinDH.cdh_twin_equiv",
+     "prove2me": "33e14062-e0b6-586c-b3b1-84b4be266580"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityTwinDH.trapdoor_test",
+     "prove2me": "0f820dc6-72c5-55ea-80bc-7547f025214c"
+    }
+   ]
   },
   {
    "id": "prime-order-ddh",
@@ -6780,7 +7416,19 @@
     "Public-key quantum money",
     "Quantum lightning"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityQMoney.wiesner_bound",
+     "prove2me": "163d0546-da2e-5766-ac96-2e0d37d14189"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQMoney.wiesner_attack",
+     "prove2me": "ee3005f2-1ba9-5d7f-86fd-5326e968e443"
+    }
+   ]
   },
   {
    "id": "quantum-money-mini-scheme",
@@ -7050,7 +7698,64 @@
     "Random Oracle Model",
     "RO"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityAIROM.presampling",
+     "prove2me": "82fa5d03-dbeb-5cea-82d7-e761a238a8c4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityAIROM.dense_bf",
+     "prove2me": "592cbd61-b7ff-5879-b2a8-f34763bbcc40"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityAIROM.ow_ai",
+     "prove2me": "6b9151ff-1aef-5347-ad73-d2fde3f4029d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityAIROM.ow_bf",
+     "prove2me": "a9b2332a-9ea9-571d-8bb6-429519337f8d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityAIROM.ow_compress",
+     "prove2me": "a3e72a9f-0497-5ce0-ab6a-344b7d2b9d61"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityAIROM.cr_salted",
+     "prove2me": "cc0955ad-3214-5d66-bb55-d8d6680550f0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityAIROM.cr_bf",
+     "prove2me": "3792c49a-c8ab-5c29-b44f-cd7ea889a6b9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityAIROM.cr_unsalted_attack",
+     "prove2me": "c3e8d5f4-cef2-5d0f-a637-a6ff141973bb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityROM.collision",
+     "prove2me": "14367003-a891-5190-83dc-7228ce1e9873"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityROM.preimage",
+     "prove2me": "243e86d9-f93c-5780-89c8-4673a07fd7a8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityROM.lazy_eager",
+     "prove2me": "33c5d619-aaef-53d2-a121-326856259d00"
+    }
+   ]
   },
   {
    "id": "ror-cpa-security",
@@ -7077,7 +7782,14 @@
     "ROS",
     "ROS problem"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.ros_attack",
+     "prove2me": "c223a7da-6f39-5a07-8a4e-dfe75397c190"
+    }
+   ]
   },
   {
    "id": "ros-with-auxiliary-input",
@@ -7139,6 +7851,16 @@
      "kind": "theorem",
      "lean": "CityRSA.hastad_attack",
      "prove2me": "1d7a4918-86df-52a5-b389-60a8b393b788"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.ct_kt_equiv",
+     "prove2me": "cf2075d2-5b07-5c75-85f7-b4e1eee634e7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOneMore.ct_kt_five_ninths",
+     "prove2me": "fbbcfc6e-4a06-5a4d-86eb-5d45576bfc29"
     }
    ]
   },
@@ -7661,7 +8383,24 @@
     "Module-SIS",
     "ISIS"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.sis_le_lwe",
+     "prove2me": "f3ee19f4-9e8d-534b-acc8-3d64833d2409"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.com_binding",
+     "prove2me": "fc6c6b8d-a139-508c-a0e1-910f8e7cc332"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.com_hiding",
+     "prove2me": "78445682-a755-530c-a04e-f875b0f64e62"
+    }
+   ]
   },
   {
    "id": "sivp",
@@ -8974,7 +9713,54 @@
    "of": "sis",
    "title": "SIS at trapdoor-sampling parameters",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.trapdoor_uniform",
+     "prove2me": "86f996e1-c2dd-5e83-a5fe-49935ff607cb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.trapdoor_preimage",
+     "prove2me": "0e54cb8e-cd42-5bed-b973-23e0f3c0c73d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.trapdoor_short_kernel",
+     "prove2me": "451b7d15-9152-509f-94dc-ddb97a2d7727"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.trapdoor_invert_lwe",
+     "prove2me": "0aebe4d7-a2d7-5c6c-83dd-7d224ad4519d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.trapdoor_identity",
+     "prove2me": "992f50e0-09f1-5c08-9611-1ae4f71dff10"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.gadget_bitDecomp",
+     "prove2me": "bfb611d0-256d-5bbd-ba46-338d0b85ecda"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.gadget_decode",
+     "prove2me": "739efe16-75e0-5216-a427-96af7f9d4658"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.lhl_matrix",
+     "prove2me": "af46940f-5d06-5049-b820-f72a121ae061"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGadget.lhl_column",
+     "prove2me": "118d7cd3-762f-5c2c-a375-c592767677af"
+    }
+   ]
   },
   {
    "id": "tweakable-block-cipher",
@@ -10886,8 +11672,17 @@
    "heuristic": false,
    "securityLoss": "tight: one CDH call and one pairing evaluation",
    "rationale": {
-    "class": "The group generator is unchanged, and the fixed reduction calls the CDH solver once as an oracle and then evaluates the pairing once."
+    "class": "The group generator is unchanged, and the fixed reduction calls the CDH solver once as an oracle and then evaluates the pairing once.",
+    "formal": "Proved for a fixed symmetric pairing of prime order: every CDH solver $\\calA$ gives a fixed BDH solver, which pairs $\\calA$'s answer on $(g^a, g^b)$ with $g^c$, succeeding at least as often as $\\calA$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.bdh_cdh",
+     "prove2me": "712f27a7-c296-57fb-b2db-8ba71fd7aa36",
+     "covers": "statement"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/cdh-to-bdh.md",
    "slug": "cdh-to-bdh",
@@ -10996,8 +11791,27 @@
    "rationale": {
     "class": "The construction is one fixed scheme over the pairing group, and the reduction runs the IBE adversary only as an oracle to solve BDH.",
     "model": "The reduction programs the scheme's hash functions, modelled as random oracles.",
-    "securityLoss": "The reduction embeds the BDH challenge in each $H_1$ value with Coron's biased coin, so that it answers every key query and holds the challenge at the target identity with probability $1/(\\mathrm{e}(1+q_E))$, and outputs a random one of the $q_{H_2}$ queries to $H_2$."
+    "securityLoss": "The reduction embeds the BDH challenge in each $H_1$ value with Coron's biased coin, so that it answers every key query and holds the challenge at the target identity with probability $1/(\\mathrm{e}(1+q_E))$, and outputs a random one of the $q_{H_2}$ queries to $H_2$.",
+    "formal": "Only BasicIdent is formalized, over a symmetric pairing $e : \\GG \\times \\GG \\to \\GG_T$ of prime order $p$ with finite identity and message spaces: every adversary making at most $q_E$ key queries and $q_{H_2}$ queries to $H_2$ has IND-ID-CPA advantage at most $\\mathrm{e}(1 + q_E)q_{H_2}$ times the BDH advantage of a fixed reduction, BasicPub is IND-CPA with a loss of $q_{H_2}$, and decryption is correct. FullIdent and its IND-ID-CCA security are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.bf_basic_cpa",
+     "prove2me": "e6b4e703-ff6d-5c98-b879-df606c25cd15",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.bf_pub_cpa",
+     "prove2me": "4d69ffb8-0511-5d40-acbf-874c44b97901"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.bf_correct",
+     "prove2me": "f4a9b5ac-bc6d-523d-8a22-d4c03f26bbf8"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/bdh-to-ibe-bf01.md",
    "slug": "bdh-to-ibe-bf01",
@@ -12064,8 +12878,17 @@
    "rationale": {
     "class": "The KEM uses only the group generator and the random oracle, and the fixed reduction runs any KEM adversary once as an oracle, answering its random-oracle queries itself.",
     "model": "The reduction simulates the random oracle and reads the adversary's queries to find the Diffie–Hellman value.",
-    "securityLoss": "Until the adversary queries the oracle at the Diffie–Hellman value its view is independent of the challenge bit, and the solver guesses which query that is."
+    "securityLoss": "Until the adversary queries the oracle at the Diffie–Hellman value its view is independent of the challenge bit, and the solver guesses which query that is.",
+    "formal": "Proved for the hashed ElGamal encryption scheme rather than the KEM, over a fixed finite group and messages in a finite abelian group $M$ masked by $H(X^y)$: every CPA adversary making at most $q_H$ answered hash queries has advantage at most $2 q_H$ times the CDH advantage of a fixed reduction that outputs a uniformly chosen logged query. Correctness is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.heg_cpa",
+     "prove2me": "6814271d-8f0c-51aa-b7e7-f9cfadb3ca4c",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/cdh-to-ind-cpa-kem.md",
    "slug": "cdh-to-ind-cpa-kem",
@@ -12617,8 +13440,22 @@
    "securityLoss": "",
    "rationale": {
     "class": "The construction uses only group, hash and pairing operations, and the reduction runs the forger once as an oracle, programs the random oracle, and extracts a co-CDH solution from the forged aggregate.",
-    "model": "The reduction programs the hash-to-group function to embed the challenge and to answer signing queries."
+    "model": "The reduction programs the hash-to-group function to embed the challenge and to answer signing queries.",
+    "formal": "Proved for a symmetric pairing of prime order, where co-CDH is CDH, with a random oracle onto $\\GG$ on a finite message space: every forger in the aggregate chosen-key model making at most $q_S$ signing queries and aggregating with at most $n$ further signers succeeds with probability at most $\\mathrm{e}(q_S + n + 1)$ times the CDH advantage of a fixed reduction, and without the distinct-message check a rogue-key forger wins with probability $1$. Correctness and asymmetric pairings are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.bgls_agg",
+     "prove2me": "92cdb6c6-a7c8-57d8-b55e-83be5fab5882",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.rogue_key",
+     "prove2me": "b44ff3d5-edff-5840-bde2-7a920e27b66f"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/co-cdh-to-aggregate-signature-bgls03.md",
    "slug": "co-cdh-to-aggregate-signature-bgls03",
@@ -12672,8 +13509,22 @@
    "securityLoss": "factor $e(q_S+1)$ in advantage for $q_S$ signing queries",
    "rationale": {
     "class": "The construction is fixed and uses only group, hash and pairing operations; the reduction runs the forger once as an oracle, programs its random oracle, and extracts a co-CDH solution from the forgery.",
-    "model": "The reduction programs the hash-to-group function as a random oracle to embed the challenge and to answer signing queries."
+    "model": "The reduction programs the hash-to-group function as a random oracle to embed the challenge and to answer signing queries.",
+    "formal": "Proved for a symmetric pairing $e : \\GG \\times \\GG \\to \\GG_T$ of prime order, where $\\psi$ is the identity and co-CDH is CDH, with a random oracle onto $\\GG$ on a finite message space: every forger making at most $q_S$ signing queries has EUF-CMA advantage at most $\\mathrm{e}(q_S + 1)$ times the CDH advantage of a fixed reduction, and a signature verifies iff it equals $H(m)^x$. Asymmetric pairings are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.bls_euf_cma",
+     "prove2me": "a3a8c9ff-8494-5647-a407-e940e16cf249",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPairing.bls_verify_iff",
+     "prove2me": "07b0aaa6-3483-5601-9ac8-2e44c1fa2386"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/co-cdh-to-ds.md",
    "slug": "co-cdh-to-ds",
@@ -14285,6 +15136,22 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Only the algebra is formalized, for a fixed modulus $N = pq$ with distinct primes $p, q$ and $\\gcd(N, \\varphi(N)) = 1$, which distinct primes of equal bit length satisfy: for every $s \\ge 0$, $(m, r) \\mapsto (1+N)^m r^{N^s}$ is a group isomorphism $\\ZZ_{N^s} \\times \\ZZ_N^* \\to \\ZZ_{N^{s+1}}^*$, and for $s < \\min(p, q)$, the range of DJ01, decryption inverts it. Security at length $s$ is not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.dj_bijective",
+     "prove2me": "0eba4698-c718-5d4a-aaef-177d87d5ee90",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.dj_correct",
+     "prove2me": "d96bbe5f-2a0b-5cd6-8a2b-7e03d758df39"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/dcr-to-length-flexible-additively-homomorphic-encryption-dj01.md",
    "slug": "dcr-to-length-flexible-additively-homomorphic-encryption-dj01",
@@ -14310,8 +15177,22 @@
    "heuristic": false,
    "securityLoss": "Tight: one call to the IND-CPA adversary; semantic security is equivalent to DCR.",
    "rationale": {
-    "class": "Pai99 states no reduction notion; the construction uses only the RSA-modulus sampler, and the reduction embeds the DCR challenge in the challenge ciphertext and runs the IND-CPA adversary once as an oracle."
+    "class": "Pai99 states no reduction notion; the construction uses only the RSA-modulus sampler, and the reduction embeds the DCR challenge in the challenge ciphertext and runs the IND-CPA adversary once as an oracle.",
+    "formal": "Proved for a fixed modulus $n = pq$ with distinct primes $p, q$ and $\\gcd(n, \\varphi(n)) = 1$ and admissible base $g$: products of ciphertexts decrypt to sums, powers to multiples, multiplying by $r^n$ does not change the plaintext, and every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction. The converse, that CPA security implies DCR, is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.dec_hom",
+     "prove2me": "212e3c82-76b2-5915-a032-1587aa875e84",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.dcr_cpa",
+     "prove2me": "a7c6d5bf-8cab-5174-bc25-90b434f378ed"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/dcr-to-partially-homomorphic-encryption-phe-pai99.md",
    "slug": "dcr-to-partially-homomorphic-encryption-phe-pai99",
@@ -14337,8 +15218,32 @@
    "heuristic": false,
    "securityLoss": "tight: one call to the CPA adversary",
    "rationale": {
-    "class": "The Paillier construction uses only the modulus generator, and the fixed reduction embeds the DCR challenge in the challenge ciphertext and runs any CPA adversary once as an oracle."
+    "class": "The Paillier construction uses only the modulus generator, and the fixed reduction embeds the DCR challenge in the challenge ciphertext and runs any CPA adversary once as an oracle.",
+    "formal": "Proved for a fixed modulus $n = pq$ with distinct primes $p, q$ and $\\gcd(n, \\varphi(n)) = 1$ and every unit base $g$: every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction, encryption $(m, r) \\mapsto g^m r^n$ is a bijection $\\ZZ_n \\times \\ZZ_n^* \\to \\ZZ_{n^2}^*$ iff $g$ is admissible, and for admissible $g$, such as $1 + n$, decryption inverts encryption. The converse, that CPA security implies DCR, is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.dcr_cpa",
+     "prove2me": "a7c6d5bf-8cab-5174-bc25-90b434f378ed",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.correct",
+     "prove2me": "80c444fd-3537-5489-8a78-4d3831882a04"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.enc_bijective_iff",
+     "prove2me": "30f924f3-1b1e-5b2f-a8b3-adb184b04618"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPaillier.one_add_n",
+     "prove2me": "ae17b791-4631-520b-8a5f-a1bbbd571e88"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/dcr-to-pke-pai99.md",
    "slug": "dcr-to-pke-pai99",
@@ -14721,8 +15626,22 @@
    "heuristic": false,
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary, whose advantage is exactly twice the DDH advantage of the reduction",
    "rationale": {
-    "class": "The ElGamal construction uses only the group generator, with homomorphic evaluation the componentwise group product, and the fixed reduction builds the public key and challenge ciphertext from the DDH challenge and runs any CPA adversary once as an oracle."
+    "class": "The ElGamal construction uses only the group generator, with homomorphic evaluation the componentwise group product, and the fixed reduction builds the public key and challenge ciphertext from the DDH challenge and runs any CPA adversary once as an oracle.",
+    "formal": "Only security is formalized, for a fixed finite group with a generator: every CPA adversary has advantage exactly twice the DDH advantage of a fixed reduction, and conversely. The homomorphism is not stated as a theorem."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.eg_cpa",
+     "prove2me": "1688ac59-b6fb-5419-a00b-b2684fd1fc52",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.eg_cpa_converse",
+     "prove2me": "2b36ace8-15f8-5263-a672-bde4833f6ae8"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ddh-to-partially-homomorphic-encryption-phe-elgamal85.md",
    "slug": "ddh-to-partially-homomorphic-encryption-phe-elgamal85",
@@ -14749,8 +15668,27 @@
    "heuristic": false,
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary, whose advantage is exactly twice the DDH advantage of the reduction",
    "rationale": {
-    "class": "The ElGamal construction uses only the group generator, and the fixed reduction builds the public key and challenge ciphertext from the DDH challenge and runs any CPA adversary once as an oracle."
+    "class": "The ElGamal construction uses only the group generator, and the fixed reduction builds the public key and challenge ciphertext from the DDH challenge and runs any CPA adversary once as an oracle.",
+    "formal": "Proved for a fixed finite group with a generator $g$ (for the CPA bound; correctness needs none): decryption inverts encryption, every CPA adversary has advantage exactly twice the DDH advantage of a fixed reduction, and conversely every DDH distinguisher has exactly the CPA advantage of a fixed adversary. The group is fixed, not sampled by $\\GrGen$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.eg_cpa",
+     "prove2me": "1688ac59-b6fb-5419-a00b-b2684fd1fc52",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.eg_correct",
+     "prove2me": "4e58570f-f97b-5921-858c-7545c2065ba5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.eg_cpa_converse",
+     "prove2me": "2b36ace8-15f8-5263-a672-bde4833f6ae8"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ddh-to-pke-elgamal85.md",
    "slug": "ddh-to-pke-elgamal85",
@@ -16853,8 +17791,27 @@
    "heuristic": false,
    "securityLoss": "a factor 2: an inverter succeeding with probability ε factors N with probability at least ε/2",
    "rationale": {
-    "class": "The permutation uses only arithmetic modulo the sampled Blum integer, and one fixed reduction factors it by calling any inverter once, as an oracle, on the square of a uniform unit."
+    "class": "The permutation uses only arithmetic modulo the sampled Blum integer, and one fixed reduction factors it by calling any inverter once, as an oracle, on the square of a uniform unit.",
+    "formal": "Proved for a fixed modulus $N = pq$: for distinct odd primes, every square root algorithm run on the square of a uniform unit with success $\\varepsilon$ gives a fixed factoring reduction with success at least $\\varepsilon/2$, and every square unit has exactly four square roots; for a Blum integer, a fixed formula returns the unique square root of a residue that is itself a residue. The family, its domain sampler and the trapdoor inversion with $(p, q)$ are not formalized beyond these facts."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGM.rabin_fac",
+     "prove2me": "28c2a446-c934-55c9-ab02-13a8164f1a5b",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGM.blum",
+     "prove2me": "6c00891b-9144-5b85-946f-def8cb6781c0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGM.sqrt_four",
+     "prove2me": "80d5c00d-2810-5e64-8da3-c744929f3588"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/factoring-blum-integers-to-tdp-rab79.md",
    "slug": "factoring-blum-integers-to-tdp-rab79",
@@ -20156,8 +21113,17 @@
    "securityLoss": "additive: twice the KEM IND-CCA advantage, the DEM one-time CCA advantage, twice the decapsulation error, and twice the number of pre-challenge decryption queries times the expected largest probability of a single encapsulation ciphertext",
    "rationale": {
     "class": "One fixed construction calls Encap, Decap and the SKE algorithms only as oracles, and the KEM and DEM reductions each run the PKE adversary once as an oracle.",
-    "securityLoss": "Two game hops cost the decapsulation error and the KEM advantage, a third costs the chance that a pre-challenge query guesses the challenge encapsulation, and the last game is the DEM game."
+    "securityLoss": "Two game hops cost the decapsulation error and the KEM advantage, a third costs the chance that a pre-challenge query guesses the challenge encapsulation, and the last game is the DEM game.",
+    "formal": "Proved for a perfectly correct KEM and a DEM whose games both allow $q_D$ decryption queries, with the challenger enforcing the budget: $\\Adv^{\\mathrm{cca}} \\le \\Adv^{\\mathrm{kem}}_{\\calB_0} + \\Adv^{\\mathrm{kem}}_{\\calB_1} + \\Adv^{\\mathrm{dem}}_{\\calC}$ for fixed reductions that run the PKE adversary once. KEMs with decapsulation error and the $\\mu$ term are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityElGamal.hybrid_cca",
+     "prove2me": "07074a9f-c206-5bb8-b8c4-380c85a4821e",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/kem-and-ske-to-pke.md",
    "slug": "kem-and-ske-to-pke",
@@ -21324,7 +22290,7 @@
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary on the LWE samples as public key, whose advantage is at most twice the LWE advantage plus the statistical leftover-hash term $\\sqrt{q^{n+1}/2^m}$",
    "rationale": {
     "class": "One fixed construction uses only LWE samples, and the reduction runs the IND-CPA adversary once as an oracle on a public key that is either LWE samples or uniform, the leftover hash lemma bounding its advantage in the uniform case.",
-    "formal": "Only Reg05 Lemma 5.1 and Claim 5.3 are formalized. Lemma 5.1 is conditional: if for every $k \\le m$ the sum of $k$ independent samples of the error distribution has distance less than $\\lfloor p/2 \\rfloor / 2$ from $0$ with probability greater than $1 - \\delta$, then decryption errs with probability at most $\\delta$; that this premise holds for the Gaussian error of the Statement (Claim 5.2) is not formalized. Claim 5.3 is the subset-sum lemma used for security; the reduction from decision LWE to CPA security is not formalized."
+    "formal": "Correctness is formalized through Reg05 Lemma 5.1. Lemma 5.1 is conditional: if for every $k \\le m$ the sum of $k$ independent samples of the error distribution has distance less than $\\lfloor p/2 \\rfloor / 2$ from $0$ with probability greater than $1 - \\delta$, then decryption errs with probability at most $\\delta$; that this premise holds for the Gaussian error of the Statement (Claim 5.2) is not formalized. Claim 5.3 is the subset-sum lemma used for security. The security bound of the Statement is formalized separately, for every $n$, $m$, $q$ and error distribution: $\\Adv^{\\mathrm{cpa}} \\le 2\\Adv^{\\text{lwe}}_{\\calB} + \\sqrt{q^{n+1}/2^m}$ for a fixed reduction $\\calB$, with its own leftover hash lemma and decoding bound."
    },
    "formal": [
     {
@@ -21337,6 +22303,26 @@
      "kind": "theorem",
      "lean": "RegevLWE.SubsetSum.claim_5_3",
      "prove2me": "f329af65-b825-4695-8504-66179acf49b3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.regev_cpa",
+     "prove2me": "4b287791-1cd1-5cf5-beb1-3b249421a974"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.lhl",
+     "prove2me": "aeabfcca-4925-57d5-a079-0eff0e75fc78"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.decode_correct",
+     "prove2me": "c64836e0-6acf-5e31-8939-7c65bd8342a1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.adv_le_sd",
+     "prove2me": "22bb2b90-b583-5a5e-b433-986fb3c8ecf6"
     }
    ],
    "status": "draft",
@@ -22419,8 +23405,27 @@
    "heuristic": false,
    "securityLoss": "polynomial: decisional-LPN hybrids for the public key and for each encryption of $0$",
    "rationale": {
-    "class": "One fixed construction uses LPN samples only as data, and each of the two hybrid reductions (public key, then ciphertext, to uniform) runs the IND-CPA adversary once as an oracle to distinguish LPN samples from uniform."
+    "class": "One fixed construction uses LPN samples only as data, and each of the two hybrid reductions (public key, then ciphertext, to uniform) runs the IND-CPA adversary once as an oracle to distinguish LPN samples from uniform.",
+    "formal": "Proved for one-bit Alekhnovich-style encryption at any noise rate $\\tau$: the CPA advantage is at most the sum of four normal-form decisional-LPN advantages of fixed reductions, public keys and ciphertexts are pseudorandom, and decryption fails with probability exactly $\\frac12(1 - (1 - 2\\tau^2)^{|I| + |J|}(1 - 2\\tau))$. The rate $\\Theta(1/\\sqrt{k})$, the amplification of correctness and the reduction from uniform-secret LPN are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLPN.alek_cpa",
+     "prove2me": "9d494e23-febc-5208-ad15-268b80100dd9",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLPN.alek_ror",
+     "prove2me": "c9837c22-0456-58cd-8909-a22c0ff81645"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLPN.alek_correct",
+     "prove2me": "0c3e4c76-0e1c-583b-bcb2-9277bbba2e0b"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/noise-level-to-pke-ale03.md",
    "slug": "noise-level-to-pke-ale03",
@@ -22796,8 +23801,22 @@
    "securityLoss": "a factor $2\\ell$ on the public key, by a hybrid over its $\\ell$ columns, and a factor $2$ on the challenge ciphertext; each distinguisher runs the CPA adversary once",
    "rationale": {
     "class": "The scheme uses only uniform matrices and samples of the error distribution, and each fixed reduction embeds its normal-form LWE challenge in the public key or the challenge ciphertext and runs any CPA adversary once as an oracle.",
-    "securityLoss": "The public key holds ℓ normal-form instances with one matrix, which the first reduction replaces one at a time, while the ciphertext is a single instance with n + ℓ samples."
+    "securityLoss": "The public key holds ℓ normal-form instances with one matrix, which the first reduction replaces one at a time, while the ciphertext is a single instance with n + ℓ samples.",
+    "formal": "Proved for one-bit messages, any modulus $q$ and separate key and encryption error distributions $\\chi_k, \\chi_e$: $\\Adv^{\\mathrm{cpa}} \\le 2\\Adv^{\\mathrm{nflwe}}_{\\calB_1} + 2\\Adv^{\\mathrm{nflwe}}_{\\calB_2}$ for two fixed reductions, and decryption never errs when the samples of $\\chi_k$ and $\\chi_e$ are bounded by $B_k$ and $B_e$ with $2B_e((m+n)B_k + 1) < \\lfloor q/2 \\rfloor$. The $\\ell$-bit scheme, the hybrid over its columns and the Gaussian tail bound are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.lp_cpa",
+     "prove2me": "cdacdae1-0eca-578c-b277-8f9356d3322d",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.lp_correct",
+     "prove2me": "92b14e0c-fd6a-5f9c-92b4-e3413923427b"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/normal-form-lwe-to-pke-cpa-security-lp11b.md",
    "slug": "normal-form-lwe-to-pke-cpa-security-lp11b",
@@ -22973,8 +23992,32 @@
    "heuristic": true,
    "securityLoss": "",
    "rationale": {
-    "heuristic": "HPS98 give no security reduction for the scheme, from the NTRU problem or from any other assumption."
+    "heuristic": "HPS98 give no security reduction for the scheme, from the NTRU problem or from any other assumption.",
+    "formal": "Only correctness is formalized, over $\\ZZ[x]/(x^N - 1)$, for $h = g f^{-1} \\bmod q$ and $c = p r h + m \\bmod q$: if $\\|p\\,r g + f m\\|_\\infty < q/2$, decryption returns $m \\bmod p$, and the centred lift returns $m$ when its coefficients are centred modulo $p$. For ternary $g$ and coefficients of $m$ in $[-p/2, p/2]$, the Lean sufficient condition is $p(2\\|r\\|_1 + \\|f\\|_1) < q$ with $\\|\\cdot\\|_1$ the sum of absolute values of the coefficients; for $r \\in \\calL(d_r, d_r)$ and $f \\in \\calL(d_f, d_f - 1)$ this reads $p(4d_r + 2d_f - 1) < q$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.ntru_correct",
+     "prove2me": "efb1a838-58c5-570e-ba81-ca7622b29911",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.ntru_correct_params",
+     "prove2me": "230302e3-4679-5d54-b788-840006625b54"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.conv_norm",
+     "prove2me": "3b454376-026f-5746-9a92-2451a41dabbb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityNTRU.conv_ring",
+     "prove2me": "7bb9d747-bf96-5b1e-8f4a-50c39fb68bbd"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ntru-to-pke-hps98.md",
    "slug": "ntru-to-pke-hps98",
@@ -23392,8 +24435,17 @@
    "heuristic": false,
    "securityLoss": "a factor 2 from one-way state generators to signatures; none in the other direction",
    "rationale": {
-    "model": "The public keys are quantum states and the adversaries are quantum."
+    "model": "The public keys are quantum states and the adversaries are quantum.",
+    "formal": "Only the direction from one-way state generators to signatures is formalized, for pure generators verified by projection and the one-bit Lamport scheme: every one-time forger receiving $T$ copies of each public-key state succeeds with probability at most twice the OWSG advantage of a fixed $T$-copy inverter. The converse direction is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPRS.owsg_ots",
+     "prove2me": "2dff2c29-fdd2-5b0b-98ed-cc14a1ec7a0a",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/owsg-to-quantum-public-key-signature-my22.md",
    "slug": "owsg-to-quantum-public-key-signature-my22",
@@ -25346,8 +26398,22 @@
    "rationale": {
     "class": "T[PKE, G] calls the encryption of PKE with explicit coins, its decryption and the oracle G only as oracles, and the OW-CPA adversary runs any OW-PCA adversary once as a black box.",
     "model": "HHK17 prove the step with G modelled as a random oracle, which the OW-CPA adversary samples lazily and uses to answer plaintext-checking queries by re-encryption.",
-    "securityLoss": "Re-encryption replaces the plaintext-checking oracle at a cost of δ for each point at which G is evaluated, and the OW-CPA adversary guesses which of at most q + 1 candidate messages is the challenge."
+    "securityLoss": "Re-encryption replaces the plaintext-checking oracle at a cost of δ for each point at which G is evaluated, and the OW-CPA adversary guesses which of at most q + 1 candidate messages is the challenge.",
+    "formal": "Proved for finite key, coin and message spaces, with $\\delta$ the expected worst-case decryption error and spreadness $s = 2^{-\\gamma}$: every OW-PCVA adversary against $\\mathrm{T}[\\PKE, G]$ making at most $q_G$, $q_P$ and $q_V$ queries to $G$, the plaintext-checking and the validity-checking oracle has advantage at most $(q_G + q_P + 1)\\delta + q_V s + (q_G + q_P + 1)$ times the OW-CPA advantage of a fixed reduction, which with $q_V = 0$ is the OW-PCA bound; the average decryption error of $\\PKE_1$ over $G$ is at most $\\delta$. Rigidity and the running time of the reduction are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFO.T_owpcva",
+     "prove2me": "74191d05-e8bf-54ac-9ee2-17f2fb0de607",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFO.T_correct",
+     "prove2me": "e72fb713-9f4c-55b2-8716-1491db447ec5"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/pke-ow-cpa-to-pke-ow-pca-hhk17.md",
    "slug": "pke-ow-cpa-to-pke-ow-pca-hhk17",
@@ -25375,8 +26441,17 @@
    "rationale": {
     "class": "The KEM calls the encryption and decryption of the base scheme and the oracle H only as oracles, and the OW-PCA adversary runs any IND-CCA adversary once as a black box.",
     "model": "HHK17 prove the step with H modelled as a random oracle, which the OW-PCA adversary simulates, keeping it consistent with the decapsulation answers it samples itself through the plaintext-checking oracle.",
-    "securityLoss": "The term 2q_H/|M| pays for a query to H at the secret rejection seed, and ε1 for a challenge ciphertext that does not decrypt to its message."
+    "securityLoss": "The term 2q_H/|M| pays for a query to H at the secret rejection seed, and ε1 for a challenge ciphertext that does not decrypt to its message.",
+    "formal": "Proved for finite message, ciphertext and key spaces, for a base scheme that may use its own random oracle: every IND-CCA adversary making at most $q_H$ queries to $H$ and any number of decapsulation queries has advantage at most $q_H/|\\calM| + \\varepsilon_1 + \\Adv^{\\mathrm{ow\\text{-}pca}}$ of a fixed reduction that makes at most $q_H$ plaintext-checking and no validity queries, a bound below the Statement's. The correctness of the KEM and the running time of the reduction are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFO.Unotperp_cca",
+     "prove2me": "3231504a-2595-5595-9d4f-4ac95674d87f",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/pke-ow-pca-to-ind-cca-kem-hhk17.md",
    "slug": "pke-ow-pca-to-ind-cca-kem-hhk17",
@@ -26328,8 +27403,17 @@
    "heuristic": false,
    "securityLoss": "$\\Adv^{\\ufcma}_{\\MAC,\\calA}(\\secpar) \\le \\Adv^{\\mathrm{prf}}_{\\PRF,\\calB}(\\secpar) + 2^{-n}$, with $\\calB$ making $q + 1$ queries for a forger making $q$ tag queries",
    "rationale": {
-    "class": "The MAC calls the PRF only as an oracle, and the reduction runs the forger once as an oracle, answering its tag queries and testing its forgery with its own function oracle."
+    "class": "The MAC calls the PRF only as an oracle, and the reduction runs the forger once as an oracle, answering its tag queries and testing its forgery with its own function oracle.",
+    "formal": "Proved for any keyed function $F : D \\to R$ on finite sets, as a strongly unforgeable MAC with one forgery: $\\Adv^{\\mathrm{suf\\text{-}cma}}_{\\calA} \\le \\Adv^{\\mathrm{prf}}_{\\calB} + 1/|R|$ for a reduction $\\calB$ fixed before $F$ that runs $\\calA$ once; the number of queries of $\\calB$ is not stated."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySE.prf_mac",
+     "prove2me": "9a511648-d85a-5725-a35d-dae0d842cc5f",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prf-to-mac.md",
    "slug": "prf-to-mac",
@@ -26641,8 +27725,17 @@
    "heuristic": false,
    "securityLoss": "factor 2 in the PRF advantage, plus $O(\\ell q^2/2^n)$ for $q$ encryptions of $\\le \\ell$ blocks",
    "rationale": {
-    "class": "Randomized counter mode calls the PRF only as an oracle, and the reduction runs any CPA adversary as an oracle, answering its encryption queries with its own function oracle."
+    "class": "Randomized counter mode calls the PRF only as an oracle, and the reduction runs any CPA adversary as an oracle, answering its encryption queries with its own function oracle.",
+    "formal": "Proved for a keyed function $F : \\ZZ_N \\to R$ into a finite abelian group $R$ (blocks in $R$, $N = 2^n$ and $R = \\bits^n$ give the Statement), messages of exactly $\\ell \\le N$ blocks and a budget of $q_E$ encryptions: $\\Adv^{\\mathrm{cpa}} \\le \\Adv^{\\mathrm{prf}}_{\\calB_0} + \\Adv^{\\mathrm{prf}}_{\\calB_1} + q_E(q_E - 1)(2\\ell - 1)/(2N)$ for two fixed reductions. Messages of varying block length and correctness are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySE.ctr_cpa",
+     "prove2me": "f87b2d9a-531b-51cf-b137-f35ceaf36916",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prf-to-ske.md",
    "slug": "prf-to-ske",
@@ -27820,6 +28913,27 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Proved for a fixed generator of unit vectors $|\\phi_k\\rangle \\in \\mathbb{C}^d$ with a finite key set $K$, verified by projection onto $|\\phi_{k'}\\rangle$: every $t$-copy inverter, a POVM with outcomes in $K$, has OWSG advantage at most the $(t+1)$-copy PRS advantage of a fixed distinguisher plus $|K|/d$, which is negligible for $d = 2^n$ with $n \\ge c\\secpar$, $c > 1$; the ideal $t$-copy state is $\\Pi_{\\mathrm{sym}}/\\binom{d+t-1}{t}$, a density matrix whose last copy is maximally mixed. Efficiency of the generator is not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPRS.prs_owsg",
+     "prove2me": "1c67b8bf-aa83-5581-b65c-eb8734528fc3",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRS.haar_density",
+     "prove2me": "d9b2f957-5414-5121-a3a5-54ced583d50c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRS.haar_marginal",
+     "prove2me": "b4c38ede-7cb8-5c8b-b710-9239bbe18c28"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prs-to-owsg-my22a.md",
    "slug": "prs-to-owsg-my22a",
@@ -27844,6 +28958,22 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "Proved for a fixed generator of unit vectors in $\\mathbb{C}^d$ and counterfeiters that turn $t$ banknotes into exactly $t + 1$ registers: the counterfeiting probability is at most twice the $(2t+1)$-copy PRS advantage of a fixed distinguisher plus $(t+1)/(d+t)$, Werner's optimal-cloning bound, which is proved for every ensemble that is a $(t+1)$-design. The PRS bound is stated under the hypothesis that an ensemble of pure states that is both a $(t+1)$-design and a $(2t+1)$-design exists, which is true but not formalized; correctness and counterfeiters with more output registers are not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityQMoney.prs_money",
+     "prove2me": "b80346f9-e044-576b-be15-651d30470b79",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQMoney.design_cloning",
+     "prove2me": "1b4c637e-a00a-522b-9633-111e2544e2bf"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prs-to-quantum-money-jls18.md",
    "slug": "prs-to-quantum-money-jls18",
@@ -28424,6 +29554,22 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary with the QR challenge as the public key, whose advantage is twice the QR advantage",
+   "rationale": {
+    "formal": "Proved for every fixed modulus $N = pq$ with distinct odd primes $p, q$: for a public key drawn uniformly from $\\J_N \\setminus \\QR_N$, the CPA advantage is exactly twice the QR advantage of a fixed reduction, the product of encryptions of $\\beta_1$ and $\\beta_2$ is an encryption of $\\beta_1 \\oplus \\beta_2$ under explicit coins, and decryption of a product is the XOR of the decryptions. That the product is distributed exactly as a fresh encryption is not stated separately."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGM.gm_cpa",
+     "prove2me": "f3b14d11-b978-54e4-91a2-d55cb944f14f",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGM.gm_hom",
+     "prove2me": "2893b368-69a7-5828-8ebd-171cbb23453f"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/qr-to-he-gm84.md",
    "slug": "qr-to-he-gm84",
@@ -28554,8 +29700,37 @@
    "heuristic": false,
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary with the QR challenge as the public key, whose advantage is at most twice the QR advantage",
    "rationale": {
-    "class": "GM84 state no reduction notion; the construction uses only the modulus generator, and one fixed reduction sets the public non-residue to the QR challenge and runs the IND-CPA adversary once as an oracle."
+    "class": "GM84 state no reduction notion; the construction uses only the modulus generator, and one fixed reduction sets the public non-residue to the QR challenge and runs the IND-CPA adversary once as an oracle.",
+    "formal": "Proved for every fixed modulus $N = pq$ with distinct odd primes $p, q$, for $\\ell$-bit messages encrypted bitwise: for every public key $y \\in \\J_N \\setminus \\QR_N$, decryption inverts encryption; for a public key $y$ drawn uniformly from $\\J_N \\setminus \\QR_N$, the CPA advantage of every adversary, averaged over $y$, is exactly twice the QR advantage of a fixed reduction that uses its challenge as the public key. The modulus is fixed, not sampled."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGM.gm_cpa",
+     "prove2me": "f3b14d11-b978-54e4-91a2-d55cb944f14f",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGM.gm_correct",
+     "prove2me": "72cf0ee2-d50b-58f3-98ed-bfc3f60e8d22"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGM.card_qr",
+     "prove2me": "49bea2ec-371e-50ac-862d-d46e35d35e6d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGM.qr_crt",
+     "prove2me": "a331c3a1-366f-524a-acf2-bb9a30e7b038"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGM.qr_rsr",
+     "prove2me": "7568dd8a-0c3b-5c9a-9bb6-31c8bb7d7798"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/qr-to-pke-gm84.md",
    "slug": "qr-to-pke-gm84",
@@ -29132,8 +30307,22 @@
    "heuristic": false,
    "securityLoss": "success probability at most $(q+1)/n^2$ for an eavesdropper making $q$ oracle queries",
    "rationale": {
-    "securityLoss": "The transcript fixes the key only as the preimage of one revealed oracle answer, which is uniform over the domain points the eavesdropper has not queried, so each query finds it with probability $O(1/n^2)$."
+    "securityLoss": "The transcript fixes the key only as the preimage of one revealed oracle answer, which is uniform over the domain points the eavesdropper has not queried, so each query finds it with probability $O(1/n^2)$.",
+    "formal": "Proved for a random oracle on a finite domain $D$ with range $R$ and $n$ queries per party: the parties agree on a key with probability at least $n^2/|D| - n^4/(2|D|^2) - n^2/|R|$, at least $1/4$ for $|D| = n^2$ and $|R| \\ge 4n^2$, and every eavesdropper making $q < |D|$ queries outputs the key with probability at most $(q + 1)/(|D| - q)$. The correctness $1 - 1/e - \\negl(\\secpar)$ and the bound $(q + 1)/n^2$ themselves are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityROM.merkle_secure",
+     "prove2me": "fa820fa9-f462-52b6-952f-ff023b3329ae",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityROM.merkle_correct",
+     "prove2me": "664da83d-e694-5ee5-a5d5-3b62d9cbe59d"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/rom-to-merkle-puzzles-mer78.md",
    "slug": "rom-to-merkle-puzzles-mer78",
@@ -29162,8 +30351,17 @@
    "securityLoss": "distinguishing advantage at most $q_H / 2^\\secpar$ for $q_H$ random-oracle queries, whatever the number of PRF queries",
    "rationale": {
     "class": "The bound holds for every adversary in the random-oracle model, computationally unbounded and limited only in its oracle queries, which is the free class scoped by the model.",
-    "securityLoss": "The two worlds differ only on a random-oracle query that begins with the key, and in the random world the key is independent of everything the adversary sees."
+    "securityLoss": "The two worlds differ only on a random-oracle query that begins with the key, and in the random world the key is independent of everything the adversary sees.",
+    "formal": "Proved for a random oracle $H : K \\times X \\to Y$ on finite sets and $\\Eval(k, x) := H(k, x)$ with a uniform key $k \\in K$: every adversary making at most $q$ queries to $H$ and to its PRF oracle together has advantage at most $q/|K|$, which is $q/2^\\secpar$ for $K = \\bits^\\secpar$. The Statement's bound counts only the queries to $H$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityROM.ro_prf",
+     "prove2me": "35ae3dc9-2d59-5b1f-bcec-68f53bed0698",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/rom-to-prf.md",
    "slug": "rom-to-prf",
@@ -29193,8 +30391,17 @@
    "securityLoss": "a factor polynomial in the number of random-oracle queries",
    "rationale": {
     "class": "The theorem holds for every prover in the random-oracle model, which is the free class scoped by the model.",
-    "model": "Two independent random oracles serve as the Merkle-tree hash and as the challenge generator applied to the statement and the root."
+    "model": "Two independent random oracles serve as the Merkle-tree hash and as the challenge generator applied to the statement and the root.",
+    "formal": "Only soundness is formalized, for a PCP with soundness error $\\varepsilon$ that reads at most $\\ell$ positions, compiled with independent uniform oracles $G : R \\times R \\to R$ for a Merkle tree of depth $d$ and $H$ for the challenge: every prover making at most $q$ queries convinces the verifier of a false statement with probability at most $(q + 1)\\varepsilon + 4T^2/|R|$, where $T = q + 1 + \\ell d$. Proof length, verification time and knowledge extraction are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityBCS.micali_sound",
+     "prove2me": "66b3c5bc-3cdd-5a94-96d7-bc11bd8b4b3e",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/rom-to-snark-mic00.md",
    "slug": "rom-to-snark-mic00",
@@ -29405,8 +30612,22 @@
    "rationale": {
     "class": "The scheme uses only the modulus generator and arithmetic modulo the modulus, and the fixed reduction runs any forger once as an oracle, answering its signing and random-oracle queries itself.",
     "model": "The reduction programs both random oracles so that each image point it defines is the challenge times the e-th power of a known unit for a hash query, or the e-th power of a known unit for a signing query.",
-    "securityLoss": "The challenge is embedded in every image point defined for a hash query, so no query is guessed and only seed and hash-value collisions, cut-off sampling loops and forgeries on an unqueried hash input are lost."
+    "securityLoss": "The challenge is embedded in every image point defined for a hash query, so no query is guessed and only seed and hash-value collisions, cut-off sampling loops and forgeries on an unqueried hash input are lost.",
+    "formal": "Proved for any automorphism $f$ of a finite abelian group $G$ in place of the RSA function, with a bijective encoding $G \\cong W \\times R_s \\times \\Gamma$ in place of the leading-zero encoding into $\\ZZ_N$: every forger making at most $q_S$ signing queries and $q_H$ queries to $h$ and $g$ together has EUF-CMA advantage at most the one-wayness advantage of a fixed inverter plus $3(q_S + q_H + 1)^2(1/|R_s| + 1/|W|)$, and every signature verifies. The inverter's running time is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPSS.pss_tight",
+     "prove2me": "acb2cd47-6c65-531a-ba21-3e12a4442cea",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPSS.pss_correct",
+     "prove2me": "e87627a4-4ff2-5e1d-b528-0fb2ebbef429"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/rsa-to-ds-pss-br96.md",
    "slug": "rsa-to-ds-pss-br96",
@@ -29526,8 +30747,37 @@
    "securityLoss": "quadratic: for an IND-CCA adversary with advantage $\\varepsilon$ and running time $T$, the RSA inverter succeeds with probability about $\\varepsilon^2/4$ in time about $T^2$",
    "rationale": {
     "model": "The proof models the two hash functions G and H of the OAEP padding as random oracles.",
-    "securityLoss": "The inverter applies the adversary twice, which squares its success probability."
+    "securityLoss": "The inverter applies the adversary twice, which squares its success probability.",
+    "formal": "Proved for any correct trapdoor permutation on a product $M \\times Z \\times R$ of finite abelian groups, with group addition in place of XOR and $Z$ the redundancy part: every IND-CCA2 adversary making at most $q_G$, $q_H$ and $q_D$ queries to $G$, $H$ and decryption has advantage at most twice the set partial-domain one-wayness advantage of a fixed inverter that outputs its $q_H$ queries to $H$, plus $2(3q_Dq_G + q_D^2 + 4q_D + q_G)/|R| + 4q_D/|Z|$; a list of $L$ candidates costs a factor $L$ against partial-domain one-wayness, and OAEP is perfectly correct. The lattice step from RSA to partial-domain one-wayness of RSA is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOAEP.oaep_pdow_cca",
+     "prove2me": "ef009a31-1be4-5db6-af49-0370749a931e",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOAEP.spdow_pdow",
+     "prove2me": "181c511e-1222-5a4c-8b54-643241651d8e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOAEP.oaep_cpa_pd",
+     "prove2me": "293701a6-f2d2-529c-a1d8-eacf2a38a12c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOAEP.ext_sound",
+     "prove2me": "124fd72d-592c-5cf0-a552-5745938ffd8a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOAEP.oaep_correct",
+     "prove2me": "7bff29e1-54e1-56dd-988c-44107831eb44"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/rsa-to-ind-cca-pke-oaep-fops01.md",
    "slug": "rsa-to-ind-cca-pke-oaep-fops01",
@@ -30435,8 +31685,37 @@
    "heuristic": false,
    "securityLoss": "Tight: one call to the collision finder, $\\Adv^{\\mathrm{cr}} \\le \\Adv^{\\mathrm{sis}}$.",
    "rationale": {
-    "class": "One fixed construction, $\\mathbf{z} \\mapsto \\mathbf{A}\\mathbf{z} \\bmod q$ keyed by the uniform SIS matrix, and one fixed reduction that runs any collision finder once as an oracle and outputs the difference of the colliding inputs."
+    "class": "One fixed construction, $\\mathbf{z} \\mapsto \\mathbf{A}\\mathbf{z} \\bmod q$ keyed by the uniform SIS matrix, and one fixed reduction that runs any collision finder once as an oracle and outputs the difference of the colliding inputs.",
+    "formal": "Proved for every $n$, $q$ and number of columns $m$ with collisions over $\\bits^m$: the collision advantage of every finder equals the advantage of a fixed reduction against SIS with $\\|\\mathbf{z}\\|_\\infty \\le 1$, which implies $\\|\\mathbf{z}\\|_2 \\le \\sqrt{m} \\le \\beta$, and conversely; every key has such a solution when $q^n < 2^m$, and $(\\mathbf{A}, \\mathbf{A}\\mathbf{z})$ is within $\\frac12\\sqrt{q^n/2^m}$ of uniform. The encoding of $\\ZZ_q^n$ into $\\bits^{m-1}$ is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.cr_eq_sis",
+     "prove2me": "5e94d9f1-0219-5e59-88e9-f453dffacb0b",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.sis_le_cr",
+     "prove2me": "f44f57f4-df8c-50c8-9c34-5624dc8c2e0a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.sis_total",
+     "prove2me": "4641fb5f-84f0-5595-8949-834c3735f5bf"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.ajtai_regular",
+     "prove2me": "3fba6c78-499e-5874-9012-83f812dbdd20"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySIS.ow_le_cr",
+     "prove2me": "44ca7e2e-ffea-5dde-81cf-54d891823d17"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/sis-to-hash-function-ajt96.md",
    "slug": "sis-to-hash-function-ajt96",
@@ -32149,8 +33428,22 @@
    "heuristic": false,
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary on the LWE samples as public key, whose advantage is at most twice the LWE advantage plus the statistical leftover-hash term $\\sqrt{q^{n+1}/2^m}$",
    "rationale": {
-    "class": "One fixed construction uses only LWE samples, and the reduction runs the IND-CPA adversary once as an oracle on a public key that is either LWE samples or uniform, the leftover hash lemma bounding its advantage in the uniform case."
+    "class": "One fixed construction uses only LWE samples, and the reduction runs the IND-CPA adversary once as an oracle on a public key that is either LWE samples or uniform, the leftover hash lemma bounding its advantage in the uniform case.",
+    "formal": "Only the concrete security bound is formalized, for every $n$, $m$, $q$ and error distribution: $\\Adv^{\\mathrm{cpa}} \\le 2\\Adv^{\\text{lwe}}_{\\calB} + \\sqrt{q^{n+1}/2^m}$ for a fixed reduction $\\calB$; the asymptotic parameter setting and correctness are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.regev_cpa",
+     "prove2me": "4b287791-1cd1-5cf5-beb1-3b249421a974",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityRegev.lhl",
+     "prove2me": "aeabfcca-4925-57d5-a079-0eff0e75fc78"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/subexponential-lwe-to-pke-reg05.md",
    "slug": "subexponential-lwe-to-pke-reg05",
@@ -32312,8 +33605,22 @@
    "heuristic": false,
    "securityLoss": "Additive: the LWR advantage exceeds the LWE advantage by at most $m \\cdot O(pB/q)$ plus the probability that some error exceeds $B$, negligible for $q \\ge pB \\cdot n^{\\omega(1)}$.",
    "rationale": {
-    "class": "The LWE distinguisher rounds each sample with a fixed map and runs an arbitrary LWR distinguisher once as an oracle on the result."
+    "class": "The LWE distinguisher rounds each sample with a fixed map and runs an arbitrary LWR distinguisher once as an oracle on the result.",
+    "formal": "Proved in concrete form for $p \\mid q$, an error distribution supported in $[-B, B]$ and any secret distribution: every LWR distinguisher on $m$ samples has advantage at most the sum of the LWE advantages of two fixed reductions plus $2mBp/q$. Errors that exceed $B$ with negligible probability, and the parameter setting under sub-exponential ratio, are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLWEForms.lwr_from_lwe",
+     "prove2me": "501ca074-2bfe-5794-80da-7281beca6e92",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLWEForms.round_uniform",
+     "prove2me": "cb70f9a6-9224-5382-90d5-5c85ca54d547"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/subexponential-modulus-lwe-to-lwr-bpr12.md",
    "slug": "subexponential-modulus-lwe-to-lwr-bpr12",
@@ -32866,8 +34173,27 @@
    "rationale": {
     "class": "One fixed compiler runs the IOP prover and verifier only as oracles, and the straight-line reduction turns any cheating prover into a state-restoration prover for the IOP by running it as an oracle and reading its random-oracle queries.",
     "model": "The Merkle commitments and the verifier's challenges both use the random oracle, which the reduction simulates and whose queries it reads.",
-    "securityLoss": "BCS16 bound the compiled argument's knowledge error by the IOP's state-restoration knowledge error plus the probability of a collision among the random oracle's answers."
+    "securityLoss": "BCS16 bound the compiled argument's knowledge error by the IOP's state-restoration knowledge error plus the probability of a collision among the random oracle's answers.",
+    "formal": "Proved for round-by-round sound IOPs, which are state-restoration sound, in place of state-restoration knowledge soundness: for a $k$-round IOP with round-by-round soundness error $\\varepsilon$ that reads at most $\\ell$ positions of oracles of depth $d$, compiled with independent uniform oracles $G : R \\times R \\to R$ for the Merkle trees and $H$ for the challenges, every prover making at most $q$ queries convinces the verifier of a false statement with probability at most $(q + k)\\varepsilon + (k + 3)T^2/|R|$, where $T = q + k + \\ell d$; Merkle openings are binding and straight-line extractable up to $O(T^2/|R|)$. Knowledge soundness, succinctness and zero knowledge are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityBCS.bcs_sound",
+     "prove2me": "3cf6c634-6a13-5188-b0aa-5cc557e282cf",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBCS.merkle_binding",
+     "prove2me": "bb4825c6-4111-5de7-8389-b60ef199374d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBCS.merkle_extract",
+     "prove2me": "85c627e1-9751-5052-8aa9-1c1eff6d4e20"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/succinct-state-restoration-iop-to-transparent-succinct-argument-bcs16.md",
    "slug": "succinct-state-restoration-iop-to-transparent-succinct-argument-bcs16",
@@ -37335,8 +38661,52 @@
     "[[LMW25 - Black Box Crypto is Useless for Doubly Efficient PIR|LMW25]]"
    ],
    "rationale": {
-    "class": "LMW25's black-box constructions (Definition 2.3) are what RTV04 call fully black-box, as LMW25 note (Remark 4.10)."
+    "class": "LMW25's black-box constructions (Definition 2.3) are what RTV04 call fully black-box, as LMW25 note (Remark 4.10).",
+    "formal": "Proved in concrete form, for crypto oracles $x \\mapsto B^R(x)$ with $R : D \\to \\bits$ uniform and $B$ making at most $t_B$ calls to $R$: every two-round passive-server SK-DEPIR with $N \\ge 1$, locality $\\ell \\le N/20$, correctness error at most $1/20$ and at most $t_K$, $t_P$, $t_Q$ oracle calls in key generation, preprocessing and each query, that is $B_q$-query $1/200$-secure against unbounded adversaries without oracle access, has $B_q \\le 200(\\log_2 |K| + (t_Bt_K + 40N(t_Bt_Q)^2t_Bt_P)\\log_2(2|D| + 1))$. The asymptotic conclusion for negligible security error and locality $o(N) + \\poly(\\secpar)$ is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLMW25.main",
+     "prove2me": "c8ddd4c9-9938-56d8-9457-e96e33d7e499",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW25.no_srf",
+     "prove2me": "4b0cb738-47ae-54b3-907b-275a4199ff4e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW25.srf_of_crypto",
+     "prove2me": "6c8be348-98f0-50c0-a51e-bb3db1875e01"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW25.split_of_srf",
+     "prove2me": "ff025400-d977-5873-8959-8c04766da693"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW25.no_split",
+     "prove2me": "44ad2ab8-a4b3-5429-bf07-30d82003d334"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW25.key_size",
+     "prove2me": "6297177b-a894-5106-a35a-94729d9498c0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW25.pk_locality",
+     "prove2me": "54f90a15-84a6-5da1-8575-e5cc541d407d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLMW25.entropy_weight",
+     "prove2me": "0b33b0be-7150-52fe-9a18-5def38e71075"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-owf-to-passive-sk-depir-lmw25.md",
    "slug": "no-owf-to-passive-sk-depir-lmw25",

@@ -17,6 +17,11 @@ variants:
   secret-based-quantum-money-mini-scheme: "#secret-based-mini-schemes"
   classical-serial-quantum-money-mini-scheme: "#classical-serial-numbers"
   quantum-lightning: "#quantum-lightning"
+formal:
+  - theorem: CityQMoney.wiesner_bound
+    prove2me: 163d0546-da2e-5766-ac96-2e0d37d14189
+  - theorem: CityQMoney.wiesner_attack
+    prove2me: ee3005f2-1ba9-5d7f-86fd-5326e968e443
 ---
 
 # Quantum money

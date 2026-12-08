@@ -6,6 +6,13 @@ aliases:
   - Fiat-Shamir Heuristic
 title: Fiat-Shamir Heuristic
 id: fiat-shamir
+formal:
+  - theorem: CityBCS.fs_rbr
+    prove2me: 5c320c52-793b-5a24-893b-1e169cd10df4
+  - theorem: CityBCS.fischlin_extract
+    prove2me: 0711129f-a50b-5bba-87ee-5f66f3333fea
+  - theorem: CityBCS.fischlin_complete
+    prove2me: 0faaa45b-3f52-51e6-a2bf-03096f5ff408
 ---
 
 # Fiat-Shamir Heuristic

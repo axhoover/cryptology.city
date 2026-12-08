@@ -17,6 +17,9 @@ variants:
   non-malleable-commitment: "#non-malleable-commitments"
   constant-round-non-malleable-commitment: "#constant-round-non-malleable-commitments"
   three-round-non-malleable-commitment: "#three-round-non-malleable-commitments"
+formal:
+  - theorem: CityROM.ro_commit
+    prove2me: 4922b8b4-1b95-52e8-b55a-c2d6615d11cf
 ---
 
 # Commitment scheme

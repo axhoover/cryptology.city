@@ -12,6 +12,25 @@ id: kem
 variants:
   ind-cca-kem: "#ind-cca-security"
   ind-cpa-kem: "#ind-cpa-kem"
+formal:
+  - theorem: CityFO.Uperp_cca
+    prove2me: 2182bb24-32c0-50c4-89fa-9a1bfefa7d88
+    variant: ind-cca-kem
+  - theorem: CityFO.fo_explicit
+    prove2me: c229e42c-b576-5d87-89cd-28e4900e12de
+    variant: ind-cca-kem
+  - theorem: CityFO.fo_composite
+    prove2me: 2e8eb56e-830d-5d60-9ab2-46fd4d0db0fd
+    variant: ind-cca-kem
+  - theorem: CityTwinDH.twin_heg_cca
+    prove2me: 1fc411d1-9dfe-5d4c-978d-f7629b4ed495
+    variant: ind-cca-kem
+  - theorem: CityTwinDH.twin_kem_stdh
+    prove2me: 068b062c-2d7d-5503-bef2-0ee1a83e5da9
+    variant: ind-cca-kem
+  - theorem: CityTwinDH.heg_cca_sdh
+    prove2me: 374775d4-1917-55d2-a4d5-fbdb9040ab43
+    variant: ind-cca-kem
 ---
 
 # Key encapsulation mechanism

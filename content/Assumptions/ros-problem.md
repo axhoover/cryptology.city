@@ -9,6 +9,9 @@ id: ros
 variants:
   ros-with-auxiliary-input: "#ros-with-auxiliary-inputs"
   omdl-and-ros: "#omdl-and-ros-in-the-same-group"
+formal:
+  - theorem: CityOneMore.ros_attack
+    prove2me: c223a7da-6f39-5a07-8a4e-dfe75397c190
 ---
 
 # ROS problem

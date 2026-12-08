@@ -15,6 +15,15 @@ source:
 security-loss: "a factor 2: an inverter succeeding with probability ε factors N with probability at least ε/2"
 rationale:
   class: "The permutation uses only arithmetic modulo the sampled Blum integer, and one fixed reduction factors it by calling any inverter once, as an oracle, on the square of a uniform unit."
+  formal: "Proved for a fixed modulus $N = pq$: for distinct odd primes, every square root algorithm run on the square of a uniform unit with success $\\varepsilon$ gives a fixed factoring reduction with success at least $\\varepsilon/2$, and every square unit has exactly four square roots; for a Blum integer, a fixed formula returns the unique square root of a residue that is itself a residue. The family, its domain sampler and the trapdoor inversion with $(p, q)$ are not formalized beyond these facts."
+formal:
+  - theorem: CityGM.rabin_fac
+    prove2me: 28c2a446-c934-55c9-ab02-13a8164f1a5b
+    covers: part
+  - theorem: CityGM.blum
+    prove2me: 6c00891b-9144-5b85-946f-def8cb6781c0
+  - theorem: CityGM.sqrt_four
+    prove2me: 80d5c00d-2810-5e64-8da3-c744929f3588
 ---
 
 # Factoring ⇒ TDP (Rabin)

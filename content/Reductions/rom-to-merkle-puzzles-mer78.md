@@ -14,6 +14,13 @@ source:
 security-loss: "success probability at most $(q+1)/n^2$ for an eavesdropper making $q$ oracle queries"
 rationale:
   security-loss: "The transcript fixes the key only as the preimage of one revealed oracle answer, which is uniform over the domain points the eavesdropper has not queried, so each query finds it with probability $O(1/n^2)$."
+  formal: "Proved for a random oracle on a finite domain $D$ with range $R$ and $n$ queries per party: the parties agree on a key with probability at least $n^2/|D| - n^4/(2|D|^2) - n^2/|R|$, at least $1/4$ for $|D| = n^2$ and $|R| \\ge 4n^2$, and every eavesdropper making $q < |D|$ queries outputs the key with probability at most $(q + 1)/(|D| - q)$. The correctness $1 - 1/e - \\negl(\\secpar)$ and the bound $(q + 1)/n^2$ themselves are not formalized."
+formal:
+  - theorem: CityROM.merkle_secure
+    prove2me: fa820fa9-f462-52b6-952f-ff023b3329ae
+    covers: part
+  - theorem: CityROM.merkle_correct
+    prove2me: 664da83d-e694-5ee5-a5d5-3b62d9cbe59d
 ---
 
 # ROM ⇒ Merkle puzzles

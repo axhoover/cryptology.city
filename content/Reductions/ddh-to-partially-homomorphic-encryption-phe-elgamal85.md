@@ -15,6 +15,13 @@ source:
 security-loss: "tight up to a factor 2: one run of the CPA adversary, whose advantage is exactly twice the DDH advantage of the reduction"
 rationale:
   class: "The ElGamal construction uses only the group generator, with homomorphic evaluation the componentwise group product, and the fixed reduction builds the public key and challenge ciphertext from the DDH challenge and runs any CPA adversary once as an oracle."
+  formal: "Only security is formalized, for a fixed finite group with a generator: every CPA adversary has advantage exactly twice the DDH advantage of a fixed reduction, and conversely. The homomorphism is not stated as a theorem."
+formal:
+  - theorem: CityElGamal.eg_cpa
+    prove2me: 1688ac59-b6fb-5419-a00b-b2684fd1fc52
+    covers: part
+  - theorem: CityElGamal.eg_cpa_converse
+    prove2me: 2b36ace8-15f8-5263-a672-bde4833f6ae8
 ---
 
 # DDH ⇒ Multiplicatively homomorphic encryption

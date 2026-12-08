@@ -14,6 +14,11 @@ variants:
   partially-oblivious-prf: "#partially-oblivious-prf"
   group-range-oprf: "#oprf-with-a-group-range"
   super-polynomial-range-oprf: "#oprf-with-super-polynomial-range"
+formal:
+  - theorem: CityOneMore.oprf_2hashdh
+    prove2me: ff7d7f19-07dc-5f50-be5b-797824e3a6ae
+  - theorem: CityOneMore.oprf_oblivious
+    prove2me: 200cb4c3-091a-582a-80bd-a9d1628d10ac
 ---
 
 # Oblivious pseudorandom function

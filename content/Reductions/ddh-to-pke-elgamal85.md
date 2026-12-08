@@ -15,6 +15,15 @@ source:
 security-loss: "tight up to a factor 2: one run of the CPA adversary, whose advantage is exactly twice the DDH advantage of the reduction"
 rationale:
   class: "The ElGamal construction uses only the group generator, and the fixed reduction builds the public key and challenge ciphertext from the DDH challenge and runs any CPA adversary once as an oracle."
+  formal: "Proved for a fixed finite group with a generator $g$ (for the CPA bound; correctness needs none): decryption inverts encryption, every CPA adversary has advantage exactly twice the DDH advantage of a fixed reduction, and conversely every DDH distinguisher has exactly the CPA advantage of a fixed adversary. The group is fixed, not sampled by $\\GrGen$."
+formal:
+  - theorem: CityElGamal.eg_cpa
+    prove2me: 1688ac59-b6fb-5419-a00b-b2684fd1fc52
+    covers: statement
+  - theorem: CityElGamal.eg_correct
+    prove2me: 4e58570f-f97b-5921-858c-7545c2065ba5
+  - theorem: CityElGamal.eg_cpa_converse
+    prove2me: 2b36ace8-15f8-5263-a672-bde4833f6ae8
 ---
 
 # DDH ⇒ CPA-secure PKE (ElGamal)

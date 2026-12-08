@@ -7,6 +7,17 @@ title: NTRU
 id: ntru
 variants:
   ntru-ow-cpa: "#one-wayness-of-ntru-encryption"
+formal:
+  - theorem: CityNTRU.ntru_rlwe_secure
+    prove2me: e54c490f-1a05-5e78-854d-c5b7d4eafeec
+  - theorem: CityNTRU.ntru_lattice
+    prove2me: 9cb06653-cc4c-5f1a-af34-284d23b904d0
+  - theorem: CityNTRU.short_vector_decrypts
+    prove2me: 6892071d-dc94-5443-a32e-64d05339cb3a
+  - theorem: CityNTRU.eval_one_leak
+    prove2me: 5c70885a-1331-52f2-a288-47854fc6dfb2
+  - theorem: CityNTRU.fone_correct
+    prove2me: bd5038ce-34a3-5515-bef0-0759ec9bc0d9
 ---
 
 # NTRU

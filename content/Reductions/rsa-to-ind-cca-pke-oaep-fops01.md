@@ -15,6 +15,19 @@ security-loss: "quadratic: for an IND-CCA adversary with advantage $\\varepsilon
 rationale:
   model: "The proof models the two hash functions G and H of the OAEP padding as random oracles."
   security-loss: "The inverter applies the adversary twice, which squares its success probability."
+  formal: "Proved for any correct trapdoor permutation on a product $M \\times Z \\times R$ of finite abelian groups, with group addition in place of XOR and $Z$ the redundancy part: every IND-CCA2 adversary making at most $q_G$, $q_H$ and $q_D$ queries to $G$, $H$ and decryption has advantage at most twice the set partial-domain one-wayness advantage of a fixed inverter that outputs its $q_H$ queries to $H$, plus $2(3q_Dq_G + q_D^2 + 4q_D + q_G)/|R| + 4q_D/|Z|$; a list of $L$ candidates costs a factor $L$ against partial-domain one-wayness, and OAEP is perfectly correct. The lattice step from RSA to partial-domain one-wayness of RSA is not formalized."
+formal:
+  - theorem: CityOAEP.oaep_pdow_cca
+    prove2me: ef009a31-1be4-5db6-af49-0370749a931e
+    covers: part
+  - theorem: CityOAEP.spdow_pdow
+    prove2me: 181c511e-1222-5a4c-8b54-643241651d8e
+  - theorem: CityOAEP.oaep_cpa_pd
+    prove2me: 293701a6-f2d2-529c-a1d8-eacf2a38a12c
+  - theorem: CityOAEP.ext_sound
+    prove2me: 124fd72d-592c-5cf0-a552-5745938ffd8a
+  - theorem: CityOAEP.oaep_correct
+    prove2me: 7bff29e1-54e1-56dd-988c-44107831eb44
 ---
 
 # RSA ⇒ IND-CCA PKE (RSA-OAEP)

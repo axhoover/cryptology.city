@@ -16,6 +16,13 @@ rationale:
   class: "T[PKE, G] calls the encryption of PKE with explicit coins, its decryption and the oracle G only as oracles, and the OW-CPA adversary runs any OW-PCA adversary once as a black box."
   model: "HHK17 prove the step with G modelled as a random oracle, which the OW-CPA adversary samples lazily and uses to answer plaintext-checking queries by re-encryption."
   security-loss: "Re-encryption replaces the plaintext-checking oracle at a cost of δ for each point at which G is evaluated, and the OW-CPA adversary guesses which of at most q + 1 candidate messages is the challenge."
+  formal: "Proved for finite key, coin and message spaces, with $\\delta$ the expected worst-case decryption error and spreadness $s = 2^{-\\gamma}$: every OW-PCVA adversary against $\\mathrm{T}[\\PKE, G]$ making at most $q_G$, $q_P$ and $q_V$ queries to $G$, the plaintext-checking and the validity-checking oracle has advantage at most $(q_G + q_P + 1)\\delta + q_V s + (q_G + q_P + 1)$ times the OW-CPA advantage of a fixed reduction, which with $q_V = 0$ is the OW-PCA bound; the average decryption error of $\\PKE_1$ over $G$ is at most $\\delta$. Rigidity and the running time of the reduction are not formalized."
+formal:
+  - theorem: CityFO.T_owpcva
+    prove2me: 74191d05-e8bf-54ac-9ee2-17f2fb0de607
+    covers: part
+  - theorem: CityFO.T_correct
+    prove2me: e72fb713-9f4c-55b2-8716-1491db447ec5
 ---
 
 # OW-CPA PKE ⇒ OW-PCA PKE (Fujisaki–Okamoto transform T)

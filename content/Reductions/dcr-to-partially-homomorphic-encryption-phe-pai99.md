@@ -14,6 +14,13 @@ source:
 security-loss: "Tight: one call to the IND-CPA adversary; semantic security is equivalent to DCR."
 rationale:
   class: "Pai99 states no reduction notion; the construction uses only the RSA-modulus sampler, and the reduction embeds the DCR challenge in the challenge ciphertext and runs the IND-CPA adversary once as an oracle."
+  formal: "Proved for a fixed modulus $n = pq$ with distinct primes $p, q$ and $\\gcd(n, \\varphi(n)) = 1$ and admissible base $g$: products of ciphertexts decrypt to sums, powers to multiples, multiplying by $r^n$ does not change the plaintext, and every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction. The converse, that CPA security implies DCR, is not formalized."
+formal:
+  - theorem: CityPaillier.dec_hom
+    prove2me: 212e3c82-76b2-5915-a032-1587aa875e84
+    covers: part
+  - theorem: CityPaillier.dcr_cpa
+    prove2me: a7c6d5bf-8cab-5174-bc25-90b434f378ed
 ---
 
 # DCR ⇒ Additively homomorphic encryption

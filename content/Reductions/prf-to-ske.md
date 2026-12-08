@@ -14,6 +14,11 @@ source:
 security-loss: "factor 2 in the PRF advantage, plus $O(\\ell q^2/2^n)$ for $q$ encryptions of $\\le \\ell$ blocks"
 rationale:
   class: "Randomized counter mode calls the PRF only as an oracle, and the reduction runs any CPA adversary as an oracle, answering its encryption queries with its own function oracle."
+  formal: "Proved for a keyed function $F : \\ZZ_N \\to R$ into a finite abelian group $R$ (blocks in $R$, $N = 2^n$ and $R = \\bits^n$ give the Statement), messages of exactly $\\ell \\le N$ blocks and a budget of $q_E$ encryptions: $\\Adv^{\\mathrm{cpa}} \\le \\Adv^{\\mathrm{prf}}_{\\calB_0} + \\Adv^{\\mathrm{prf}}_{\\calB_1} + q_E(q_E - 1)(2\\ell - 1)/(2N)$ for two fixed reductions. Messages of varying block length and correctness are not formalized."
+formal:
+  - theorem: CitySE.ctr_cpa
+    prove2me: f87b2d9a-531b-51cf-b137-f35ceaf36916
+    covers: part
 ---
 
 # Length-preserving PRF ⇒ CPA-secure SKE

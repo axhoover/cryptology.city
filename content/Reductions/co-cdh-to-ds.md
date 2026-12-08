@@ -15,6 +15,13 @@ security-loss: "factor $e(q_S+1)$ in advantage for $q_S$ signing queries"
 rationale:
   class: "The construction is fixed and uses only group, hash and pairing operations; the reduction runs the forger once as an oracle, programs its random oracle, and extracts a co-CDH solution from the forgery."
   model: "The reduction programs the hash-to-group function as a random oracle to embed the challenge and to answer signing queries."
+  formal: "Proved for a symmetric pairing $e : \\GG \\times \\GG \\to \\GG_T$ of prime order, where $\\psi$ is the identity and co-CDH is CDH, with a random oracle onto $\\GG$ on a finite message space: every forger making at most $q_S$ signing queries has EUF-CMA advantage at most $\\mathrm{e}(q_S + 1)$ times the CDH advantage of a fixed reduction, and a signature verifies iff it equals $H(m)^x$. Asymmetric pairings are not formalized."
+formal:
+  - theorem: CityPairing.bls_euf_cma
+    prove2me: a3a8c9ff-8494-5647-a407-e940e16cf249
+    covers: part
+  - theorem: CityPairing.bls_verify_iff
+    prove2me: 07b0aaa6-3483-5601-9ac8-2e44c1fa2386
 ---
 
 # co-CDH ⇒ BLS signatures

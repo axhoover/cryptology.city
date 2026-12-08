@@ -16,6 +16,25 @@ source:
   - "[[LMW25 - Black Box Crypto is Useless for Doubly Efficient PIR|LMW25]]"
 rationale:
   class: "LMW25's black-box constructions (Definition 2.3) are what RTV04 call fully black-box, as LMW25 note (Remark 4.10)."
+  formal: "Proved in concrete form, for crypto oracles $x \\mapsto B^R(x)$ with $R : D \\to \\bits$ uniform and $B$ making at most $t_B$ calls to $R$: every two-round passive-server SK-DEPIR with $N \\ge 1$, locality $\\ell \\le N/20$, correctness error at most $1/20$ and at most $t_K$, $t_P$, $t_Q$ oracle calls in key generation, preprocessing and each query, that is $B_q$-query $1/200$-secure against unbounded adversaries without oracle access, has $B_q \\le 200(\\log_2 |K| + (t_Bt_K + 40N(t_Bt_Q)^2t_Bt_P)\\log_2(2|D| + 1))$. The asymptotic conclusion for negligible security error and locality $o(N) + \\poly(\\secpar)$ is not formalized."
+formal:
+  - theorem: CityLMW25.main
+    prove2me: c8ddd4c9-9938-56d8-9457-e96e33d7e499
+    covers: part
+  - theorem: CityLMW25.no_srf
+    prove2me: 4b0cb738-47ae-54b3-907b-275a4199ff4e
+  - theorem: CityLMW25.srf_of_crypto
+    prove2me: 6c8be348-98f0-50c0-a51e-bb3db1875e01
+  - theorem: CityLMW25.split_of_srf
+    prove2me: ff025400-d977-5873-8959-8c04766da693
+  - theorem: CityLMW25.no_split
+    prove2me: 44ad2ab8-a4b3-5429-bf07-30d82003d334
+  - theorem: CityLMW25.key_size
+    prove2me: 6297177b-a894-5106-a35a-94729d9498c0
+  - theorem: CityLMW25.pk_locality
+    prove2me: 54f90a15-84a6-5da1-8575-e5cc541d407d
+  - theorem: CityLMW25.entropy_weight
+    prove2me: 0b33b0be-7150-52fe-9a18-5def38e71075
 ---
 
 # No fully-black-box reduction from OWF to passive-server SK-DEPIR
