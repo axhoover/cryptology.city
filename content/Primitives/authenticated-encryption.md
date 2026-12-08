@@ -10,6 +10,15 @@ title: Authenticated encryption
 id: authenticated-encryption
 variants:
   nonce-based-aead: "#nonce-based-aead"
+formal:
+  - theorem: CitySE.ae_from_prfs
+    prove2me: 9b51e172-f323-5a58-aedc-c3076bad7ab1
+  - theorem: CitySE.mte_cpa
+    prove2me: 860ff148-e844-503c-b25a-cc955abb8a96
+  - theorem: CitySE.mte_not_cca
+    prove2me: e5add296-c223-5557-b886-b5c1936355e5
+  - theorem: CitySE.eam_not_cpa
+    prove2me: d89b57c8-d214-5d38-9ae7-902d464ea005
 ---
 
 # Authenticated encryption

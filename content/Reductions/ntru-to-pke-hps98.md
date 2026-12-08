@@ -15,6 +15,17 @@ source:
 security-loss: ""
 rationale:
   heuristic: "HPS98 give no security reduction for the scheme, from the NTRU problem or from any other assumption."
+  formal: "Only correctness is formalized, over $\\ZZ[x]/(x^N - 1)$: if $\\|p\\,r g + f m\\|_\\infty < q/2$, decrypting $r h + m \\bmod q$ returns $m \\bmod p$, and the centred lift returns $m$ when its coefficients are centred modulo $p$; with ternary $f, g, r$ of fixed weights, $p(2d_r + d_f) < q$ suffices."
+formal:
+  - theorem: CityNTRU.ntru_correct
+    prove2me: efb1a838-58c5-570e-ba81-ca7622b29911
+    covers: part
+  - theorem: CityNTRU.ntru_correct_params
+    prove2me: 230302e3-4679-5d54-b788-840006625b54
+  - theorem: CityNTRU.conv_norm
+    prove2me: 3b454376-026f-5746-9a92-2451a41dabbb
+  - theorem: CityNTRU.conv_ring
+    prove2me: 7bb9d747-bf96-5b1e-8f4a-50c39fb68bbd
 ---
 
 # NTRU ⇒ PKE

@@ -16,6 +16,11 @@ rationale:
   class: "The KEM calls the encryption and decryption of the base scheme and the oracle H only as oracles, and the OW-PCA adversary runs any IND-CCA adversary once as a black box."
   model: "HHK17 prove the step with H modelled as a random oracle, which the OW-PCA adversary simulates, keeping it consistent with the decapsulation answers it samples itself through the plaintext-checking oracle."
   security-loss: "The term 2q_H/|M| pays for a query to H at the secret rejection seed, and ε1 for a challenge ciphertext that does not decrypt to its message."
+  formal: "Proved for finite message, ciphertext and key spaces, for a base scheme that may use its own random oracle: every IND-CCA adversary making at most $q_H$ queries to $H$ and any number of decapsulation queries has advantage at most $q_H/|\\calM| + \\varepsilon_1 + \\Adv^{\\mathrm{ow\\text{-}pca}}$ of a fixed reduction that makes at most $q_H$ plaintext-checking and no validity queries, a bound below the Statement's. The correctness of the KEM and the running time of the reduction are not formalized."
+formal:
+  - theorem: CityFO.Unotperp_cca
+    prove2me: 3231504a-2595-5595-9d4f-4ac95674d87f
+    covers: part
 ---
 
 # OW-PCA PKE ⇒ IND-CCA KEM (Fujisaki–Okamoto transform U, implicit rejection)

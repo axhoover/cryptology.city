@@ -6,6 +6,25 @@ aliases:
   - Indifferentiable
 title: Indifferentiability
 id: indifferentiability
+formal:
+  - theorem: CityIndiff.prefixfree_md
+    prove2me: 30884314-3c79-5f4c-9ebc-0a162b8adb1c
+  - theorem: CityIndiff.chop_md
+    prove2me: 27e7241d-0144-53f4-95b5-9f680875f96f
+  - theorem: CityIndiff.sponge_indiff
+    prove2me: 79042cdf-28df-5a97-8763-e100e05365da
+  - theorem: CityIndiff.md_not_indiff
+    prove2me: 729a721f-ad5b-5eec-9afb-5ac59a35e12b
+  - theorem: CityIndiff.composition
+    prove2me: 6711f93d-9fb6-5f15-8845-227ea358fad9
+  - theorem: CityIndiff.rss_storage
+    prove2me: 36bf4a9c-dae1-5fc3-b3ac-a10139fa09c7
+  - theorem: CityIndiff.md_hybrid
+    prove2me: 90f83537-37cb-5811-8e2e-19b41c5f3570
+  - theorem: CityIndiff.chop_hybrid
+    prove2me: a9b78079-72a3-55ea-bd23-42108e95a706
+  - theorem: CityIndiff.sponge_hybrid
+    prove2me: 7a1e4b52-42df-5611-892a-355259cb54c9
 ---
 
 # Indifferentiability

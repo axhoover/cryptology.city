@@ -14,6 +14,13 @@ source:
 security-loss: "Additive: the LWR advantage exceeds the LWE advantage by at most $m \\cdot O(pB/q)$ plus the probability that some error exceeds $B$, negligible for $q \\ge pB \\cdot n^{\\omega(1)}$."
 rationale:
   class: "The LWE distinguisher rounds each sample with a fixed map and runs an arbitrary LWR distinguisher once as an oracle on the result."
+  formal: "Proved in concrete form for $p \\mid q$, an error distribution supported in $[-B, B]$ and any secret distribution: every LWR distinguisher on $m$ samples has advantage at most the sum of the LWE advantages of two fixed reductions plus $2mBp/q$. Errors that exceed $B$ with negligible probability, and the parameter setting under sub-exponential ratio, are not formalized."
+formal:
+  - theorem: CityLWEForms.lwr_from_lwe
+    prove2me: 501ca074-2bfe-5794-80da-7281beca6e92
+    covers: part
+  - theorem: CityLWEForms.round_uniform
+    prove2me: cb70f9a6-9224-5382-90d5-5c85ca54d547
 ---
 
 # LWE with sub-exponential ratio ⇒ LWR

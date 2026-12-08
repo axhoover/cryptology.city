@@ -10,6 +10,9 @@ id: dcr
 variants:
   d-th-composite-residuosity: "#d-th-composite-residuosity"
   dcr-safe-primes: "#dcr-with-safe-prime-moduli"
+formal:
+  - theorem: CityPaillier.class_rsa
+    prove2me: d6dfab2b-1adf-5de2-9b55-fef77c39523c
 ---
 
 # Decisional composite residuosity assumption

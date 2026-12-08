@@ -33,6 +33,39 @@ formal:
   - definition: CryptologyCity_SchnorrROM
     prove2me: 4efe456f-28d7-5667-904a-5b7c9494f104
     variant: schnorr-signature
+  - theorem: CityHBS2.wots_secure
+    prove2me: b3464074-2dc9-5298-83cc-917acb4de4b3
+    variant: one-time-signature
+  - theorem: CityHBS2.wots_checksum
+    prove2me: ecd7b5e7-4e0f-5281-961c-6d5f11438899
+    variant: one-time-signature
+  - theorem: CityHBS2.tcr_sign
+    prove2me: 97b1850f-6634-5fe6-ab76-ca5fefbbd3a6
+    variant: one-time-signature
+  - theorem: CityHBS2.hors
+    prove2me: be9cead3-ed46-5195-8809-bd9f0eaf0d2e
+  - theorem: CityHBS2.hors_cover
+    prove2me: c0acbcc5-34dc-5a25-bd7e-70ce954d5e64
+  - theorem: CityHBS2.mss_wots
+    prove2me: ebc1dabf-082e-5b0a-a788-ed801dd2973f
+  - theorem: CityPSS.pfdh_tight
+    prove2me: 10e23fcd-73a2-5899-9fb1-2cea48fe6e8c
+    variant: hash-and-sign-signature
+  - theorem: CityPSS.pfdh_cor
+    prove2me: 80cd2336-3e2b-50a2-82a0-f54c4a5f359c
+    variant: hash-and-sign-signature
+  - theorem: CityPSS.pfdh_log_salt
+    prove2me: e135a6ad-5494-5078-8409-ebce5a80d2f2
+    variant: hash-and-sign-signature
+  - theorem: CityPSS.kw_bit
+    prove2me: db54739e-faf6-59f9-b853-65413a16c2ab
+    variant: hash-and-sign-signature
+  - theorem: CityPSS.coron_optimal
+    prove2me: 34633028-34b2-598f-ba1c-f7134986aa69
+    variant: hash-and-sign-signature
+  - theorem: CityPSS.ideal_wins
+    prove2me: 042662b2-f5c7-59f0-ae40-11fa6a1ef93f
+    variant: hash-and-sign-signature
 ---
 
 # Digital signature

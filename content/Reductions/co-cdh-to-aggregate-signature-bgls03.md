@@ -16,6 +16,13 @@ security-loss: ""
 rationale:
   class: "The construction uses only group, hash and pairing operations, and the reduction runs the forger once as an oracle, programs the random oracle, and extracts a co-CDH solution from the forged aggregate."
   model: "The reduction programs the hash-to-group function to embed the challenge and to answer signing queries."
+  formal: "Proved for a symmetric pairing of prime order, where co-CDH is CDH, with a random oracle onto $\\GG$ on a finite message space: every forger in the aggregate chosen-key model making at most $q_S$ signing queries and aggregating with at most $n$ further signers succeeds with probability at most $\\mathrm{e}(q_S + n + 1)$ times the CDH advantage of a fixed reduction, and without the distinct-message check a rogue-key forger wins with probability $1$. Correctness and asymmetric pairings are not formalized."
+formal:
+  - theorem: CityPairing.bgls_agg
+    prove2me: 92cdb6c6-a7c8-57d8-b55e-83be5fab5882
+    covers: part
+  - theorem: CityPairing.rogue_key
+    prove2me: b44ff3d5-edff-5840-bde2-7a920e27b66f
 ---
 
 # co-CDH ⇒ Aggregate signatures (BGLS)

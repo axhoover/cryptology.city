@@ -16,6 +16,11 @@ security-loss: 'distinguishing advantage at most $q_H / 2^\secpar$ for $q_H$ ran
 rationale:
   class: "The bound holds for every adversary in the random-oracle model, computationally unbounded and limited only in its oracle queries, which is the free class scoped by the model."
   security-loss: "The two worlds differ only on a random-oracle query that begins with the key, and in the random world the key is independent of everything the adversary sees."
+  formal: "Proved for a random oracle $H : K \\times X \\to Y$ on finite sets and $\\Eval(k, x) := H(k, x)$ with a uniform key $k \\in K$: every adversary making at most $q$ queries to $H$ and to its PRF oracle together has advantage at most $q/|K|$, which is $q/2^\\secpar$ for $K = \\bits^\\secpar$. The Statement's bound counts only the queries to $H$."
+formal:
+  - theorem: CityROM.ro_prf
+    prove2me: 35ae3dc9-2d59-5b1f-bcec-68f53bed0698
+    covers: part
 ---
 
 # ROM ⇒ PRF (secret-prefix hashing)

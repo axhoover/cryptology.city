@@ -30,6 +30,10 @@ variants:
   uowhf: "#target-collision-resistance-universal-one-wayness"
   weakly-collision-resistant-hash: "#weak-collision-resistance"
   arbitrary-length-weakly-collision-resistant-hash: "#arbitrary-length-weak-collision-resistance"
+formal:
+  - theorem: CityMD.tree_extract
+    prove2me: 9c87e555-a1fc-58db-94d4-01c519e00c30
+    variant: crhf
 ---
 
 # Hash functions

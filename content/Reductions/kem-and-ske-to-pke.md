@@ -15,6 +15,11 @@ security-loss: "additive: twice the KEM IND-CCA advantage, the DEM one-time CCA 
 rationale:
   class: "One fixed construction calls Encap, Decap and the SKE algorithms only as oracles, and the KEM and DEM reductions each run the PKE adversary once as an oracle."
   security-loss: "Two game hops cost the decapsulation error and the KEM advantage, a third costs the chance that a pre-challenge query guesses the challenge encapsulation, and the last game is the DEM game."
+  formal: "Proved for a perfectly correct KEM and a DEM whose games both allow $q_D$ decryption queries, with the challenger enforcing the budget: $\\Adv^{\\mathrm{cca}} \\le \\Adv^{\\mathrm{kem}}_{\\calB_0} + \\Adv^{\\mathrm{kem}}_{\\calB_1} + \\Adv^{\\mathrm{dem}}_{\\calC}$ for fixed reductions that run the PKE adversary once. KEMs with decapsulation error and the $\\mu$ term are not formalized."
+formal:
+  - theorem: CityElGamal.hybrid_cca
+    prove2me: 07074a9f-c206-5bb8-b8c4-380c85a4821e
+    covers: part
 ---
 
 # IND-CCA KEM + one-time CCA-secure SKE ⇒ IND-CCA PKE

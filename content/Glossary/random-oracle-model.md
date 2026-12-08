@@ -10,6 +10,29 @@ title: Random Oracle Model
 id: rom
 variants:
   qrom: "#quantum-random-oracle-model"
+formal:
+  - theorem: CityAIROM.presampling
+    prove2me: 82fa5d03-dbeb-5cea-82d7-e761a238a8c4
+  - theorem: CityAIROM.dense_bf
+    prove2me: 592cbd61-b7ff-5879-b2a8-f34763bbcc40
+  - theorem: CityAIROM.ow_ai
+    prove2me: 6b9151ff-1aef-5347-ad73-d2fde3f4029d
+  - theorem: CityAIROM.ow_bf
+    prove2me: a9b2332a-9ea9-571d-8bb6-429519337f8d
+  - theorem: CityAIROM.ow_compress
+    prove2me: a3e72a9f-0497-5ce0-ab6a-344b7d2b9d61
+  - theorem: CityAIROM.cr_salted
+    prove2me: cc0955ad-3214-5d66-bb55-d8d6680550f0
+  - theorem: CityAIROM.cr_bf
+    prove2me: 3792c49a-c8ab-5c29-b44f-cd7ea889a6b9
+  - theorem: CityAIROM.cr_unsalted_attack
+    prove2me: c3e8d5f4-cef2-5d0f-a637-a6ff141973bb
+  - theorem: CityROM.collision
+    prove2me: 14367003-a891-5190-83dc-7228ce1e9873
+  - theorem: CityROM.preimage
+    prove2me: 243e86d9-f93c-5780-89c8-4673a07fd7a8
+  - theorem: CityROM.lazy_eager
+    prove2me: 33c5d619-aaef-53d2-a121-326856259d00
 ---
 
 # Random Oracle Model

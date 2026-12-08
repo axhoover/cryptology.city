@@ -30,6 +30,22 @@ variants:
   normal-form-lwe: "#normal-form-lwe"
   quasi-polynomial-lwe: "#quasi-polynomially-hard-lwe"
   lwr: "#learning-with-rounding"
+formal:
+  - theorem: CityLWEForms.normal_form
+    prove2me: ea16d514-f5b8-56ce-a4ef-bed164be43e1
+    variant: normal-form-lwe
+  - theorem: CityLWEForms.secret_rerand
+    prove2me: 232d46e7-3a6f-5367-8589-0f5b65062c37
+    variant: normal-form-lwe
+  - theorem: CityLWEForms.prob_invertible
+    prove2me: 2f50a8ad-489e-5b18-9563-a2c64159955a
+    variant: normal-form-lwe
+  - theorem: CityLWEForms.many_secrets
+    prove2me: cc6b577f-a741-5119-a567-800e0f9cb2d7
+  - theorem: CityLWEForms.drop_samples
+    prove2me: 41e87772-07b9-5560-8d4a-71c74c4df03d
+  - theorem: CityLWEForms.modulus_switch
+    prove2me: 8013be9a-b961-50a7-8bae-6492a99ba86c
 ---
 
 # Learning with errors

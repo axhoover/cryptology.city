@@ -9,6 +9,16 @@ id: blind-signature
 variants:
   blind-schnorr-signature: "#blind-schnorr-signatures"
   blind-okamoto-schnorr-signature: "#blind-okamoto-schnorr-signatures"
+formal:
+  - theorem: CityOneMore.blind_omuf
+    prove2me: c244a998-632e-509b-9ea5-04edd05196bf
+  - theorem: CityOneMore.blind_rsa_blind
+    prove2me: 56c13fb0-222e-5a21-acc6-41d9e55ba86e
+  - theorem: CityOneMore.blind_rsa_correct
+    prove2me: 0aa1db99-ff52-5e7f-945d-a906304dde73
+  - theorem: CityOneMore.blind_schnorr_ros
+    prove2me: e8127137-7cb2-5eff-bfd6-e15fcbbe0fb6
+    variant: blind-schnorr-signature
 ---
 
 # Blind signature

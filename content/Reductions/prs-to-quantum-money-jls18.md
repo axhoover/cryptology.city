@@ -12,6 +12,14 @@ model: quantum
 source:
   - "[[JLS18 - Pseudorandom Quantum States|JLS18]]"
 security-loss: ""
+rationale:
+  formal: "Proved for a fixed generator of unit vectors in $\\mathbb{C}^d$ and counterfeiters that turn $t$ banknotes into exactly $t + 1$ registers: the counterfeiting probability is at most twice the $(2t+1)$-copy PRS advantage of a fixed distinguisher plus $(t+1)/(d+t)$, Werner's optimal-cloning bound, which is proved for every ensemble that is a $(t+1)$-design. The PRS bound is stated under the hypothesis that an ensemble of pure states that is both a $(t+1)$-design and a $(2t+1)$-design exists, which is true but not formalized; correctness and counterfeiters with more output registers are not formalized."
+formal:
+  - theorem: CityQMoney.prs_money
+    prove2me: b80346f9-e044-576b-be15-651d30470b79
+    covers: part
+  - theorem: CityQMoney.design_cloning
+    prove2me: 1b4c637e-a00a-522b-9633-111e2544e2bf
 ---
 
 # PRS ⇒ QM

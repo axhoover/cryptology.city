@@ -17,6 +17,13 @@ variants:
   ring-lpn: "#ring-lpn"
   lpn-constant-noise: "#constant-noise-lpn"
   lpn-high-noise: "#high-noise-lpn"
+formal:
+  - theorem: CityLPN.piling_up
+    prove2me: 345b8723-5c8d-599b-af4d-e662a9d7e914
+  - theorem: CityLPN.bkw_step
+    prove2me: 735837d9-1e54-5c9e-8709-b2812cfe03e7
+  - theorem: CityLPN.majority_chernoff
+    prove2me: efb2726d-62ef-5ecc-9844-ebf41a1684c2
 ---
 
 # Learning parity with noise

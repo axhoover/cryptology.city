@@ -17,6 +17,32 @@ variants:
   pke-nm-cca2-security: "#nm-cca2"
   pke-ow-cpa: "#ow-cpa-security"
   pke-ow-pca: "#ow-pca-security"
+formal:
+  - theorem: CityRegev.dual_cpa
+    prove2me: efdf4111-35ba-5ddd-900b-7324944fbbc8
+  - theorem: CityRegev.dual_correct
+    prove2me: d9b0cda3-0da9-5a5a-ac8e-95fdee19aadb
+  - theorem: CityOAEP.oaepplus_cca
+    prove2me: cd2f99d5-410a-5069-8bb4-8487b270bdd8
+    variant: pke-cca2-security
+  - theorem: CityFO.react
+    prove2me: dbfe1ddb-8f40-5fd1-8a28-cc38e78a277b
+    variant: pke-cca2-security
+  - theorem: CityTwinDH.twin_pke_cca
+    prove2me: 8f02ea69-5354-5df7-b0ab-65e014dd84bb
+    variant: pke-cca2-security
+  - theorem: CityTwinDH.dhies_cca
+    prove2me: d8b10f38-11dc-557e-9431-aa8ffc751e31
+    variant: pke-cca2-security
+  - theorem: CityROM.br_cca
+    prove2me: 09983b76-d2fc-5f05-8141-ac5354fe6530
+    variant: pke-cca2-security
+  - theorem: CityOAEP.oaep_cpa
+    prove2me: e4a89d8b-2a38-579d-afcd-c710f9a656dd
+    variant: pke-cpa-security
+  - theorem: CityROM.br_cpa
+    prove2me: 5048d953-7fe4-5eea-8132-dc664823e0c7
+    variant: pke-cpa-security
 ---
 
 # Public key encryption

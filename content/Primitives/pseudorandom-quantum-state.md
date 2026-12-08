@@ -15,6 +15,19 @@ variants:
   single-copy-prs: "#single-copy-security"
   linear-output-prs: "#prs-with-output-length-linear-in-the-key"
   exponential-dimension-prs: "#prs-with-exponential-dimension"
+formal:
+  - theorem: CityMYCom.my_valid_hiding
+    prove2me: 88f4d4b2-d7b0-5004-a589-876c25562def
+    variant: linear-output-prs
+  - theorem: CityMYCom.my_binding
+    prove2me: 3a6b5dba-0440-599a-b3ad-8626378e77ed
+    variant: linear-output-prs
+  - theorem: CityMYCom.my_flip_hiding
+    prove2me: 86c8ffd5-6862-51c3-8da7-48e4ca05fdcc
+    variant: linear-output-prs
+  - theorem: CityMYCom.my_flip_binding
+    prove2me: dd43f72b-2105-53a2-be3a-15fa942fa7e5
+    variant: linear-output-prs
 ---
 
 # Pseudorandom quantum state

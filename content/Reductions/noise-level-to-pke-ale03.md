@@ -14,6 +14,15 @@ source:
 security-loss: "polynomial: decisional-LPN hybrids for the public key and for each encryption of $0$"
 rationale:
   class: "One fixed construction uses LPN samples only as data, and each of the two hybrid reductions (public key, then ciphertext, to uniform) runs the IND-CPA adversary once as an oracle to distinguish LPN samples from uniform."
+  formal: "Proved for one-bit Alekhnovich-style encryption at any noise rate $\\tau$: the CPA advantage is at most the sum of four normal-form decisional-LPN advantages of fixed reductions, public keys and ciphertexts are pseudorandom, and decryption fails with probability exactly $\\frac12(1 - (1 - 2\\tau^2)^{|I| + |J|}(1 - 2\\tau))$. The rate $\\Theta(1/\\sqrt{k})$, the amplification of correctness and the reduction from uniform-secret LPN are not formalized."
+formal:
+  - theorem: CityLPN.alek_cpa
+    prove2me: 9d494e23-febc-5208-ad15-268b80100dd9
+    covers: part
+  - theorem: CityLPN.alek_ror
+    prove2me: c9837c22-0456-58cd-8909-a22c0ff81645
+  - theorem: CityLPN.alek_correct
+    prove2me: 0c3e4c76-0e1c-583b-bcb2-9277bbba2e0b
 ---
 
 # Mid-noise LPN ⇒ PKE

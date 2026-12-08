@@ -14,6 +14,11 @@ source:
 security-loss: "$\\Adv^{\\ufcma}_{\\MAC,\\calA}(\\secpar) \\le \\Adv^{\\mathrm{prf}}_{\\PRF,\\calB}(\\secpar) + 2^{-n}$, with $\\calB$ making $q + 1$ queries for a forger making $q$ tag queries"
 rationale:
   class: "The MAC calls the PRF only as an oracle, and the reduction runs the forger once as an oracle, answering its tag queries and testing its forgery with its own function oracle."
+  formal: "Proved for any keyed function $F : D \\to R$ on finite sets, as a strongly unforgeable MAC with one forgery: $\\Adv^{\\mathrm{suf\\text{-}cma}}_{\\calA} \\le \\Adv^{\\mathrm{prf}}_{\\calB} + 1/|R|$ for a reduction $\\calB$ fixed before $F$ that runs $\\calA$ once; the number of queries of $\\calB$ is not stated."
+formal:
+  - theorem: CitySE.prf_mac
+    prove2me: 9a511648-d85a-5725-a35d-dae0d842cc5f
+    covers: part
 ---
 
 # Length-preserving PRF ⇒ MAC

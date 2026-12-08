@@ -8,6 +8,25 @@ aliases:
   - Random permutation model
 title: Ideal cipher model
 id: ideal-cipher-model
+formal:
+  - theorem: CityICM.dm_cr
+    prove2me: 5b3f03f5-9351-5dec-9ae2-f042ebd8abf3
+  - theorem: CityICM.dm_inv
+    prove2me: c92f4914-7be5-5110-ad84-324617c16e4e
+  - theorem: CityICM.md_dm
+    prove2me: 75bedff4-22d1-5710-b03f-feb5407315f8
+  - theorem: CityICM.mmo_mp_cr
+    prove2me: a56cf61f-9a19-5c07-8b44-d035ad455ea3
+  - theorem: CityICM.type1_cr
+    prove2me: cb5d3570-9777-5b7b-b927-98a3e3a4ab34
+  - theorem: CityICM.md_extract
+    prove2me: 895bf91f-5885-56b3-a2e5-9d96ebbdf1b9
+  - theorem: CityICM.no_feedforward_attack
+    prove2me: 2832d6f3-bf33-5e00-95b9-caad123ec589
+  - theorem: CityICM.dm_fixed_point
+    prove2me: 40bafc97-9bec-520c-89e0-790d7244ed92
+  - theorem: CityICM.ic_lazy
+    prove2me: 1575a2dc-bc93-5b66-9e58-6b2313d9a98b
 ---
 
 # Ideal cipher model

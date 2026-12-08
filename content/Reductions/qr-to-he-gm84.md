@@ -12,6 +12,14 @@ model: standard
 source:
   - "[[GM84 - Probabilistic encryption|GM84]]"
 security-loss: "tight up to a factor 2: one run of the CPA adversary with the QR challenge as the public key, whose advantage is twice the QR advantage"
+rationale:
+  formal: "Proved for every fixed modulus $N = pq$ with distinct odd primes $p, q$: the CPA advantage is exactly twice the QR advantage of a fixed reduction, the product of encryptions of $\\beta_1$ and $\\beta_2$ is an encryption of $\\beta_1 \\oplus \\beta_2$ under explicit coins, and decryption of a product is the XOR of the decryptions. That the product is distributed exactly as a fresh encryption is not stated separately."
+formal:
+  - theorem: CityGM.gm_cpa
+    prove2me: f3b14d11-b978-54e4-91a2-d55cb944f14f
+    covers: part
+  - theorem: CityGM.gm_hom
+    prove2me: 2893b368-69a7-5828-8ebd-171cbb23453f
 ---
 
 # QR ⇒ Additively homomorphic encryption

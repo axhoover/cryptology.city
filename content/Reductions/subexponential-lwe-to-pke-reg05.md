@@ -16,6 +16,13 @@ via:
 security-loss: "tight up to a factor 2: one run of the CPA adversary on the LWE samples as public key, whose advantage is at most twice the LWE advantage plus the statistical leftover-hash term $\\sqrt{q^{n+1}/2^m}$"
 rationale:
   class: "One fixed construction uses only LWE samples, and the reduction runs the IND-CPA adversary once as an oracle on a public key that is either LWE samples or uniform, the leftover hash lemma bounding its advantage in the uniform case."
+  formal: "Only the concrete security bound is formalized, for every $n$, $m$, $q$ and error distribution: $\\Adv^{\\mathrm{cpa}} \\le 2\\Adv^{\\text{lwe}}_{\\calB} + \\sqrt{q^{n+1}/2^m}$ for a fixed reduction $\\calB$; the asymptotic parameter setting and correctness are not formalized."
+formal:
+  - theorem: CityRegev.regev_cpa
+    prove2me: 4b287791-1cd1-5cf5-beb1-3b249421a974
+    covers: part
+  - theorem: CityRegev.lhl
+    prove2me: aeabfcca-4925-57d5-a079-0eff0e75fc78
 ---
 
 # Sub-exponential LWE ⇒ CPA-secure PKE (Regev)

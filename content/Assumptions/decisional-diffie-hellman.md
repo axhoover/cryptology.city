@@ -20,6 +20,8 @@ variants:
 formal:
   - definition: CryptologyCity_DLogGames
     prove2me: 07cbb16e-e56f-4604-b934-1edbd7b8697c
+  - theorem: CityElGamal.ddh_rsr
+    prove2me: b76023a9-c089-526f-881d-300d73c1ad57
 ---
 
 # Decisional Diffie-Hellman

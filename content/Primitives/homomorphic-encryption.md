@@ -25,6 +25,34 @@ variants:
   approximate-he-ind-cpa-d: "#ind-cpa-d-security"
   circuit-private-he-nc1: "#circuit-private-he-for-nc1"
   secret-key-xor-homomorphic-encryption: "#compact-private-key-homomorphic-encryption"
+formal:
+  - theorem: CityGSW.eval_correct
+    prove2me: 3dce4c57-38ed-5276-8744-71495c9a25fc
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityGSW.gsw_cpa
+    prove2me: 00b9b42b-1775-5400-b4fe-b228eafbc3b5
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityGSW.circuit_noise
+    prove2me: ac48c827-fe60-5489-946e-10a0c95dd2dd
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityGSW.chain_noise
+    prove2me: 3f2e4b39-7810-5a0b-977b-5a505d292782
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityGSW.mul_noise
+    prove2me: b84180dc-2ee9-5601-8bfd-cb7359b5925e
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityGSW.mul_error
+    prove2me: 3db02146-9ffe-521a-afd9-4fc4e4685b5e
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityGSW.fresh_noise
+    prove2me: 0a96386e-e022-5c84-bfb1-d787d698f0e4
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityGSW.dec_correct
+    prove2me: 8e2fbbfb-b97e-5ef9-bd4d-9a5c1d18024d
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityGSW.lhl_matrix
+    prove2me: b4cac52b-d81d-55f3-9cae-8eb0f81e1c96
+    variant: leveled-fully-homomorphic-encryption
 ---
 
 # Homomorphic encryption

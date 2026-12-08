@@ -19,6 +19,15 @@ rationale:
   class: "One fixed compiler runs the IOP prover and verifier only as oracles, and the straight-line reduction turns any cheating prover into a state-restoration prover for the IOP by running it as an oracle and reading its random-oracle queries."
   model: "The Merkle commitments and the verifier's challenges both use the random oracle, which the reduction simulates and whose queries it reads."
   security-loss: "BCS16 bound the compiled argument's knowledge error by the IOP's state-restoration knowledge error plus the probability of a collision among the random oracle's answers."
+  formal: "Proved for round-by-round sound IOPs, which are state-restoration sound, in place of state-restoration knowledge soundness: for a $k$-round IOP with round-by-round soundness error $\\varepsilon$ that reads at most $\\ell$ positions of oracles of depth $d$, compiled with independent uniform oracles $G : R \\times R \\to R$ for the Merkle trees and $H$ for the challenges, every prover making at most $q$ queries convinces the verifier of a false statement with probability at most $(q + k)\\varepsilon + (k + 3)T^2/|R|$, where $T = q + k + \\ell d$; Merkle openings are binding and straight-line extractable up to $O(T^2/|R|)$. Knowledge soundness, succinctness and zero knowledge are not formalized."
+formal:
+  - theorem: CityBCS.bcs_sound
+    prove2me: 3cf6c634-6a13-5188-b0aa-5cc557e282cf
+    covers: part
+  - theorem: CityBCS.merkle_binding
+    prove2me: bb4825c6-4111-5de7-8389-b60ef199374d
+  - theorem: CityBCS.merkle_extract
+    prove2me: 85c627e1-9751-5052-8aa9-1c1eff6d4e20
 ---
 
 # Succinct state-restoration-sound IOP ⇒ STARK (BCS transform)

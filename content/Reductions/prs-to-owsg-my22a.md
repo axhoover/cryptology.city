@@ -12,6 +12,16 @@ model: quantum
 source:
   - "[[MY22a - Quantum Commitments and Signatures Without One-Way Functions|MY22a]]"
 security-loss: ""
+rationale:
+  formal: "Proved for a fixed generator of unit vectors $|\\phi_k\\rangle \\in \\mathbb{C}^d$ with a finite key set $K$, verified by projection onto $|\\phi_{k'}\\rangle$: every $t$-copy inverter, a POVM with outcomes in $K$, has OWSG advantage at most the $(t+1)$-copy PRS advantage of a fixed distinguisher plus $|K|/d$, which is negligible for $d = 2^n$ with $n \\ge c\\secpar$, $c > 1$; the ideal $t$-copy state is $\\Pi_{\\mathrm{sym}}/\\binom{d+t-1}{t}$, a density matrix whose last copy is maximally mixed. Efficiency of the generator is not formalized."
+formal:
+  - theorem: CityPRS.prs_owsg
+    prove2me: 1c67b8bf-aa83-5581-b65c-eb8734528fc3
+    covers: part
+  - theorem: CityPRS.haar_density
+    prove2me: d9b2f957-5414-5121-a3a5-54ced583d50c
+  - theorem: CityPRS.haar_marginal
+    prove2me: b4c38ede-7cb8-5c8b-b710-9239bbe18c28
 ---
 
 # PRS ⇒ OWSG

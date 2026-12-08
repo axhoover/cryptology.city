@@ -16,6 +16,9 @@ variants:
   n-bdhe: "#decision-n-bdhe"
   dbdh: "#decisional-bdh"
   subgroup-decision: "#subgroup-decision"
+formal:
+  - theorem: CityPairing.ddh_pairing
+    prove2me: b903026a-d811-52a1-99fb-5fb13a57b469
 ---
 
 # Bilinear map assumptions

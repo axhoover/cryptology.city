@@ -12,6 +12,14 @@ model: standard
 source:
   - "[[DJ01 - A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System|DJ01]]"
 security-loss: ""
+rationale:
+  formal: "Only the algebra is formalized, for a fixed RSA modulus $N = pq$: for every $s$, $(m, r) \\mapsto (1+N)^m r^{N^s}$ is a group isomorphism $\\ZZ_{N^s} \\times \\ZZ_N^* \\to \\ZZ_{N^{s+1}}^*$, and if $p, q > s$ decryption inverts it. Security at length $s$ is not formalized."
+formal:
+  - theorem: CityPaillier.dj_bijective
+    prove2me: 0eba4698-c718-5d4a-aaef-177d87d5ee90
+    covers: part
+  - theorem: CityPaillier.dj_correct
+    prove2me: d96bbe5f-2a0b-5cd6-8a2b-7e03d758df39
 ---
 
 # DCR ⇒ Length-flexible additively homomorphic encryption (Damgård–Jurik)

@@ -22,6 +22,10 @@ formal:
     prove2me: 855152e7-1731-5acb-af0b-171c2313d55d
   - theorem: CityRSA.hastad_attack
     prove2me: 1d7a4918-86df-52a5-b389-60a8b393b788
+  - theorem: CityOneMore.ct_kt_equiv
+    prove2me: cf2075d2-5b07-5c75-85f7-b4e1eee634e7
+  - theorem: CityOneMore.ct_kt_five_ninths
+    prove2me: fbbcfc6e-4a06-5a4d-86eb-5d45576bfc29
 ---
 
 # RSA Assumption

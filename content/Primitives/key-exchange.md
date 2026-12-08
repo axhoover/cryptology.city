@@ -17,6 +17,25 @@ variants:
   non-interactive-key-exchange: "#non-interactive-key-exchange-nike"
   multi-party-nike: "#multiparty-non-interactive-key-exchange"
   three-party-nike: "#three-party-nike"
+formal:
+  - theorem: CityKEX.kex_secure
+    prove2me: a703b764-2afc-5d95-b045-c849e039775d
+  - theorem: CityKEX.kex_agree
+    prove2me: 5ff4c994-53c4-50ea-b0dc-3df534e1d20d
+  - theorem: CityKEX.kex_approx
+    prove2me: 8a3d80d6-b173-5638-8360-874efdba7568
+  - theorem: CityKEX.recon_correct
+    prove2me: a98edc1f-997b-5840-a4a7-eef1e6b68193
+  - theorem: CityKEX.dbl_recon_correct
+    prove2me: 9aa1abda-36ff-5205-bca1-839ea7caaa9f
+  - theorem: CityKEX.dbl_uniform
+    prove2me: 42e9a43d-ffc6-5621-ae2e-9d61d0641f9a
+  - theorem: CityKEX.round_uniform_given_cross
+    prove2me: 474998c3-e393-5d14-a6fe-cafbe684624e
+  - theorem: CityKEX.dbl_round_uniform_given_cross
+    prove2me: b0862b65-b48d-5a5e-a0c3-70a981ce9099
+  - theorem: CityKEX.hint_necessary
+    prove2me: 1264f2f7-fbe0-5b22-b7ab-667f632f410d
 ---
 
 # Key exchange
