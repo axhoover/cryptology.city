@@ -15137,7 +15137,7 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "formal": "Only the algebra is formalized, for a fixed RSA modulus $N = pq$: for every $s$, $(m, r) \\mapsto (1+N)^m r^{N^s}$ is a group isomorphism $\\ZZ_{N^s} \\times \\ZZ_N^* \\to \\ZZ_{N^{s+1}}^*$, and if $p, q > s$ decryption inverts it. Security at length $s$ is not formalized."
+    "formal": "Only the algebra is formalized, for a fixed modulus $N = pq$ with distinct primes $p, q$ and $\\gcd(N, \\varphi(N)) = 1$, which distinct primes of equal bit length satisfy: for every $s \\ge 0$, $(m, r) \\mapsto (1+N)^m r^{N^s}$ is a group isomorphism $\\ZZ_{N^s} \\times \\ZZ_N^* \\to \\ZZ_{N^{s+1}}^*$, and for $s < \\min(p, q)$, the range of DJ01, decryption inverts it. Security at length $s$ is not formalized."
    },
    "formal": [
     {
@@ -15178,7 +15178,7 @@
    "securityLoss": "Tight: one call to the IND-CPA adversary; semantic security is equivalent to DCR.",
    "rationale": {
     "class": "Pai99 states no reduction notion; the construction uses only the RSA-modulus sampler, and the reduction embeds the DCR challenge in the challenge ciphertext and runs the IND-CPA adversary once as an oracle.",
-    "formal": "Proved for every fixed RSA modulus and admissible base $g$: products of ciphertexts decrypt to sums, powers to multiples, multiplying by $r^n$ does not change the plaintext, and every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction. The converse, that CPA security implies DCR, is not formalized."
+    "formal": "Proved for a fixed modulus $n = pq$ with distinct primes $p, q$ and $\\gcd(n, \\varphi(n)) = 1$ and admissible base $g$: products of ciphertexts decrypt to sums, powers to multiples, multiplying by $r^n$ does not change the plaintext, and every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction. The converse, that CPA security implies DCR, is not formalized."
    },
    "formal": [
     {
@@ -15219,7 +15219,7 @@
    "securityLoss": "tight: one call to the CPA adversary",
    "rationale": {
     "class": "The Paillier construction uses only the modulus generator, and the fixed reduction embeds the DCR challenge in the challenge ciphertext and runs any CPA adversary once as an oracle.",
-    "formal": "Proved for every fixed RSA modulus $n = pq$ and every unit base $g$: every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction, encryption $(m, r) \\mapsto g^m r^n$ is a bijection $\\ZZ_n \\times \\ZZ_n^* \\to \\ZZ_{n^2}^*$ iff $g$ is admissible, and for admissible $g$, such as $1 + n$, decryption inverts encryption. The converse, that CPA security implies DCR, is not formalized."
+    "formal": "Proved for a fixed modulus $n = pq$ with distinct primes $p, q$ and $\\gcd(n, \\varphi(n)) = 1$ and every unit base $g$: every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction, encryption $(m, r) \\mapsto g^m r^n$ is a bijection $\\ZZ_n \\times \\ZZ_n^* \\to \\ZZ_{n^2}^*$ iff $g$ is admissible, and for admissible $g$, such as $1 + n$, decryption inverts encryption. The converse, that CPA security implies DCR, is not formalized."
    },
    "formal": [
     {
@@ -23993,7 +23993,7 @@
    "securityLoss": "",
    "rationale": {
     "heuristic": "HPS98 give no security reduction for the scheme, from the NTRU problem or from any other assumption.",
-    "formal": "Only correctness is formalized, over $\\ZZ[x]/(x^N - 1)$: if $\\|p\\,r g + f m\\|_\\infty < q/2$, decrypting $r h + m \\bmod q$ returns $m \\bmod p$, and the centred lift returns $m$ when its coefficients are centred modulo $p$; with ternary $f, g, r$ of fixed weights, $p(2d_r + d_f) < q$ suffices."
+    "formal": "Only correctness is formalized, over $\\ZZ[x]/(x^N - 1)$, for $h = g f^{-1} \\bmod q$ and $c = p r h + m \\bmod q$: if $\\|p\\,r g + f m\\|_\\infty < q/2$, decryption returns $m \\bmod p$, and the centred lift returns $m$ when its coefficients are centred modulo $p$. For ternary $g$ and coefficients of $m$ in $[-p/2, p/2]$, the Lean sufficient condition is $p(2\\|r\\|_1 + \\|f\\|_1) < q$ with $\\|\\cdot\\|_1$ the sum of absolute values of the coefficients; for $r \\in \\calL(d_r, d_r)$ and $f \\in \\calL(d_f, d_f - 1)$ this reads $p(4d_r + 2d_f - 1) < q$."
    },
    "formal": [
     {
@@ -29555,7 +29555,7 @@
    "heuristic": false,
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary with the QR challenge as the public key, whose advantage is twice the QR advantage",
    "rationale": {
-    "formal": "Proved for every fixed modulus $N = pq$ with distinct odd primes $p, q$: the CPA advantage is exactly twice the QR advantage of a fixed reduction, the product of encryptions of $\\beta_1$ and $\\beta_2$ is an encryption of $\\beta_1 \\oplus \\beta_2$ under explicit coins, and decryption of a product is the XOR of the decryptions. That the product is distributed exactly as a fresh encryption is not stated separately."
+    "formal": "Proved for every fixed modulus $N = pq$ with distinct odd primes $p, q$: for a public key drawn uniformly from $\\J_N \\setminus \\QR_N$, the CPA advantage is exactly twice the QR advantage of a fixed reduction, the product of encryptions of $\\beta_1$ and $\\beta_2$ is an encryption of $\\beta_1 \\oplus \\beta_2$ under explicit coins, and decryption of a product is the XOR of the decryptions. That the product is distributed exactly as a fresh encryption is not stated separately."
    },
    "formal": [
     {
@@ -29701,7 +29701,7 @@
    "securityLoss": "tight up to a factor 2: one run of the CPA adversary with the QR challenge as the public key, whose advantage is at most twice the QR advantage",
    "rationale": {
     "class": "GM84 state no reduction notion; the construction uses only the modulus generator, and one fixed reduction sets the public non-residue to the QR challenge and runs the IND-CPA adversary once as an oracle.",
-    "formal": "Proved for every fixed modulus $N = pq$ with distinct odd primes $p, q$ and every public non-residue $y \\in \\J_N \\setminus \\QR_N$, for $\\ell$-bit messages encrypted bitwise: decryption inverts encryption, and the CPA advantage of every adversary is exactly twice the QR advantage of a fixed reduction that uses its challenge as the public key. The modulus is fixed, not sampled."
+    "formal": "Proved for every fixed modulus $N = pq$ with distinct odd primes $p, q$, for $\\ell$-bit messages encrypted bitwise: for every public key $y \\in \\J_N \\setminus \\QR_N$, decryption inverts encryption; for a public key $y$ drawn uniformly from $\\J_N \\setminus \\QR_N$, the CPA advantage of every adversary, averaged over $y$, is exactly twice the QR advantage of a fixed reduction that uses its challenge as the public key. The modulus is fixed, not sampled."
    },
    "formal": [
     {

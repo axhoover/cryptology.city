@@ -13,7 +13,7 @@ source:
   - "[[DJ01 - A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System|DJ01]]"
 security-loss: ""
 rationale:
-  formal: "Only the algebra is formalized, for a fixed RSA modulus $N = pq$: for every $s$, $(m, r) \\mapsto (1+N)^m r^{N^s}$ is a group isomorphism $\\ZZ_{N^s} \\times \\ZZ_N^* \\to \\ZZ_{N^{s+1}}^*$, and if $p, q > s$ decryption inverts it. Security at length $s$ is not formalized."
+  formal: "Only the algebra is formalized, for a fixed modulus $N = pq$ with distinct primes $p, q$ and $\\gcd(N, \\varphi(N)) = 1$, which distinct primes of equal bit length satisfy: for every $s \\ge 0$, $(m, r) \\mapsto (1+N)^m r^{N^s}$ is a group isomorphism $\\ZZ_{N^s} \\times \\ZZ_N^* \\to \\ZZ_{N^{s+1}}^*$, and for $s < \\min(p, q)$, the range of DJ01, decryption inverts it. Security at length $s$ is not formalized."
 formal:
   - theorem: CityPaillier.dj_bijective
     prove2me: 0eba4698-c718-5d4a-aaef-177d87d5ee90

@@ -14,7 +14,7 @@ source:
 security-loss: "tight: one call to the CPA adversary"
 rationale:
   class: "The Paillier construction uses only the modulus generator, and the fixed reduction embeds the DCR challenge in the challenge ciphertext and runs any CPA adversary once as an oracle."
-  formal: "Proved for every fixed RSA modulus $n = pq$ and every unit base $g$: every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction, encryption $(m, r) \\mapsto g^m r^n$ is a bijection $\\ZZ_n \\times \\ZZ_n^* \\to \\ZZ_{n^2}^*$ iff $g$ is admissible, and for admissible $g$, such as $1 + n$, decryption inverts encryption. The converse, that CPA security implies DCR, is not formalized."
+  formal: "Proved for a fixed modulus $n = pq$ with distinct primes $p, q$ and $\\gcd(n, \\varphi(n)) = 1$ and every unit base $g$: every CPA adversary has advantage exactly twice the DCR advantage of a fixed reduction, encryption $(m, r) \\mapsto g^m r^n$ is a bijection $\\ZZ_n \\times \\ZZ_n^* \\to \\ZZ_{n^2}^*$ iff $g$ is admissible, and for admissible $g$, such as $1 + n$, decryption inverts encryption. The converse, that CPA security implies DCR, is not formalized."
 formal:
   - theorem: CityPaillier.dcr_cpa
     prove2me: a7c6d5bf-8cab-5174-bc25-90b434f378ed
