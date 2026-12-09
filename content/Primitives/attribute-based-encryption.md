@@ -37,7 +37,7 @@ An ABE scheme is a tuple of efficient algorithms $\ABE = (\Setup, \KeyGen, \Enc,
 - $\Enc(\pp, \cdot, m) \to c,$ is a randomized algorithm that takes $\pp$, either an attribute set $x \subseteq [n]$ (KP-ABE) or a policy $f \in \calF_n$ (CP-ABE), and $m \in \calM$, outputting $c \in \calC$,
 - $\Dec(\sk, c) \to m,$ is a deterministic algorithm that takes a secret key and ciphertext, outputting $m \in \calM$ or $\bot$.
 
-Decryption succeeds if and only if the associated $(f, x)$ pair satisfies $f(x) = 1$.
+[[#Correctness|Correctness]] constrains $\Dec$ only on a key and a ciphertext whose pair $(f, x)$ satisfies $f(x) = 1$; it does not require $\bot$ otherwise.
 
 The policy class $\calF_n$ contains every monotone formula of threshold gates over $[n]$, where a $t$-of-$m$ gate ($1 \le t \le m$) outputs $1$ iff at least $t$ of its $m$ inputs are $1$; AND and OR are the $m$-of-$m$ and $1$-of-$m$ gates. A scheme that bounds the size or depth of its policies takes the bound $1^s$ as a further input to $\Setup$, and for every polynomial $p$ there is a polynomial bound $s = s(\secpar)$ at which its policy class contains every such formula of size at most $p(\secpar)$. For every $\secpar$, the message space contains two distinct messages of equal length that an efficient algorithm outputs given $\pp$; otherwise IND-CPA admits only $m_0 = m_1$ and is vacuous — standard. The correctness condition and every game on this page are required at every polynomial $n = n(\secpar)$, and at every polynomial bound $s = s(\secpar)$ for a scheme that takes one.
 
