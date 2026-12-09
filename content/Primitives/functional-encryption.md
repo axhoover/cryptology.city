@@ -106,6 +106,8 @@ $\Setup(1^\secpar, 1^q)$ takes a collusion bound $q$ in addition to $1^\secpar$,
 
 Let $\calF$ consist of circuits of size at most $s$ on $n$-bit inputs. $\mathsf{FE}$ is **compact** if $\Enc$ runs in time $\poly(\secpar, n)$, independent of $s$ and of the output length — [[AJ15 - Indistinguishability Obfuscation from Compact Functional Encryption|AJ15]] — and **weakly compact** if it runs in time $s^{1-\varepsilon} \cdot \poly(\secpar, n)$ for a constant $\varepsilon > 0$ — [[BV15 - Indistinguishability Obfuscation from Functional Encryption|BV15]].
 
+As an object, compact FE denotes a compact, [[#Indistinguishability-based security|IND-secure]] scheme. The [[indistinguishability-obfuscation|iO]] construction of [[AJ15 - Indistinguishability Obfuscation from Compact Functional Encryption|AJ15]] assumes instead a compact scheme for $\mathrm{NC}^1$ that is [[#Selective security|selectively]] IND-secure against sub-exponential-time adversaries making a single key query.
+
 ## Sub-exponentially secure weakly compact FE
 
 $\mathsf{FE}$ is **sub-exponentially secure** if there is a constant $\delta > 0$ such that every admissible adversary of size at most $2^{\secpar^{\delta}}$ has advantage at most $2^{-\secpar^{\delta}}$. A **sub-exponentially secure weakly compact** FE scheme is a perfectly correct ($\varepsilon = 0$), weakly compact public-key FE scheme for $\classPpoly$ that is sub-exponentially secure in the selective game against adversaries making one key query — [[BV15 - Indistinguishability Obfuscation from Functional Encryption|BV15]].
