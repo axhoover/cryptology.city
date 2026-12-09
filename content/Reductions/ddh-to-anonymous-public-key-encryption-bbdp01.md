@@ -28,4 +28,4 @@ On a DDH challenge $(X, Y, Z)$, the reduction sets $\pk_b := X$, samples the oth
 
 ## Notes
 
-- BBDP01 also prove that the [[ddh-and-uowhf-to-pke-cca2-security-cs98|Cramer–Shoup scheme]] over a common group is [[public-key-encryption#key-hiding|IK-CCA-secure]] under the assumptions under which it is IND-CCA2-secure — [[BBDP01 - Key-Privacy in Public-Key Encryption|BBDP01]].
+- BBDP01 also prove that the [[ddh-and-uowhf-to-pke-cca2-security-cs98|Cramer–Shoup scheme]] over common parameters is [[public-key-encryption#ik-cca|IK-CCA-secure]] if DDH is hard and its hash function, whose key is one of the common parameters, is collision resistant ([[ddh-and-crhf-to-anonymous-pke-cca2-security-bbdp01|DDH + CRHF ⇒ CCA key-hiding PKE (Cramer–Shoup)]]) — [[BBDP01 - Key-Privacy in Public-Key Encryption|BBDP01]].

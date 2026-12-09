@@ -9,6 +9,7 @@ id: pke
 variants:
   pke-cca1-security: "#cca1-security"
   anonymous-public-key-encryption: "#key-hiding"
+  anonymous-pke-cca2-security: "#ik-cca"
   pke-cca2-security: "#cca-security"
   pke-cpa-security: "#cpa-security"
   perfectly-correct-pke-cpa-security: "#perfectly-correct-cpa-secure-pke"
@@ -285,6 +286,8 @@ $$
 
 is negligible. Key privacy and CPA security are independent: appending $\pk$ to every ciphertext preserves CPA security and breaks IK-CPA security, and the scheme that outputs $m$ unencrypted is IK-CPA-secure — standard. As an object, key-hiding PKE denotes a scheme with such a message space that is both CPA-secure and IK-CPA-secure.
 
+### IK-CCA
+
 In the IK-CCA game $\calA$ also has decryption oracles under both secret keys in both phases. An **admissible** adversary submits $m \in \calM$ and, after receiving $c^*$, queries neither oracle on $c^*$; without this restriction $\calA$ wins against every scheme whose decryption under the wrong key does not return $m$, by comparing $\calD_0(c^*)$ and $\calD_1(c^*)$ with $m$.
 
 ```pseudocode
@@ -310,7 +313,7 @@ $$
 \Adv^{\mathrm{ik\text{-}cca}}_{\PKE,\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{ik\text{-}cca}}_{\PKE,\calA}(\secpar) = 1\right] - 1\right|
 $$
 
-is negligible.
+is negligible. As an object, CCA key-hiding PKE denotes a scheme with such a message space that is both [[#CCA Security|CCA-secure]] and IK-CCA-secure.
 
 ## OW-CPA security
 
