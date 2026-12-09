@@ -70,15 +70,15 @@ Depending on $\varepsilon$ relative to $k$, $(k,\varepsilon)$-LPN has several re
 
 #### Constant-noise LPN
 
-The noise rate is a constant $\varepsilon \in (0, 1/2)$.
+$(k, \varepsilon)$-LPN is hard for some constant $\varepsilon \in (0, 1/2)$.
 
 #### High-noise LPN
 
-The noise rate is $\varepsilon = k^{-\gamma}$ for a constant $0 < \gamma < 1/2$.
+$(k, k^{-\gamma})$-LPN is hard for some constant $0 < \gamma < 1/2$.
 
 #### Mid-noise LPN
 
-The noise rate is $\varepsilon = k^{-\gamma}$ for a constant $1/2 \le \gamma < 1$.
+$(k, k^{-\gamma})$-LPN is hard for some constant $1/2 \le \gamma < 1$. Since $k^{-\gamma} \le k^{-1/2}$ and hardness is monotone in the noise rate, this is equivalent to hardness of $(k, k^{-1/2})$-LPN — folklore.
 
 #### Low-noise LPN
 
