@@ -19,4 +19,4 @@ rationale:
 
 ## Statement
 
-Hardness of [[shortest-vector-problem#polynomial-factors|GapSVP for polynomial factors]] is worst-case hardness of [[shortest-vector-problem|GapSVP]] for one family of approximation factors, $\gamma = n^c$ — folklore.
+If [[shortest-vector-problem#polynomial-factors|GapSVP is hard for polynomial factors]], then [[shortest-vector-problem|GapSVP]] is hard: the case $c = 1$ of the hypothesis is the hardness of $\mathrm{GapSVP}_\gamma$ for the polynomial-time computable factor $\gamma(n) = n$ — folklore.
