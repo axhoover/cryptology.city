@@ -79,7 +79,7 @@ is negligible.
 
 ### Knowledge-of-secret-key model
 
-Unforgeability as in the plain public-key model, except that the adversary may use a public key other than $\pk^*$, in a signing session or in its output, only after registering it with the coins of $\KeyGen$ that produce it, so that the challenger knows the matching secret key. The requirement that every adversarial key be registered together with its secret key is the knowledge-of-secret-key (KOSK) assumption of [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]], under which [[Bol03 - Threshold Signatures, Multisignatures and Blind Signatures Based on the Gap-Diffie-Hellman-Group Signature Scheme|Bol03]] proves its multisignature secure.
+Unforgeability as in the plain public-key model, except that the adversary may use a public key other than $\pk^*$, in a signing session or in its output, only after registering it with the coins of $\KeyGen$ that produce it, so that the challenger knows the matching secret key. As in the registered-key model of [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]], $\calR$ is a multiset: a key occurring $k$ times in a multiset of keys must have been registered $k$ times, and $\pk^*$, which $\calR$ holds once from the start, $k - 1$ times. The requirement that every adversarial key be registered together with its secret key is the knowledge-of-secret-key (KOSK) assumption, under which [[Bol03 - Threshold Signatures, Multisignatures and Blind Signatures Based on the Gap-Diffie-Hellman-Group Signature Scheme|Bol03]] proves its multisignature secure; [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]] credit its formalization to Bol03 and model it as key registration in which the registrant sends its secret key.
 
 ```pseudocode
 \begin{algorithm}
@@ -113,7 +113,7 @@ The scheme is **unforgeable in the KOSK model** if for all efficient $\calA$, $\
 
 ### Proof-of-possession model
 
-The scheme has two further algorithms, $\PopProve(\pp, \sk, \pk) \to \pi$ and a deterministic $\PopVrfy(\pp, \pk, \pi) \to b$, with $\PopVrfy(\pp, \pk, \PopProve(\pp, \sk, \pk)) = 1$ for every key pair $\KeyGen$ outputs. Unforgeability is as in the KOSK game, except that the adversary also receives $\pi^* \gets \PopProve(\pp, \sk^*, \pk^*)$ and registers a key by presenting a proof of possession (POP) for it, which the challenger checks with $\PopVrfy$. This is the registered-key model of [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]] instantiated with a POP.
+The scheme has two further algorithms, $\PopProve(\pp, \sk, \pk) \to \pi$ and a deterministic $\PopVrfy(\pp, \pk, \pi) \to b$, with $\PopVrfy(\pp, \pk, \PopProve(\pp, \sk, \pk)) = 1$ for every key pair $\KeyGen$ outputs. Unforgeability is as in the KOSK game, except that the adversary registers a key by presenting a proof of possession (POP) for it, which the challenger checks with $\PopVrfy$; the adversary receives $\pk^*$ but no POP for it. This is the registered-key model of [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]] instantiated with a POP, except that RY07 also let signing sessions use unregistered keys, so security in their game implies security in this one.
 
 ```pseudocode
 \begin{algorithm}
