@@ -21,7 +21,7 @@ formal:
 
 # Monogamy-of-entanglement game
 
-A **monogamy-of-entanglement game** is a game in which two cooperating players, Bob and Charlie, prepare a state shared with a referee, Alice, who measures her part in a basis she then announces, and Bob and Charlie must each guess her outcome without communicating. For the game based on the BB84 bases the winning probability is at most $(\tfrac{1}{2} + \tfrac{1}{2\sqrt{2}})^n$ for $n$ qubits, and this is tight — [[TFKW13 - A Monogamy-of-Entanglement Game With Applications to Device-Independent Quantum Cryptography|TFKW13]]. The bound holds against unbounded players and is a tool in security proofs for [[unclonable-encryption|unclonable encryption]] — [[BL20 - Uncloneable Quantum Encryption via Oracles|BL20]].
+A **monogamy-of-entanglement game** is a game in which two cooperating players, Bob and Charlie, prepare a state shared with a referee, Alice, who measures her part with a measurement drawn uniformly from a fixed list and then announces which, and Bob and Charlie must each guess her outcome without communicating. For the game based on the BB84 bases the winning probability is at most $(\tfrac{1}{2} + \tfrac{1}{2\sqrt{2}})^n$ for $n$ qubits, and this is tight — [[TFKW13 - A Monogamy-of-Entanglement Game With Applications to Device-Independent Quantum Cryptography|TFKW13]]. The bound holds against unbounded players and is a tool in security proofs for [[unclonable-encryption|unclonable encryption]] — [[BL20 - Uncloneable Quantum Encryption via Oracles|BL20]].
 
 ## The BB84 game
 
@@ -46,11 +46,11 @@ $$
 p_{\mathrm{win}} \le \left(\frac{1}{2} + \frac{1}{2\sqrt{2}}\right)^n = \cos^{2n}(\pi/8) \approx 0.854^n
 $$
 
-— [[TFKW13 - A Monogamy-of-Entanglement Game With Applications to Device-Independent Quantum Cryptography|TFKW13]]. The bound is tight: for $n = 1$, Bob and Charlie win with probability $\cos^2(\pi/8)$ by sending Alice $\cos(\pi/8)|0\rangle + \sin(\pi/8)|1\rangle$, with no state of their own, and both answering $0$ — standard. Playing this strategy on each qubit wins the $n$-qubit game with probability $\cos^{2n}(\pi/8)$.
+— [[TFKW13 - A Monogamy-of-Entanglement Game With Applications to Device-Independent Quantum Cryptography|TFKW13]]. The bound is tight: for $n = 1$, Bob and Charlie win with probability $\cos^2(\pi/8)$ by sending Alice $\cos(\pi/8)|0\rangle + \sin(\pi/8)|1\rangle$, with no state of their own, and both answering $0$; playing this strategy on each qubit wins the $n$-qubit game with probability $\cos^{2n}(\pi/8)$ — [[TFKW13 - A Monogamy-of-Entanglement Game With Applications to Device-Independent Quantum Cryptography|TFKW13]].
 
 The proof bounds the operator norm of $\sum_\theta \Pi^\theta$, after dilating $B$ and $C$ to projective measurements, with two lemmas — [[TFKW13 - A Monogamy-of-Entanglement Game With Applications to Device-Independent Quantum Cryptography|TFKW13]]:
 
 - Overlap lemma: for projectors $P_1, \dots, P_N$ and permutations $\pi_1, \dots, \pi_N$ of $\{1, \dots, N\}$ such that for each $i$ the values $\pi_1(i), \dots, \pi_N(i)$ are distinct, $\left\| \sum_i P_i \right\| \le \sum_k \max_i \left\| P_i P_{\pi_k(i)} \right\|$.
 - Overlap of the BB84 projectors: when every $B^\theta_x$ and $C^\theta_x$ is a projector, $\left\| \Pi^\theta \Pi^{\theta'} \right\| \le 2^{-d_H(\theta, \theta')/2}$, where $d_H$ is Hamming distance.
 
-Taking $\pi_k(\theta) := \theta \oplus k$ gives $\left\| \sum_\theta \Pi^\theta \right\| \le \sum_k 2^{-|k|/2} = (1 + 2^{-1/2})^n$, and dividing by $2^n$ gives the bound — standard.
+Taking $\pi_k(\theta) := \theta \oplus k$ gives $\left\| \sum_\theta \Pi^\theta \right\| \le \sum_k 2^{-|k|/2} = (1 + 2^{-1/2})^n$, and dividing by $2^n$ gives the bound — [[TFKW13 - A Monogamy-of-Entanglement Game With Applications to Device-Independent Quantum Cryptography|TFKW13]].
