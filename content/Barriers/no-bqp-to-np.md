@@ -22,7 +22,7 @@ rationale:
 
 ## Statement
 
-No relativizing reduction from [[bounded-error-quantum-polynomial-time|BQP]] to [[nondeterministic-polynomial-time|NP]] exists: there is an oracle, built from a variant of the Forrelation problem, relative to which $\classBQP \not\subseteq \mathbf{PH}$, and hence $\classBQP \not\subseteq \classNP$ — [[RT19 - Oracle Separation of BQP and PH|RT19]].
+No relativizing reduction from [[bounded-error-quantum-polynomial-time|BQP]] to [[nondeterministic-polynomial-time|NP]] exists: there is an oracle, built from a variant of the Forrelation problem, relative to which $\classBQP \not\subseteq \mathbf{PH}$ ([[polynomial-time-hierarchy|PH]]), and hence $\classBQP \not\subseteq \classNP$ — [[RT19 - Oracle Separation of BQP and PH|RT19]].
 
 ## Notes
 
