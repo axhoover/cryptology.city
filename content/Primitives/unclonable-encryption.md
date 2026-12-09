@@ -59,13 +59,13 @@ A cloning adversary is a triple $(\calA, \calB, \calC)$: $\calA$ maps the cipher
 \end{algorithm}
 ```
 
-$\mathsf{UE}$ is $\delta$-**unclonable** if for all cloning adversaries $(\calA, \calB, \calC)$ in the class considered (efficient, query-bounded in an oracle model, or unbounded),
+$\mathsf{UE}$ is $\delta$-**unclonable** if for all cloning adversaries $(\calA, \calB, \calC)$, unbounded in running time, each stage making polynomially many (superposition) queries to $H$ in the QROM, with no restriction in the plain model,
 
 $$
-\Adv^{\mathrm{uncl}}_{\mathsf{UE},(\calA,\calB,\calC)}(\secpar) := \Pr\!\left[\Game^{\mathrm{uncl}}_{\mathsf{UE},(\calA,\calB,\calC)}(\secpar) = 1\right] \le \delta(\secpar)
+\Adv^{\mathrm{uncl}}_{\mathsf{UE},(\calA,\calB,\calC)}(\secpar) := \Pr\!\left[\Game^{\mathrm{uncl}}_{\mathsf{UE},(\calA,\calB,\calC)}(\secpar) = 1\right]
 $$
 
-— [[BL20 - Uncloneable Quantum Encryption via Oracles|BL20]]. The adversary that forwards $\rho$ to $\calB$, who decrypts, while $\calC$ guesses uniformly wins with probability at least $(1-\varepsilon)\,2^{-n}$, so no $(1-\varepsilon)$-correct scheme is $\delta$-unclonable for $\delta < (1-\varepsilon)\,2^{-n}$ — folklore.
+is at most $\delta(\secpar)$. The game is that of [[BL20 - Uncloneable Quantum Encryption via Oracles|BL20]] (arXiv v2, Definitions 7 and 8), who take cloning attacks to be efficient quantum circuits and call a scheme $t(\secpar)$-uncloneable secure if every such attack wins with probability at most $2^{-n+t(\secpar)} + \eta(\secpar)$ for a negligible $\eta$ depending on the attack, and uncloneable secure for $t = 0$. Restricting $(\calA, \calB, \calC)$ to efficient adversaries gives a weaker, computational notion — standard. The adversary that forwards $\rho$ to $\calB$, who decrypts, while $\calC$ guesses uniformly wins with probability at least $(1-\varepsilon)\,2^{-n}$, so no $(1-\varepsilon)$-correct scheme is $\delta$-unclonable for $\delta < (1-\varepsilon)\,2^{-n}$ — folklore.
 
 ### Unclonable indistinguishability
 
