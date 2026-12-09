@@ -1,0 +1,42 @@
+---
+type: reduction
+status: draft
+title: "Weak OWP ⇒ OWP (expander walks)"
+aliases: []
+id: red-weak-owp-to-owp-gilvz90
+kind: implication
+hypotheses: [weak-owp]
+conclusion: owp
+class: fully-black-box
+model: standard
+source:
+  - "[[GILVZ90 - Security Preserving Amplification of Hardness|GILVZ90]]"
+  - "[[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]]"
+security-loss: "security preserving: the input grows from n to O(n) bits, and an inverter running in time ε(n)²T(n)/poly(n) with success probability at least ε(n) gives an inverter for f running in time T(n) that fails with probability at most 1/p(n); the constants depend on p"
+rationale:
+  class: "F evaluates f only as an oracle between the steps of an explicit expander, and the reduction inverts f by placing its challenge at a uniform point of a random walk and running any inverter for F only as an oracle."
+---
+
+# Weak OWP ⇒ OWP (expander walks)
+
+## Statement
+
+A length-preserving permutation $f$ is $\alpha$-one-way with respect to time $T$ if every algorithm running in time $T(n)$ fails to invert it on a uniform $x \getsr \bits^n$ with probability greater than $\alpha(n)$, for all sufficiently large $n$. Let $\{G_n\}$ be an explicitly constructed family of $d$-regular expander graphs, $G_n$ with vertex set $\bits^n$ and a self-loop at every vertex, and let $g_\ell(x)$ be the vertex reached from $x$ along the edge labelled $\ell \in [d]$. For $k : \NN \to \NN$, define
+
+$$
+F_k(x, \sigma_1, \ldots, \sigma_{k(n)}) := (\sigma_1, \ldots, \sigma_{k(n)}, x_{k(n)}), \qquad x_0 := x, \quad x_i := g_{\sigma_i}(f(x_{i-1})),
+$$
+
+for $x \in \bits^n$ and $\sigma_i \in [d]$, so that $f$ alternates with the steps of a random walk on $G_n$. If $f$ is polynomial-time computable and $\alpha$-one-way with respect to time $T$, for polynomial-time computable $\alpha$ and $T$, then for every polynomial-time computable $\varepsilon$, $F_k$ is polynomial-time computable and $(1-\varepsilon)\beta$-one-way with respect to time $T'$, where $\beta(n) := 1 - (1-\alpha(n))^{k(n)/2}$ and $T'(n + k(n)\log_2 d) := \varepsilon(n)^2 \alpha(n) T(n)/(k(n) \cdot n)$ — [[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]], Proposition 2.6.4.
+
+Applying this $\delta + 1$ times with $k(n) := 3n$, where $\delta$ is the degree of $p$, turns a polynomial-time computable permutation $f$ that is $1/p$-one-way with respect to time $T$, for a polynomial $p$ and a polynomial-time computable $T$, into a permutation $F$ on $O(n)$-bit inputs that, for every polynomial-time computable $\varepsilon$, is $(1-\varepsilon)$-one-way with respect to time $T'_\varepsilon$, where $T'_\varepsilon(O(n)) := \varepsilon(n)^2 T(n)/\poly(n)$ and the constants depend on $p$ — [[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]], Theorem 2.6.2, which takes the amplification from [[GILVZ90 - Security Preserving Amplification of Hardness|GILVZ90]]. $F$ depends on neither $T$ nor $\varepsilon$, so a [[one-way-permutation#weak-one-way-permutations|weak one-way permutation]] yields a permutation that every efficient inverter inverts with negligible probability, and padding as for [[weak-owp-to-owp-yao82a|the direct product]] makes it a [[one-way-permutation|one-way permutation]] of every $\bits^N$ — standard.
+
+## Sketch
+
+Composing the edges of an expander with a permutation of its vertices gives an expander with the same expansion, so for a suitable family a walk of $k$ steps alternating $f$ and $G_n$ visits any set of measure $\alpha(n) \le 1/2$ with probability at least $\beta(n)$. The inverter for $f$ places its challenge at a uniform position $i$ of a uniform walk, computes the rest of the walk with $F$, asks the inverter for $F$ for the start, and walks forward $i - 1$ steps; on all but an $\alpha(n)$ fraction of inputs a pass succeeds with probability at least $\varepsilon\beta/k$, so $kn/(\varepsilon\beta)$ passes suffice — [[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]], Lemmas 2.6.5 and 2.6.6.
+
+## Notes
+
+- The direct product of independent copies also amplifies a weak one-way permutation, but turns hardness on $n$-bit inputs into hardness only on $n^2 p(n)$-bit inputs ([[weak-owp-to-owp-yao82a|Weak OWP ⇒ OWP (direct product)]]) — [[Yao82a - Theory and Applications of Trapdoor Functions|Yao82a]]; [[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]], Section 2.6.
+- A single walk of $k(n)$ steps misses a set of measure $1/p(n)$ with probability at most $(1 - 1/p(n))^{k(n)/2}$ — [[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]], Lemma 2.6.5. Since $1 - x \ge e^{-2x}$ for $0 \le x \le 1/2$, this bound is at least $e^{-k(n)/p(n)}$, so it is exponentially small in $n$ only for $k(n) = \Omega(n \cdot p(n))$ — standard. The $\delta + 1$ rounds of $3n$-step walks raise the hardness to $1/2$ in $\delta$ rounds and to $1 - \varepsilon$ in the last, keeping the input length linear in $n$ — [[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]], Section 2.6.
+- An efficient amplification, from hardness for time $T$ on $n$-bit inputs to hardness for time $T'$ with $T'(O(n)) = T(n)$, can also be obtained for regular one-way functions, for which every image has between $m(n)/p(n)$ and $m(n) \cdot p(n)$ preimages of length $n$, for a polynomial-time computable $m$ and a polynomial $p$ — [[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]], Section 2.6.

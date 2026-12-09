@@ -7,6 +7,8 @@ aliases:
   - One-way permutations
 title: One-way permutations
 id: owp
+variants:
+  weak-owp: "#weak-one-way-permutations"
 formal:
   - theorem: CityGT.main
     prove2me: e2365930-f89f-5b08-bcb4-2c0c96f21a8e
@@ -54,7 +56,7 @@ is negligible — [[Gol01 - Foundations of Cryptography Basic Tools|Gol01]]. Har
 
 A permutation $\pi$ as in [[#Syntax|Syntax]] is **weakly one-way** if there is a polynomial $p$ such that for all efficient $\calA$, $\Adv^{\mathrm{owp}}_{\pi,\calA}(\secpar) \le 1 - 1/p(\secpar)$ for all sufficiently large $\secpar$. Since $\pi$ is injective, an inverter outputs a preimage of $\pi_\secpar(x)$ exactly when it outputs $x$, so this is [[hash-function#weak-one-wayness|weak one-wayness]] of $\pi$ as a function, as defined in [[GB08 - Lecture Notes on Cryptography|GB08]], Definition 2.8.
 
-TODO: amplification of weak one-way permutations: the [[weak-owf-to-owf-yao82a|direct product]] of independent copies of $\pi$, which is again a permutation, and the security-preserving amplification of [[GILVZ90 - Security Preserving Amplification of Hardness|GILVZ90]], stated from the paper.
+Every one-way permutation is weakly one-way ([[owp-to-weak-owp|OWP ⇒ Weak OWP]]) — folklore. Conversely, the direct product of $n \cdot p(n)$ independent copies of $\pi_n$ is a one-way permutation on $n^2 p(n)$-bit inputs ([[weak-owp-to-owp-yao82a|Weak OWP ⇒ OWP (direct product)]]) — [[Yao82a - Theory and Applications of Trapdoor Functions|Yao82a]]. Alternating $\pi$ with the steps of random walks on an expander graph gives one on $O(n)$-bit inputs, the constant depending on $p$, on which every inverter running in time $\varepsilon(n)^2 T(n)/\poly(n)$ succeeds with probability less than $\varepsilon(n)$ whenever every time-$T(n)$ inverter for $\pi$ fails with probability more than $1/p(n)$ ([[weak-owp-to-owp-gilvz90|Weak OWP ⇒ OWP (expander walks)]]) — [[GILVZ90 - Security Preserving Amplification of Hardness|GILVZ90]]; [[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]], Theorem 2.6.2.
 
 ## Families of one-way permutations
 
