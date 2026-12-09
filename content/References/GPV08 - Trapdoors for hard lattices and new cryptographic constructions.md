@@ -17,4 +17,10 @@ cryptobib_key: STOC:GenPeiVai08
 
 ## Abstract
 
-We show how to construct a variety of "trapdoor" cryptographic tools assuming the worst-case hardness of standard lattice problems (such as approximating the length of the shortest nonzero vector to within certain polynomial factors). Our contributions include: a new notion of preimage sampleable functions, simple and efficient lattice-based hash-and-sign digital signature schemes, and a new construction of such functions (based on hard lattice problems). In addition, we show how to construct identity-based encryption, collision-resistant hash functions, "lossy" trapdoor functions, and oblivious transfer protocols from worst-case lattice problems. Many of our results are based on a new, simple abstraction that we call "preimage sampleable functions," which provides a unified framework for describing and analyzing the diverse lattice-based constructions.
+We show how to construct a variety of "trapdoor" cryptographic tools assuming the worst-case hardness of standard lattice problems (such as approximating the length of the shortest nonzero vector to within certain polynomial factors). Our contributions include a new notion of _preimage sampleable_ functions, simple and efficient "hash-and-sign" digital signature schemes, and identity-based encryption.
+
+A core technical component of our constructions is an efficient algorithm that, given a basis of an arbitrary lattice, samples lattice points from a _discrete Gaussian_ probability distribution whose standard deviation is essentially the length of the longest Gram-Schmidt vector of the basis. A crucial security property is that the output distribution of the algorithm is oblivious to the particular geometry of the given basis.
+
+# Notes
+
+- The abstract is that of ePrint 2007/432 as revised on 2010-06-17; the STOC 2008 abstract may differ.
