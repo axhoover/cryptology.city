@@ -21,7 +21,7 @@ formal:
 
 # Quantum bit commitment
 
-A quantum bit commitment in canonical form is a pair of efficient unitaries $(Q_0, Q_1)$: to commit to $b$ the sender prepares $Q_b|0\rangle$ on a commitment register $C$ and a reveal register $R$ and sends $C$, and to open it sends $b$ and $R$. Hiding requires that no efficient quantum receiver tells the two commitment registers apart; honest binding requires that no efficient unitary on the reveal register, applied to an honest commitment to $0$, makes an opening of $1$ accept, except with negligible probability.
+A quantum bit commitment in canonical form is a pair of efficient unitaries $(Q_0, Q_1)$: to commit to $b$ the sender prepares $Q_b|0\rangle$ on a commitment register $C$ and a reveal register $R$ and sends $C$, and to open it sends $b$ and $R$. Hiding requires that no efficient quantum receiver distinguishes the commitment registers for $b = 0$ and $b = 1$ with non-negligible advantage; honest binding requires that no efficient unitary on the reveal register and an auxiliary register, applied to an honest commitment to $0$, makes an opening of $1$ accept with non-negligible probability.
 
 ## Syntax
 
@@ -58,7 +58,7 @@ $$
 \Adv^{\mathrm{hide}}_{\mathsf{QCOM},\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{hide}}_{\mathsf{QCOM},\calA}(\secpar) = 1\right] - 1\right|
 $$
 
-is negligible, and **statistically hiding** if the trace distance $\mathrm{TD}(\rho_0, \rho_1)$, which is the largest advantage of any $\calA$ with any advice, is negligible — [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]]. Both games give the adversary quantum advice, as honest binding allows an arbitrary auxiliary state $|\tau\rangle$; [[HMY23 - From the Hardness of Detecting Superpositions to Cryptography Quantum Public Key Encryption and Commitments|HMY23]] (Section 3) take adversaries to be non-uniform with quantum advice throughout. Without advice in the hiding game, a distinguisher built from an honest-binding adversary could not prepare that adversary's auxiliary state.
+is negligible, and **statistically hiding** if the trace distance $\mathrm{TD}(\rho_0, \rho_1)$, which is the largest advantage of any $\calA$ with any advice, is negligible — [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]]. Both games give the adversary quantum advice, as honest binding allows an arbitrary auxiliary state $|\tau\rangle$; [[HMY23 - From the Hardness of Detecting Superpositions to Cryptography Quantum Public Key Encryption and Commitments|HMY23]] (arXiv v2, Section 3) take adversaries to be non-uniform with quantum advice by default. Without advice in the hiding game, a distinguisher built from an honest-binding adversary could not prepare that adversary's auxiliary state.
 
 ### Honest binding
 
@@ -84,7 +84,7 @@ $$
 \Adv^{\mathrm{hbind}}_{\mathsf{QCOM},\calA}(\secpar) := \Pr\!\left[\Game^{\mathrm{hbind}}_{\mathsf{QCOM},\calA}(\secpar) = 1\right] = \left\| \left(|\psi_1\rangle\langle\psi_1|_{CR} \otimes I_Z\right)\left(I_C \otimes U_{RZ}\right)\left(|\psi_0\rangle_{CR} \otimes |\tau\rangle_Z\right) \right\|^2
 $$
 
-is negligible, and **statistically honest-binding** if this holds for every unitary $U$ and every state $|\tau\rangle$ on a register $Z$ of any finite dimension — [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]], who bound the norm rather than its square, an equivalent condition. Committing to $1$ and opening $0$ is the same condition with $Q_0, Q_1$ exchanged and $U$ inverted — standard.
+is negligible, and **statistically honest-binding** if this holds for every unitary $U$ and every state $|\tau\rangle$ on a register $Z$ of any finite dimension — [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]], who bound the norm rather than its square, an equivalent condition. Opening an honest commitment to $1$ as $0$ gives an equivalent condition: if $(U, |\tau\rangle)$ has advantage $\delta > 0$ and $|\omega\rangle$ is the normalized state left on $Z$ when $(I_C \otimes U)(|\psi_0\rangle|\tau\rangle)$ is projected onto $|\psi_1\rangle$, then $(U^\dagger, |\omega\rangle)$ opens an honest commitment to $1$ as $0$ with probability at least $|\langle\psi_0, \tau|(I_C \otimes U^\dagger)|\psi_1, \omega\rangle|^2 = \delta$, and symmetrically — standard.
 
 As an object, a quantum bit commitment denotes a canonical scheme that is computationally hiding and computationally honest-binding.
 
@@ -102,13 +102,13 @@ the probability that its opening of $b$ is accepted, $\mathsf{QCOM}$ is **sum-bi
 
 ## Statistically binding quantum commitments
 
-A **statistically binding quantum commitment** is a canonical scheme that is computationally hiding and statistically honest-binding. Statistical binding forces the receiver's states apart: for every honest-binding adversary $\calA$, of any size,
+A **statistically binding quantum commitment** is a canonical scheme that is computationally hiding and statistically honest-binding. Statistical honest binding is equivalent to $\mathrm{TD}(\rho_0, \rho_1) \ge 1 - \negl(\secpar)$. For every honest-binding adversary $\calA$, of any size,
 
 $$
-\Adv^{\mathrm{hbind}}_{\mathsf{QCOM},\calA}(\secpar) \le 1 - \mathrm{TD}(\rho_0, \rho_1)^2,
+\Adv^{\mathrm{hbind}}_{\mathsf{QCOM},\calA}(\secpar) \le F(\rho_0, \rho_1)^2 \le 1 - \mathrm{TD}(\rho_0, \rho_1)^2,
 $$
 
-by Uhlmann's theorem and $F(\rho_0, \rho_1)^2 \le 1 - \mathrm{TD}(\rho_0, \rho_1)^2$ for the fidelity $F$ — standard. A scheme whose $\rho_0, \rho_1$ are statistically far is therefore binding against every adversary up to that bound, and Uhlmann's theorem gives an adversary with advantage $F(\rho_0, \rho_1)^2$, so statistical binding requires $\mathrm{TD}(\rho_0, \rho_1) \ge 1 - \negl(\secpar)$ — standard.
+by Uhlmann's theorem and $1 - F \le \mathrm{TD} \le \sqrt{1 - F^2}$ for the fidelity $F(\rho_0, \rho_1) := \|\sqrt{\rho_0}\sqrt{\rho_1}\|_1$; conversely, Uhlmann's theorem gives an adversary with advantage $F(\rho_0, \rho_1)^2 \ge (1 - \mathrm{TD}(\rho_0, \rho_1))^2$ — standard.
 
 ## Statistically hiding quantum commitments
 
@@ -118,9 +118,9 @@ A **statistically hiding quantum commitment** is a canonical scheme that is stat
 
 - Every quantum bit commitment scheme whose security rests on a computational assumption can be converted into canonical form, preserving its sum-binding property — [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]].
 - Honest binding implies sum-binding — [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]]. The formalized version: from a sum-binding adversary $(|\phi\rangle, U_0, U_1)$, the honest-binding adversary $(U_1U_0^\dagger, |\tilde\tau\rangle)$, where $|\tilde\tau\rangle$ is the normalized state left on $Z$ when $(I_C \otimes U_0)|\phi\rangle$ is projected onto $|\psi_0\rangle$, has advantage $\delta$ with $p_0 + p_1 \le 1 + 3\sqrt{\delta}$. The state $|\tilde\tau\rangle$ depends on the adversary and is in general not efficiently preparable, so this reduction uses honest binding against adversaries with quantum auxiliary states.
-- [[sb-qcom-to-sh-qcom-hmy23|SB-QCOM ⇒ SH-QCOM]] and [[sh-qcom-to-sb-qcom-hmy23|SH-QCOM ⇒ SB-QCOM]]: the flavor conversion $|\psi'_b\rangle := (|0\rangle|\psi_0\rangle + (-1)^b|1\rangle|\psi_1\rangle)/\sqrt{2}$, with commitment register $\mathbb{C}^2 \otimes R$ and reveal register $C$, turns an $X$-hiding and $Y$-binding scheme into a $Y$-hiding and $X$-binding one and calls the base scheme once — [[HMY23 - From the Hardness of Detecting Superpositions to Cryptography Quantum Public Key Encryption and Commitments|HMY23]]. Earlier conversions called the base scheme polynomially many times — [[CLS01 - How to Convert the Flavor of a Quantum Bit Commitment|CLS01]], [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]].
-- Quantum bit commitments exist if and only if EFI pairs exist: efficiently samplable pairs of mixed states that are statistically far and computationally indistinguishable — [[BCQ23 - On the Computational Hardness Needed for Quantum Cryptography|BCQ23]].
-- If [[pseudorandom-quantum-state#prs-with-output-length-linear-in-the-key|PRS generators with output length linear in the key]] exist, then non-interactive quantum bit commitments for classical messages with computational hiding and statistical binding exist — [[MY22a - Quantum Commitments and Signatures Without One-Way Functions|MY22a]].
+- [[sb-qcom-to-sh-qcom-hmy23|SB-QCOM ⇒ SH-QCOM]] and [[sh-qcom-to-sb-qcom-hmy23|SH-QCOM ⇒ SB-QCOM]]: the flavor conversion $|\psi'_b\rangle := (|0\rangle|\psi_0\rangle + (-1)^b|1\rangle|\psi_1\rangle)/\sqrt{2}$, with commitment register $\mathbb{C}^2 \otimes R$ and reveal register $C$, turns an $X$-hiding and $Y$-binding scheme into a $Y$-hiding and $X$-binding one, for $X, Y \in \{\text{computationally}, \text{statistically}, \text{perfectly}\}$, and calls the base scheme once — [[HMY23 - From the Hardness of Detecting Superpositions to Cryptography Quantum Public Key Encryption and Commitments|HMY23]] (arXiv v2, Theorem 6.1). Earlier conversions called the base scheme polynomially many times — [[CLS01 - How to Convert the Flavor of a Quantum Bit Commitment|CLS01]], [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]].
+- Quantum bit commitments exist if and only if EFI pairs exist: efficiently samplable pairs of mixed states that are statistically far and computationally indistinguishable — [[BCQ23 - On the Computational Hardness Needed for Quantum Cryptography|BCQ23]] (arXiv v2, Theorem 4.6).
+- If [[pseudorandom-quantum-state#prs-with-output-length-linear-in-the-key|PRS generators with output length linear in the key]] exist, then non-interactive quantum bit commitments for classical messages with computational hiding and statistical binding exist — [[MY22a - Quantum Commitments and Signatures Without One-Way Functions|MY22a]] (arXiv v3, Theorem 1.1).
 - [[one-way-state-generator#pure-owsgs|Pure one-way state generators]] imply quantum bit commitments, through [[one-way-puzzle|one-way puzzles]] — [[KT24 - Commitments from Quantum One-Wayness|KT24]].
 
 <!-- BEGIN GENERATED participates-in e813afa64585 -->
