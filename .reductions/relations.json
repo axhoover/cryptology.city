@@ -2357,6 +2357,31 @@
    "unlisted": false
   },
   {
+   "id": "efficiently-verifiable-one-way-puzzle",
+   "kind": "variant",
+   "type": "primitive",
+   "page": "content/Primitives/one-way-puzzle.md",
+   "slug": "one-way-puzzle",
+   "graphSlug": "Primitives/one-way-puzzle",
+   "anchor": "#efficiently-verifiable-one-way-puzzles",
+   "of": "one-way-puzzle",
+   "title": "Efficiently verifiable one-way puzzles",
+   "aliases": [],
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPuzzle.puzzle_ots",
+     "prove2me": "2ec593f2-27a5-58da-89bc-dff8209b18b9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPuzzle.qprg_puzzle",
+     "prove2me": "4fcfff52-ac68-58f6-834f-c22ea4cb0915"
+    }
+   ]
+  },
+  {
    "id": "elf",
    "kind": "object",
    "type": "primitive",
@@ -5175,6 +5200,44 @@
    "unlisted": true
   },
   {
+   "id": "monogamy-of-entanglement-game",
+   "kind": "object",
+   "type": "glossary",
+   "page": "content/Glossary/monogamy-of-entanglement-game.md",
+   "slug": "monogamy-of-entanglement-game",
+   "graphSlug": "Glossary/monogamy-of-entanglement-game",
+   "title": "Monogamy-of-entanglement game",
+   "aliases": [
+    "MoE game",
+    "Monogamy-of-entanglement game",
+    "Monogamy of entanglement game",
+    "BB84 monogamy game"
+   ],
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityMoE.moe_bound",
+     "prove2me": "18f3c23f-dc2f-5460-9d36-2feaca85aaeb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMoE.moe_tight",
+     "prove2me": "c0d9c3a9-fc16-5750-b870-77b118615046"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMoE.bb84_overlap",
+     "prove2me": "a5f319b7-811f-5623-9d45-33723a774719"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMoE.overlap_lemma",
+     "prove2me": "6e467ca9-f63e-5db4-9ca6-3af32a13c231"
+    }
+   ]
+  },
+  {
    "id": "monotone-span-program",
    "kind": "object",
    "type": "glossary",
@@ -6082,6 +6145,33 @@
    "title": "One-way security",
    "aliases": [],
    "unlisted": false
+  },
+  {
+   "id": "one-way-puzzle",
+   "kind": "object",
+   "type": "primitive",
+   "page": "content/Primitives/one-way-puzzle.md",
+   "slug": "one-way-puzzle",
+   "graphSlug": "Primitives/one-way-puzzle",
+   "title": "One-way puzzle",
+   "aliases": [
+    "OWPuzz",
+    "One-way puzzle",
+    "EV-OWPuzz"
+   ],
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPuzzle.ots_puzzle",
+     "prove2me": "9ea53bdd-a39d-5306-9336-8d3d3913e049"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPuzzle.penc_puzzle",
+     "prove2me": "bca003a9-db44-5df6-8422-0eeed248e29a"
+    }
+   ]
   },
   {
    "id": "one-way-state-generator",
@@ -7082,6 +7172,64 @@
    "unlisted": false
   },
   {
+   "id": "private-quantum-channel",
+   "kind": "object",
+   "type": "primitive",
+   "page": "content/Primitives/private-quantum-channel.md",
+   "slug": "private-quantum-channel",
+   "graphSlug": "Primitives/private-quantum-channel",
+   "title": "Private quantum channel",
+   "aliases": [
+    "PQC",
+    "Private quantum channel",
+    "Quantum one-time pad",
+    "QOTP"
+   ],
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityQOTP.qotp_private",
+     "prove2me": "139cce28-8e69-59c0-b4c5-df7e8fa9db44"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQOTP.pauli_twirl",
+     "prove2me": "57d0cd2b-2cf9-5eb9-b607-e2830e19fd1d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQOTP.qotp_side_info",
+     "prove2me": "4266f03f-40ae-5cf3-b05f-b1805b32a89e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQOTP.pqc_side_info",
+     "prove2me": "2b16835d-260b-563e-a63c-b8da5693d562"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQOTP.pqc_output_mixed",
+     "prove2me": "6042972d-d403-55a5-ae2c-d7de01c44766"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQOTP.pqc_key_lower_bound",
+     "prove2me": "1ed05c78-57d9-545d-83cb-d6bf08a9e0cc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQOTP.pqc_entropy_lower_bound",
+     "prove2me": "98e60aee-1db9-525c-8a57-febeb129fd56"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQOTP.pqc_iff_one_design",
+     "prove2me": "18543728-3711-508e-8072-d37fd5697ea2"
+    }
+   ]
+  },
+  {
    "id": "prp",
    "kind": "object",
    "type": "primitive",
@@ -7387,6 +7535,29 @@
     "Quantum Statistical Zero-Knowledge"
    ],
    "unlisted": false
+  },
+  {
+   "id": "quantum-commitment",
+   "kind": "object",
+   "type": "primitive",
+   "page": "content/Primitives/quantum-commitment.md",
+   "slug": "quantum-commitment",
+   "graphSlug": "Primitives/quantum-commitment",
+   "title": "Quantum bit commitment",
+   "aliases": [
+    "QCOM",
+    "Quantum commitment",
+    "Quantum bit commitment",
+    "Canonical quantum bit commitment"
+   ],
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityQCom.sum_binding",
+     "prove2me": "954e8884-8265-5dc6-a1c0-8c6b70eb353c"
+    }
+   ]
   },
   {
    "id": "quantum-lightning",
@@ -8796,6 +8967,26 @@
    "unlisted": false
   },
   {
+   "id": "statistically-binding-quantum-commitment",
+   "kind": "variant",
+   "type": "primitive",
+   "page": "content/Primitives/quantum-commitment.md",
+   "slug": "quantum-commitment",
+   "graphSlug": "Primitives/quantum-commitment",
+   "anchor": "#statistically-binding-quantum-commitments",
+   "of": "quantum-commitment",
+   "title": "Statistically binding quantum commitments",
+   "aliases": [],
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityQCom.binding_hiding_tradeoff",
+     "prove2me": "ea9e04be-ed4a-558d-a64a-55df5bf599d1"
+    }
+   ]
+  },
+  {
    "id": "statistically-hiding-commitment",
    "kind": "variant",
    "type": "primitive",
@@ -8805,6 +8996,19 @@
    "anchor": "#statistically-hiding-commitments",
    "of": "com",
    "title": "Statistically hiding commitments",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
+   "id": "statistically-hiding-quantum-commitment",
+   "kind": "variant",
+   "type": "primitive",
+   "page": "content/Primitives/quantum-commitment.md",
+   "slug": "quantum-commitment",
+   "graphSlug": "Primitives/quantum-commitment",
+   "anchor": "#statistically-hiding-quantum-commitments",
+   "of": "quantum-commitment",
+   "title": "Statistically hiding quantum commitments",
    "aliases": [],
    "unlisted": false
   },
@@ -32357,6 +32561,75 @@
    "title": "Statistically binding COM ⇒ COM"
   },
   {
+   "id": "red-statistically-binding-quantum-commitment-to-quantum-commitment",
+   "kind": "implication",
+   "hypotheses": [
+    "statistically-binding-quantum-commitment"
+   ],
+   "conclusion": "quantum-commitment",
+   "class": "fully-black-box",
+   "model": "quantum",
+   "models": [
+    "quantum"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "none: the scheme is unchanged",
+   "rationale": {
+    "class": "The construction is the identity on schemes, and the reduction forwards any adversary unchanged.",
+    "model": "The schemes and the adversaries are quantum."
+   },
+   "status": "draft",
+   "page": "content/Reductions/statistically-binding-quantum-commitment-to-quantum-commitment.md",
+   "slug": "statistically-binding-quantum-commitment-to-quantum-commitment",
+   "graphSlug": "Reductions/statistically-binding-quantum-commitment-to-quantum-commitment",
+   "title": "SB-QCOM ⇒ QCOM"
+  },
+  {
+   "id": "red-statistically-binding-quantum-commitment-to-statistically-hiding-quantum-commitment-hmy23",
+   "kind": "implication",
+   "hypotheses": [
+    "statistically-binding-quantum-commitment"
+   ],
+   "conclusion": "statistically-hiding-quantum-commitment",
+   "class": "unstated",
+   "model": "quantum",
+   "models": [
+    "quantum"
+   ],
+   "source": [
+    "[[HMY23 - From the Hardness of Detecting Superpositions to Cryptography Quantum Public Key Encryption and Commitments|HMY23]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "rationale": {
+    "model": "The schemes and the adversaries are quantum.",
+    "formal": "Proved in finite dimension, for fixed reductions and without efficiency: every distinguisher for the converted scheme, given as a unitary circuit followed by a projective measurement, yields an honest-binding adversary against the base scheme whose advantage is at least the square of the distinguisher's advantage; and for every honest-binding adversary $(U, |\\tau\\rangle)$ against the converted scheme, two Hadamard tests of $U$ are distinguishers for the base scheme whose advantages sum to at least $|\\langle \\psi'_1, \\tau | (I \\otimes U) | \\psi'_0, \\tau \\rangle|$. Only this amplitude, in which the auxiliary register returns to $|\\tau\\rangle$, is bounded, not the full honest-binding advantage."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityQCom.flavor_hiding",
+     "prove2me": "628dfad2-e2f5-5fd4-95d0-3c4fddaa2a74",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQCom.flavor_binding",
+     "prove2me": "cce7d68c-3f42-56d7-a814-ad48899c434b"
+    }
+   ],
+   "status": "draft",
+   "page": "content/Reductions/sb-qcom-to-sh-qcom-hmy23.md",
+   "slug": "sb-qcom-to-sh-qcom-hmy23",
+   "graphSlug": "Reductions/sb-qcom-to-sh-qcom-hmy23",
+   "title": "SB-QCOM ⇒ SH-QCOM"
+  },
+  {
    "id": "red-statistically-hiding-commitment-to-com",
    "kind": "implication",
    "hypotheses": [
@@ -32409,6 +32682,75 @@
    "slug": "statistically-hiding-commitment-to-statistical-zk-argument-bcc88",
    "graphSlug": "Reductions/statistically-hiding-commitment-to-statistical-zk-argument-bcc88",
    "title": "Statistically hiding COM ⇒ Statistical ZK arguments for NP"
+  },
+  {
+   "id": "red-statistically-hiding-quantum-commitment-to-quantum-commitment",
+   "kind": "implication",
+   "hypotheses": [
+    "statistically-hiding-quantum-commitment"
+   ],
+   "conclusion": "quantum-commitment",
+   "class": "fully-black-box",
+   "model": "quantum",
+   "models": [
+    "quantum"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "none: the scheme is unchanged",
+   "rationale": {
+    "class": "The construction is the identity on schemes, and the reduction forwards any adversary unchanged.",
+    "model": "The schemes and the adversaries are quantum."
+   },
+   "status": "draft",
+   "page": "content/Reductions/statistically-hiding-quantum-commitment-to-quantum-commitment.md",
+   "slug": "statistically-hiding-quantum-commitment-to-quantum-commitment",
+   "graphSlug": "Reductions/statistically-hiding-quantum-commitment-to-quantum-commitment",
+   "title": "SH-QCOM ⇒ QCOM"
+  },
+  {
+   "id": "red-statistically-hiding-quantum-commitment-to-statistically-binding-quantum-commitment-hmy23",
+   "kind": "implication",
+   "hypotheses": [
+    "statistically-hiding-quantum-commitment"
+   ],
+   "conclusion": "statistically-binding-quantum-commitment",
+   "class": "unstated",
+   "model": "quantum",
+   "models": [
+    "quantum"
+   ],
+   "source": [
+    "[[HMY23 - From the Hardness of Detecting Superpositions to Cryptography Quantum Public Key Encryption and Commitments|HMY23]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "rationale": {
+    "model": "The schemes and the adversaries are quantum.",
+    "formal": "Proved in finite dimension, for fixed reductions and without efficiency: every distinguisher for the converted scheme, given as a unitary circuit followed by a projective measurement, yields an honest-binding adversary against the base scheme whose advantage is at least the square of the distinguisher's advantage; and for every honest-binding adversary $(U, |\\tau\\rangle)$ against the converted scheme, two Hadamard tests of $U$ are distinguishers for the base scheme whose advantages sum to at least $|\\langle \\psi'_1, \\tau | (I \\otimes U) | \\psi'_0, \\tau \\rangle|$. Only this amplitude, in which the auxiliary register returns to $|\\tau\\rangle$, is bounded, not the full honest-binding advantage."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityQCom.flavor_hiding",
+     "prove2me": "628dfad2-e2f5-5fd4-95d0-3c4fddaa2a74",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityQCom.flavor_binding",
+     "prove2me": "cce7d68c-3f42-56d7-a814-ad48899c434b"
+    }
+   ],
+   "status": "draft",
+   "page": "content/Reductions/sh-qcom-to-sb-qcom-hmy23.md",
+   "slug": "sh-qcom-to-sb-qcom-hmy23",
+   "graphSlug": "Reductions/sh-qcom-to-sb-qcom-hmy23",
+   "title": "SH-QCOM ⇒ SB-QCOM"
   },
   {
    "id": "red-statistically-simulation-sound-nizk-for-np-to-statistically-simulation-sound-nizk",
