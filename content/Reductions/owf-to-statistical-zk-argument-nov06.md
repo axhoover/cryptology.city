@@ -1,11 +1,11 @@
 ---
 type: reduction
 status: draft
-title: OWF ⇒ Statistical ZK arguments for NP
+title: Non-uniform OWF ⇒ Statistical ZK arguments for NP
 aliases: []
 id: red-owf-to-statistical-zk-argument-nov06
 kind: implication
-hypotheses: [owf]
+hypotheses: [non-uniform-owf]
 conclusion: statistical-zk-argument
 class: unstated
 model: standard
@@ -14,11 +14,11 @@ source:
 security-loss: "polynomial"
 ---
 
-# OWF ⇒ Statistical ZK arguments for NP
+# Non-uniform OWF ⇒ Statistical ZK arguments for NP
 
 ## Statement
 
-If [[hash-function#preimage-resistance-one-wayness|one-way functions]] exist, every language in $\classNP$ has an interactive argument that is [[zero-knowledge-proof#statistical-zero-knowledge-arguments|statistically zero-knowledge]] and computationally sound — [[NOV06 - Statistical Zero-Knowledge Arguments for NP from Any One-Way Function|NOV06]].
+If [[hash-function#one-wayness-against-non-uniform-adversaries|one-way functions secure against non-uniform adversaries]] exist, every language in $\classNP$ has an interactive argument that is [[zero-knowledge-proof#statistical-zero-knowledge-arguments|statistically zero-knowledge]] and computationally sound — [[NOV06 - Statistical Zero-Knowledge Arguments for NP from Any One-Way Function|NOV06]]. Computational soundness is usually required against non-uniform families of polynomial-size circuits — [[Gol08 - Computational Complexity A Conceptual Perspective|Gol08]]. It must hold on every false statement $x$, and the reduction from a prover that cheats on $x$ to the one-way function runs the verifier on $x$, so it hard-wires $x$ and needs one-wayness against non-uniform adversaries — standard ([[uniform-and-non-uniform-adversaries#relation-between-the-notions|uniform and non-uniform adversaries]]).
 
 ## Notes
 
