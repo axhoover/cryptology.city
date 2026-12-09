@@ -18,7 +18,7 @@ See the complexity zoo entry [here](https://complexityzoo.net/Complexity_Zoo:P#p
 
 - [[np-to-pspace|NP ⊆ PSPACE]] and [[pspace-to-exp|PSPACE ⊆ EXP]] — folklore. $\mathbf{PH} \subseteq \classPSPACE$, where $\mathbf{PH}$ is the [[polynomial-time-hierarchy|polynomial hierarchy]] — [[Gol08 - Computational Complexity A Conceptual Perspective|Gol08]].
 - Nondeterministic polynomial space equals $\classPSPACE$: $\mathbf{NSPACE}(s) \subseteq \mathbf{DSPACE}(O(s^2))$ for every space-constructible $s(n) \ge \log n$ — [[Sav70 - Relationships between nondeterministic and deterministic tape complexities|Sav70]].
-- $\classIP = \classPSPACE$: [[pspace-to-ip-sha90|PSPACE ⊆ IP]] — [[Sha90 - IP = PSPACE|Sha90]]; [[ip-to-pspace-ccg-94|IP ⊆ PSPACE]] — folklore.
+- $\classIP = \classPSPACE$: [[pspace-to-ip-sha90|PSPACE ⊆ IP]] — [[Sha90 - IP = PSPACE|Sha90]]; [[ip-to-pspace-ccg-94|IP ⊆ PSPACE]] — folklore, generally attributed to a 1986 manuscript of Feldman ([[JJUW10 - QIP = PSPACE|JJUW10]]).
 - For almost all oracles $A$, $\classIP^A \neq \classPSPACE^A$, which with $\classIP = \classPSPACE$ refutes the [[random-oracle-hypothesis|random oracle hypothesis]] — [[CCG+94 - The random oracle hypothesis is false|CCG+94]].
 
 ## Notable problems
