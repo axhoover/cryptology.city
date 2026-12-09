@@ -22,7 +22,7 @@ See the complexity zoo entry [here](https://complexityzoo.net/Complexity_Zoo:B#b
 ## Notable problems
 
 - **Integer factorization** and **discrete logarithms** in $\ZZ_p^*$ are in $\classBQP$ via Shor's algorithm — [[Shor97 - Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer|Shor97]], the journal version of [[Shor94 - Algorithms for Quantum Computation Discrete Logarithms and Factoring|Shor94]] ([[fac-to-bqp-shor97|FAC ∈ BQP]], [[bqp-to-dlog-shor97|DLOG ⊆ BQP]]). The discrete-logarithm algorithm carries over to elliptic-curve groups: over an $n$-bit prime field it runs with $O(n^3)$ gates and roughly $6n$ qubits — [[PZ03 - Shor's discrete logarithm quantum algorithm for elliptic curves|PZ03]] (Section 6).
-- **Unstructured search** among $N$ candidates takes $\Theta(\sqrt{N})$ quantum queries ([[#grover-search|Grover search]]). The speedup is only quadratic: relative to a random oracle, with probability 1, $\classNP$ is not contained in the class of languages decided by bounded-error quantum Turing machines in time $o(2^{n/2})$ — [[BBBV97 - Strengths and Weaknesses of Quantum Computing|BBBV97]] (Theorem 3.5).
+- **Unstructured search** among $N$ candidates takes $\Theta(\sqrt{N})$ quantum queries ([[#grover-search|Grover search]]). The speedup is only quadratic: relative to a random oracle, with probability 1, $\classNP$ is not contained in the class of languages decided by bounded-error quantum Turing machines in time $o(2^{n/2})$ ([[no-np-to-bqp-bbbv97|No relativizing reduction from NP to BQP]]) — [[BBBV97 - Strengths and Weaknesses of Quantum Computing|BBBV97]] (Theorem 3.5).
 
 ## Grover search
 
