@@ -24,7 +24,7 @@ See the complexity zoo entry [here](https://complexityzoo.net/Complexity_Zoo:N#n
 
 ## Notable problems
 
-- SAT is $\classNP$-complete — [[Coo71 - The Complexity of Theorem-Proving Procedures|Coo71]]. Twenty-one combinatorial problems, among them clique, vertex cover, Hamiltonian cycle and subset sum, are $\classNP$-complete under polynomial-time many-one reductions — [[Kar72 - Reducibility among Combinatorial Problems|Kar72]].
+- SAT is $\classNP$-complete — [[Coo71 - The Complexity of Theorem-Proving Procedures|Coo71]]. Cook reduced every problem in $\classNP$ to the set of 3DNF tautologies by polynomial-time oracle (Cook) reductions, hence to SAT, as a 3DNF formula is a tautology if and only if its negation, a 3CNF formula, is unsatisfiable; re-interpreted, his reduction is a many-one (Karp) reduction to SAT — [[Gol08 - Computational Complexity A Conceptual Perspective|Gol08]] (Chapter 2 notes). Levin proved independently that $\classNP$-complete ("universal") search problems exist — [[Gol08 - Computational Complexity A Conceptual Perspective|Gol08]] (Chapter 2 notes). Twenty-one combinatorial problems, among them clique, vertex cover, Hamiltonian cycle and subset sum, are $\classNP$-complete under polynomial-time many-one reductions, a notion that originates in Karp's paper — [[Kar72 - Reducibility among Combinatorial Problems|Kar72]], [[Gol08 - Computational Complexity A Conceptual Perspective|Gol08]].
 
 ## Known relationships
 

@@ -34,11 +34,11 @@ TFNP has subclasses defined by the combinatorial principle that guarantees a sol
 
 ### PPAD
 
-The class of total search problems reducible to End-of-Line: given circuits $S, P : \bits^n \to \bits^n$ with $P(0^n) = 0^n \ne S(0^n)$, find $x$ with $P(S(x)) \ne x$, or with $S(P(x)) \ne x \ne 0^n$ — [[Pap94 - On the complexity of the parity argument and other inefficient proofs of existence|Pap94]]. **PPAD is hard on average** if there is an efficiently samplable distribution over End-of-Line instances such that for all efficient $\calA$, the probability that $\calA$ outputs a solution is negligible.
+The class of total search problems reducible to End-of-Line: given circuits $S, P : \bits^n \to \bits^n$ with $P(0^n) = 0^n \ne S(0^n)$, find $x$ with $P(S(x)) \ne x$, or with $S(P(x)) \ne x \ne 0^n$ — [[Pap94 - On the complexity of the parity argument and other inefficient proofs of existence|Pap94]], [[DGP09 - The complexity of computing a Nash equilibrium|DGP09]]. **PPAD is hard on average** if there is an efficiently samplable distribution over End-of-Line instances such that for all efficient $\calA$, the probability that $\calA$ outputs a solution is negligible.
 
 #### CLS
 
-The class of total search problems reducible to Continuous-Local-Opt: given circuits computing a potential $p$ and a map $f$ on the unit cube, both claimed to be $\lambda$-Lipschitz, and $\varepsilon > 0$, find an approximate local optimum, a point $x$ with $p(f(x)) \ge p(x) - \varepsilon$, or two points witnessing that $p$ or $f$ is not $\lambda$-Lipschitz — [[DP11 - Continuous Local Search|DP11]]. It contains End-of-Metered-Line, an End-of-Line instance $(S, P)$ given together with a circuit $V$ claimed to give each vertex's distance from $0^n$ along its line, whose solutions are the ends of lines and the vertices where $V$ is locally inconsistent with $S$ and $P$ — [[HY17 - Hardness of Continuous Local Search Query Complexity and Cryptographic Lower Bounds|HY17]]. **CLS is hard on average** if there is an efficiently samplable distribution over instances of a problem in CLS such that for all efficient $\calA$, the probability that $\calA$ outputs a solution is negligible — standard.
+The class of total search problems reducible to Continuous-Local-Opt: given circuits computing a potential $p$ and a map $f$ on the unit cube, both claimed to be $\lambda$-Lipschitz, and $\varepsilon > 0$, find an approximate local optimum, a point $x$ with $p(f(x)) \ge p(x) - \varepsilon$, or two points witnessing that $p$ or $f$ is not $\lambda$-Lipschitz — [[DP11 - Continuous Local Search|DP11]]. It contains End-of-Metered-Line — [[HY17 - Hardness of Continuous Local Search Query Complexity and Cryptographic Lower Bounds|HY17]]. End-of-Metered-Line: given an End-of-Line instance $(S, P)$ and a circuit $V : \bits^n \to \{0, 1, \dots, 2^n\}$ with $V(0^n) = 1$, find an End-of-Line solution, or $x \ne 0^n$ with $V(x) = 1$, or $x$ with $V(x) > 0$ and $V(S(x)) - V(x) \ne 1$, or with $V(x) > 1$ and $V(x) - V(P(x)) \ne 1$; $V$ is meant to count the steps along the line from $0^n$, starting at $1$, and to be $0$ off that line — [[GHH+18 - ARRIVAL Next Stop in CLS|GHH+18]] (Definition 19). **CLS is hard on average** if there is an efficiently samplable distribution over instances of a problem in CLS such that for all efficient $\calA$, the probability that $\calA$ outputs a solution is negligible — standard.
 
 ### PPP
 
@@ -62,7 +62,7 @@ The total search problems that reduce to Leaf by a randomized polynomial-time re
 
 ## Known relationships
 
-- $\classP \subseteq \classFP \subseteq \classTFNP \subseteq \mathbf{FNP}$.
+- $\classFP \subseteq \classTFNP \subseteq \mathbf{FNP}$, where $\classFP$ is the class of $\mathbf{FNP}$ problems solvable in polynomial time; the first inclusion holds once each instance $x$ without a solution gets the solution $\mathrm{NO}$, a dedicated string — [[FGHS21 - The complexity of gradient descent CLS = PPAD ∩ PLS|FGHS21]] (Section 3.1.1).
 - No TFNP problem is NP-hard unless $\classNP = \classcoNP$, since a reduction from SAT to a total problem yields NP certificates of unsatisfiability — [[MP91 - On total functions, existence theorems and computational complexity|MP91]].
 
 ## Relevance to cryptography
