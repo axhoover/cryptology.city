@@ -150,7 +150,7 @@ A zero-knowledge proof, sound against unbounded provers, for an $\classNP$-compl
   - Assuming either almost-optimal hardness of search [[learning-with-errors|LWE]] or a circular-secure [[homomorphic-encryption|fully homomorphic encryption]] scheme with standard security, the quadratic residuosity protocol of [[GMR85 - The knowledge complexity of interactive proof-systems|GMR85]] is not zero-knowledge when repeated in parallel; under either assumption the same paper gives NIZK arguments for $\classNP$ in the common reference string model — [[CCH+19 - Fiat-Shamir from practice to theory|CCH+19]]
 - [[fiat-shamir-and-honest-verifier-zk-hvzk-to-nizk|HVZK ⇒ NIZK (Fiat–Shamir)]]
 
-<!-- BEGIN GENERATED participates-in a4a33aae6e0a -->
+<!-- BEGIN GENERATED participates-in 486e5174b657 -->
 
 ## Participates in
 
@@ -176,9 +176,9 @@ A zero-knowledge proof, sound against unbounded provers, for an $\classNP$-compl
 - [[non-interactive-zap-to-zap|Non-interactive zap ⇒ Zap]] (via [[zero-knowledge-proof#zaps|Zaps]])
 - [[owf-to-concurrent-zk-argument-prs02|OWF ⇒ Concurrent ZK arguments for NP in ω(log n) rounds]] (via [[zero-knowledge-proof#concurrent-zero-knowledge-arguments|Concurrent zero-knowledge arguments]])
 - [[owf-to-four-message-zk-argument-bjy97|OWF ⇒ Four-message ZK arguments for NP]] (via [[zero-knowledge-proof#four-message-zero-knowledge-arguments|Four-message zero-knowledge arguments]])
-- [[owf-to-statistical-zk-argument-nov06|OWF ⇒ Statistical ZK arguments for NP]] (via [[zero-knowledge-proof#statistical-zero-knowledge-arguments|Statistical zero-knowledge arguments]])
-- [[owf-to-witness-indistinguishable-proof-fs90|OWF ⇒ Constant-round WI proofs for NP (Feige–Shamir)]] (via [[zero-knowledge-proof#witness-indistinguishable-wi-proofs|Witness-indistinguishable (WI) proofs]])
-- [[owf-to-zkp-ikos07|OWF ⇒ ZKP (MPC in the head)]]
+- [[owf-to-statistical-zk-argument-nov06|Non-uniform OWF ⇒ Statistical ZK arguments for NP]] (via [[zero-knowledge-proof#statistical-zero-knowledge-arguments|Statistical zero-knowledge arguments]])
+- [[owf-to-witness-indistinguishable-proof-fs90|Non-uniform OWF ⇒ Constant-round WI proofs for NP (Feige–Shamir)]] (via [[zero-knowledge-proof#witness-indistinguishable-wi-proofs|Witness-indistinguishable (WI) proofs]])
+- [[owf-to-zkp-ikos07|Non-uniform OWF ⇒ ZKP (MPC in the head)]]
 - [[prime-order-dlog-and-kea3-to-three-message-zk-argument-bp04|DLOG + KEA3 ⇒ Three-message ZK arguments for NP]] (via [[zero-knowledge-proof#three-message-zero-knowledge-arguments|Three-message zero-knowledge arguments]])
 - [[quasi-polynomial-lwe-to-statistical-zap-argument-blnww25|Quasi-polynomially hard LWE ⇒ Statistical zap arguments]] (via [[zero-knowledge-proof#statistical-zap-arguments|Statistical zap arguments]])
 - [[statistically-hiding-commitment-to-statistical-zk-argument-bcc88|Statistically hiding COM ⇒ Statistical ZK arguments for NP]] (via [[zero-knowledge-proof#statistical-zero-knowledge-arguments|Statistical zero-knowledge arguments]])

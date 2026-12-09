@@ -391,12 +391,14 @@ is negligible. HHK17 (Definition 2.1, Figure 3) count as a win every output $m'$
 - [[leakage-resilient-public-key-encryption|Leakage-resilient PKE]]: CPA security when the adversary also learns up to $\ell$ bits of efficiently computable functions of $\sk$ before the challenge — [[AGV09 - Simultaneous Hardcore Bits and Cryptography against Memory Attacks|AGV09]], [[NS09 - Public-Key Cryptosystems Resilient to Key Leakage|NS09]].
 - [[anamorphic-encryption|Anamorphic encryption]]: an extension of a PKE scheme in which holders of a double key embed covert messages that a holder of the secret key cannot detect — [[PPY22 - Anamorphic Encryption Private Communication against a Dictator|PPY22]].
 
-<!-- BEGIN GENERATED participates-in 66f60412ee36 -->
+<!-- BEGIN GENERATED participates-in d5e889da4bdf -->
 
 ## Participates in
 
 **Builds on Public key encryption**
 
+- [[anonymous-pke-cca2-security-to-anonymous-public-key-encryption|CCA key-hiding PKE ⇒ Key-hiding PKE]] (via [[public-key-encryption#ik-cca|IK-CCA]])
+- [[anonymous-pke-cca2-security-to-pke-cca2-security|CCA key-hiding PKE ⇒ CCA-secure PKE]] (via [[public-key-encryption#ik-cca|IK-CCA]])
 - [[anonymous-public-key-encryption-to-pke-cpa-security|Key-hiding PKE ⇒ CPA-secure PKE]] (via [[public-key-encryption#key-hiding|Key-hiding]])
 - [[cca-security-to-cca1-security|CCA Security ⇒ CCA1 Security]] (via [[public-key-encryption#cca-security|CCA Security]])
 - [[cca1-security-to-cpa-security|CCA1 Security ⇒ CPA Security]] (via [[public-key-encryption#cca1-security|CCA1 Security]])
@@ -426,6 +428,8 @@ is negligible. HHK17 (Definition 2.1, Figure 3) count as a win every output $m'$
 
 **Produces Public key encryption**
 
+- [[anonymous-pke-cca2-security-to-anonymous-public-key-encryption|CCA key-hiding PKE ⇒ Key-hiding PKE]] (via [[public-key-encryption#key-hiding|Key-hiding]])
+- [[anonymous-pke-cca2-security-to-pke-cca2-security|CCA key-hiding PKE ⇒ CCA-secure PKE]] (via [[public-key-encryption#cca-security|CCA Security]])
 - [[anonymous-public-key-encryption-to-pke-cpa-security|Key-hiding PKE ⇒ CPA-secure PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
 - [[cca-security-to-cca1-security|CCA Security ⇒ CCA1 Security]] (via [[public-key-encryption#cca1-security|CCA1 Security]])
 - [[cca1-security-to-cpa-security|CCA1 Security ⇒ CPA Security]] (via [[public-key-encryption#cpa-security|CPA Security]])
@@ -440,7 +444,8 @@ is negligible. HHK17 (Definition 2.1, Figure 3) count as a win every output $m'$
 - [[deniable-encryption-to-pke-cpa-security|Deniable encryption ⇒ CPA-secure PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
 - [[factoring-blum-integers-and-uowhf-to-pke-cca2-security-hk09|Factoring + UOWHF ⇒ CCA-secure PKE (Hofheinz–Kiltz)]] (via [[public-key-encryption#cca-security|CCA Security]])
 - [[factoring-blum-integers-to-pke-cpa-security-bg84|Factoring ⇒ CPA-secure PKE (Blum–Goldwasser)]] (via [[public-key-encryption#cpa-security|CPA Security]])
-- [[group-signature-to-pke-aw04|CPA-anonymous group signatures ⇒ PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
+- [[goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12|Goppa code indistinguishability + LPN + strong OTS ⇒ CCA-secure PKE]] (via [[public-key-encryption#cca-security|CCA Security]])
+- [[group-signature-to-pke-aw04|CPA-anonymous group signatures ⇒ PKE]] (via [[public-key-encryption#perfectly-correct-cpa-secure-pke|Perfectly correct CPA-secure PKE]])
 - [[hash-function-and-io-to-pke-sw14|OWF + iO ⇒ PKE]]
 - [[hash-proof-system-to-pke-cpa-security-cs02|HPS ⇒ CPA-secure PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
 - [[he-to-pke-cpa-security|HE ⇒ IND-CPA PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
@@ -473,6 +478,7 @@ is negligible. HHK17 (Definition 2.1, Figure 3) count as a win every output $m'$
 - [[pke-ow-cpa-to-pke-ow-pca-hhk17|OW-CPA PKE ⇒ OW-PCA PKE (Fujisaki–Okamoto transform T)]] (via [[public-key-encryption#ow-pca-security|OW-PCA security]])
 - [[pke-ow-pca-to-pke-ow-cpa|OW-PCA-secure PKE ⇒ OW-CPA-secure PKE]] (via [[public-key-encryption#ow-cpa-security|OW-CPA security]])
 - [[qr-to-pke-gm84|QR ⇒ PKE]]
+- [[ddh-and-crhf-to-anonymous-pke-cca2-security-bbdp01|DDH + CRHF ⇒ CCA key-hiding PKE (Cramer–Shoup)]] (via [[public-key-encryption#ik-cca|IK-CCA]])
 - [[ring-lwe-to-ntru-ss11|Ring LWE ⇒ PKE (NTRUEncrypt with Gaussian keys)]]
 - [[rsa-to-ind-cca-pke-oaep-fops01|RSA ⇒ IND-CCA PKE (RSA-OAEP)]] (via [[public-key-encryption#cca-security|CCA Security]])
 - [[rsa-to-pke-rsa78|RSA ⇒ CPA-secure PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])

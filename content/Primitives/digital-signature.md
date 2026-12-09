@@ -787,7 +787,7 @@ is negligible — [[MY22 - One-Wayness in Quantum Cryptography|MY22]] (arXiv v3,
 - For Waters signatures, whose signatures re-randomize publicly, every simple reduction of EUF-CMA security to a non-interactive hardness assumption, one that runs the forger only as straight-line instances one after another — [[MP18 - On the Security Loss of Unique Signatures|MP18]] — loses a factor $\Omega(q_S)$ for $q_S$ signing queries, unless the assumption is false ([[no-tight-non-interactive-assumption-to-waters-signature-hjk12|the barrier for Waters signatures]]) — [[HJK12 - Waters Signatures with Optimal Security Reduction|HJK12]]. Coron's earlier meta-reduction, stated for schemes with unique signatures, gives the corresponding bound for BLS signatures in the random-oracle model ([[no-tight-non-interactive-assumption-to-boneh-lynn-shacham-signature-cor02|the barrier for BLS signatures]]) — [[Cor02 - Optimal Security Proofs for PSS and Other Signature Schemes|Cor02]], [[KK12 - Optimal Security Proofs for Full Domain Hash, Revisited|KK12]].
 - For signature schemes whose relation between verification and signing keys is unique or re-randomizable, the security loss of passing from single-user EUF-CMA to multi-user EUF-CMA with adaptive corruptions cannot be avoided by simple reductions from any non-interactive assumption in a very general class, unless that assumption is false — [[BJLS16 - On the Impossibility of Tight Cryptographic Reductions|BJLS16]]. Their meta-reduction refines the one of [[Cor02 - Optimal Security Proofs for PSS and Other Signature Schemes|Cor02]].
 
-<!-- BEGIN GENERATED participates-in b807c8947c53 -->
+<!-- BEGIN GENERATED participates-in ecc0cecffd53 -->
 
 ## Participates in
 
@@ -806,6 +806,7 @@ is negligible — [[MY22 - One-Wayness in Quantum Cryptography|MY22]] (arXiv v3,
 - [[ds-to-selective-ds|DS ⇒ Selectively unforgeable DS]]
 - [[eddsa-to-ds|EdDSA ⇒ DS]] (via [[digital-signature#eddsa|EdDSA]])
 - [[edl-signature-to-ds|EDL signatures ⇒ DS]] (via [[digital-signature#edl-signatures|EDL signatures]])
+- [[goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12|Goppa code indistinguishability + LPN + strong OTS ⇒ CCA-secure PKE]] (via [[digital-signature#strong-one-time-signatures|Strong one-time signatures]])
 - [[hash-function-and-hash-based-signatures-to-ds-mer89|Arbitrary-length CRHF + One-time signature ⇒ Stateful DS (Merkle)]] (via [[digital-signature#one-time-signatures|One-time signatures]])
 - [[katz-wang-signature-to-ds|Katz–Wang signatures ⇒ DS]] (via [[digital-signature#katz-wang-signatures|Katz-Wang signatures]])
 - [[post-quantum-ds-to-ds|Post-quantum DS ⇒ DS]] (via [[digital-signature#security-against-quantum-adversaries|Security against quantum adversaries]])
@@ -818,6 +819,7 @@ is negligible — [[MY22 - One-Wayness in Quantum Cryptography|MY22]] (arXiv v3,
 - [[suf-cma-ds-to-ds|SUF-CMA DS ⇒ DS]] (via [[digital-signature#strong-unforgeability|Strong Unforgeability]])
 - [[uowhf-and-ots-to-ds-ny89|UOWHF + One-time signature ⇒ DS (Naor–Yung)]] (via [[digital-signature#one-time-signatures|One-time signatures]])
 - [[waters-signature-to-ds|Waters signatures ⇒ DS]] (via [[digital-signature#waters-signatures|Waters signatures]])
+- [[waters-signature-to-ds-fixed-length|Waters signatures ⇒ DS for fixed-length messages]] (via [[digital-signature#waters-signatures|Waters signatures]])
 
 **Produces Digital signature**
 
@@ -843,6 +845,7 @@ is negligible — [[MY22 - One-Wayness in Quantum Cryptography|MY22]] (arXiv v3,
 - [[hash-function-to-hash-based-signatures-lam79|OWF ⇒ One-time signatures (Lamport)]] (via [[digital-signature#one-time-signatures|One-time signatures]])
 - [[id-and-rom-to-ds|ID ⇒ DS]]
 - [[identity-based-signature-to-ds|IBS ⇒ DS]]
+- [[injective-one-way-function-to-strong-one-time-signature|Injective OWF ⇒ Strong one-time signature (Lamport)]] (via [[digital-signature#strong-one-time-signatures|Strong one-time signatures]])
 - [[katz-wang-signature-to-ds|Katz–Wang signatures ⇒ DS]]
 - [[module-lwe-and-module-sis-to-ds|Module LWE + Module-SIS ⇒ SUF-CMA DS]] (via [[digital-signature#strong-unforgeability|Strong Unforgeability]])
 - [[owsg-to-quantum-public-key-signature-my22|OWSG ⇔ one-time signatures with quantum public keys]] (via [[digital-signature#one-time-signatures-with-quantum-public-keys|One-time signatures with quantum public keys]])
@@ -873,6 +876,7 @@ is negligible — [[MY22 - One-Wayness in Quantum Cryptography|MY22]] (arXiv v3,
 - [[type-3-pairing-to-short-structure-preserving-signature-agho11|Type 3 pairing ⇒ Optimally short structure-preserving signatures (AGHO)]] (via [[digital-signature#optimally-short-structure-preserving-signatures|Optimally short structure-preserving signatures]])
 - [[uowhf-and-ots-to-ds-ny89|UOWHF + One-time signature ⇒ DS (Naor–Yung)]]
 - [[waters-signature-to-ds|Waters signatures ⇒ DS]]
+- [[waters-signature-to-ds-fixed-length|Waters signatures ⇒ DS for fixed-length messages]] (via [[digital-signature#fixed-length-messages|Fixed-length messages]])
 
 **Barriers**
 

@@ -128,13 +128,14 @@ The scheme is not IND-CPA: a Goppa code correcting $t$ errors has minimum distan
 - **Information-set decoding.** Prange's algorithm picks a random set $I$ of $n - k$ coordinates with $\mathbf{H}_I$ invertible and outputs $\mathbf{H}_I^{-1}\mathbf{y}$ on $I$ and $\mathbf{0}$ elsewhere — [[Pra62 - The Use of Information Sets in Decoding Cyclic Codes|Pra62]]. It succeeds when $\mathbf{e}$ is supported on $I$, with probability $\binom{n-k}{w}/\binom{n}{w}$ per trial — standard. Stern's variant allows a few errors on the complementary information set, split in two halves and matched by a birthday collision — [[Ste88 - A Method for Finding Codewords of Small Weight|Ste88]]. Representation techniques bring information-set decoding to time $2^{0.0494n}$ for half-distance decoding — [[BJMM12 - Decoding Random Binary Linear Codes in 2n20 How 1 + 1 = 0 Improves Information Set Decoding|BJMM12]].
 - **Distinguishing high-rate Goppa codes.** There is a polynomial-time distinguisher for alternant and Goppa codes of sufficiently high rate over any field; it distinguishes the public keys of the CFS signature scheme for all parameters considered secure, and some McEliece parameters — [[FGO+13 - A Distinguisher for High-Rate McEliece Cryptosystems|FGO+13]]. It refutes [[#Goppa code indistinguishability|Goppa code indistinguishability]] at those rates only, and is a distinguisher, not a key-recovery or decryption attack — [[FGO+13 - A Distinguisher for High-Rate McEliece Cryptosystems|FGO+13]].
 
-<!-- BEGIN GENERATED participates-in 54754184b90a -->
+<!-- BEGIN GENERATED participates-in 44ed540b8333 -->
 
 ## Participates in
 
 **Builds on Syndrome decoding**
 
 - [[fs96-syndrome-decoding-to-syndrome-decoding|SD at the FS96 parameters ⇒ SD]] (via [[syndrome-decoding#syndrome-decoding-at-the-fs96-parameters|Syndrome decoding at the FS96 parameters]])
+- [[goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12|Goppa code indistinguishability + LPN + strong OTS ⇒ CCA-secure PKE]] (via [[syndrome-decoding#goppa-code-indistinguishability|Goppa code indistinguishability]])
 - [[mceliece-assumptions-to-goppa-code-indistinguishability|McEliece assumptions ⇒ Goppa code indistinguishability]] (via [[syndrome-decoding#mceliece-assumptions|McEliece assumptions]])
 - [[mceliece-assumptions-to-syndrome-decoding|McEliece assumptions ⇒ SD]] (via [[syndrome-decoding#mceliece-assumptions|McEliece assumptions]])
 - [[syndrome-decoding-and-goppa-code-indistinguishability-to-mceliece-ow-cpa|SD + Goppa code indistinguishability ⇒ One-wayness of McEliece encryption]] (via [[syndrome-decoding#mceliece-assumptions|McEliece assumptions]])

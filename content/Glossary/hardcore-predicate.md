@@ -47,7 +47,7 @@ Predicates $b_1, \ldots, b_\ell$ are **simultaneously hardcore** for $f$ if $(f(
 
 A hardcore predicate of a [[one-way-permutation|one-way permutation]] gives a [[pseudorandom-generator|PRG]] ([[owp-to-prg-yao82a-gl89|OWP ⇒ PRG]]) — [[BM84 - How to Generate Cryptographically Strong Sequences of Pseudo-Random Bits|BM84]], [[Yao82a - Theory and Applications of Trapdoor Functions|Yao82a]]; a hardcore predicate of a [[trapdoor-permutation|trapdoor permutation]] gives a [[public-key-encryption#cpa-security|CPA-secure PKE]] ([[tdp-to-pke|TDP ⇒ PKE]]) — [[GM84 - Probabilistic encryption|GM84]], [[Yao82a - Theory and Applications of Trapdoor Functions|Yao82a]].
 
-<!-- BEGIN GENERATED participates-in d62d99f4c95f -->
+<!-- BEGIN GENERATED participates-in f837d287ece8 -->
 
 ## Participates in
 
@@ -56,6 +56,7 @@ A hardcore predicate of a [[one-way-permutation|one-way permutation]] gives a [[
 - [[cdh-to-non-interactive-key-exchange-dh76|CDH ⇒ NIKE (Diffie–Hellman with a hard-core bit)]]
 - [[enhanced-trapdoor-permutations-to-ot-gkm-00|Enhanced trapdoor permutations ⇒ OT]]
 - [[factoring-blum-integers-and-uowhf-to-pke-cca2-security-hk09|Factoring + UOWHF ⇒ CCA-secure PKE (Hofheinz–Kiltz)]]
+- [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]]
 - [[owf-to-prg-hill99|OWF ⇒ PRG]]
 - [[owp-to-prg-yao82a-gl89|OWP ⇒ PRG (Blum–Micali–Yao)]]
 - [[subset-sum-to-decision-subset-sum-in96|Subset sum at constant density below one ⇒ Decision subset sum]]

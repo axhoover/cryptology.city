@@ -147,7 +147,7 @@ MuSig without the commitment round: signer $i$ sends $R_i$ directly and then $s_
 
 Signing takes two rounds, and the first can run before the message is known. Signer $i$ samples $r_{i,1}, \ldots, r_{i,\nu} \getsr \ZZ_p$ and sends $R_{i,j} = g^{r_{i,j}}$ for $j \in [\nu]$. With $R_j = \prod_i R_{i,j}$, $b = H_{\mathrm{non}}(\tilde X, (R_1, \ldots, R_\nu), m)$, $R = \prod_j R_j^{b^{j-1}}$ and $c = H_{\mathrm{sig}}(\tilde X, R, m)$, it sends $s_i = \sum_j r_{i,j} b^{j-1} + c a_i x_i \bmod p$, and $s = \sum_i s_i$ — [[NRS21 - MuSig2 Simple Two-Round Schnorr Multi-signatures|NRS21]]. With $\nu = 1$ this is two-round MuSig. The scheme is proved secure in the random-oracle model with $\nu = 4$, and in the combination of the [[algebraic-group-model|algebraic group model]] and the random-oracle model with $\nu = 2$ — [[NRS21 - MuSig2 Simple Two-Round Schnorr Multi-signatures|NRS21]]. As an object, MuSig2 denotes the scheme with $\nu = 4$, unforgeable in the plain public-key model.
 
-<!-- BEGIN GENERATED participates-in ec5e569784b3 -->
+<!-- BEGIN GENERATED participates-in f1b4e3e11529 -->
 
 ## Participates in
 
@@ -168,7 +168,7 @@ Signing takes two rounds, and the first can run before the message is known. Sig
 - [[omdl-to-musig2-nrs21|OMDL ⇒ MuSig2]] (via [[multi-signature#musig2|MuSig2]])
 - [[prime-order-dlog-to-musig-mpsw19|DLOG ⇒ MuSig]] (via [[multi-signature#musig|MuSig]])
 - [[type-1-pairing-and-cdh-to-multi-signature-kosk-bol03|Type 1 pairing + CDH ⇒ Multi-signatures in the KOSK model (Boldyreva)]] (via [[multi-signature#knowledge-of-secret-key-model|Knowledge-of-secret-key model]])
-- [[type-1-pairing-and-cdh-to-multi-signature-pop-ry07|Type 1 pairing + CDH ⇒ Multi-signatures with proofs of possession]] (via [[multi-signature#proof-of-possession-model|Proof-of-possession model]])
+- [[type-1-pairing-and-cdh-to-multi-signature-pop-ry07|co-CDH ⇒ Multi-signatures with proofs of possession]] (via [[multi-signature#proof-of-possession-model|Proof-of-possession model]])
 
 **Barriers**
 

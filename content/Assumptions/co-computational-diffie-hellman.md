@@ -48,7 +48,7 @@ The pairing decides co-DDH, whether $(g_2, g_2^a, h, h^b)$ has $a = b$, by testi
 
 For a generator $\GrGen$ that outputs $(\GG_1, \GG_2, \GG_T, p, e, g_1, g_2)$, with generators $g_1, g_2$ of the source groups and no isomorphism, so that the pairing may be of [[pairings#type-3|Type 3]]: given $g_1^\alpha, g_1^\beta \in \GG_1$ and $g_2^\beta \in \GG_2$ for $\alpha, \beta \getsr \ZZ_p$, compute $g_1^{\alpha\beta}$ — [[BDN18 - Compact Multi-Signatures for Smaller Blockchains|BDN18]]. This form of co-CDH **is hard** for $\GrGen$ if every efficient adversary computes $g_1^{\alpha\beta}$ with negligible probability.
 
-<!-- BEGIN GENERATED participates-in f4d7a9cfaf44 -->
+<!-- BEGIN GENERATED participates-in 51eb7b23f417 -->
 
 ## Participates in
 
@@ -58,6 +58,7 @@ For a generator $\GrGen$ that outputs $(\GG_1, \GG_2, \GG_T, p, e, g_1, g_2)$, w
 - [[co-cdh-to-aggregate-signature-bgls03|co-CDH ⇒ Aggregate signatures (BGLS)]]
 - [[co-cdh-to-co-cdh-star|co-CDH ⇒ co-CDH without an isomorphism]]
 - [[co-cdh-to-ds|co-CDH ⇒ BLS signatures]]
+- [[type-1-pairing-and-cdh-to-multi-signature-pop-ry07|co-CDH ⇒ Multi-signatures with proofs of possession]]
 
 **Produces co-Computational Diffie-Hellman**
 

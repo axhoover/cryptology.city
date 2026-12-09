@@ -96,7 +96,7 @@ A [[trapdoor-permutation|trapdoor permutation]] is a one-way family of permutati
 - [[owp-to-hash-function|OWP ⇒ OWF]] — folklore
 - [[no-injective-owf-to-owp-mm11|No fully black-box construction of OWP from length-increasing injective OWF]] — [[MM11 - On Black-Box Separations among Injective One-Way Functions|MM11a]]
 
-<!-- BEGIN GENERATED participates-in 0dfa8db2d526 -->
+<!-- BEGIN GENERATED participates-in 695e2d4b816f -->
 
 ## Participates in
 
@@ -111,6 +111,15 @@ A [[trapdoor-permutation|trapdoor permutation]] is a one-way family of permutati
 - [[owp-to-size-verifiable-owf|OWP ⇒ Size-verifiable OWF]]
 - [[owp-to-statistically-hiding-commitment-novy98|OWP ⇒ Statistically hiding COM (NOVY)]]
 - [[owp-to-uowhf-ny89|OWP ⇒ UOWHF (Naor–Yung)]]
+- [[owp-to-weak-owp|OWP ⇒ Weak OWP]]
+- [[weak-owp-to-owp-gilvz90|Weak OWP ⇒ OWP (expander walks)]] (via [[one-way-permutation#weak-one-way-permutations|Weak one-way permutations]])
+- [[weak-owp-to-owp-yao82a|Weak OWP ⇒ OWP (direct product)]] (via [[one-way-permutation#weak-one-way-permutations|Weak one-way permutations]])
+
+**Produces One-way permutations**
+
+- [[owp-to-weak-owp|OWP ⇒ Weak OWP]] (via [[one-way-permutation#weak-one-way-permutations|Weak one-way permutations]])
+- [[weak-owp-to-owp-gilvz90|Weak OWP ⇒ OWP (expander walks)]]
+- [[weak-owp-to-owp-yao82a|Weak OWP ⇒ OWP (direct product)]]
 
 **Barriers**
 

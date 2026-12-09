@@ -357,7 +357,7 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 - HMQV, a hashed variant of the MQV protocol of [[LMQSV03 - An Efficient Protocol for Authenticated Key Agreement|LMQSV03]], is a two-message protocol: $A$, with static key pair $(a, g^a)$, sends $X = g^x$, and $B$, with $(b, g^b)$, sends $Y = g^y$; with $d = \bar H(X, B)$ and $e = \bar H(Y, A)$, both compute $\sigma = (Y g^{be})^{x + da} = (X g^{ad})^{y + eb}$ and the session key $H(\sigma)$ — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. As originally posted, with $H$ and $\bar H$ modeled as random oracles, HMQV was claimed secure in the CK model under [[computational-diffie-hellman|CDH]], with some further properties under the gap Diffie–Hellman assumption and [[knowledge-of-exponent|KEA1]] — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. That claim fails for the protocol as stated, which does not check that $X$, $Y$ and the static public keys lie in the intended prime-order group; the revised [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]] requires each party to verify that the Diffie–Hellman values it receives are non-identity elements of that group, and its security claims are for this validated protocol. [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]] also gives attacks on MQV in the CK model.
 - [[Men05 - Another look at HMQV|Men05]] gives attacks on the unvalidated HMQV in the CK model that recover a victim's static secret key, by sending elements of small order and enumerating the revealed session keys over the small subgroup, and identifies flaws in the original security proof of [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]; it proposes a patched variant, HMQV-1.
 
-<!-- BEGIN GENERATED participates-in 55547f6d6f29 -->
+<!-- BEGIN GENERATED participates-in f194d05a6d2f -->
 
 ## Participates in
 
@@ -365,9 +365,11 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 
 - [[authenticated-key-exchange-ake-to-ke|Authenticated key exchange (AKE) ⇒ KE]] (via [[key-exchange#authenticated-key-exchange-ake|Authenticated key exchange (AKE)]])
 - [[bit-string-key-exchange-to-ke|KE with bit-string keys ⇒ KE]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
+- [[ke-to-distributional-owf|KE ⇒ Distributional OWF]]
 - [[ke-to-multi-party-key-exchange|KE with bit-string keys ⇒ Multi-party key exchange]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
 - [[ke-to-pke-dh76|NIKE ⇒ PKE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
 - [[multi-party-key-exchange-to-ke|Multi-party key exchange ⇒ KE]] (via [[key-exchange#multi-party-key-exchange|Multi-party key exchange]])
+- [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]] (via [[key-exchange#multiparty-non-interactive-key-exchange|Multiparty non-interactive key exchange]])
 - [[multi-party-nike-to-three-party-nike|Multiparty NIKE ⇒ Three-party NIKE]] (via [[key-exchange#multiparty-non-interactive-key-exchange|Multiparty non-interactive key exchange]])
 - [[non-interactive-key-exchange-to-ke|NIKE ⇒ KE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
 - [[three-party-nike-to-ke|Three-party NIKE ⇒ KE]] (via [[key-exchange#three-party-nike|Three-party NIKE]])
@@ -385,6 +387,7 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 - [[ke-to-multi-party-key-exchange|KE with bit-string keys ⇒ Multi-party key exchange]] (via [[key-exchange#multi-party-key-exchange|Multi-party key exchange]])
 - [[kem-to-ke|KEM ⇒ KE with bit-string keys]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
 - [[multi-party-key-exchange-to-ke|Multi-party key exchange ⇒ KE]]
+- [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
 - [[multi-party-nike-to-three-party-nike|Multiparty NIKE ⇒ Three-party NIKE]] (via [[key-exchange#three-party-nike|Three-party NIKE]])
 - [[non-interactive-key-exchange-to-ke|NIKE ⇒ KE]]
 - [[ot-to-ke|OT ⇒ KE]]

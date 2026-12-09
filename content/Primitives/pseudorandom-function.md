@@ -185,7 +185,7 @@ A **key-expanding weak PRF** is a [[pseudorandom-function#weak-prfs|weak PRF]] w
 - [[prf-to-ske|Length-preserving PRF ⇒ CPA-secure SKE]]
 - [[prf-to-mac|Length-preserving PRF ⇒ MAC]]
 
-<!-- BEGIN GENERATED participates-in 3a3de353cdd0 -->
+<!-- BEGIN GENERATED participates-in b83086a8166b -->
 
 ## Participates in
 
@@ -195,6 +195,7 @@ A **key-expanding weak PRF** is a [[pseudorandom-function#weak-prfs|weak PRF]] w
 - [[compression-function-prf-to-prf|Compression-function PRF ⇒ PRF]] (via [[pseudorandom-function#compression-function-prfs|Compression-function PRFs]])
 - [[invertible-prfs-to-prf|Invertible PRFs ⇒ PRF]] (via [[pseudorandom-function#invertible-prfs|Invertible PRFs]])
 - [[key-expanding-weak-prf-to-weak-prf|Key-expanding weak PRF ⇒ Weak PRF]] (via [[pseudorandom-function#key-expanding-weak-prfs|Key-expanding weak PRFs]])
+- [[length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf|Length-halving SPR hash + Compression-function PRF ⇒ Same-width SPR hash and PRF]] (via [[pseudorandom-function#compression-function-prfs|Compression-function PRFs]])
 - [[length-preserving-prf-to-prf|Length-preserving PRF ⇒ PRF]] (via [[pseudorandom-function#length-preserving-prfs|Length-preserving PRFs]])
 - [[non-uniform-compression-function-prf-to-compression-function-prf|Non-uniform compression-function PRF ⇒ Compression-function PRF]] (via [[pseudorandom-function#non-uniform-compression-function-prfs|Non-uniform compression-function PRFs]])
 - [[non-uniform-compression-function-prf-to-non-uniform-prf|Non-uniform compression-function PRF ⇒ Non-uniform PRF]] (via [[pseudorandom-function#non-uniform-compression-function-prfs|Non-uniform compression-function PRFs]])

@@ -63,7 +63,7 @@ Type 3 is the only type offering acceptable efficiency and parameter flexibility
 
 _Citations for specific curve families (BN curves, BLS12-381, MNT curves) should be added here with appropriate references._
 
-<!-- BEGIN GENERATED participates-in 9b962f622335 -->
+<!-- BEGIN GENERATED participates-in 9b934deab9d6 -->
 
 ## Participates in
 
@@ -83,7 +83,6 @@ _Citations for specific curve families (BN curves, BLS12-381, MNT curves) should
 - [[bdh-to-nizk-gro16|Type 1 pairing + DLIN ⇒ NIZK]] (via [[pairings#type-1|Type 1]])
 - [[type-1-pairing-and-cdh-to-ds-wat05|Type 1 pairing + CDH ⇒ Waters signatures]] (via [[pairings#type-1|Type 1]])
 - [[type-1-pairing-and-cdh-to-multi-signature-kosk-bol03|Type 1 pairing + CDH ⇒ Multi-signatures in the KOSK model (Boldyreva)]] (via [[pairings#type-1|Type 1]])
-- [[type-1-pairing-and-cdh-to-multi-signature-pop-ry07|Type 1 pairing + CDH ⇒ Multi-signatures with proofs of possession]] (via [[pairings#type-1|Type 1]])
 - [[type-1-pairing-and-dlin-to-structure-preserving-signature-hj12|Type 1 pairing + DLIN ⇒ Structure-preserving signatures, tightly (Hofheinz–Jager)]] (via [[pairings#type-1|Type 1]])
 - [[type-1-pairing-and-lrsw-to-ds-cl04|Type 1 pairing + LRSW ⇒ DS (Camenisch–Lysyanskaya)]] (via [[pairings#type-1|Type 1]])
 - [[type-1-pairing-to-pairing-with-isomorphism|Type 1 pairing ⇒ Pairing with a computable isomorphism]] (via [[pairings#type-1|Type 1]])

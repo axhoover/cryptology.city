@@ -111,7 +111,7 @@ A differing-inputs obfuscator requires that for every efficient sampler of $(C_0
 - [[fe-to-io|Sub-exponential weakly compact FE ⇒ iO]]
 - VBB obfuscation is impossible for general circuits — [[BGI+01 - On the (Im)possibility of Obfuscating Programs|BGI+01]]; efficient iO is best-possible obfuscation: it leaks no more than any other circuit of comparable size computing the same function — [[GR07 - On Best-Possible Obfuscation|GR07]]
 
-<!-- BEGIN GENERATED participates-in 1d879c00e010 -->
+<!-- BEGIN GENERATED participates-in 612cd9d00fa6 -->
 
 ## Participates in
 
@@ -129,7 +129,7 @@ A differing-inputs obfuscator requires that for every efficient sampler of $(C_0
 - [[io-and-owp-to-ppad-hardness-gps16|iO + OWP ⇒ PPAD hardness]]
 - [[hash-function-and-io-to-fe-sw14|iO + PKE + SS-NIZK ⇒ FE]]
 - [[io-to-statistical-zk-argument-kmnpry14|iO ⇒ Statistical ZK arguments for NP]]
-- [[io-to-witness-encryption|iO ⇒ Witness encryption]]
+- [[io-to-witness-encryption|iO ⇒ Witness encryption]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
 - [[owf-and-io-to-fe-wat15|OWF + iO ⇒ FE]]
 - [[io-and-injective-one-way-function-to-public-key-quantum-money-zha19|Post-quantum iO + Post-quantum injective OWF ⇒ QM mini-scheme]] (via [[indistinguishability-obfuscation#post-quantum-io|Post-quantum iO]])
 - [[post-quantum-io-to-io|Post-quantum iO ⇒ iO]] (via [[indistinguishability-obfuscation#post-quantum-io|Post-quantum iO]])
@@ -144,7 +144,7 @@ A differing-inputs obfuscator requires that for every efficient sampler of $(C_0
 
 **Produces Indistinguishability Obfuscation**
 
-- [[ddh-and-lpn-and-lwe-and-nc1-prg-to-io-jls21|Sub-exponential SXDH + LWE + LPN + NC0-PRG ⇒ iO]]
+- [[ddh-and-lpn-and-lwe-and-nc1-prg-to-io-jls21|Sub-exponential SXDH + LWE + LPN + NC0-PRG ⇒ Sub-exponentially secure iO]] (via [[indistinguishability-obfuscation#sub-exponentially-secure-io|Sub-exponentially secure iO]])
 - [[differing-inputs-obfuscation-dio-to-io|Differing-inputs obfuscation (diO) ⇒ iO]]
 - [[differing-inputs-obfuscation-to-sampler-io|Differing-inputs obfuscation (diO) ⇒ iO for sampled circuit pairs]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
 - [[fe-to-io|Sub-exponential weakly compact FE ⇒ iO]]
