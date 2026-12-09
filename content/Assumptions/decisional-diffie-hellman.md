@@ -159,15 +159,40 @@ $$
 
 is negligible — [[EHK+13 - An Algebraic Framework for Diffie-Hellman Assumptions|EHK+13]]. Choices of $\calD_{\ell,k}$ recover DDH, [[decisional-diffie-hellman#dlin|DLIN]] and [$k$-Lin](bilinear-map-assumptions#k-linear-assumption); two new distributions, $2$-SCasc and $2$-ILin, give MDDH assumptions that are generically hard in bilinear groups and have a shorter description than $2$-Lin — [[EHK+13 - An Algebraic Framework for Diffie-Hellman Assumptions|EHK+13]].
 
+For $\ell > k$, $\calU_{\ell,k}$ is the uniform distribution on rank-$k$ matrices in $\ZZ_p^{\ell \times k}$, and $\calU_k := \calU_{k+1,k}$. For $k < \ell \le \poly(\secpar)$, $\calU_{\ell,k}$-MDDH is hard for $\GrGen$ if and only if $\calU_k$-MDDH is — standard. The first $k + 1$ rows of a $\calU_{\ell,k}$ instance are a $\calU_k$ instance up to statistical distance $O(1/p)$. Conversely, write $\mathbf{U} \gets \calU_{\ell,k}$ as a top block $\mathbf{U}' \in \ZZ_p^{k \times k}$, invertible except with probability $O(1/p)$, above a bottom block $\mathbf{U}''$; then $\mathbf{U}\mathbf{w}$ stacks $\mathbf{t} := \mathbf{U}'\mathbf{w}$, which is uniform, on top of $\mathbf{U}''\mathbf{U}'^{-1}\mathbf{t}$. Hybrid $i$ replaces the first $i$ of these $\ell - k$ bottom entries by uniform ones. Given a $\calU_k$ instance $(g^{\mathbf{A}}, g^{\mathbf{z}})$ with top block $\mathbf{A}' \in \ZZ_p^{k \times k}$, invertible except with probability $O(1/p)$, and top part $\mathbf{z}'$ of $\mathbf{z}$, keep $(g^{\mathbf{A}'}, g^{\mathbf{z}'})$ on top, put its last row and entry at bottom position $i$, and fill every other bottom position with row $g^{\mathbf{r}\mathbf{A}'}$ for a fresh uniform $\mathbf{r} \in \ZZ_p^{1 \times k}$, with a uniform entry above position $i$ and entry $g^{\mathbf{r}\mathbf{z}'}$ below it; this is hybrid $i - 1$ on a real instance and hybrid $i$ on a random one, up to $O(1/p)$. With $i$ uniform in $[\ell - k]$, a $\calU_{\ell,k}$ distinguisher with advantage $\delta$ yields a $\calU_k$ distinguisher with advantage at least $\delta/(\ell - k) - O(\mathbb{E}[1/p])$. When $p$ is small, computing every exponent by exhaustive search and testing whether the challenge vector lies in the column span of the matrix, which a uniform vector does with probability at most $1/p$, shows as in [[#Assumption|the DDH assumption]] that either assumption makes $\mathbb{E}[1/p]$ negligible.
+
 As an object, Matrix Diffie-Hellman denotes the assumption that $\calD_{\ell,k}$-MDDH is hard for $\GrGen$ for some matrix distribution $\calD_{\ell,k}$ with $\ell > k \ge 1$ and $\ell, k \le \poly(\secpar)$; a result from it must therefore hold for every such distribution. DDH in prime-order groups is the $\calL_1$-MDDH assumption, so it implies Matrix Diffie-Hellman ([[prime-order-ddh-to-matrix-dh-ehk13|Prime-order DDH ⇒ Matrix DH]]) — [[EHK+13 - An Algebraic Framework for Diffie-Hellman Assumptions|EHK+13]]. Hardness for every matrix distribution is false: the distribution that always outputs $\mathbf{A} = (\mathbf{I}_k \mid \mathbf{0})^{\top}$ has rank $k$, every vector $\mathbf{A}\mathbf{w}$ has last entry $0$, and testing whether the last entry of $g^{\mathbf{z}_b}$ is the identity of $\GG$ has advantage $1 - 1/p$ — standard.
 
 ## SXDH (Symmetric External Diffie-Hellman)
 
-Assumes DDH is hard in both $\GG_1$ and $\GG_2$ of an asymmetric (Type 3) pairing; used to instantiate Groth–Sahai proofs efficiently ([[sxdh-symmetric-external-diffie-hellman-to-nizk|SXDH (Symmetric External Diffie-Hellman) ⇒ NIZK]]) — [[GS08 - Efficient Non-interactive Proof Systems for Bilinear Groups|GS08]].
+Let $\GrGen$ be a $\PPT$ bilinear group generator: $\GrGen(1^\secpar)$ outputs $\Pi = (\GG_1, \GG_2, \GG_T, g_1, g_2, e, p)$, where $\GG_1$, $\GG_2$ and $\GG_T$ are cyclic groups of prime order $p$ whose group operations are computable in polynomial time, $g_1$ and $g_2$ generate $\GG_1$ and $\GG_2$, and $e : \GG_1 \times \GG_2 \to \GG_T$ is an efficiently computable non-degenerate [[pairings|bilinear pairing]]. SXDH states that DDH is hard in both $\GG_1$ and $\GG_2$ — [[JLS21 - Indistinguishability obfuscation from well-founded assumptions|JLS21]] (§1.1). For $s \in \{1, 2\}$, the game is the [[#Assumption|DDH game]] in $\GG_s$, with $\calA$ given all of $\Pi$:
+
+```pseudocode
+\begin{algorithm}
+\algname{Game}
+\caption{$\Game^{\mathrm{sxdh}}_{s,\GrGen,\calA}(\secpar)$}
+\begin{algorithmic}
+\State $\Pi = (\GG_1, \GG_2, \GG_T, g_1, g_2, e, p) \gets \GrGen(1^\secpar)$
+\State $x \getsr \ZZ_p$ ; $y \getsr \ZZ_p$ ; $z \getsr \ZZ_p$
+\State $b \getsr \bits$
+\State $Z_0 \gets g_s^{xy}$ ; $Z_1 \gets g_s^{z}$
+\State $\hat{b} \gets \calA(1^\secpar, \Pi, g_s^x, g_s^y, Z_b)$
+\Return $[\hat{b} = b]$
+\end{algorithmic}
+\end{algorithm}
+```
+
+**SXDH is hard** for $\GrGen$ if for each $s \in \{1, 2\}$ and all efficient $\calA$,
+
+$$
+\Adv^{\mathrm{sxdh}}_{s,\GrGen,\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{sxdh}}_{s,\GrGen,\calA}(\secpar) = 1\right] - 1\right|
+$$
+
+is negligible. An efficiently computable non-trivial homomorphism $\psi : \GG_2 \to \GG_1$ decides DDH in $\GG_2$: $\psi(g_2) \ne 1$, so $e(\psi(g_2), g_2)$ generates $\GG_T$, and $e(\psi(g_2^x), g_2^y) = e(\psi(g_2), Z)$ holds iff $Z = g_2^{xy}$; a homomorphism $\GG_1 \to \GG_2$ decides DDH in $\GG_1$ in the same way. SXDH therefore fails for Type 1 and Type 2 pairings and is an assumption about [[pairings#type-3|Type 3]] pairings — standard. It is used to instantiate Groth–Sahai proofs efficiently ([[sxdh-symmetric-external-diffie-hellman-to-nizk|SXDH (Symmetric External Diffie-Hellman) ⇒ NIZK]]) — [[GS08 - Efficient Non-interactive Proof Systems for Bilinear Groups|GS08]]. Keeping only $(\GG_1, g_1, p)$ gives a group generator for which DDH is hard in prime-order groups ([[sxdh-to-ddh|SXDH ⇒ prime-order DDH]]) — folklore.
 
 ### Sub-exponential SXDH
 
-SXDH is **sub-exponentially hard** if there is a constant $\varepsilon > 0$ such that for all sufficiently large $\secpar$, every adversary of size at most $2^{\secpar^{\varepsilon}}$ has advantage at most $2^{-\secpar^{\varepsilon}}$ against DDH in each of $\GG_1$ and $\GG_2$.
+SXDH is **sub-exponentially hard** for a bilinear group generator $\GrGen$ as above if there is a constant $\varepsilon > 0$ such that for all sufficiently large $\secpar$, every adversary $\calA$ of size at most $2^{\secpar^{\varepsilon}}$ has $\Adv^{\mathrm{sxdh}}_{s,\GrGen,\calA}(\secpar) \le 2^{-\secpar^{\varepsilon}}$ for each $s \in \{1, 2\}$.
 
 ### SXDH, LWE and LPN over a common prime
 
