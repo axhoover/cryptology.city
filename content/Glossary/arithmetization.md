@@ -51,7 +51,7 @@ AIR encodes a computation as constraints on an execution trace $\mathbf{w}_0, \l
 
 ## Results
 
-- Every $\classNP$ statement can be arithmetized as R1CS in polynomial size — standard
+- Every $\classNP$ statement can be arithmetized as R1CS in polynomial size: R1CS satisfiability is $\classNP$-complete — [[BCR+19 - Aurora Transparent Succinct Arguments for R1CS|BCR+19]]
 - [[bilinear-pairing-to-snark-gro16|Bilinear pairing ⇒ zk-SNARK]]
 - [[pcs-to-snark|Extractable PCS ⇒ SNARK]]
 - [[hash-function-to-snark-bbhr18|ROM ⇒ STARK]]
