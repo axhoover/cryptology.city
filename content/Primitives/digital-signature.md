@@ -461,9 +461,9 @@ $$
 \Adv^{\mathrm{sots}}_{\DS,\calA}(\secpar) := \Pr\!\left[\Game^{\mathrm{sots}}_{\DS,\calA}(\secpar) = 1\right]
 $$
 
-is negligible. As an object, a strong one-time signature denotes, for every polynomial $\ell = \ell(\secpar) \ge 1$, a $(1-\negl(\secpar))$-[[#Correctness|correct]] scheme with $\calM = \bits^{\ell}$ that is strongly one-time unforgeable. A winning one-time output is a pair that $\calO$ never returned, so a strong one-time signature is a one-time signature with no loss ([[strong-one-time-signature-to-one-time-signature|Strong one-time signature ⇒ One-time signature]]) — folklore.
+is negligible. As an object, a strong one-time signature denotes, for every polynomial $\ell = \ell(\secpar) \ge 1$, a $(1-\negl(\secpar))$-[[#Correctness|correct]] scheme with $\calM = \bits^{\ell}$ that is strongly one-time unforgeable. A winning one-time output is a pair that $\calO$ never returned, so a strong one-time signature is a one-time signature with no loss ([[strong-one-time-signature-to-one-time-signature|Strong one-time signature ⇒ One-time signature]]) — folklore. Lamport's scheme over an [[injective-one-way-function|injective one-way function]] is strongly one-time unforgeable: each message has exactly one valid signature, so a winning pair carries a message other than the queried one, and Lamport's one-time proof applies ([[injective-one-way-function-to-strong-one-time-signature|Injective OWF ⇒ Strong one-time signature (Lamport)]]) — folklore.
 
-TODO: add a producer of strong one-time signatures from one-way functions; the Notes of the [[ind-sid-cpa-to-pke-cca2-security-chk04|CHK transform]] credit the construction to [[Gol04 - Foundations of Cryptography Basic Applications|Gol04]], which is unread.
+TODO: a producer of strong one-time signatures from arbitrary one-way functions; the Notes of the [[ind-sid-cpa-to-pke-cca2-security-chk04|CHK transform]] credit the construction to [[Gol04 - Foundations of Cryptography Basic Applications|Gol04]], which is unread.
 
 ### SLH-DSA
 
