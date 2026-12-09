@@ -43,6 +43,7 @@ $\calB_1$ runs the whole scheme on its challenge key $k$. A valid forgery under 
 
 ## Notes
 
+- The hash tree over one-time verification keys goes back to Merkle's 1979 Stanford thesis — [[Mer79 - Secrecy Authentication and Public Key Systems|Mer79]], as credited by [[NIST24c - Stateless Hash-Based Digital Signature Standard|NIST24c]] (Section 6), [[CAD+20 - Recommendation for Stateful Hash-Based Signature Schemes|CAD+20]] (Section 3.2) and [[GB08 - Lecture Notes on Cryptography|GB08]] (Section 10.4).
 - Any CRHF yields an arbitrary-length CRHF by Merkle–Damgård iteration ([[crhf-to-arbitrary-length-crhf|CRHF ⇒ Arbitrary-length CRHF (Merkle–Damgård)]]) — [[Rog06 - Formalizing Human Ignorance|Rog06]].
 - One-time signatures exist from one-way functions ([[hash-function-to-hash-based-signatures-lam79|OWF ⇒ One-time signatures (Lamport)]]) — [[Lam79 - Constructing digital signatures from a one way function|Lam79]].
 - XMSS replaces collision resistance by second-preimage resistance with bitmasked tree nodes and is likewise stateful ([[hash-function-to-hash-based-signatures|SPR hash + PRF ⇒ Stateful DS (XMSS)]]) — [[BDH11 - XMSS A Practical Forward Secure Signature Scheme Based on Minimal Security Assumptions|BDH11]], [[HBG+18 - XMSS eXtended Merkle Signature Scheme|HBG+18]] (Section 4.1).
