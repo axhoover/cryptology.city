@@ -26,7 +26,9 @@ A PRE scheme is a tuple of efficient algorithms $\mathsf{PRE} = (\Setup, \KeyGen
 - $\mathsf{ReEnc}(\mathit{rk}_{i \to j}, c) \to c'$, a (possibly randomized) algorithm run by the proxy, outputting a ciphertext $c' \in \calC$ under $\pk_j$ or $\bot$,
 - $\Dec(\sk, c) \to m$, a deterministic algorithm outputting $m \in \calM$ or $\bot$.
 
-TODO: require here that every scheme on the page be $(1-\varepsilon)$-correct for a negligible function $\varepsilon(\secpar)$, with a message space containing two distinct messages of equal length, as [[public-key-encryption#Syntax|PKE § Syntax]] does: as written, a scheme whose $\Enc$ ignores its message meets the CPA and CCA games below.
+Every PRE scheme on this page is $(1-\varepsilon)$-correct, as defined under [[#Correctness|Correctness]], for a negligible function $\varepsilon(\secpar)$, and for every $\secpar$ its message space $\calM = \calM_\secpar$ contains two distinct messages of equal length that an efficient algorithm outputs on input $1^\secpar$, or on input $\pp$ when the message space depends on the public parameters. Without correctness, a scheme whose $\Enc$ ignores its message is CPA- and CCA-secure as defined below, and without two such messages so is the scheme that outputs $m$ in the clear.
+
+TODO: compare § Correctness with the correctness definition of [[CH07 - Chosen-Ciphertext Secure Proxy Re-Encryption|CH07]].
 
 ## Properties
 
