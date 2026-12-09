@@ -8,6 +8,7 @@ title: $q$-Strong Diffie-Hellman assumption
 id: q-strong-diffie-hellman
 unlisted: true
 variants:
+  q-sdh-with-isomorphism: "#q-sdh-with-an-isomorphism"
   asymmetric-q-sdh: "#asymmetric-q-sdh"
 ---
 
@@ -40,13 +41,17 @@ $$
 
 is negligible.
 
-The assumption is from [[BB04a - Short Signatures Without Random Oracles|BB04a]], stated there for a pairing $e : \GG_1 \times \GG_2 \to \GG_T$ between two source groups; the form above, with $\GG_1 = \GG_2$, is the one [[KZG10 - Constant-size commitments to polynomials and their applications|KZG10]] use. An instance for $q$ yields one for every $q' \le q$ by dropping powers, so hardness for a larger $q$ is the stronger assumption — folklore.
+The assumption is from [[BB04a - Short Signatures Without Random Oracles|BB04a]], stated there for a pairing $e : \GG_1 \times \GG_2 \to \GG_T$ between two source groups ([[#q-SDH with an isomorphism|q-SDH with an isomorphism]]); the form above, with $\GG_1 = \GG_2$, is the one [[KZG10 - Constant-size commitments to polynomials and their applications|KZG10]] use. An instance for $q$ yields one for every $q' \le q$ by dropping powers, so hardness for a larger $q$ is the stronger assumption — folklore.
 
 # Variations
 
+## q-SDH with an isomorphism
+
+For a generator $\GrGen$ of [[pairings#pairing-with-a-computable-isomorphism|pairings with a computable isomorphism]], which outputs $(\GG_1, \GG_2, \GG_T, p, e, g_1, g_2)$ and an efficient algorithm for an isomorphism $\psi : \GG_2 \to \GG_1$ with $\psi(g_2) = g_1$: given this output and $(g_2^{\tau}, \ldots, g_2^{\tau^q})$ for $\tau \getsr \ZZ_p^*$, output $(c, g_1^{1/(\tau + c)})$ with $c \in \ZZ_p \setminus \{-\tau\}$. **$q$-SDH with an isomorphism is hard** for $\GrGen$ if for every polynomial $q = q(\secpar)$, every efficient adversary succeeds with negligible probability. This form, with the powers of $\tau$ in $\GG_2$ and the solution in $\GG_1$, is the one in which $q$-SDH was introduced — [[BB04a - Short Signatures Without Random Oracles|BB04a]], as summarized by [[Ver08 - New Extensions of Pairing-based Signatures into Universal (Multi) Designated Verifier Signatures|Ver08]].
+
 ## Asymmetric q-SDH
 
-For a bilinear group generator $\GrGen$ that outputs $(\GG_1, \GG_2, \GG_T, p, e, g_1, g_2)$, with a pairing $e : \GG_1 \times \GG_2 \to \GG_T$ and generators $g_1, g_2$ of the source groups: given $(g_1, g_1^{\tau}, \ldots, g_1^{\tau^q}, g_2, g_2^{\tau})$ for $\tau \getsr \ZZ_p^*$, output $(c, g_1^{1/(\tau + c)})$ with $c \in \ZZ_p \setminus \{-\tau\}$ — [[BB08 - Short Signatures Without Random Oracles and the SDH Assumption in Bilinear Groups|BB08]]. **Asymmetric $q$-SDH is hard** for $\GrGen$ if for every polynomial $q = q(\secpar)$, every efficient adversary succeeds with negligible probability. This form needs no isomorphism between the source groups. [[BB04a - Short Signatures Without Random Oracles|BB04a]] instead give the powers of $\tau$ in $\GG_2$, as $(g_1, g_2, g_2^{\tau}, \ldots, g_2^{\tau^q})$, with an efficiently computable isomorphism $\psi : \GG_2 \to \GG_1$.
+For a bilinear group generator $\GrGen$ that outputs $(\GG_1, \GG_2, \GG_T, p, e, g_1, g_2)$, with a pairing $e : \GG_1 \times \GG_2 \to \GG_T$ and generators $g_1, g_2$ of the source groups: given $(g_1, g_1^{\tau}, \ldots, g_1^{\tau^q}, g_2, g_2^{\tau})$ for $\tau \getsr \ZZ_p^*$, output $(c, g_1^{1/(\tau + c)})$ with $c \in \ZZ_p \setminus \{-\tau\}$. **Asymmetric $q$-SDH is hard** for $\GrGen$ if for every polynomial $q = q(\secpar)$, every efficient adversary succeeds with negligible probability. This form, with the powers of $\tau$ in $\GG_1$ and only $g_2$ and $g_2^{\tau}$ in $\GG_2$, is the one Boneh and Boyen use in their journal version — [[BB08 - Short Signatures Without Random Oracles and the SDH Assumption in Bilinear Groups|BB08]], as summarized by [[CHT26 - Tight Security for BBS Signatures|CHT26]]. Unlike [[#q-SDH with an isomorphism|q-SDH with an isomorphism]], it needs no isomorphism between the source groups.
 
 # Attacks
 
