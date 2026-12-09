@@ -164,6 +164,8 @@ $$
 \Tag((k, h), n, m) := F_k(n) \oplus h(m).
 $$
 
+In its counter-based form the tagger, not the adversary, chooses the nonces: it keeps a counter $i$, initially $0$, tags $m$ with $(i, F_k(i) \oplus h(m))$ and increments $i$ — [[Rog99 - Bucket Hashing and Its Application to Fast Message Authentication|Rog99]] (Section 5). Brassard first connected the Wegman–Carter approach to the complexity-theoretic setting ([[Bra82 - On Computationally Secure Authentication Tags Requiring Short Secret Shared Keys|Bra82]]) — [[Rog99 - Bucket Hashing and Its Application to Fast Message Authentication|Rog99]] (Section 1).
+
 # Other results
 
 - [[prf-to-mac|Length-preserving PRF ⇒ MAC]], and [[prf-to-mac-bkr94|Length-preserving PRF ⇒ MAC (CBC-MAC)]] on messages of a fixed number of blocks.
