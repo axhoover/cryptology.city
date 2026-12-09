@@ -5,7 +5,7 @@ title: "BHNZ25"
 source: https://arxiv.org/abs/2511.09551
 authors: John Bostanci, Jonas Haferkamp, Chinmay Nirkhe, Mark Zhandry
 venue: STOC 2026
-published: 2025-11-14
+published: 2025-11-12
 aliases:
   - BHNZ25
 bibtex: |
@@ -25,4 +25,6 @@ bibtex: |
 
 ## Abstract
 
-We give an unconditional oracle separation between QMA and QCMA relative to a standard classical oracle — fully resolving the long-standing open question of whether quantum proofs are more powerful than classical proofs for quantum verifiers in the oracle model. The separating problem is "spectral Forrelation": decide if there exists a quantum state whose computational-basis measurement is supported on one oracle-defined set while its Fourier-basis measurement is supported on another. The key insight is that a QCMA verifier (with a classical witness) can be run repeatedly to generate many samples from the witness distribution, while a quantum witness is inherently use-once (measuring it collapses the state). This asymmetry reduces QCMA hardness to a sampling hardness statement, proved via a novel "second quantization" (bosonic) technique for compressing quantum oracle access.
+We construct a classical oracle proving that, in a relativized setting, the set of languages decidable by an efficient quantum verifier with a quantum witness (QMA) is strictly bigger than those decidable with access only to a classical witness (QCMA). The separating classical oracle we construct is for a decision problem we coin spectral Forrelation -- the oracle describes two subsets of the boolean hypercube, and the computational task is to decide if there exists a quantum state whose standard basis measurement distribution is well supported on one subset while its Fourier basis measurement distribution is well supported on the other subset. This is equivalent to estimating the spectral norm of a "Forrelation" matrix between two sets that are accessible through membership queries.
+
+Our lower bound derives from a simple observation that a query algorithm with a classical witness can be run multiple times to generate many samples from a distribution, while a quantum witness is a "use once" object. This observation allows us to reduce proving a QCMA lower bound to proving a sampling hardness result which does not simultaneously prove a QMA lower bound. To prove said sampling hardness result for QCMA, we observe that quantum access to the oracle can be compressed by expressing the problem in terms of bosons -- a novel "second quantization" perspective on compressed oracle techniques, which may be of independent interest. Using this compressed perspective on the sampling problem, we prove the sampling hardness result, completing the proof.

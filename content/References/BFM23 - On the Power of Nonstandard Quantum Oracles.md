@@ -5,7 +5,7 @@ title: "BFM23"
 source: https://arxiv.org/abs/2212.00098
 authors: Roozbeh Bassirian, Bill Fefferman, Kunal Marwaha
 venue: TQC 2023
-published: 2022-12-01
+published: 2022-11-30
 aliases:
   - BFM23
 bibtex: |
@@ -27,4 +27,4 @@ bibtex: |
 
 ## Abstract
 
-We study how the choice of oracle model affects the QMA vs. QCMA question. We encode a regular graph as an invertible function and give a one-query QMA protocol to test whether the graph has a small disconnected subset. Using representation theory of the symmetric group, we show that no classical witness enables a quantum verifier to decide this problem relative to an in-place oracle. We also show a simple modification to the standard oracle that prevents _any_ quantum verifier from deciding the problem, even with an unbounded witness. These results highlight how the oracle model can dramatically affect the apparent power of quantum versus classical witnesses.
+We study how the choices made when designing an oracle affect the complexity of quantum property testing problems defined relative to this oracle. We encode a regular graph of even degree as an invertible function $f$, and present $f$ in different oracle models. We first give a one-query QMA protocol to test if a graph encoded in $f$ has a small disconnected subset. We then use representation theory to show that no classical witness can help a quantum verifier efficiently decide this problem relative to an in-place oracle. Perhaps surprisingly, a simple modification to the standard oracle prevents a quantum verifier from efficiently deciding this problem, even with access to an unbounded witness.
