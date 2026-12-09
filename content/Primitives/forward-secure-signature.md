@@ -7,6 +7,8 @@ aliases:
   - Key-evolving signature
 title: Forward-secure signature
 id: forward-secure-signature
+variants:
+  one-per-period-forward-secure-signature: "#one-signature-per-period"
 ---
 
 # Forward-secure signature
@@ -96,9 +98,36 @@ As an object, a forward-secure signature scheme denotes a forward-secure scheme 
 
 # Variations
 
+## One signature per period
+
+Forward security for one signature per period is the game of [[#Forward security]] with $\calS$ replaced by $\calS_1$, which answers at most one query per period; $\calU$ is unchanged. The per-period query bound follows [[BH12 - XMSS A Practical Forward Secure Signature Scheme Based on Minimal Security Assumptions (Full Version)|BH12]], whose forward-security definition bounds the signing queries of each period by a parameter $q$ (Section 4.1, Definition 6).
+
+```pseudocode
+\begin{algorithm}
+\algname{Oracle}
+\caption{$\calS_1(m)$}
+\begin{algorithmic}
+\If{$i > T$ or $(i, m') \in \calQ$ for some $m'$}
+\Comment{at most one signature per period}
+\Return $\bot$
+\EndIf
+\State $\calQ \gets \calQ \cup \{(i, m)\}$
+\Return $\Sign(\sk_i, i, m)$
+\end{algorithmic}
+\end{algorithm}
+```
+
+With $\Game^{\mathrm{fs1}}_{\mathsf{FSS},\calA}(\secpar, T)$ the game $\Game^{\mathrm{fs}}_{\mathsf{FSS},\calA}(\secpar, T)$ with $\calS_1$ in place of $\calS$, a key-evolving signature scheme $\mathsf{FSS}$ is **forward-secure for one signature per period** if for all polynomially bounded $T = T(\secpar)$ and all efficient $\calA$,
+
+$$
+\Adv^{\mathrm{fs1}}_{\mathsf{FSS},\calA}(\secpar, T) := \Pr\!\left[\Game^{\mathrm{fs1}}_{\mathsf{FSS},\calA}(\secpar, T) = 1\right]
+$$
+
+is negligible. As an object, a forward-secure signature scheme for one signature per period denotes a scheme forward-secure for one signature per period that, for every polynomially bounded $T = T(\secpar)$, is $(1-\negl(\secpar))$-correct in every period and has a non-trivial message space, as in [[#Forward security]].
+
 ## Unbounded number of periods
 
-In the syntax above $T$ is fixed at key generation. [[MMM02 - Efficient Generic Forward-Secure Signatures with an Unbounded Number Of Time Periods|MMM02]] construct, from any signature scheme, forward-secure schemes in which the number of periods need not be fixed in advance.
+In the syntax above $T$ is fixed at key generation. [[MMM02 - Efficient Generic Forward-Secure Signatures with an Unbounded Number Of Time Periods|MMM02]] construct, from any signature scheme, a forward-secure scheme whose algorithms take no bound on the number of periods: it has $2^l - 1$ periods for security parameter $l$, and its signing, verification and update times depend on the current period rather than on a maximum number of periods (Sections 2 and 4).
 
 ## Forward-secure encryption
 
@@ -110,7 +139,7 @@ The analogous notion for encryption, in which the secret key of period $i$ revea
 - If [[factoring#factoring-blum-integers|factoring Blum integers]] is hard, the Fiat–Shamir-type scheme of [[BM99 - A Forward-Secure Digital Signature Scheme|BM99]], whose update squares each component of the secret key modulo a Blum integer, is forward-secure in the random-oracle model ([[factoring-blum-integers-to-forward-secure-signature-bm99|Factoring ⇒ Forward-secure signature (Bellare–Miner)]]) — [[BM99 - A Forward-Secure Digital Signature Scheme|BM99]].
 - [[IR01 - Forward-Secure Signatures with Optimal Signing and Verifying|IR01]] give a forward-secure scheme based on Guillou–Quisquater signatures [[GQ88a - A Paradoxical Identity-Based Signature Scheme Resulting from Zero-Knowledge|GQ88a]], in the random-oracle model, whose signing and verification are as efficient as those of the underlying Guillou–Quisquater scheme.
 - The Fiat–Shamir characterization of [[id-and-rom-to-ds|ID ⇒ DS]] carries over to forward security, for key-evolving [[identification-scheme|identification schemes]] and forward security against impersonation under passive attack — [[AABN02 - From Identification to Signatures via the Fiat-Shamir Transform Minimizing Assumptions for Security and Forward-Security|AABN02]].
-- XMSS is a stateful [[digital-signature#hash-based-signatures|hash-based signature scheme]] ([[hash-function-to-hash-based-signatures|SPR hash + PRF ⇒ Stateful DS (XMSS)]]) whose signing key is updated after every signature, which makes it a key-evolving scheme for the variant of the game above in which $\calS$ answers one query per period. Incrementing the index of the next unused one-time key is not enough for forward security. In RFC 8391 the signing key holds all one-time signing keys, or a secret seed from which a PRF computes each of them, and an update only increments that index — [[HBG+18 - XMSS eXtended Merkle Signature Scheme|HBG+18]] (Sections 4.1.3, 4.1.9 and 4.1.11) — so from the key of period $2$ an adversary reads or recomputes the one-time signing key of period $1$, signs a fresh message with it and appends the authentication path of the period-$1$ signature, which gives a valid signature for period $1$ — standard. Forward security needs an update after which no efficient algorithm recomputes a used one-time signing key from the signing key; when the one-time keys derive from a seed, the update must evolve the seed and erase the old one — standard. The original XMSS likewise keeps its seed in the secret key — [[BH12 - XMSS A Practical Forward Secure Signature Scheme Based on Minimal Security Assumptions (Full Version)|BH12]] (Section 2) — and its variant that generates the seeds with a forward-secure PRG built from its function family $F_n$, keeping the current PRG state in place of the seed, is forward secure for one signature per period if its hash function family $\calH_n$ is second-preimage resistant and $F_n$ is pseudorandom — [[BH12 - XMSS A Practical Forward Secure Signature Scheme Based on Minimal Security Assumptions (Full Version)|BH12]] (Section 4.2, Theorem 4).
+- XMSS is a stateful [[digital-signature#hash-based-signatures|hash-based signature scheme]] ([[hash-function-to-hash-based-signatures|SPR hash + PRF ⇒ Stateful DS (XMSS)]]) whose signing key is updated after every signature, which makes it a key-evolving scheme for [[#One signature per period|forward security for one signature per period]]. Incrementing the index of the next unused one-time key is not enough for forward security. In RFC 8391 the signing key holds all one-time signing keys, or a secret seed from which a PRF computes each of them, and an update only increments that index — [[HBG+18 - XMSS eXtended Merkle Signature Scheme|HBG+18]] (Sections 4.1.3, 4.1.9 and 4.1.11) — so from the key of period $2$ an adversary reads or recomputes the one-time signing key of period $1$, signs a fresh message with it and appends the authentication path of the period-$1$ signature, which gives a valid signature for period $1$ — standard. Forward security needs an update after which no efficient algorithm recomputes a used one-time signing key from the signing key; when the one-time keys derive from a seed, the update must evolve the seed and erase the old one — standard. The original XMSS likewise keeps its seed in the secret key — [[BH12 - XMSS A Practical Forward Secure Signature Scheme Based on Minimal Security Assumptions (Full Version)|BH12]] (Section 2) — and its variant that generates the seeds with a forward-secure PRG built from its function family $F_n$, keeping the current PRG state in place of the seed, is forward secure with one signature per period, in a game that accepts no forgery for the last period, if its hash function family $\calH_n$ is second-preimage resistant and $F_n$ is pseudorandom — [[BH12 - XMSS A Practical Forward Secure Signature Scheme Based on Minimal Security Assumptions (Full Version)|BH12]] (Sections 4.1 and 4.2, Theorem 4). Restricted to all but its last period, it is therefore [[#One signature per period|forward-secure for one signature per period]] ([[same-width-spr-and-prf-to-one-per-period-forward-secure-signature-bh12|SPR hash + PRF ⇒ Forward-secure signature, one per period (XMSS)]]) — standard.
 
 <!-- BEGIN GENERATED participates-in a7b15772d919 -->
 
