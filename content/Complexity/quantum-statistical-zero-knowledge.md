@@ -10,28 +10,24 @@ id: qszk
 
 # Quantum Statistical Zero-Knowledge
 
-The quantum analogue of [[statistical-zero-knowledge|SZK]]: the class of decision problems that have a quantum statistical zero-knowledge proof. In such a protocol, the verifier is a polynomial-time quantum algorithm, messages are quantum states, and the zero-knowledge condition requires that a quantum polynomial-time simulator can produce a quantum state statistically indistinguishable from the verifier's view of the interaction.
+The quantum analogue of [[statistical-zero-knowledge|SZK]]: the class of decision problems that have a quantum statistical zero-knowledge proof. In such a protocol, the verifier is a polynomial-time quantum algorithm, messages are quantum states, and the zero-knowledge condition requires that for every polynomial-time quantum verifier a quantum polynomial-time simulator produce an output statistically indistinguishable from that verifier's output after the interaction — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]].
 
 See the complexity zoo entry [here](https://complexityzoo.net/Complexity_Zoo:Q#qszk).
 
 ## Notable problems
 
-- **Quantum state distinguishability** (QSD): given two quantum circuits $Q_0$ and $Q_1$ of the same size, are their output states on the all-zeros input (a) at least $2/3$ apart in trace distance, or (b) at most $1/3$ apart? QSD is QSZK-complete: [[Wat02 - Limits on the Power of Quantum Statistical Zero-Knowledge|Wat02]] proves it complete for the honest-verifier class, which equals QSZK — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]]. This is the quantum analogue of the Statistical Difference problem, which is SZK-complete.
+- **Quantum state distinguishability** (QSD): given quantum circuits $Q_0$ and $Q_1$, each acting on $m$ qubits and having $k$ specified output qubits, let $\rho_b$ be the state of the output qubits of $Q_b$ run on $|0^m\rangle$; decide whether $\rho_0$ and $\rho_1$ are (a) at least $\beta$ apart in trace distance or (b) at most $\alpha$ apart. For constants $0 < \alpha < \beta^2 < 1$, such as $\alpha = 1/3$ and $\beta = 2/3$, QSD is QSZK-complete: [[Wat02 - Limits on the Power of Quantum Statistical Zero-Knowledge|Wat02]] proves it complete for the honest-verifier class, which equals QSZK — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]]. This is the quantum analogue of the Statistical Difference problem, which is SZK-complete ([[statistical-difference-to-szk-sv03|Statistical Difference is SZK-complete]]).
 
 ## Known relationships
 
-- $\classSZK \subseteq \classQSZK$: a classical SZK proof system is in particular an honest-verifier quantum one, and the honest-verifier class equals QSZK — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]].
-- QSZK is closed under complement: $\mathbf{coQSZK} = \classQSZK$ — [[Wat02 - Limits on the Power of Quantum Statistical Zero-Knowledge|Wat02]] for the honest-verifier class, which equals QSZK — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]]. This mirrors the classical fact that $\classSZK$ is closed under complement.
-- $\classQSZK \subseteq \classQIP = \classPSPACE$: quantum statistical zero-knowledge is contained in quantum interactive proofs, which equals PSPACE.
-- It is open whether $\classSZK = \classQSZK$ — i.e., whether quantum interaction and witnesses add power to statistical zero-knowledge proofs.
+- $\classSZK \subseteq \classQSZK$ ([[szk-to-qszk|SZK ⊆ QSZK]]): a classical SZK proof system is in particular an honest-verifier quantum one, and the honest-verifier class equals QSZK — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]].
+- QSZK is closed under complement: $\mathbf{coQSZK} = \classQSZK$ — [[Wat02 - Limits on the Power of Quantum Statistical Zero-Knowledge|Wat02]] for the honest-verifier class, which equals QSZK — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]]. This mirrors the classical fact that $\classSZK$ is closed under complement ([[coszk-to-szk-oka96|SZK = coSZK]]).
+- $\classQSZK \subseteq \classQIP = \classPSPACE$ ([[qszk-to-qip|QSZK ⊆ QIP]], [[qip-to-pspace|QIP = PSPACE]]). [[Wat02 - Limits on the Power of Quantum Statistical Zero-Knowledge|Wat02]] proves $\classQSZK \subseteq \classPSPACE$ directly, for the honest-verifier class.
+- Whether $\classSZK = \classQSZK$ is open — standard.
 
 ## Relevance to cryptography
 
-QSZK is the appropriate complexity class for zero-knowledge proofs that remain secure against quantum verifiers. Key points:
-
-- A protocol in QSZK guarantees zero-knowledge even when the verifier has quantum capabilities and can store quantum information between rounds.
-- The QSZK-completeness of QSD means that quantum zero-knowledge proofs are tightly connected to the problem of distinguishing quantum states — a fundamental task in quantum information.
-- Post-quantum zero-knowledge proof systems should be analyzed in the QSZK model rather than the classical SZK model to ensure security against quantum adversaries.
+Zero knowledge in QSZK is required against every polynomial-time quantum verifier, which may keep quantum state between rounds and take quantum auxiliary input entangled with qubits held by the distinguisher — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]]. The Goldreich–Micali–Wigderson graph-isomorphism proof, a classical protocol, is zero-knowledge against polynomial-time quantum verifiers — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]]. The proof systems that [[szk-to-qszk|SZK ⊆ QSZK]] gives are quantum: their honest prover and verifier perform quantum computations and the prover sends quantum messages — [[Wat06 - Zero-knowledge against quantum attacks|Wat06]].
 
 <!-- BEGIN GENERATED participates-in 850c0822579d -->
 
