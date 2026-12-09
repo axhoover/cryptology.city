@@ -131,7 +131,13 @@ $y = f(x)$, is at least $1/p(n)$ —
 [[IL89 - One-way Functions are Essential for Complexity Based Cryptography|IL89]].
 The inverter receives $1^n$, as in $\Game^{\mathrm{pr}}$; without it a constant
 $f$ qualifies, since an inverter given only $f(x)$ runs in time polynomial in
-$|f(x)|$ and cannot output $n$ bits — standard.
+$|f(x)|$ and cannot output $n$ bits — standard. A keyed family $\hash$ is
+read as the function $f(r, s) := (k, \hash(k, x))$ on the coins of its
+samplers, where $k := \KeyGen(1^\secpar; r)$ and $x \in \calD$ is sampled with
+coins $s$, padded so that $n := |r| + |s| \ge \secpar$ determines $\secpar$,
+and $n$ ranges over these lengths. An inverter of $f$ that outputs $(r', s')$
+gives the input sampled with coins $s'$, a preimage of $\hash(k, x)$ under $k$,
+so $f$ is one-way, or weakly one-way, when $\hash$ is — standard.
 [[owf-to-distributional-owf|Every one-way function is distributionally one-way]]
 — folklore; conversely,
 [[distributional-owf-to-owf-il89|distributional one-way functions yield one-way functions]]
@@ -188,7 +194,11 @@ write it down — [[Rog06 - Formalizing Human Ignorance|Rog06]]. Against uniform
 adversaries no key is needed: Rog06 defines collision resistance of an unkeyed
 family indexed by its output length (Section 8), and states results about a
 single unkeyed function as explicitly given reductions to finding its
-collisions. TODO: attribute the keyed definition (Dam87 is unread).
+collisions. [[Rog06 - Formalizing Human Ignorance|Rog06]] (Appendix A) recalls
+the keyed, asymptotic definition, a collection of collision-free hash
+functions, as given by Damgård in
+[[Dam87 - Collision Free Hash Functions and Public Key Signature Schemes|Dam87]].
+TODO: confirm the definition in Dam87, which is unread.
 
 Collision resistance requires $m(\secpar) = \omega(\log \secpar)$. Otherwise
 there is a constant $c$ with $2^{m(\secpar)} \le \secpar^c$ for infinitely many
@@ -359,7 +369,13 @@ width $m$ and a compression-function PRF of width $c \ne m$ each meet their own
 definitions, but a tree that hashes pairs of $c$-bit PRF outputs with a
 function on $2m$-bit inputs is not defined. For $m = 2\secpar$ and
 $c = 2\secpar + 1$, two $c$-bit values give $4\secpar + 2$ bits where the hash
-takes $4\secpar$ — standard. Each component meets its own definition
+takes $4\secpar$ — standard. Both widths can be raised to $mc$: $c$ copies of
+the hash under one key, applied blockwise, form a length-halving family of
+width $mc$, and the GGM construction over the length-doubling PRG that runs the
+PRF under $m$ independent keys on two fixed inputs gives a compression-function
+PRF with key, input and output length $mc$
+([[length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf|Length-halving SPR hash + Compression-function PRF ⇒ Same-width SPR hash and PRF]])
+— folklore. Each component meets its own definition
 ([[same-width-spr-and-prf-to-length-halving-second-preimage-resistance|Same-width SPR hash and PRF ⇒ Length-halving second-preimage resistance]],
 [[same-width-spr-and-prf-to-compression-function-prf|Same-width SPR hash and PRF ⇒ Compression-function PRF]])
 — folklore. XMSS uses its keyed functions at one width
