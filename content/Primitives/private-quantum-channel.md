@@ -51,7 +51,7 @@ $$
 
 ### Perfect privacy
 
-$\mathsf{PQC}$ is **perfectly private** if there is a state $\rho_0$ on $A$ such that $\calE_{\mathsf{PQC}}(\rho) = \rho_0$ for every state $\rho$ on $A$ — [[AMTW00 - Private Quantum Channels|AMTW00]]. Then $\Enc(k, \rho)$ for $k \gets \KeyGen()$ is distributed identically for all $\rho$, so no adversary, efficient or not, learns anything about $\rho$ from it.
+$\mathsf{PQC}$ is **perfectly private** if there is a state $\rho_0$ on $A$ such that $\calE_{\mathsf{PQC}}(\rho) = \rho_0$ for every state $\rho$ on $A$ — [[AMTW00 - Private Quantum Channels|AMTW00]]. Then the key-averaged ciphertext density operator is identical for all $\rho$, so every measurement of the ciphertext has the same outcome distribution and no adversary, efficient or not, learns anything about $\rho$ from it — [[BR03 - Optimal Encryption of Quantum Bits|BR03]]. The ensembles $\{(p_k, U_k \rho U_k^\dagger)\}_k$ themselves may differ: for the one-qubit quantum one-time pad below, encrypting $|0\rangle$ gives the two computational-basis states and encrypting $|+\rangle$ gives the two Hadamard-basis states, each with probability $1/2$, and both average to $I/2$ — standard.
 
 As an object, a private quantum channel denotes a perfectly private channel.
 

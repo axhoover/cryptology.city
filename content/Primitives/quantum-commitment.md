@@ -45,20 +45,20 @@ An honest opening is accepted with probability $1$, since $Q_b^\dagger|\psi_b\ra
 \begin{algorithmic}
 \State $b \getsr \bits$
 \State prepare $|\psi_b\rangle = Q_b|0\rangle_{CR}$
-\State $b' \gets \calA(1^\secpar, C)$
-\Comment{$\calA$ receives the register $C$, in state $\rho_b$}
+\State $b' \gets \calA(1^\secpar, C, \tau_\secpar)$
+\Comment{$\calA$ receives the register $C$, in state $\rho_b$, and its advice $\tau_\secpar$}
 \Return $[b' = b]$
 \end{algorithmic}
 \end{algorithm}
 ```
 
-$\mathsf{QCOM}$ is **computationally hiding** if for all efficient quantum $\calA$,
+$\mathsf{QCOM}$ is **computationally hiding** if for all efficient quantum $\calA$ and every family of advice states $\tau_\secpar$ on $\poly(\secpar)$ qubits, independent of $b$ and not required to be efficiently preparable,
 
 $$
 \Adv^{\mathrm{hide}}_{\mathsf{QCOM},\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{hide}}_{\mathsf{QCOM},\calA}(\secpar) = 1\right] - 1\right|
 $$
 
-is negligible, and **statistically hiding** if the trace distance $\mathrm{TD}(\rho_0, \rho_1)$, which is the largest advantage of any $\calA$, is negligible — [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]].
+is negligible, and **statistically hiding** if the trace distance $\mathrm{TD}(\rho_0, \rho_1)$, which is the largest advantage of any $\calA$ with any advice, is negligible — [[Yan22 - General Properties of Quantum Bit Commitments|Yan22]]. Both games give the adversary quantum advice, as honest binding allows an arbitrary auxiliary state $|\tau\rangle$; [[HMY23 - From the Hardness of Detecting Superpositions to Cryptography Quantum Public Key Encryption and Commitments|HMY23]] (Section 3) take adversaries to be non-uniform with quantum advice throughout. Without advice in the hiding game, a distinguisher built from an honest-binding adversary could not prepare that adversary's auxiliary state.
 
 ### Honest binding
 
