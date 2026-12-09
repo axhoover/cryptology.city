@@ -30,9 +30,33 @@ $\Pi$ is **correct** against $t$ corruptions if for every efficient adversary co
 
 ### Secrecy
 
-$\Pi$ is **secret** against $t$ corruptions if for every efficient adversary $\calA$ corrupting at most $t$ parties there is an efficient simulator $\Sim$ that, on input $y \in \GG$, outputs a view computationally indistinguishable from the view of $\calA$ in an execution of $\Pi$ whose public key output is $y$ — [[GJKR99 - Secure Distributed Key Generation for Discrete-Log Based Cryptosystems|GJKR99]], [[GJKR07 - Secure Distributed Key Generation for Discrete-Log Based Cryptosystems|GJKR07]]. A DKG protocol is **secure** against $t$ corruptions if it is correct and secret against $t$ corruptions.
+The simulator $\Sim$ receives the public key $y \in \GG$ and outputs a [[interactive-protocol#view|view]] computationally indistinguishable from the view of $\calA$ in an execution of $\Pi$ whose public key output is $y$ — [[GJKR99 - Secure Distributed Key Generation for Discrete-Log Based Cryptosystems|GJKR99]], [[GJKR07 - Secure Distributed Key Generation for Discrete-Log Based Cryptosystems|GJKR07]]. In the game, $y$ is the public key of a real execution, and the distinguisher $\calD$ sees $y$ together with $\calA$'s view in that execution (world $0$) or with $\Sim(\pp, y)$ (world $1$).
 
-TODO: game.
+```pseudocode
+\begin{algorithm}
+\algname{Game}
+\caption{$\Game^{\mathrm{dkg}}_{\Pi,\calA,\Sim,\calD}(\secpar)$}
+\begin{algorithmic}
+\State $b \getsr \bits$; $(\GG, g, q) \gets \GrGen(1^\secpar)$; $\pp := (1^\secpar, \GG, q, g, n, t)$
+\Comment{$\calA$ corrupts a fixed set $T \subseteq [n]$, $|T| \le t$}
+\State Run $\Pi$ with $P_i(\pp)$ for $i \notin T$ and $\calA(\pp)$ controlling $(P_i)_{i \in T}$
+\State $y :=$ the public key output by the honest party of least index
+\State $v_0 := \View_\calA$; $v_1 \gets \Sim(\pp, y)$
+\State $b' \gets \calD(\pp, y, v_b)$
+\Return $[b' = b]$
+\end{algorithmic}
+\end{algorithm}
+```
+
+$\Pi$ is **secret** against $t$ corruptions if for all efficient $\calA$ corrupting a set $T$ of at most $t$ parties there is an efficient $\Sim$ such that for all efficient $\calD$,
+
+$$
+\Adv^{\mathrm{dkg}}_{\Pi,\calA,\Sim,\calD}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{dkg}}_{\Pi,\calA,\Sim,\calD}(\secpar) = 1\right] - 1\right|
+$$
+
+is negligible. A DKG protocol is **secure** against $t$ corruptions if it is correct and secret against $t$ corruptions. World $1$ depends on the execution only through $y$, so when $y$ is within negligible statistical distance of uniform on $\GG$, as requirement 3 of correctness demands, drawing $y \getsr \GG$ in world $1$ instead changes the advantage by a negligible amount — standard.
+
+TODO: check in GJKR99/GJKR07 whether the simulator's input $y$ is the public key of a real execution, as in the game, uniform on $\GG$, or quantified over all $y \in \GG$ with the real view conditioned on $y$.
 
 # Variations
 

@@ -58,7 +58,7 @@ $$
 \Pr\!\left[h(x) \oplus h(x') = c\right] \le \varepsilon
 $$
 
-— [[Kra94 - LFSR-based Hashing and Authentication|Kra94]], [[Rog95 - Bucket Hashing and its Application to Fast Message Authentication|Rog95]]. Over an abelian group $\calY$ with $h(x) - h(x')$ in place of $h(x) \oplus h(x')$, the notion is **$\varepsilon$-almost $\Delta$-universal** — standard. The case $c = 0$ shows that an $\varepsilon$-AXU family is $\varepsilon$-AU; summing over $c$ shows $\varepsilon \ge 2^{-n}$ when $|\calX| \ge 2$; a strongly universal family into $\bits^n$ is $2^{-n}$-AXU, since $h(x) \oplus h(x')$ is uniform — standard.
+— [[Kra94 - LFSR-based Hashing and Authentication|Kra94]], [[Rog95 - Bucket Hashing and its Application to Fast Message Authentication|Rog95]]; [[Rog99 - Bucket Hashing and Its Application to Fast Message Authentication|Rog99]], Definition 1. Over an abelian group $\calY$ with $h(x) - h(x')$ in place of $h(x) \oplus h(x')$, the notion is **$\varepsilon$-almost $\Delta$-universal** — standard. The case $c = 0$ shows that an $\varepsilon$-AXU family is $\varepsilon$-AU; summing over $c$ shows $\varepsilon \ge 2^{-n}$ when $|\calX| \ge 2$; a strongly universal family into $\bits^n$ is $2^{-n}$-AXU, since $h(x) \oplus h(x')$ is uniform — standard.
 
 ## Examples
 
