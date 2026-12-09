@@ -22,7 +22,7 @@ If [[oblivious-transfer|OT]] exists, then for every polynomial $r$ there is an $
 
 ## Sketch
 
-A secure computation deals both parties, round by round, values that are independent uniform bits before a secret uniform round $i^* \in [r]$ and equal to the outcome from $i^*$ on; when a party aborts, the other outputs its last value. An aborting party changes the outcome only by aborting at $i^*$ itself, which its view lets it guess with probability $O(1/r)$, so the bias is $O(1/r)$ — [[MNS09 - An Optimally Fair Coin Toss|MNS09]]. In an honest run both parties output the dealer's final value, the uniform outcome, so the protocol is correct — standard.
+A secure computation deals both parties, round by round, values that are independent uniform bits before a secret uniform round $i^* \in [r]$ and equal to the outcome from $i^*$ on; when a party aborts, the other outputs its last value. An aborting party changes the outcome only by aborting at $i^*$ itself, which its view lets it guess with probability $O(1/r)$, so the bias is $O(1/r)$ — [[MNS09 - An Optimally Fair Coin Toss|MNS09]]. In an honest run both parties output the dealer's final value, a uniform bit, except with the negligible error probability of the secure computation, so the protocol is correct — standard.
 
 ## Notes
 
