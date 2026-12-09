@@ -26,4 +26,8 @@ bibtex: |
 
 ## Abstract
 
-TODO — abstract.
+The Random Oracle Hypothesis, attributed to Bennett and Gill, essentially states that the relationships between complexity classes which hold for almost all relativized worlds must also hold in the unrelativized case. Although this paper is not the first to provide a counterexample to the Random Oracle Hypothesis, it does provide a most compelling counterexample by showing that for almost all oracles $A$, $\classIP^A \neq \classPSPACE^A$. If the Random Oracle Hypothesis were true, it would contradict Shamir's result that $\classIP = \classPSPACE$. In fact, it is shown that for almost all oracles $A$, $\classcoNP^A \not\subseteq \classIP^A$. These results extend to the multi-prover proof systems of Ben-Or, Goldwasser, Kilian and Wigderson. In addition, this paper shows that the Random Oracle Hypothesis is sensitive to small changes in the definition. A class $\mathbf{IPP}$, similar to $\classIP$, is defined. Surprisingly, the $\mathbf{IPP} = \classPSPACE$ result holds for all oracle worlds.
+
+# Notes
+
+- The abstract is that of the authors' version, dated July 6, 1992, at https://www.wisdom.weizmann.ac.il/~oded/PSX/roh.pdf; the JCSS 1994 abstract may differ.

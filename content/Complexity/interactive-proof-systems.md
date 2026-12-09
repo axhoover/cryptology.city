@@ -19,7 +19,7 @@ See the complexity zoo entry [here](https://complexityzoo.net/Complexity_Zoo:I#i
 
 ## Known relationships
 
-- $\classIP = \classPSPACE$: [[pspace-to-ip-sha90|PSPACE ⊆ IP]] — [[Sha90 - IP = PSPACE|Sha90]]; [[ip-to-pspace-ccg-94|IP ⊆ PSPACE]] — folklore.
+- $\classIP = \classPSPACE$: [[pspace-to-ip-sha90|PSPACE ⊆ IP]] — [[Sha90 - IP = PSPACE|Sha90]]; [[ip-to-pspace-ccg-94|IP ⊆ PSPACE]] — folklore, generally attributed to a 1986 manuscript of Feldman ([[JJUW10 - QIP = PSPACE|JJUW10]]).
 - For almost all oracles $A$, $\classIP^A \neq \classPSPACE^A$, which refutes the [[random-oracle-hypothesis|random oracle hypothesis]] — [[CCG+94 - The random oracle hypothesis is false|CCG+94]].
 
 <!-- BEGIN GENERATED participates-in e7dfbed0b14e -->

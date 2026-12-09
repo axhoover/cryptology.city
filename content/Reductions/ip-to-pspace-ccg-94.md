@@ -25,5 +25,6 @@ Fix the verifier, which tosses $r = \poly(|x|)$ coins. For a partial transcript 
 
 ## Notes
 
+- The containment is generally attributed to a 1986 manuscript of P. Feldman, _The optimum prover lies in PSPACE_ — [[JJUW10 - QIP = PSPACE|JJUW10]].
 - The converse [[pspace-to-ip-sha90|PSPACE ⊆ IP]] holds, so $\classIP = \classPSPACE$ — [[Sha90 - IP = PSPACE|Sha90]].
-- For almost all oracles $A$, $\classIP^A \neq \classPSPACE^A$ — [[CCG+94 - The random oracle hypothesis is false|CCG+94]]; see [[random-oracle-hypothesis#refutation|the refutation of the random oracle hypothesis]].
+- $\classIP^A \subseteq \classPSPACE^A$ for every oracle $A$, and for almost all oracles $A$ the containment is strict — [[CCG+94 - The random oracle hypothesis is false|CCG+94]]; see [[random-oracle-hypothesis#refutation|the refutation of the random oracle hypothesis]].
