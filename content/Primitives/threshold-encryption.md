@@ -32,15 +32,19 @@ In dealerless schemes the parties generate $\pk$, $\vk$ and their key shares wit
 
 ### Correctness
 
-$\mathsf{TPKE}$ is $(1-\varepsilon)$-**correct** if for all $\secpar \in \NN$, $1 \le t \le n$, $m \in \calM$ and $T \subseteq [n]$ with $|T| = t$,
+$\mathsf{TPKE}$ is $(1-\varepsilon)$-**correct** if for all $\secpar \in \NN$, $1 \le t \le n$, $T \subseteq [n]$ with $|T| = t$, and every function $\phi$ mapping each key tuple $(\pk, \vk, \sk_1, \ldots, \sk_n)$ output by $\KeyGen(1^\secpar, n, t)$ to a message in $\calM$,
 
 $$
 \Pr\!\left[\Combine(\pk, \vk, c, \{\mu_i\}_{i \in T}) = m \text{ and } \mathsf{ShareVrfy}(\pk, \vk, i, c, \mu_i) = 1 \text{ for all } i \in T\right] \ge 1 - \varepsilon,
 $$
 
-over $(\pk, \vk, \sk_1, \ldots, \sk_n) \gets \KeyGen(1^\secpar, n, t)$, $c \gets \Enc(\pk, m)$ and $\mu_i \gets \mathsf{ShareDec}(\pk, i, \sk_i, c)$. When $\varepsilon = 0$, $\mathsf{TPKE}$ is perfectly correct.
+over $(\pk, \vk, \sk_1, \ldots, \sk_n) \gets \KeyGen(1^\secpar, n, t)$, $m = \phi(\pk, \vk, \sk_1, \ldots, \sk_n)$, $c \gets \Enc(\pk, m)$ and $\mu_i \gets \mathsf{ShareDec}(\pk, i, \sk_i, c)$. The message may depend on the keys, as the messages an adversary chooses in the games below do, and $\calM$ may depend on $\pk$. When $\varepsilon = 0$, $\mathsf{TPKE}$ is perfectly correct.
 
-**Robustness** asks that $t-1$ corrupted parties cannot make decryption err: a decryption share is checked with $\mathsf{ShareVrfy}$, and any $t$ accepted shares of a ciphertext combine to the message that $t$ honestly computed shares give, except with negligible probability — standard. When $n \ge 2t-1$, at least $t$ parties are honest, so the corrupted parties also cannot make decryption fail.
+### Robustness
+
+Robustness asks that $t-1$ corrupted parties cannot make decryption err: a decryption share is checked with $\mathsf{ShareVrfy}$, and any $t$ accepted shares of a ciphertext combine to the message that $t$ honestly computed shares give, except with negligible probability — standard. When $n \ge 2t-1$, at least $t$ parties are honest, so the corrupted parties also cannot make decryption fail.
+
+TODO: a pseudocode robustness game stated from a cited definition, for instance that of [[SG98 - Securing Threshold Cryptosystems against Chosen Ciphertext Attack|SG98]], closed with "is negligible".
 
 ### CPA security
 
@@ -114,7 +118,7 @@ $$
 \Adv^{\mathrm{cca}}_{\mathsf{TPKE},\calA}(\secpar, n, t) := \left|2\Pr\!\left[\Game^{\mathrm{cca}}_{\mathsf{TPKE},\calA}(\secpar, n, t) = 1\right] - 1\right|
 $$
 
-is negligible. CCA security implies CPA security ([[tpke-cca-security-to-tpke-cpa-security|TPKE CCA ⇒ TPKE CPA]]): an adversary in the CCA game answers its own $\calE$ queries by encrypting and querying $\calD$ — folklore.
+is negligible. CCA security implies CPA security ([[tpke-cca-security-to-tpke-cpa-security|TPKE CCA ⇒ TPKE CPA]]): an adversary in the CCA game answers its own $\calE$ queries by encrypting and querying $\calD$, and if a phase-2 encryption equals $c^*$ it stops and outputs $0$ if the queried message is $m_0$ and $1$ otherwise; by [[#Correctness|correctness]], each phase-2 query has a message other than $m_b$ and an encryption equal to $c^*$ with probability at most $2\varepsilon$ — folklore.
 
 # Variations
 
