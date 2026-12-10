@@ -83,7 +83,7 @@ For every $\calA$ making at most $q$ oracle queries, $\Adv^{\text{gg-dl}}_{p,n,\
 
 ## Maurer's Formulation
 
-In [[Mau05 - Abstract Models of Computation in Cryptography|Maurer's]] formulation, group elements receive no representation at all, random or otherwise. The elements of a group of order $p$, identified with $\ZZ_p$, are held in registers inside a black box; the adversary refers to them only by register index, may insert constants and ask the box to store the sum of two registers in a new register, and learns nothing except the answers to equality queries between registers.
+In [[Mau05 - Abstract Models of Computation in Cryptography|Maurer's]] formulation, group elements receive no representation at all, random or otherwise. The elements of a group of order $p$, identified with $\ZZ_p$, are held in registers inside a black box; the adversary refers to them only by register index, may insert constants and ask the box to store the sum of two registers in a new register, and learns nothing except the answers to equality queries between registers. As an object, Maurer's generic group model denotes this model for a group of prime order $p = \secpar^{\omega(1)}$, as in [[#shoups-formulation|Shoup's formulation]], so that $1/p$ is negligible.
 
 This captures a different notion of independence from the group representation, and connects more naturally to the algebraic structure of $\ZZ_p$.
 
@@ -103,7 +103,7 @@ $$
 \Omega\!\left(\min\!\left(\sqrt{p},\; \frac{1}{\delta}\right)\right).
 $$
 
-As an application, CHW26 prove a tight subexponential-time lower bound against discrete-log algorithms that exploit the multiplicative structure of smooth integers but are otherwise generic, which applies to a broad class of index-calculus algorithms — [[CHW26 - The Structured Generic-Group Model|CHW26]].
+As an application, CHW26 prove a tight subexponential-time lower bound against discrete-log algorithms that exploit the multiplicative structure of smooth integers but are otherwise generic, which applies to a broad class of index-calculus algorithms; they prove similar lower bounds against algorithms that exploit the structure of small integers, smooth polynomials and elliptic-curve points — [[CHW26 - The Structured Generic-Group Model|CHW26]].
 
 ## Preprocessing
 

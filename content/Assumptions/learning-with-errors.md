@@ -231,13 +231,13 @@ LWE with sub-exponential modulus-to-noise ratio is **sub-exponentially hard** if
 
 ## Learning with rounding
 
-**Learning with rounding (LWR)** replaces the random error of LWE by deterministic rounding — [[BPR12 - Pseudorandom Functions and Lattices|BPR12]]. For moduli $q > p \ge 2$, let $\lfloor x \rceil_p := \lfloor (p/q) \cdot x \rceil \bmod p$ for $x \in \ZZ_q$, applied coordinate-wise. LWR is **hard** if there are moduli $q = q(n) \le 2^{\poly(n)}$ and $p = p(n) \ge 2$ with $q/p = n^{\omega(1)}$ such that for every $m = \poly(n)$ and all efficient $\calA$,
+**Learning with rounding (LWR)** replaces the random error of LWE by deterministic rounding — [[BPR12 - Pseudorandom Functions and Lattices|BPR12]]. For moduli $q > p \ge 2$, let $\lfloor x \rceil_p := \lfloor (p/q) \cdot x \rceil \bmod p$ for $x \in \ZZ_q$, applied coordinate-wise. LWR is **hard** if there are $n = n(\secpar)$ as in [[#Assumption|§ Assumption]] with $n \ge \secpar^c$ for some constant $c > 0$ and $\poly(\secpar)$-computable moduli $q \le 2^{\poly(n)}$ and $p \ge 2$ with $q/p = n^{\omega(1)}$ such that for every $m = \poly(n)$ and all efficient $\calA$,
 
 $$
 \left|\Pr\!\left[\calA(1^\secpar, \mathbf{A}, \lfloor \mathbf{A}\mathbf{s} \rceil_p) = 1\right] - \Pr\!\left[\calA(1^\secpar, \mathbf{A}, \lfloor \mathbf{u} \rceil_p) = 1\right]\right|
 $$
 
-is negligible, over $\mathbf{A} \getsr \ZZ_q^{m \times n}$, $\mathbf{s} \getsr \ZZ_q^n$ and $\mathbf{u} \getsr \ZZ_q^m$. Decision LWE with $B$-bounded errors implies LWR for $q \ge pB \cdot n^{\omega(1)}$ ([[subexponential-modulus-lwe-to-lwr-bpr12|LWE with sub-exponential ratio ⇒ LWR]]) — [[BPR12 - Pseudorandom Functions and Lattices|BPR12]].
+is negligible, over $\mathbf{A} \getsr \ZZ_q^{m \times n}$, $\mathbf{s} \getsr \ZZ_q^n$ and $\mathbf{u} \getsr \ZZ_q^m$. Since $\secpar^c \le n \le \poly(\secpar)$, these bounds are the same in $\secpar$: $q \le 2^{\poly(\secpar)}$, $q/p = \secpar^{\omega(1)}$ and $m = \poly(\secpar)$. Decision LWE with $B$-bounded errors implies LWR for $q \ge pB \cdot n^{\omega(1)}$ ([[subexponential-modulus-lwe-to-lwr-bpr12|LWE with sub-exponential ratio ⇒ LWR]]) — [[BPR12 - Pseudorandom Functions and Lattices|BPR12]].
 
 ## Ring LWE
 

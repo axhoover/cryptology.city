@@ -5,7 +5,7 @@ title: "NTRU ⇒ IND-CCA KEM"
 aliases: []
 id: red-ntru-to-kem
 kind: implication
-hypotheses: [ntru-ow-cpa]
+hypotheses: [ntru-hrss-ow-cpa]
 conclusion: ind-cca-kem
 class: unstated
 model: rom
@@ -20,7 +20,7 @@ rationale:
 
 ## Statement
 
-If [[ntru#one-wayness-of-ntru-encryption|NTRU encryption is one-way]], at parameters bounded by $\poly(\secpar)$ at which decryption is perfectly correct, there is an [[key-encapsulation-mechanism#ind-cca-security|IND-CCA-secure]] [[key-encapsulation-mechanism|KEM]] in the quantum random-oracle model: textbook NTRU encryption lifted to a KEM by a generic transform — [[HRSS17 - High-Speed Key Encapsulation from NTRU|HRSS17]].
+If [[ntru#one-wayness-of-ntru-hrss|NTRU-HRSS is one-way]], there is an [[key-encapsulation-mechanism#ind-cca-security|IND-CCA-secure]] [[key-encapsulation-mechanism|KEM]] in the quantum random-oracle model: NTRU-HRSS lifted to a KEM by a generic transform — [[HRSS17 - High-Speed Key Encapsulation from NTRU|HRSS17]]. The transform hashes the message to the encryption randomness, the shared key and an additional hash appended to the ciphertext, which allows a proof in the quantum random-oracle model — [[SHRS17 - NTRU-HRSS-KEM|SHRS17]] (Sections 1.1 and 1.10.4).
 
 ## Notes
 

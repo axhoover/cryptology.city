@@ -9,7 +9,8 @@ hypotheses: [qcma]
 conclusion: qma
 class: free
 model: quantum
-source: folklore
+source:
+  - "[[AN02 - Quantum NP - A Survey|AN02]]"
 security-loss: ""
 rationale:
   model: "Both classes are defined by quantum polynomial-time verifiers."
@@ -19,7 +20,7 @@ rationale:
 
 ## Statement
 
-$\classQCMA \subseteq \classQMA$: every [[quantum-classical-merlin-arthur|QCMA]] proof system becomes a [[quantum-merlin-arthur|QMA]] proof system when the verifier first measures the witness register in the computational basis — folklore.
+$\classQCMA \subseteq \classQMA$: every [[quantum-classical-merlin-arthur|QCMA]] proof system becomes a [[quantum-merlin-arthur|QMA]] proof system when the verifier first measures the witness register in the computational basis — [[AN02 - Quantum NP - A Survey|AN02]] (Claim 1).
 
 ## Sketch
 

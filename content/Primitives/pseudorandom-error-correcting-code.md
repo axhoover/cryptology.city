@@ -88,7 +88,7 @@ is negligible — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]] (arXiv v1, Defi
 
 ## Ideal PRC
 
-An **ideal PRC** is one for which, with $k \gets \Gen(1^\secpar)$, oracle access to $(\Enc_k, \Dec_k)$ is computationally indistinguishable from oracle access to an ideal functionality. Its encoder returns a fresh uniformly random $n$-bit string on every query. Its decoder returns $m$ on any string within Hamming distance $\varepsilon n$ of a string the encoder returned on input $m$, and $\bot$ on every other string. The adversary never receives $k$. Ideal security implies pseudorandomness, soundness and adaptive robustness against efficient channels — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]].
+A PRC is **ideal $\delta$-robust** if for all efficient $\calA$, the probabilities that $\calA$ outputs $1$ given oracle access to $(\Enc_k, \Dec_k)$, for $k \gets \Gen(1^\secpar)$, and given oracle access to an ideal functionality differ by a negligible amount. The ideal encoder answers each query $m$ with a fresh uniform $c \in \bits^n$ and records $(m, c)$. The ideal decoder answers a query $x$ with a random $m$ such that some recorded pair $(m, c)$ has $\mathrm{wt}(x \oplus c) \le \delta n$, and with $\bot$ if there is none. The adversary never receives $k$ — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]] (arXiv v1, Definition 5). Ideal security subsumes pseudorandomness, soundness and adaptive robustness — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]] (arXiv v1, Section 2.4). As an object, an **ideal PRC** denotes a PRC as in the base object (pseudorandom, sound and $\varepsilon$-robust for some constant $\varepsilon > 0$) that is in addition ideal $\delta$-robust for some constant $\delta > 0$; as with adaptive robustness, the game bounds only efficient adversaries, so $\varepsilon$-robustness is a separate requirement. A secret-key single-bit PRC that is adaptively $\delta$-robust yields an ideal $\delta$-robust PRC with linear information rate, with no further assumption — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]] (arXiv v1, Theorem 3).
 
 ## Zero-bit PRC
 
@@ -102,17 +102,18 @@ As an object, a **substitution-robust zero-bit PRC** denotes a family $(\mathsf{
 
 - PRCs were introduced in [[CG24 - Pseudorandom Error-Correcting Codes|CG24]] motivated by undetectable watermarking of AI-generated content
 - [[zero-bit-prc-to-watermarking-cg24|Substitution-robust zero-bit PRC ⇒ Substring-complete watermarking]] — [[CG24 - Pseudorandom Error-Correcting Codes|CG24]]
+- With encoding noise of fixed weight $\eta n$ in place of Bernoulli noise, the zero-bit public-key PRC of [[CG24 - Pseudorandom Error-Correcting Codes|CG24]] is adaptively $\delta$-robust for every constant $\delta \in (0, 1/2)$, and a single-bit variant built from two such codes for every constant $\delta \in (0, 1/4)$, in a public-key game that implies the game of [[#Adaptive robustness]]. The parameters set $\eta = 1/4 - \delta/2$ and $\eta = 1/8 - \delta/2$ respectively, with $d = \Omega(\log^2 n)$ columns in each generator matrix; the zero-bit code is pseudorandom under exact LPN, the variant with noise of fixed weight, whose hardness is polynomially related to that of LPN with the same secret dimension and noise rate — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]] (arXiv v1, Theorems 1 and 2, Corollaries 7 and 9, §4.1, §4.2 and Fact 4.1). No zero-bit PRC is adaptively robust beyond $1/2$, and no single-bit PRC beyond $1/4$ — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]] (§1.1).
 - Secret-key PRCs admit no black-box robust combiner, even one required to be secure only when all but one candidate PRC is secure — [[DKRR26 - On Robust Combiners for Pseudorandom Codes and PKE with Pseudorandom Ciphertexts|DKRR26]]
 - [[subexponential-lpn-to-prc-cg24|Polylogarithmic-dimension LPN ⇒ PRC]] and [[lwe-to-zero-bit-prc-cg24|Polylogarithmic-dimension LPN ⇒ Substitution-robust zero-bit PRC]] — [[CG24 - Pseudorandom Error-Correcting Codes|CG24]]
 
-<!-- BEGIN GENERATED participates-in 61f4b2aee59b -->
+<!-- BEGIN GENERATED participates-in f9018583ab4d -->
 
 ## Participates in
 
 **Builds on Pseudorandom error-correcting code**
 
 - [[adaptive-robustness-to-prc|Adaptive robustness ⇒ PRC]] (via [[pseudorandom-error-correcting-code#adaptive-robustness|Adaptive robustness]])
-- [[prc-to-ske-cg24|PRC ⇒ SKE]]
+- [PRC ⇒ IND\$-CPA-secure SKE](prc-to-ske-cg24)
 - [[substitution-robust-zero-bit-prc-to-zero-bit-prc|Substitution-robust zero-bit PRC ⇒ Zero-bit PRC]] (via [[pseudorandom-error-correcting-code#substitution-robust-zero-bit-prc|Substitution-robust zero-bit PRC]])
 - [[zero-bit-prc-to-trapdoor-pseudorandom-generators|Zero-bit PRC ⇒ Trapdoor pseudorandom generators]] (via [[pseudorandom-error-correcting-code#zero-bit-prc|Zero-bit PRC]])
 - [[zero-bit-prc-to-watermarking-cg24|Substitution-robust zero-bit PRC ⇒ Substring-complete watermarking]] (via [[pseudorandom-error-correcting-code#substitution-robust-zero-bit-prc|Substitution-robust zero-bit PRC]])

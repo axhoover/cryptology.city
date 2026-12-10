@@ -79,7 +79,7 @@ is negligible.
 
 ### Knowledge-of-secret-key model
 
-Unforgeability as in the plain public-key model, except that the adversary may use a public key other than $\pk^*$, in a signing session or in its output, only after registering it with the coins of $\KeyGen$ that produce it, so that the challenger knows the matching secret key. The requirement that every adversarial key be registered together with its secret key is the knowledge-of-secret-key (KOSK) assumption of [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]], under which [[Bol03 - Threshold Signatures, Multisignatures and Blind Signatures Based on the Gap-Diffie-Hellman-Group Signature Scheme|Bol03]] proves its multisignature secure.
+Unforgeability as in the plain public-key model, except that the adversary may use a public key other than $\pk^*$, in a signing session or in its output, only after registering it with the coins of $\KeyGen$ that produce it, so that the challenger knows the matching secret key. As in the registered-key model of [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]], $\calR$ is a multiset: a key occurring $k$ times in a multiset of keys must have been registered $k$ times, and $\pk^*$, which $\calR$ holds once from the start, $k - 1$ times. The requirement that every adversarial key be registered together with its secret key is the knowledge-of-secret-key (KOSK) assumption, under which [[Bol03 - Threshold Signatures, Multisignatures and Blind Signatures Based on the Gap-Diffie-Hellman-Group Signature Scheme|Bol03]] proves its multisignature secure; [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]] credit its formalization to Bol03 and model it as key registration in which the registrant sends its secret key.
 
 ```pseudocode
 \begin{algorithm}
@@ -113,7 +113,7 @@ The scheme is **unforgeable in the KOSK model** if for all efficient $\calA$, $\
 
 ### Proof-of-possession model
 
-The scheme has two further algorithms, $\PopProve(\pp, \sk, \pk) \to \pi$ and a deterministic $\PopVrfy(\pp, \pk, \pi) \to b$, with $\PopVrfy(\pp, \pk, \PopProve(\pp, \sk, \pk)) = 1$ for every key pair $\KeyGen$ outputs. Unforgeability is as in the KOSK game, except that the adversary also receives $\pi^* \gets \PopProve(\pp, \sk^*, \pk^*)$ and registers a key by presenting a proof of possession (POP) for it, which the challenger checks with $\PopVrfy$. This is the registered-key model of [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]] instantiated with a POP.
+The scheme has two further algorithms, $\PopProve(\pp, \sk, \pk) \to \pi$ and a deterministic $\PopVrfy(\pp, \pk, \pi) \to b$, with $\PopVrfy(\pp, \pk, \PopProve(\pp, \sk, \pk)) = 1$ for every key pair $\KeyGen$ outputs. Unforgeability is as in the KOSK game, except that the adversary registers a key by presenting a proof of possession (POP) for it, which the challenger checks with $\PopVrfy$; the adversary receives $\pk^*$ but no POP for it. This is the registered-key model of [[RY07 - The Power of Proofs-of-Possession Securing Multiparty Signatures against Rogue-Key Attacks|RY07]] instantiated with a POP, except that RY07 also let signing sessions use unregistered keys, so security in their game implies security in this one.
 
 ```pseudocode
 \begin{algorithm}
@@ -147,7 +147,7 @@ MuSig without the commitment round: signer $i$ sends $R_i$ directly and then $s_
 
 Signing takes two rounds, and the first can run before the message is known. Signer $i$ samples $r_{i,1}, \ldots, r_{i,\nu} \getsr \ZZ_p$ and sends $R_{i,j} = g^{r_{i,j}}$ for $j \in [\nu]$. With $R_j = \prod_i R_{i,j}$, $b = H_{\mathrm{non}}(\tilde X, (R_1, \ldots, R_\nu), m)$, $R = \prod_j R_j^{b^{j-1}}$ and $c = H_{\mathrm{sig}}(\tilde X, R, m)$, it sends $s_i = \sum_j r_{i,j} b^{j-1} + c a_i x_i \bmod p$, and $s = \sum_i s_i$ — [[NRS21 - MuSig2 Simple Two-Round Schnorr Multi-signatures|NRS21]]. With $\nu = 1$ this is two-round MuSig. The scheme is proved secure in the random-oracle model with $\nu = 4$, and in the combination of the [[algebraic-group-model|algebraic group model]] and the random-oracle model with $\nu = 2$ — [[NRS21 - MuSig2 Simple Two-Round Schnorr Multi-signatures|NRS21]]. As an object, MuSig2 denotes the scheme with $\nu = 4$, unforgeable in the plain public-key model.
 
-<!-- BEGIN GENERATED participates-in ec5e569784b3 -->
+<!-- BEGIN GENERATED participates-in f1b4e3e11529 -->
 
 ## Participates in
 
@@ -168,7 +168,7 @@ Signing takes two rounds, and the first can run before the message is known. Sig
 - [[omdl-to-musig2-nrs21|OMDL ⇒ MuSig2]] (via [[multi-signature#musig2|MuSig2]])
 - [[prime-order-dlog-to-musig-mpsw19|DLOG ⇒ MuSig]] (via [[multi-signature#musig|MuSig]])
 - [[type-1-pairing-and-cdh-to-multi-signature-kosk-bol03|Type 1 pairing + CDH ⇒ Multi-signatures in the KOSK model (Boldyreva)]] (via [[multi-signature#knowledge-of-secret-key-model|Knowledge-of-secret-key model]])
-- [[type-1-pairing-and-cdh-to-multi-signature-pop-ry07|Type 1 pairing + CDH ⇒ Multi-signatures with proofs of possession]] (via [[multi-signature#proof-of-possession-model|Proof-of-possession model]])
+- [[type-1-pairing-and-cdh-to-multi-signature-pop-ry07|co-CDH ⇒ Multi-signatures with proofs of possession]] (via [[multi-signature#proof-of-possession-model|Proof-of-possession model]])
 
 **Barriers**
 

@@ -499,6 +499,19 @@
    "unlisted": false
   },
   {
+   "id": "anonymous-pke-cca2-security",
+   "kind": "variant",
+   "type": "primitive",
+   "page": "content/Primitives/public-key-encryption.md",
+   "slug": "public-key-encryption",
+   "graphSlug": "Primitives/public-key-encryption",
+   "anchor": "#ik-cca",
+   "of": "pke",
+   "title": "IK-CCA",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "anonymous-public-key-encryption",
    "kind": "variant",
    "type": "primitive",
@@ -5900,6 +5913,19 @@
    ]
   },
   {
+   "id": "ntru-hrss-ow-cpa",
+   "kind": "variant",
+   "type": "assumption",
+   "page": "content/Assumptions/ntru.md",
+   "slug": "ntru",
+   "graphSlug": "Assumptions/ntru",
+   "anchor": "#one-wayness-of-ntru-hrss",
+   "of": "ntru",
+   "title": "One-wayness of NTRU-HRSS",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "ntru-ow-cpa",
    "kind": "variant",
    "type": "assumption",
@@ -6035,6 +6061,19 @@
    "anchor": "#k-out-of-n-ot",
    "of": "ot",
    "title": "$k$-out-of-$n$ OT",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
+   "id": "one-per-period-forward-secure-signature",
+   "kind": "variant",
+   "type": "primitive",
+   "page": "content/Primitives/forward-secure-signature.md",
+   "slug": "forward-secure-signature",
+   "graphSlug": "Primitives/forward-secure-signature",
+   "anchor": "#one-signature-per-period",
+   "of": "forward-secure-signature",
+   "title": "One signature per period",
    "aliases": [],
    "unlisted": false
   },
@@ -7435,6 +7474,19 @@
    "title": "$q$-DLOG",
    "aliases": [],
    "unlisted": false
+  },
+  {
+   "id": "q-sdh-with-isomorphism",
+   "kind": "variant",
+   "type": "assumption",
+   "page": "content/Assumptions/q-strong-diffie-hellman.md",
+   "slug": "q-strong-diffie-hellman",
+   "graphSlug": "Assumptions/q-strong-diffie-hellman",
+   "anchor": "#q-sdh-with-an-isomorphism",
+   "of": "q-strong-diffie-hellman",
+   "title": "q-SDH with an isomorphism",
+   "aliases": [],
+   "unlisted": true
   },
   {
    "id": "q-strong-diffie-hellman",
@@ -10551,6 +10603,19 @@
    "unlisted": false
   },
   {
+   "id": "weak-owp",
+   "kind": "variant",
+   "type": "primitive",
+   "page": "content/Primitives/one-way-permutation.md",
+   "slug": "one-way-permutation",
+   "graphSlug": "Primitives/one-way-permutation",
+   "anchor": "#weak-one-way-permutations",
+   "of": "owp",
+   "title": "Weak one-way permutations",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "weak-prf",
    "kind": "variant",
    "type": "primitive",
@@ -11247,6 +11312,60 @@
    "slug": "anonymous-ibe-unbounded-identities-to-anonymous-ibe",
    "graphSlug": "Reductions/anonymous-ibe-unbounded-identities-to-anonymous-ibe",
    "title": "Anonymous IBE for arbitrary-length identities ⇒ Anonymous IBE"
+  },
+  {
+   "id": "red-anonymous-pke-cca2-security-to-anonymous-public-key-encryption",
+   "kind": "implication",
+   "hypotheses": [
+    "anonymous-pke-cca2-security"
+   ],
+   "conclusion": "anonymous-public-key-encryption",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "tight — the adversary and its advantage are unchanged",
+   "rationale": {
+    "class": "The construction is the identity on the scheme, and the reduction runs each CPA or IK-CPA adversary once, unchanged."
+   },
+   "status": "draft",
+   "page": "content/Reductions/anonymous-pke-cca2-security-to-anonymous-public-key-encryption.md",
+   "slug": "anonymous-pke-cca2-security-to-anonymous-public-key-encryption",
+   "graphSlug": "Reductions/anonymous-pke-cca2-security-to-anonymous-public-key-encryption",
+   "title": "CCA key-hiding PKE ⇒ Key-hiding PKE"
+  },
+  {
+   "id": "red-anonymous-pke-cca2-security-to-pke-cca2-security",
+   "kind": "implication",
+   "hypotheses": [
+    "anonymous-pke-cca2-security"
+   ],
+   "conclusion": "pke-cca2-security",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "none",
+   "rationale": {
+    "class": "The construction is the identity on the scheme, and the reduction forwards any CCA adversary unchanged."
+   },
+   "status": "draft",
+   "page": "content/Reductions/anonymous-pke-cca2-security-to-pke-cca2-security.md",
+   "slug": "anonymous-pke-cca2-security-to-pke-cca2-security",
+   "graphSlug": "Reductions/anonymous-pke-cca2-security-to-pke-cca2-security",
+   "title": "CCA key-hiding PKE ⇒ CCA-secure PKE"
   },
   {
    "id": "red-anonymous-public-key-encryption-to-pke-cpa-security",
@@ -12338,7 +12457,7 @@
    "kind": "implication",
    "hypotheses": [
     "pairing-with-isomorphism",
-    "q-strong-diffie-hellman",
+    "q-sdh-with-isomorphism",
     "decisional-linear"
    ],
    "conclusion": "cpa-anonymous-group-signature",
@@ -12534,6 +12653,7 @@
     "standard"
    ],
    "source": [
+    "[[IR89 - Limits on the provable consequences of one-way permutations|IR89]]",
     "[[BKR00 - The Security of the Cipher Block Chaining Message Authentication Code|BKR00]]"
    ],
    "via": [
@@ -15485,7 +15605,7 @@
     "jls21-common-prime-assumptions",
     "subexponential-prg-in-nc0"
    ],
-   "conclusion": "io",
+   "conclusion": "subexponential-io",
    "class": "free",
    "model": "standard",
    "models": [
@@ -15504,7 +15624,7 @@
    "page": "content/Reductions/ddh-and-lpn-and-lwe-and-nc1-prg-to-io-jls21.md",
    "slug": "ddh-and-lpn-and-lwe-and-nc1-prg-to-io-jls21",
    "graphSlug": "Reductions/ddh-and-lpn-and-lwe-and-nc1-prg-to-io-jls21",
-   "title": "Sub-exponential SXDH + LWE + LPN + NC0-PRG ⇒ iO"
+   "title": "Sub-exponential SXDH + LWE + LPN + NC0-PRG ⇒ Sub-exponentially secure iO"
   },
   {
    "id": "red-ddh-and-sparse-learning-parity-with-noise-to-somewhat-homomorphic-encryption-she-chkv25",
@@ -15714,7 +15834,8 @@
     "standard"
    ],
    "source": [
-    "[[PW08 - Lossy trapdoor functions and their applications|PW08]]"
+    "[[PW08 - Lossy trapdoor functions and their applications|PW08]]",
+    "folklore"
    ],
    "via": [],
    "heuristic": false,
@@ -17872,7 +17993,7 @@
    "hypotheses": [
     "factoring-blum-integers"
    ],
-   "conclusion": "claw-free-permutations",
+   "conclusion": "claw-free-trapdoor-permutations",
    "class": "fully-black-box",
    "model": "standard",
    "models": [
@@ -17891,7 +18012,7 @@
    "page": "content/Reductions/factoring-blum-integers-to-claw-free-permutations-gmr88.md",
    "slug": "factoring-blum-integers-to-claw-free-permutations-gmr88",
    "graphSlug": "Reductions/factoring-blum-integers-to-claw-free-permutations-gmr88",
-   "title": "Factoring ⇒ Claw-free permutations (GMR)"
+   "title": "Factoring ⇒ Claw-free TDP (GMR)"
   },
   {
    "id": "red-factoring-blum-integers-to-forward-secure-signature-bm99",
@@ -17900,7 +18021,7 @@
     "factoring-blum-integers"
    ],
    "conclusion": "forward-secure-signature",
-   "class": "unstated",
+   "class": "fully-black-box",
    "model": "rom",
    "models": [
     "rom"
@@ -17912,8 +18033,9 @@
     "[[fiat-shamir-heuristic|Fiat–Shamir]]"
    ],
    "heuristic": false,
-   "securityLoss": "",
+   "securityLoss": "factor $q_H (T+1)$ and a square root: a forger running in time $t$ with $q_S$ signing queries, in an experiment making $q_H$ random-oracle queries in all, has advantage at most $q_H (T+1) \\left(2^{-\\ell} + \\sqrt{2 \\ell T \\varepsilon}\\right) + 4 q_S q_H / 2^k$, where $\\varepsilon$ is the maximum probability of factoring a random $k$-bit Blum integer in time $2t + O(k^3 + k^2 \\ell \\log T)$",
    "rationale": {
+    "class": "The scheme uses only arithmetic modulo the sampled Blum integer, and the reduction runs the forger only as an oracle, programming the random oracle and rewinding the forger to two signatures with different challenges for one commitment to factor N.",
     "model": "The hash function that derives the Fiat-Shamir challenge from the commitment, the period and the message is modelled as a random oracle."
    },
    "status": "draft",
@@ -19020,6 +19142,35 @@
    "title": "GGM with preprocessing ⇒ DLOG"
   },
   {
+   "id": "red-goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12",
+   "kind": "implication",
+   "hypotheses": [
+    "goppa-code-indistinguishability",
+    "lpn",
+    "strong-one-time-signature"
+   ],
+   "conclusion": "pke-cca2-security",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[DDMN12 - A CCA2 Secure Variant of the McEliece Cryptosystem|DDMN12]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "additive: a strong one-time forging probability, one Goppa-distinguishing advantage per challenge public key from a hybrid over the κ keys, and one LPN-distinguishing advantage",
+   "rationale": {
+    "class": "The scheme calls the one-time signature and McEliece key generation and decoding only as oracles, and the reductions to strong one-time unforgeability, to Goppa code indistinguishability and to LPN each run the CCA adversary once as an oracle."
+   },
+   "status": "draft",
+   "page": "content/Reductions/goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12.md",
+   "slug": "goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12",
+   "graphSlug": "Reductions/goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12",
+   "title": "Goppa code indistinguishability + LPN + strong OTS ⇒ CCA-secure PKE"
+  },
+  {
    "id": "red-group-range-oprf-to-oprf",
    "kind": "implication",
    "hypotheses": [
@@ -19079,7 +19230,7 @@
    "hypotheses": [
     "cpa-anonymous-group-signature"
    ],
-   "conclusion": "pke-cpa-security",
+   "conclusion": "perfectly-correct-pke-cpa-security",
    "class": "fully-black-box",
    "model": "standard",
    "models": [
@@ -20345,7 +20496,7 @@
    "heuristic": false,
    "securityLoss": "tight: the reduction preserves the advantage exactly",
    "rationale": {
-    "class": "The construction calls the identity-based signature scheme's Setup, Extract, Sign and Vrfy only as oracles with one identity hardwired, and the reduction runs the forger unchanged as an oracle."
+    "class": "The construction calls the identity-based signature scheme's Setup, Extract, Sign and Vrfy, and its algorithm that outputs an identity and two messages, only as oracles, and the reduction runs the forger only as an oracle."
    },
    "status": "draft",
    "page": "content/Reductions/identity-based-signature-to-ds.md",
@@ -20733,6 +20884,33 @@
    "title": "Injective OWF ⇒ Statistically binding COM"
   },
   {
+   "id": "red-injective-one-way-function-to-strong-one-time-signature",
+   "kind": "implication",
+   "hypotheses": [
+    "injective-one-way-function"
+   ],
+   "conclusion": "strong-one-time-signature",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "a factor 2ℓ, from guessing which of the 2ℓ key slots the forgery opens",
+   "rationale": {
+    "class": "Key generation and verification evaluate the injective function only as an oracle, and the reduction runs any forger once as an oracle, planting its inversion challenge at a random key slot."
+   },
+   "status": "draft",
+   "page": "content/Reductions/injective-one-way-function-to-strong-one-time-signature.md",
+   "slug": "injective-one-way-function-to-strong-one-time-signature",
+   "graphSlug": "Reductions/injective-one-way-function-to-strong-one-time-signature",
+   "title": "Injective OWF ⇒ Strong one-time signature (Lamport)"
+  },
+  {
    "id": "red-injective-one-way-function-to-three-round-non-malleable-commitment-gr19",
    "kind": "implication",
    "hypotheses": [
@@ -20981,7 +21159,7 @@
    "id": "red-io-to-witness-encryption",
    "kind": "implication",
    "hypotheses": [
-    "io"
+    "sampler-io"
    ],
    "conclusion": "witness-encryption",
    "class": "fully-black-box",
@@ -20996,7 +21174,7 @@
    "heuristic": false,
    "securityLoss": "none: the reduction forwards the adversary's guess",
    "rationale": {
-    "class": "Encryption obfuscates a fixed circuit through the obfuscator, used as an oracle, and the reduction runs any adversary against the witness encryption once as an oracle."
+    "class": "Encryption obfuscates a fixed circuit through the obfuscator, used as an oracle, and the reduction runs any adversary against the witness encryption once as an oracle, as the distinguisher for the sampler that outputs the pair of circuits with the statement."
    },
    "status": "draft",
    "page": "content/Reductions/io-to-witness-encryption.md",
@@ -21241,6 +21419,33 @@
    "slug": "katz-wang-signature-to-ds",
    "graphSlug": "Reductions/katz-wang-signature-to-ds",
    "title": "Katz–Wang signatures ⇒ DS"
+  },
+  {
+   "id": "red-ke-to-distributional-owf",
+   "kind": "implication",
+   "hypotheses": [
+    "ke"
+   ],
+   "conclusion": "distributional-owf",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "one inverter call: an inverter at average statistical distance δ from a uniform preimage gives an eavesdropper with advantage at least 1/2 − 2ε − δ, for ε the correctness error",
+   "rationale": {
+    "class": "The function runs both parties' algorithms on its input coins, using the protocol only as an oracle, and one fixed reduction runs any inverter once as an oracle and reruns A's algorithm on the coins it returns."
+   },
+   "status": "draft",
+   "page": "content/Reductions/ke-to-distributional-owf.md",
+   "slug": "ke-to-distributional-owf",
+   "graphSlug": "Reductions/ke-to-distributional-owf",
+   "title": "KE ⇒ Distributional OWF"
   },
   {
    "id": "red-ke-to-multi-party-key-exchange",
@@ -21540,6 +21745,34 @@
    "slug": "length-flexible-additively-homomorphic-encryption-to-polylog-cpir-lip05",
    "graphSlug": "Reductions/length-flexible-additively-homomorphic-encryption-to-polylog-cpir-lip05",
    "title": "Length-flexible additively homomorphic encryption ⇒ PIR with polylogarithmic communication (Lipmaa)"
+  },
+  {
+   "id": "red-length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf",
+   "kind": "implication",
+   "hypotheses": [
+    "length-halving-second-preimage-resistance",
+    "compression-function-prf"
+   ],
+   "conclusion": "same-width-spr-and-prf",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "a factor $c$ for second-preimage resistance and a factor $q m^2 c$ for pseudorandomness against $q$ queries, for hash width $m$ and PRF width $c$: the second-preimage reduction plants its challenge in one of $c$ blocks, and the PRF bound is GGM's factor $q\\ell$ with $\\ell = mc$ times $m$ for a hybrid over the $m$ seeds of the length-doubling PRG, each step a distinguisher making two queries",
+   "rationale": {
+    "class": "The construction calls the hash family and the compression function only as oracles, and each reduction plants its challenge at a uniformly chosen position and runs any adversary once as an oracle."
+   },
+   "status": "draft",
+   "page": "content/Reductions/length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf.md",
+   "slug": "length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf",
+   "graphSlug": "Reductions/length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf",
+   "title": "Length-halving SPR hash + Compression-function PRF ⇒ Same-width SPR hash and PRF"
   },
   {
    "id": "red-length-halving-second-preimage-resistance-to-second-preimage-resistance",
@@ -22644,7 +22877,7 @@
     "quantum"
    ],
    "source": [
-    "folklore"
+    "[[AN02 - Quantum NP - A Survey|AN02]]"
    ],
    "via": [],
    "heuristic": false,
@@ -23233,6 +23466,35 @@
    "slug": "multi-party-key-exchange-to-ke",
    "graphSlug": "Reductions/multi-party-key-exchange-to-ke",
    "title": "Multi-party key exchange ⇒ KE"
+  },
+  {
+   "id": "red-multi-party-nike-to-non-interactive-key-exchange",
+   "kind": "implication",
+   "hypotheses": [
+    "multi-party-nike"
+   ],
+   "conclusion": "non-interactive-key-exchange",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [
+    "[[hardcore-predicate|Goldreich–Levin]]"
+   ],
+   "heuristic": false,
+   "securityLoss": "polynomial: a key distinguisher with advantage α yields, through the Goldreich–Levin decoder, an algorithm that outputs the λ role-1 keys with probability polynomial in α and 1/(λL), up to an additive λε + 2^{−λ}, and the hybrid over the copies turns probability a into a two-party distinguisher with advantage at least (a − 2^{−λ})/2",
+   "rationale": {
+    "class": "The NIKE calls Setup, Publish and KeyDer only as oracles, and one fixed reduction runs any key distinguisher as an oracle inside the Goldreich–Levin decoder and the hybrid over the copies, generating the other copies with Publish and KeyDer."
+   },
+   "status": "draft",
+   "page": "content/Reductions/multi-party-nike-to-non-interactive-key-exchange.md",
+   "slug": "multi-party-nike-to-non-interactive-key-exchange",
+   "graphSlug": "Reductions/multi-party-nike-to-non-interactive-key-exchange",
+   "title": "Multiparty NIKE ⇒ NIKE"
   },
   {
    "id": "red-multi-party-nike-to-three-party-nike",
@@ -24154,7 +24416,7 @@
    "id": "red-ntru-to-kem",
    "kind": "implication",
    "hypotheses": [
-    "ntru-ow-cpa"
+    "ntru-hrss-ow-cpa"
    ],
    "conclusion": "ind-cca-kem",
    "class": "unstated",
@@ -25152,7 +25414,7 @@
     "owf"
    ],
    "conclusion": "four-message-zk-argument",
-   "class": "unstated",
+   "class": "free",
    "model": "standard",
    "models": [
     "standard"
@@ -25163,6 +25425,9 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "class": "The protocol runs zero-knowledge arguments on Cook–Levin formulas stating that the verifier's images have preimages under the one-way function, NP statements about the function's circuit, so the construction uses the function's code."
+   },
    "status": "draft",
    "page": "content/Reductions/owf-to-four-message-zk-argument-bjy97.md",
    "slug": "owf-to-four-message-zk-argument-bjy97",
@@ -25370,7 +25635,7 @@
    "id": "red-owf-to-statistical-zk-argument-nov06",
    "kind": "implication",
    "hypotheses": [
-    "owf"
+    "non-uniform-owf"
    ],
    "conclusion": "statistical-zk-argument",
    "class": "unstated",
@@ -25388,7 +25653,7 @@
    "page": "content/Reductions/owf-to-statistical-zk-argument-nov06.md",
    "slug": "owf-to-statistical-zk-argument-nov06",
    "graphSlug": "Reductions/owf-to-statistical-zk-argument-nov06",
-   "title": "OWF ⇒ Statistical ZK arguments for NP"
+   "title": "Non-uniform OWF ⇒ Statistical ZK arguments for NP"
   },
   {
    "id": "red-owf-to-statistically-hiding-commitment-hr07",
@@ -25448,10 +25713,10 @@
    "id": "red-owf-to-witness-indistinguishable-proof-fs90",
    "kind": "implication",
    "hypotheses": [
-    "owf"
+    "non-uniform-owf"
    ],
    "conclusion": "witness-indistinguishable-proof",
-   "class": "fully-black-box",
+   "class": "unstated",
    "model": "standard",
    "models": [
     "standard"
@@ -25463,22 +25728,22 @@
    "heuristic": false,
    "securityLoss": "polynomial: the hybrid over the parallel repetitions loses a factor of their number, on top of the commitment's loss",
    "rationale": {
-    "class": "The protocol uses the commitment built from the one-way function only as an oracle, and the reduction runs any distinguishing verifier only as an oracle against one repetition at a time."
+    "class": "The protocol uses the commitment, and through it the one-way function, only as oracles, but the witness-indistinguishability reduction hard-wires the instance, both witnesses and the verifier's auxiliary input as non-uniform advice, and the vocabulary has no non-uniform class."
    },
    "status": "draft",
    "page": "content/Reductions/owf-to-witness-indistinguishable-proof-fs90.md",
    "slug": "owf-to-witness-indistinguishable-proof-fs90",
    "graphSlug": "Reductions/owf-to-witness-indistinguishable-proof-fs90",
-   "title": "OWF ⇒ Constant-round WI proofs for NP (Feige–Shamir)"
+   "title": "Non-uniform OWF ⇒ Constant-round WI proofs for NP (Feige–Shamir)"
   },
   {
    "id": "red-owf-to-zkp-ikos07",
    "kind": "implication",
    "hypotheses": [
-    "owf"
+    "non-uniform-owf"
    ],
    "conclusion": "zkp",
-   "class": "fully-black-box",
+   "class": "unstated",
    "model": "standard",
    "models": [
     "standard"
@@ -25490,13 +25755,13 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "class": "The protocol uses Naor's commitment on the HILL generator and the multi-party protocol only as oracles, soundness is statistical, and zero knowledge reduces to commitment hiding through a simulator and a reduction that use the cheating verifier and distinguisher only as oracles."
+    "class": "The protocol uses Naor's commitment on the HILL generator, and through it the one-way function, and the multi-party protocol only as oracles, but zero knowledge holds on every instance in the language, so the reduction to hiding hard-wires the instance and a witness for it, from which it computes the unopened parties' views, as non-uniform advice, and the vocabulary has no non-uniform class."
    },
    "status": "draft",
    "page": "content/Reductions/owf-to-zkp-ikos07.md",
    "slug": "owf-to-zkp-ikos07",
    "graphSlug": "Reductions/owf-to-zkp-ikos07",
-   "title": "OWF ⇒ ZKP (MPC in the head)"
+   "title": "Non-uniform OWF ⇒ ZKP (MPC in the head)"
   },
   {
    "id": "red-owp-to-conp",
@@ -25700,6 +25965,33 @@
    "slug": "owp-to-uowhf-ny89",
    "graphSlug": "Reductions/owp-to-uowhf-ny89",
    "title": "OWP ⇒ UOWHF (Naor–Yung)"
+  },
+  {
+   "id": "red-owp-to-weak-owp",
+   "kind": "implication",
+   "hypotheses": [
+    "owp"
+   ],
+   "conclusion": "weak-owp",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "tight — the permutation and every inverter are unchanged",
+   "rationale": {
+    "class": "The construction is the identity on permutations, and the fixed reduction forwards any inverter unchanged."
+   },
+   "status": "draft",
+   "page": "content/Reductions/owp-to-weak-owp.md",
+   "slug": "owp-to-weak-owp",
+   "graphSlug": "Reductions/owp-to-weak-owp",
+   "title": "OWP ⇒ Weak OWP"
   },
   {
    "id": "red-p-to-bpp",
@@ -27366,7 +27658,7 @@
    "hypotheses": [
     "prc"
    ],
-   "conclusion": "ske",
+   "conclusion": "ind-dollar-cpa-security",
    "class": "fully-black-box",
    "model": "standard",
    "models": [
@@ -27377,15 +27669,15 @@
    ],
    "via": [],
    "heuristic": false,
-   "securityLoss": "CPA advantage at most twice the PRC pseudorandomness advantage (one hybrid per world)",
+   "securityLoss": "none: an IND$-CPA adversary is a pseudorandomness distinguisher with the same advantage",
    "rationale": {
-    "class": "The construction is the identity on the PRC, and the reduction runs any CPA adversary only as an oracle, in one pseudorandomness hybrid per world."
+    "class": "The construction is the identity on the PRC, and the reduction runs the IND$-CPA adversary once, only as an oracle, as a pseudorandomness distinguisher."
    },
    "status": "draft",
    "page": "content/Reductions/prc-to-ske-cg24.md",
    "slug": "prc-to-ske-cg24",
    "graphSlug": "Reductions/prc-to-ske-cg24",
-   "title": "PRC ⇒ SKE"
+   "title": "PRC ⇒ IND$-CPA-secure SKE"
   },
   {
    "id": "red-pre-cca-to-pre",
@@ -29486,7 +29778,7 @@
     "quantum"
    ],
    "source": [
-    "folklore"
+    "[[AN02 - Quantum NP - A Survey|AN02]]"
    ],
    "via": [],
    "heuristic": false,
@@ -30305,6 +30597,36 @@
    "slug": "random-ot-to-ot",
    "graphSlug": "Reductions/random-ot-to-ot",
    "title": "Random OT ⇒ OT"
+  },
+  {
+   "id": "red-recognizable-prime-order-ddh-and-arbitrary-length-crhf-to-anonymous-pke-cca2-security-bbdp01",
+   "kind": "implication",
+   "hypotheses": [
+    "recognizable-prime-order-ddh",
+    "arbitrary-length-crhf"
+   ],
+   "conclusion": "anonymous-pke-cca2-security",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[BBDP01 - Key-Privacy in Public-Key Encryption|BBDP01]]",
+    "[[CS98 - A Practical Public Key Cryptosystem Provably Secure Against Adaptive Chosen Ciphertext Attack|CS98]]",
+    "[[RS04 - Cryptographic Hash-Function Basics Definitions, Implications, and Separations for Preimage Resistance, Second-Preimage Resistance, and Collision Resistance|RS04]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "additive: the IK-CCA advantage is at most twice the DDH advantage plus twice the collision-finding advantage plus (q_d + 2)/2^(λ-3) for q_d decryption queries; the IND-CCA2 loss is that of Cramer–Shoup",
+   "rationale": {
+    "class": "The scheme uses only the group operations and the hash, and BBDP01's DDH distinguisher and collision finder each sample both secret keys themselves and run the IK-CCA adversary once as an oracle, as the Cramer–Shoup reduction does for IND-CCA2."
+   },
+   "status": "draft",
+   "page": "content/Reductions/ddh-and-crhf-to-anonymous-pke-cca2-security-bbdp01.md",
+   "slug": "ddh-and-crhf-to-anonymous-pke-cca2-security-bbdp01",
+   "graphSlug": "Reductions/ddh-and-crhf-to-anonymous-pke-cca2-security-bbdp01",
+   "title": "DDH + CRHF ⇒ CCA key-hiding PKE (Cramer–Shoup)"
   },
   {
    "id": "red-recognizable-prime-order-ddh-to-prime-order-ddh",
@@ -31202,6 +31524,33 @@
    "title": "Same-width SPR hash and PRF ⇒ Length-halving second-preimage resistance"
   },
   {
+   "id": "red-same-width-spr-and-prf-to-one-per-period-forward-secure-signature-bh12",
+   "kind": "implication",
+   "hypotheses": [
+    "same-width-spr-and-prf"
+   ],
+   "conclusion": "one-per-period-forward-secure-signature",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[BH12 - XMSS A Practical Forward Secure Signature Scheme Based on Minimal Security Assumptions (Full Version)|BH12]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "Adv^fs1 ≤ 2^(2h+1)·Adv^prf(F_n; t′ + 2, 2 queries) + 2·max{(2^(h+log ℓ) − 1)·Adv^spr(H_n; t′), 2^h·(Adv^prf(F_n; t′ + ℓ, ℓ queries) + ℓ²w²κ^(w−1)/(1/κ − 2^(−n))·Adv^prf(F_n; t′, 2 queries))}, for forgers running in time t with one signature per period, tree height h = ⌈log₂(T + 1)⌉, ℓ W-OTS chains of Winternitz parameter w, κ the largest number of keys of F_n that collide on one input, and t′ = t + 2^h·t_Sign + t_Vf + t_Kg (BH12, end of the proof of Theorem 4); restricting the 2^h periods to the first T loses nothing",
+   "rationale": {
+    "class": "Forward-secure XMSS calls the hash family and the PRF only as oracles, and the reductions of BH12 and the restriction to the first T periods run any forger only as an oracle while embedding a second-preimage or PRF challenge."
+   },
+   "status": "draft",
+   "page": "content/Reductions/same-width-spr-and-prf-to-one-per-period-forward-secure-signature-bh12.md",
+   "slug": "same-width-spr-and-prf-to-one-per-period-forward-secure-signature-bh12",
+   "graphSlug": "Reductions/same-width-spr-and-prf-to-one-per-period-forward-secure-signature-bh12",
+   "title": "SPR hash + PRF ⇒ Forward-secure signature, one per period (XMSS)"
+  },
+  {
    "id": "red-sampler-io-to-io",
    "kind": "implication",
    "hypotheses": [
@@ -31602,7 +31951,7 @@
    "kind": "implication",
    "hypotheses": [
     "semi-honest-security",
-    "owf"
+    "non-uniform-owf"
    ],
    "conclusion": "mpc",
    "class": "free",
@@ -31623,7 +31972,7 @@
    "page": "content/Reductions/semi-honest-security-and-owf-to-mpc-gmw87.md",
    "slug": "semi-honest-security-and-owf-to-mpc-gmw87",
    "graphSlug": "Reductions/semi-honest-security-and-owf-to-mpc-gmw87",
-   "title": "Semi-honest MPC + OWF ⇒ MPC (GMW compiler)"
+   "title": "Semi-honest MPC + non-uniform OWF ⇒ MPC (GMW compiler)"
   },
   {
    "id": "red-semi-honest-security-to-semi-honest-honest-majority-t-lt-n-over-2",
@@ -34712,7 +35061,7 @@
    "hypotheses": [
     "sxdh"
    ],
-   "conclusion": "ddh",
+   "conclusion": "prime-order-ddh",
    "class": "fully-black-box",
    "model": "standard",
    "models": [
@@ -34731,7 +35080,7 @@
    "page": "content/Reductions/sxdh-to-ddh.md",
    "slug": "sxdh-to-ddh",
    "graphSlug": "Reductions/sxdh-to-ddh",
-   "title": "SXDH ⇒ DDH"
+   "title": "SXDH ⇒ prime-order DDH"
   },
   {
    "id": "red-sxdh-to-structure-preserving-signature-kpw15",
@@ -35469,9 +35818,9 @@
    ],
    "via": [],
    "heuristic": false,
-   "securityLoss": "",
+   "securityLoss": "additive $4q\\varepsilon$ for $q$ phase-2 $\\calE$ queries and correctness error $\\varepsilon$",
    "rationale": {
-    "class": "The construction is the identity on schemes, and the fixed reduction runs the CPA adversary once as an oracle, answering each of its encryption queries by encrypting and querying the decryption-share oracle."
+    "class": "The construction is the identity on schemes, and the fixed reduction runs the CPA adversary once as an oracle, answering each of its encryption queries by encrypting and querying the decryption-share oracle, and stopping with a guess when a phase-2 encryption equals the challenge ciphertext."
    },
    "status": "draft",
    "page": "content/Reductions/tpke-cca-security-to-tpke-cpa-security.md",
@@ -36025,11 +36374,10 @@
    "id": "red-type-1-pairing-and-cdh-to-multi-signature-pop-ry07",
    "kind": "implication",
    "hypotheses": [
-    "type-1-pairing",
-    "cdh"
+    "co-cdh"
    ],
    "conclusion": "multi-signature-pop",
-   "class": "unstated",
+   "class": "fully-black-box",
    "model": "rom",
    "models": [
     "rom"
@@ -36039,12 +36387,16 @@
    ],
    "via": [],
    "heuristic": false,
-   "securityLoss": "",
+   "securityLoss": "factor $\\mathrm{e}(q_S+1)$ in advantage for $q_S$ signing queries",
+   "rationale": {
+    "class": "The construction is a fixed scheme using only group, hash and pairing operations, and the reduction runs the forger once as an oracle, programs both random oracles, and extracts a co-CDH solution from the forgery and the registered proofs of possession.",
+    "model": "The reduction programs the signing hash to embed the challenge and answer signing queries, and the proof-of-possession hash so that each registered proof cancels its key's share of the forgery."
+   },
    "status": "draft",
    "page": "content/Reductions/type-1-pairing-and-cdh-to-multi-signature-pop-ry07.md",
    "slug": "type-1-pairing-and-cdh-to-multi-signature-pop-ry07",
    "graphSlug": "Reductions/type-1-pairing-and-cdh-to-multi-signature-pop-ry07",
-   "title": "Type 1 pairing + CDH ⇒ Multi-signatures with proofs of possession"
+   "title": "co-CDH ⇒ Multi-signatures with proofs of possession"
   },
   {
    "id": "red-type-1-pairing-and-decisional-linear-to-structure-preserving-signature-hj12",
@@ -36699,6 +37051,33 @@
    "title": "Waters signatures ⇒ DS"
   },
   {
+   "id": "red-waters-signature-to-ds-fixed-length",
+   "kind": "implication",
+   "hypotheses": [
+    "waters-signature"
+   ],
+   "conclusion": "ds-fixed-length",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "none",
+   "rationale": {
+    "class": "The construction is the identity on the scheme for every message length, and the reduction forwards any forger unchanged."
+   },
+   "status": "draft",
+   "page": "content/Reductions/waters-signature-to-ds-fixed-length.md",
+   "slug": "waters-signature-to-ds-fixed-length",
+   "graphSlug": "Reductions/waters-signature-to-ds-fixed-length",
+   "title": "Waters signatures ⇒ DS for fixed-length messages"
+  },
+  {
    "id": "red-weak-owf-to-distributional-owf",
    "kind": "implication",
    "hypotheses": [
@@ -36751,6 +37130,61 @@
    "slug": "weak-owf-to-owf-yao82a",
    "graphSlug": "Reductions/weak-owf-to-owf-yao82a",
    "title": "Weak OWF ⇒ OWF (Yao)"
+  },
+  {
+   "id": "red-weak-owp-to-owp-gilvz90",
+   "kind": "implication",
+   "hypotheses": [
+    "weak-owp"
+   ],
+   "conclusion": "owp",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[GILVZ90 - Security Preserving Amplification of Hardness|GILVZ90]]",
+    "[[Gol98 - Foundations of Cryptography Working Draft of Chapter 2 Computational Difficulty|Gol98]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "security preserving: the input grows from n to O(n) bits, and an inverter running in time ε(n)²T(n)/poly(n) with success probability at least ε(n) gives an inverter for f running in time T(n) that fails with probability at most 1/p(n); the constants depend on p",
+   "rationale": {
+    "class": "F evaluates f only as an oracle between the steps of an explicit expander, and the reduction inverts f by placing its challenge at a uniform point of a random walk and running any inverter for F only as an oracle."
+   },
+   "status": "draft",
+   "page": "content/Reductions/weak-owp-to-owp-gilvz90.md",
+   "slug": "weak-owp-to-owp-gilvz90",
+   "graphSlug": "Reductions/weak-owp-to-owp-gilvz90",
+   "title": "Weak OWP ⇒ OWP (expander walks)"
+  },
+  {
+   "id": "red-weak-owp-to-owp-yao82a",
+   "kind": "implication",
+   "hypotheses": [
+    "weak-owp"
+   ],
+   "conclusion": "owp",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Yao82a - Theory and Applications of Trapdoor Functions|Yao82a]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "polynomial: the input grows from n to n²p(n) bits, and the inverter for π makes polynomially many calls to the inverter for Π",
+   "rationale": {
+    "class": "Π evaluates π only as an oracle on independent blocks, and the reduction inverts π by planting its challenge in a random block of the input of any inverter for Π, which it runs only as an oracle."
+   },
+   "status": "draft",
+   "page": "content/Reductions/weak-owp-to-owp-yao82a.md",
+   "slug": "weak-owp-to-owp-yao82a",
+   "graphSlug": "Reductions/weak-owp-to-owp-yao82a",
+   "title": "Weak OWP ⇒ OWP (direct product)"
   },
   {
    "id": "red-weak-prf-to-leakage-resilient-stream-cipher-pie09",
@@ -38466,6 +38900,35 @@
    "title": "No tight simple reduction from non-interactive assumptions to Waters signatures"
   },
   {
+   "id": "bar-np-to-bqp-bbbv97",
+   "hypotheses": [
+    "np"
+   ],
+   "conclusion": "bqp",
+   "class": "relativizing",
+   "consequences": [
+    {
+     "kind": "contradiction",
+     "target": "",
+     "class": "relativizing"
+    }
+   ],
+   "strength": "unconditional",
+   "conditionalOn": [],
+   "circumventedBy": [],
+   "source": [
+    "[[BBBV97 - Strengths and Weaknesses of Quantum Computing|BBBV97]]"
+   ],
+   "rationale": {
+    "class": "BBBV97 give an oracle relative to which NP is not contained in BQP, which rules out exactly the relativizing proofs of the inclusion (by the partial order, every fully-black-box one too) and says nothing about non-relativizing ones."
+   },
+   "status": "draft",
+   "page": "content/Barriers/no-np-to-bqp-bbbv97.md",
+   "slug": "no-np-to-bqp-bbbv97",
+   "graphSlug": "Barriers/no-np-to-bqp-bbbv97",
+   "title": "No relativizing reduction from NP to BQP"
+  },
+  {
    "id": "bar-np-to-cpir-lv15",
    "hypotheses": [
     "np"
@@ -39385,11 +39848,12 @@
    ],
    "circumventedBy": [],
    "source": [
+    "[[BS06 - Non-Malleable Encryption Equivalence between Two Notions, and an Indistinguishability-based Characterization|BS06]]",
     "[[BDPR98 - Relations Among Notions of Security for Public-Key Encryption Schemes|BDPR98]]"
    ],
    "rationale": {
     "class": "The counterexample refutes the identity map (NM-CPA security of a scheme implying IND-CCA1 security of the same scheme) and does not rule out building an IND-CCA1-secure scheme from an NM-CPA-secure one by another construction.",
-    "strength": "BDPR98 prove the separation assuming an NM-CPA-secure scheme exists; without one, the identity-map implication holds vacuously."
+    "strength": "BS06 state the separation assuming an NM-CPA-secure scheme exists; without one, the identity-map implication holds vacuously."
    },
    "status": "draft",
    "page": "content/Barriers/no-pke-nm-cpa-security-to-pke-cca1-security-bdpr98.md",

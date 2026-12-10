@@ -71,10 +71,6 @@ $$
 
 — [[GHJS25 - Public-Key Encryption from Planted Clique and Noisy k-LIN Over Expanders|GHJS25]] (arXiv v1, Conjectures 1.1 and 4.1), who write the size bound as $n^{O((\log n)^\alpha)}$. The left-hand side is $\Adv^{\mathrm{pc}}_{n,\lceil n^\delta \rceil,\calA}$, reading $n^\delta$ as $\lceil n^\delta \rceil$. The conjecture is stated in the graph size $n$, not in a security parameter; the size bound $n^{O((\log n)^\alpha)} = 2^{O((\log n)^{1+\alpha})}$ exceeds every polynomial in $n$ and is below $2^{n^\epsilon}$ for every $\epsilon > 0$. It is stated for one $\delta$ against adversaries of size $n^{O((\log n)^\alpha)}$, while the base assumption quantifies every $\delta \in (0, 1/2)$ against polynomial-size adversaries, so neither contains the other by definition. GHJS25 take $n = 2^{(\log \secpar)^{1/(1+\alpha)}}$, so that adversaries of size $\poly(\secpar)$ have size $n^{O((\log n)^\alpha)}$, build a public-key bit encryption scheme with constant distinguishing advantage, and amplify it to a semantically secure one — [[GHJS25 - Public-Key Encryption from Planted Clique and Noisy k-LIN Over Expanders|GHJS25]].
 
-## Standard planted clique ($k = \Theta(\sqrt{n})$)
-
-The most-studied regime takes $k = c\sqrt{n}$ for a constant $c$. Polynomial-time algorithms find the clique for every constant $c > 0$ — [[AKS98 - Finding a Large Hidden Clique in a Random Graph|AKS98]]. This $\sqrt{n}$ threshold is widely believed to be the computational barrier and has been used as an average-case hardness assumption in complexity theory and statistics.
-
 ## Planted dense subgraph
 
 Planted dense subgraph generalizes planted clique: a random $k$-vertex subgraph with edge density $q > 1/2$ is embedded in $G(n,1/2)$. The distinguishing threshold depends on the signal-to-noise ratio $(q-1/2)^2/(q(1-q))$; planted clique is the special case $q = 1$.
@@ -82,7 +78,7 @@ Planted dense subgraph generalizes planted clique: a random $k$-vertex subgraph 
 # Attacks
 
 - **Spectral**: For $k = \Omega(\sqrt{n})$, the top eigenvector of $\mathbf{G} - \tfrac{1}{2}\mathbf{J}$ (where $\mathbf{J}$ is the all-ones matrix) concentrates on $S$, enabling detection and recovery in polynomial time — [[AKS98 - Finding a Large Hidden Clique in a Random Graph|AKS98]]
-- **Degree threshold**: Vertices in the planted clique have expected degree $\tfrac{n-1}{2} + \tfrac{k-1}{2}$ versus $\tfrac{n-1}{2}$ for unplanted vertices; thresholding on degree finds $S$ when $k = \Omega(\sqrt{n \log n})$ — Kučera, _Expected complexity of graph partitioning problems_ (Discrete Applied Mathematics, 1995)
+- **Degree threshold**: Vertices in the planted clique have expected degree $\tfrac{n-1}{2} + \tfrac{k-1}{2}$ versus $\tfrac{n-1}{2}$ for unplanted vertices; the $k$ vertices of highest degree are $S$ with high probability when $k \ge c_0\sqrt{n \log n}$ for a sufficiently large constant $c_0$ — [[Kuc95 - Expected complexity of graph partitioning problems|Kuc95]]
 
 <!-- BEGIN GENERATED participates-in fbeffaa94c46 -->
 

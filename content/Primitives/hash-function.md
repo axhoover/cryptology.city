@@ -131,7 +131,13 @@ $y = f(x)$, is at least $1/p(n)$ —
 [[IL89 - One-way Functions are Essential for Complexity Based Cryptography|IL89]].
 The inverter receives $1^n$, as in $\Game^{\mathrm{pr}}$; without it a constant
 $f$ qualifies, since an inverter given only $f(x)$ runs in time polynomial in
-$|f(x)|$ and cannot output $n$ bits — standard.
+$|f(x)|$ and cannot output $n$ bits — standard. A keyed family $\hash$ is
+read as the function $f(r, s) := (k, \hash(k, x))$ on the coins of its
+samplers, where $k := \KeyGen(1^\secpar; r)$ and $x \in \calD$ is sampled with
+coins $s$, padded so that $n := |r| + |s| \ge \secpar$ determines $\secpar$,
+and $n$ ranges over these lengths. An inverter of $f$ that outputs $(r', s')$
+gives the input sampled with coins $s'$, a preimage of $\hash(k, x)$ under $k$,
+so $f$ is one-way, or weakly one-way, when $\hash$ is — standard.
 [[owf-to-distributional-owf|Every one-way function is distributionally one-way]]
 — folklore; conversely,
 [[distributional-owf-to-owf-il89|distributional one-way functions yield one-way functions]]
@@ -188,7 +194,11 @@ write it down — [[Rog06 - Formalizing Human Ignorance|Rog06]]. Against uniform
 adversaries no key is needed: Rog06 defines collision resistance of an unkeyed
 family indexed by its output length (Section 8), and states results about a
 single unkeyed function as explicitly given reductions to finding its
-collisions. TODO: attribute the keyed definition (Dam87 is unread).
+collisions. [[Rog06 - Formalizing Human Ignorance|Rog06]] (Appendix A) recalls
+the keyed, asymptotic definition, a collection of collision-free hash
+functions, as given by Damgård in
+[[Dam87 - Collision Free Hash Functions and Public Key Signature Schemes|Dam87]].
+TODO: confirm the definition in Dam87, which is unread.
 
 Collision resistance requires $m(\secpar) = \omega(\log \secpar)$. Otherwise
 there is a constant $c$ with $2^{m(\secpar)} \le \secpar^c$ for infinitely many
@@ -359,7 +369,13 @@ width $m$ and a compression-function PRF of width $c \ne m$ each meet their own
 definitions, but a tree that hashes pairs of $c$-bit PRF outputs with a
 function on $2m$-bit inputs is not defined. For $m = 2\secpar$ and
 $c = 2\secpar + 1$, two $c$-bit values give $4\secpar + 2$ bits where the hash
-takes $4\secpar$ — standard. Each component meets its own definition
+takes $4\secpar$ — standard. Both widths can be raised to $mc$: $c$ copies of
+the hash under one key, applied blockwise, form a length-halving family of
+width $mc$, and the GGM construction over the length-doubling PRG that runs the
+PRF under $m$ independent keys on two fixed inputs gives a compression-function
+PRF with key, input and output length $mc$
+([[length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf|Length-halving SPR hash + Compression-function PRF ⇒ Same-width SPR hash and PRF]])
+— folklore. Each component meets its own definition
 ([[same-width-spr-and-prf-to-length-halving-second-preimage-resistance|Same-width SPR hash and PRF ⇒ Length-halving second-preimage resistance]],
 [[same-width-spr-and-prf-to-compression-function-prf|Same-width SPR hash and PRF ⇒ Compression-function PRF]])
 — folklore. XMSS uses its keyed functions at one width
@@ -492,7 +508,7 @@ TODO: definition and game.
 
 - Whether one-way functions imply collision-resistant hash functions is open. No relativizing construction exists, even from one-way permutations ([[no-owp-to-crhf-sim98|No relativizing reduction from OWP to CRHF]]) — [[Sim98 - Finding Collisions on a One-Way Street Can Secure Hash Functions Be Based on General Assumptions|Sim98]].
 
-<!-- BEGIN GENERATED participates-in 4aa87b3e4980 -->
+<!-- BEGIN GENERATED participates-in be4cea7ae14b -->
 
 ## Participates in
 
@@ -529,6 +545,7 @@ TODO: definition and game.
 - [[hash-function-to-secret-key-pir-sk-pir-bm26|OWF ⇒ Secret-Key PIR (SK-PIR)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[hash-function-to-zkp-gmw91|Non-uniform OWF ⇒ ZKP]] (via [[hash-function#one-wayness-against-non-uniform-adversaries|One-wayness against non-uniform adversaries]])
 - [[io-and-owf-to-multi-party-nike-bz14|iO + OWF ⇒ Multiparty NIKE (Boneh–Zhandry)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
+- [[length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf|Length-halving SPR hash + Compression-function PRF ⇒ Same-width SPR hash and PRF]] (via [[hash-function#length-halving-second-preimage-resistance|Length-halving second-preimage resistance]])
 - [[length-halving-second-preimage-resistance-to-second-preimage-resistance|Length-halving second-preimage resistance ⇒ Second-preimage resistance]] (via [[hash-function#length-halving-second-preimage-resistance|Length-halving second-preimage resistance]])
 - [[non-uniform-owf-to-owf|Non-uniform OWF ⇒ OWF]] (via [[hash-function#one-wayness-against-non-uniform-adversaries|One-wayness against non-uniform adversaries]])
 - [[ot-and-owf-to-ot-extension-bea96|OT + OWF ⇒ OT extension (Beaver)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
@@ -545,17 +562,19 @@ TODO: definition and game.
 - [[owf-to-prg-hill99|OWF ⇒ PRG]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[owf-to-prs-jls18|Quantum-secure OWF ⇒ PRS]] (via [[hash-function#quantum-secure-one-wayness|Quantum-secure one-wayness]])
 - [[owf-to-owsg|Quantum-secure OWF ⇒ OWSG]] (via [[hash-function#quantum-secure-one-wayness|Quantum-secure one-wayness]])
-- [[owf-to-statistical-zk-argument-nov06|OWF ⇒ Statistical ZK arguments for NP]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
+- [[owf-to-statistical-zk-argument-nov06|Non-uniform OWF ⇒ Statistical ZK arguments for NP]] (via [[hash-function#one-wayness-against-non-uniform-adversaries|One-wayness against non-uniform adversaries]])
 - [[owf-to-statistically-hiding-commitment-hr07|OWF ⇒ Statistically hiding COM (Haitner–Reingold)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[owf-to-uowhf-rom90|OWF ⇒ UOWHF (Rompel)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
-- [[owf-to-witness-indistinguishable-proof-fs90|OWF ⇒ Constant-round WI proofs for NP (Feige–Shamir)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
-- [[owf-to-zkp-ikos07|OWF ⇒ ZKP (MPC in the head)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
+- [[owf-to-witness-indistinguishable-proof-fs90|Non-uniform OWF ⇒ Constant-round WI proofs for NP (Feige–Shamir)]] (via [[hash-function#one-wayness-against-non-uniform-adversaries|One-wayness against non-uniform adversaries]])
+- [[owf-to-zkp-ikos07|Non-uniform OWF ⇒ ZKP (MPC in the head)]] (via [[hash-function#one-wayness-against-non-uniform-adversaries|One-wayness against non-uniform adversaries]])
 - [[post-quantum-owf-to-nonadaptive-post-quantum-ds-ac12|Quantum-secure OWF ⇒ Nonadaptive post-quantum DS]] (via [[hash-function#quantum-secure-one-wayness|Quantum-secure one-wayness]])
 - [[quantum-secure-owf-to-owf|Quantum-secure OWF ⇒ OWF]] (via [[hash-function#quantum-secure-one-wayness|Quantum-secure one-wayness]])
+- [[ddh-and-crhf-to-anonymous-pke-cca2-security-bbdp01|DDH + CRHF ⇒ CCA key-hiding PKE (Cramer–Shoup)]] (via [[hash-function#arbitrary-length-collision-resistance|Arbitrary-length collision resistance]])
 - [[same-width-spr-and-prf-to-compression-function-prf|Same-width SPR hash and PRF ⇒ Compression-function PRF]] (via [[hash-function#same-width-spr-hash-and-prf|Same-width SPR hash and PRF]])
 - [[same-width-spr-and-prf-to-length-halving-second-preimage-resistance|Same-width SPR hash and PRF ⇒ Length-halving second-preimage resistance]] (via [[hash-function#same-width-spr-hash-and-prf|Same-width SPR hash and PRF]])
+- [[same-width-spr-and-prf-to-one-per-period-forward-secure-signature-bh12|SPR hash + PRF ⇒ Forward-secure signature, one per period (XMSS)]] (via [[hash-function#same-width-spr-hash-and-prf|Same-width SPR hash and PRF]])
 - [[second-preimage-resistance-to-weak-owf-rs04|Second-preimage resistance ⇒ Weak OWF]] (via [[hash-function#second-preimage-resistance|Second-preimage resistance]])
-- [[semi-honest-security-and-owf-to-mpc-gmw87|Semi-honest MPC + OWF ⇒ MPC (GMW compiler)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
+- [[semi-honest-security-and-owf-to-mpc-gmw87|Semi-honest MPC + non-uniform OWF ⇒ MPC (GMW compiler)]] (via [[hash-function#one-wayness-against-non-uniform-adversaries|One-wayness against non-uniform adversaries]])
 - [[size-verifiable-owf-to-owf|Size-verifiable OWF ⇒ OWF]] (via [[hash-function#size-verifiable-one-wayness|Size-verifiable one-wayness]])
 - [[snark-and-crhf-to-fully-succinct-snark-bcct13|SNARK + CRHF ⇒ Fully succinct SNARK (bootstrapping)]] (via [[hash-function#collision-resistance|Collision resistance]])
 - [[snark-to-nizk|Sublinear SNARG + OWF ⇒ NIZK argument]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
@@ -594,7 +613,9 @@ TODO: definition and game.
 - [[injective-one-way-function-to-owf|Injective OWF ⇒ OWF]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[injective-one-way-function-to-uowhf-yglw15|Injective OWF ⇒ UOWHF]] (via [[hash-function#target-collision-resistance-universal-one-wayness|Target collision resistance (universal one-wayness)]])
 - [[io-and-np-not-in-io-bpp-to-owf-kmnpry14|iO + NP ⊄ io-BPP ⇒ OWF]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
+- [[ke-to-distributional-owf|KE ⇒ Distributional OWF]] (via [[hash-function#distributional-one-wayness|Distributional one-wayness]])
 - [[kt-mild-average-case-hardness-to-owf-lp20|Mild average-case hardness of Kᵗ ⇔ OWF]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
+- [[length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf|Length-halving SPR hash + Compression-function PRF ⇒ Same-width SPR hash and PRF]] (via [[hash-function#same-width-spr-hash-and-prf|Same-width SPR hash and PRF]])
 - [[length-halving-second-preimage-resistance-to-second-preimage-resistance|Length-halving second-preimage resistance ⇒ Second-preimage resistance]] (via [[hash-function#second-preimage-resistance|Second-preimage resistance]])
 - [[lossy-trapdoor-function-to-crhf-pw08|Highly lossy TDF ⇒ CRHF]] (via [[hash-function#collision-resistance|Collision resistance]])
 - [[module-sis-to-crhf|Module-SIS ⇒ CRHF]] (via [[hash-function#collision-resistance|Collision resistance]])

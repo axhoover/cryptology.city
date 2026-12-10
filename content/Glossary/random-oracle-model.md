@@ -95,7 +95,7 @@ In the _quantum random oracle model (QROM)_, every party gets a uniformly random
 
 - [[oblivious-interactive-hash-function|OIHFs]] can be constructed from random oracles, and a standard-model OIHF implies [[oblivious-transfer|OT]] by a non-black-box reduction that is not defined for OIHFs using a random oracle — [[BH26 - How to Steal Oblivious Transfer from Minicrypt|BH26]].
 
-<!-- BEGIN GENERATED participates-in 33c1d74710ca -->
+<!-- BEGIN GENERATED participates-in c87519e0a4f8 -->
 
 ## Participates in
 
@@ -168,6 +168,6 @@ In the _quantum random oracle model (QROM)_, every party gets a uniformly random
 - [[tdp-to-ds-br93|TDP ⇒ DS (full-domain hash, random oracle model)]]
 - [[tdp-to-fixed-ring-ring-signature-rst01|TDP over bit strings ⇒ Ring signatures with fixed-ring unforgeability (Rivest–Shamir–Tauman)]]
 - [[type-1-pairing-and-cdh-to-multi-signature-kosk-bol03|Type 1 pairing + CDH ⇒ Multi-signatures in the KOSK model (Boldyreva)]]
-- [[type-1-pairing-and-cdh-to-multi-signature-pop-ry07|Type 1 pairing + CDH ⇒ Multi-signatures with proofs of possession]]
+- [[type-1-pairing-and-cdh-to-multi-signature-pop-ry07|co-CDH ⇒ Multi-signatures with proofs of possession]]
 
 <!-- END GENERATED participates-in -->

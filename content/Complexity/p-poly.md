@@ -29,11 +29,9 @@ See the complexity zoo entry [here](https://complexityzoo.net/Complexity_Zoo:P#p
 
 ## Relevance to cryptography
 
-Non-uniform security is the standard model in modern cryptography. When we say a scheme is secure against all polynomial-time adversaries, we typically mean against all polynomial-size circuits (P/poly adversaries), not just uniform PPT algorithms. This matters because:
+A [[uniform-and-non-uniform-adversaries|non-uniform adversary]] is a family of polynomial-size circuits, the model of computation of $\classPpoly$; a uniform adversary is a $\PPT$ machine. Security against all non-uniform adversaries implies security against all uniform ones, and a uniform black-box reduction proves a theorem under both readings — standard. Pages on this site write _for all efficient $\calA$_ without fixing either reading, and a page that needs one states it ([[uniform-and-non-uniform-adversaries#which-notion-this-site-uses|uniform and non-uniform adversaries]]).
 
-- Security reductions are often stated in the non-uniform setting.
-- One-way functions secure against non-uniform adversaries imply $\classNP \not\subseteq \classPpoly$, since inverting a one-way function is an $\classNP$ search problem — folklore.
-- PRG constructions that fool $\classPpoly$ are strictly stronger than those that fool only uniform algorithms.
+[[hash-function#one-wayness-against-non-uniform-adversaries|One-way functions secure against non-uniform adversaries]] exist only if $\classNP \not\subseteq \classPpoly$: polynomial-size circuits deciding the $\classNP$ language of [[owf-to-np|preimage prefixes]] invert the function on every image by prefix search — folklore.
 
 <!-- BEGIN GENERATED participates-in cde6fbbdc1db -->
 

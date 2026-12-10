@@ -188,7 +188,7 @@ Two instances are **partners** if one is an initiator and the other a responder,
 
 ### Key indistinguishability
 
-The adversary controls all communication through the $\mathsf{Send}$, $\mathsf{Reveal}$ and $\mathsf{Test}$ oracles of [[BR93a - Entity Authentication and Key Distribution|BR93a]], and learns long-term keys through a $\mathsf{Corrupt}$ oracle as in [[BPR00 - Authenticated Key Exchange Secure against Dictionary Attacks|BPR00]]:
+The adversary controls all communication through the $\mathsf{Send}$, $\mathsf{Reveal}$ and $\mathsf{Test}$ oracles of [[BR93a - Entity Authentication and Key Distribution|BR93a]], whose model has no corruption query, and learns long-term keys through the $\mathsf{Corrupt}$ oracle of [[BPR00 - Authenticated Key Exchange Secure against Dictionary Attacks|BPR00]] in its weak-corruption form, which returns a party's long-term key but not the states of its instances:
 
 - $\mathsf{Send}(U, i, M)$ delivers the message $M$ to $\Pi^i_U$ and returns the instance's reply and whether it has accepted or rejected; the message $(\mathsf{start}, V)$ starts $\Pi^i_U$ as an initiator with intended peer $V$, and any other first message starts it as a responder;
 - $\mathsf{Reveal}(U, i)$ returns the session key of $\Pi^i_U$ if it has accepted;
@@ -232,7 +232,7 @@ $$
 
 is negligible.
 
-As a node, AKE denotes a protocol, with $\KeyGen$ and the instances PPT, that is correct, as defined above, and secure in the key-indistinguishability game; mutual authentication, forward secrecy, KCI resistance and SK-security in the CK and eCK models are separate notions.
+As a node, AKE denotes a protocol, with $\KeyGen$ and the instances PPT, that is correct, as defined above, and secure in the key-indistinguishability game; mutual authentication, forward secrecy, KCI resistance and SK-security in the CK and eCK models are separate notions. [[BR93a - Entity Authentication and Key Distribution|BR93a]] require a secure AKE to provide mutual authentication as well, while [[BPR00 - Authenticated Key Exchange Secure against Dictionary Attacks|BPR00]], as here, take key indistinguishability with implicit authentication as the basic goal.
 
 ### Mutual authentication
 
@@ -260,7 +260,7 @@ is negligible.
 
 ### Forward secrecy
 
-$\Pi$ has **forward secrecy** (or _perfect_ forward secrecy) if it remains secure when freshness allows $\mathsf{Corrupt}(U)$ and $\mathsf{Corrupt}(V)$ after the tested instance $\Pi^i_U$ has accepted: long-term keys leaked later do not expose earlier session keys. It has **weak forward secrecy** if this holds whenever $\Pi^i_U$ moreover has a partner, so that the adversary did not actively interfere with the session — a notion introduced by [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. In a two-message protocol whose initiator sends only an ephemeral value $X = g^x$, such as HMQV, the adversary can send its own $X$ in $U$'s name, let $V$ accept, corrupt $U$, and compute $V$'s session key as $U$ would: such protocols have at most weak forward secrecy — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]].
+$\Pi$ has **forward secrecy** (or _perfect_ forward secrecy) if it remains secure when freshness allows $\mathsf{Corrupt}(U)$ and $\mathsf{Corrupt}(V)$ after the tested instance $\Pi^i_U$ has accepted: long-term keys leaked later do not expose earlier session keys. It has **weak forward secrecy** if this holds whenever $\Pi^i_U$ moreover has a partner, so that the adversary did not actively interfere with the session. In the weak forward secrecy of [[BPR00 - Authenticated Key Exchange Secure against Dictionary Attacks|BPR00]], a tested instance that received a $\mathsf{Send}$ query and had no partner when it terminated is not fresh once some party has been corrupted. In a two-message protocol whose initiator sends only an ephemeral value $X = g^x$, such as HMQV, the adversary can send its own $X$ in $U$'s name, let $V$ accept, corrupt $U$, and compute $V$'s session key as $U$ would: such protocols have at most weak forward secrecy — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]].
 
 $\Pi$ resists **key-compromise impersonation** (KCI) if it remains secure when freshness allows $\mathsf{Corrupt}(U)$ at any time: $\sk_U$ does not let the adversary impersonate other parties to $U$.
 
@@ -337,7 +337,7 @@ $$
 \Adv^{\mathrm{mnike}}_{\Pi,\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{mnike}}_{\Pi,\calA}(\secpar) = 1\right] - 1\right|
 $$
 
-is negligible. As a node, multiparty NIKE denotes, for every polynomial $N = N(\secpar) \ge 2$, an $N$-party NIKE that is $(1-\varepsilon)$-correct for a negligible function $\varepsilon(\secpar)$ and secure. For $N = 2$ and a $\mathsf{Publish}$ that ignores $i$, the syntax is that of a two-party [[#Non-interactive key exchange (NIKE)|NIKE]]. [[indistinguishability-obfuscation|iO]] and [[hash-function#preimage-resistance-one-wayness|one-way functions]] give multiparty NIKE, for every polynomial $N$ fixed in advance and without trusted setup ([[io-and-owf-to-multi-party-nike-bz14|iO + OWF ⇒ Multiparty NIKE (Boneh–Zhandry)]]) — [[BZ14 - Multiparty Key Exchange, Efficient Traitor Tracing, and More from Indistinguishability Obfuscation|BZ14]].
+is negligible. As a node, multiparty NIKE denotes, for every polynomial $N = N(\secpar) \ge 2$, an $N$-party NIKE that is $(1-\varepsilon)$-correct for a negligible function $\varepsilon(\secpar)$ and secure. For $N = 2$ and a $\mathsf{Publish}$ that ignores $i$, the syntax is that of a two-party [[#Non-interactive key exchange (NIKE)|NIKE]]; in general, every multiparty NIKE gives a two-party NIKE, by letting each party publish messages for both roles and a nonce that decides its role, repeating $\secpar$ times and taking a Goldreich–Levin bit of the keys ([[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]]) — folklore. [[indistinguishability-obfuscation|iO]] and [[hash-function#preimage-resistance-one-wayness|one-way functions]] give multiparty NIKE, for every polynomial $N$ fixed in advance and without trusted setup ([[io-and-owf-to-multi-party-nike-bz14|iO + OWF ⇒ Multiparty NIKE (Boneh–Zhandry)]]) — [[BZ14 - Multiparty Key Exchange, Efficient Traitor Tracing, and More from Indistinguishability Obfuscation|BZ14]].
 
 ### Three-party NIKE
 
@@ -351,12 +351,13 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 - In the [[random-oracle-model|random oracle model]], [[merkle-puzzles|Merkle's puzzles]] is a key agreement in which each honest party makes $n$ oracle queries and every eavesdropper that recovers the key with constant probability makes $\Omega(n^2)$ queries ([[rom-to-merkle-puzzles-mer78|ROM ⇒ Merkle puzzles]]) — [[Mer78 - Secure Communications Over Insecure Channels|Mer78]]. The quadratic gap is optimal, so no random-oracle key agreement is secure against eavesdroppers making polynomially many queries ([[no-rom-to-ke-hmo-19|No reduction from ROM to KE]]) — [[BM09 - Merkle Puzzles Are Optimal An O(n2)-Query Attack on Any Key Exchange from a Random Oracle|BM09]].
 - [[lwe-to-pke-reg05|LWE with polynomial ratio ⇒ CPA-secure PKE (Regev)]]
 - [[pke-to-ke|PKE ⇒ KE]]
-- [[BCK98 - A Modular Approach to the Design and Analysis of Authentication and Key Exchange Protocols|BCK98]] define the authenticated-links and unauthenticated-links models and **authenticators**, compilers that turn a protocol secure in the first into one secure in the second; they build authenticators from [[digital-signature|signatures]], from [[public-key-encryption|public-key encryption]] and from pre-shared MAC keys, and apply them to Diffie–Hellman key exchange.
+- [[ke-to-distributional-owf|KE ⇒ Distributional OWF]]
+- [[BCK98 - A Modular Approach to the Design and Analysis of Authentication and Key Exchange Protocols|BCK98]] define the authenticated-links and unauthenticated-links models and **authenticators**, compilers that turn a protocol secure in the first into one secure in the second; they build authenticators from [[digital-signature|signatures]], from [[public-key-encryption|public-key encryption]] secure against chosen-ciphertext attacks together with a [[message-authentication-code|MAC]], and from a key exchange secure in the unauthenticated-links model whose keys serve as MAC keys. With each party erasing its exponent once the key is computed, the Diffie–Hellman protocol in the subgroup of order $(p-1)/2$ of $\ZZ_p^*$, for a safe prime $p$, emulates their ideal key-exchange process in the authenticated-links model under [[decisional-diffie-hellman|DDH]] in that subgroup, so its compilations with the signature- and encryption-based authenticators do so in the unauthenticated-links model — [[BCK98 - A Modular Approach to the Design and Analysis of Authentication and Key Exchange Protocols|BCK98]].
 - In the SIGMA ("SIGn-and-MAc") protocols of [[Kra03 - SIGMA The SIGn-and-MAc Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols|Kra03]], the parties exchange Diffie–Hellman values $g^x$ and $g^y$; each signs both values and MACs its own identity under a key derived from $g^{xy}$, from which the session key is also derived. SIGMA underlies the signature-based key exchange of IKE — [[Kra03 - SIGMA The SIGn-and-MAc Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols|Kra03]]. [[CK02 - Security Analysis of IKE's Signature-based Key-Exchange Protocol|CK02]] prove SIGMA and IKE's signature-based protocols SK-secure in the [[#Canetti–Krawczyk model|CK model]], adapted to sessions whose peer is learned during the run, under [[decisional-diffie-hellman|DDH]] and the security of the signature scheme, the MAC and the key derivation.
 - HMQV, a hashed variant of the MQV protocol of [[LMQSV03 - An Efficient Protocol for Authenticated Key Agreement|LMQSV03]], is a two-message protocol: $A$, with static key pair $(a, g^a)$, sends $X = g^x$, and $B$, with $(b, g^b)$, sends $Y = g^y$; with $d = \bar H(X, B)$ and $e = \bar H(Y, A)$, both compute $\sigma = (Y g^{be})^{x + da} = (X g^{ad})^{y + eb}$ and the session key $H(\sigma)$ — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. As originally posted, with $H$ and $\bar H$ modeled as random oracles, HMQV was claimed secure in the CK model under [[computational-diffie-hellman|CDH]], with some further properties under the gap Diffie–Hellman assumption and [[knowledge-of-exponent|KEA1]] — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. That claim fails for the protocol as stated, which does not check that $X$, $Y$ and the static public keys lie in the intended prime-order group; the revised [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]] requires each party to verify that the Diffie–Hellman values it receives are non-identity elements of that group, and its security claims are for this validated protocol. [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]] also gives attacks on MQV in the CK model.
 - [[Men05 - Another look at HMQV|Men05]] gives attacks on the unvalidated HMQV in the CK model that recover a victim's static secret key, by sending elements of small order and enumerating the revealed session keys over the small subgroup, and identifies flaws in the original security proof of [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]; it proposes a patched variant, HMQV-1.
 
-<!-- BEGIN GENERATED participates-in 55547f6d6f29 -->
+<!-- BEGIN GENERATED participates-in f194d05a6d2f -->
 
 ## Participates in
 
@@ -364,9 +365,11 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 
 - [[authenticated-key-exchange-ake-to-ke|Authenticated key exchange (AKE) ⇒ KE]] (via [[key-exchange#authenticated-key-exchange-ake|Authenticated key exchange (AKE)]])
 - [[bit-string-key-exchange-to-ke|KE with bit-string keys ⇒ KE]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
+- [[ke-to-distributional-owf|KE ⇒ Distributional OWF]]
 - [[ke-to-multi-party-key-exchange|KE with bit-string keys ⇒ Multi-party key exchange]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
 - [[ke-to-pke-dh76|NIKE ⇒ PKE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
 - [[multi-party-key-exchange-to-ke|Multi-party key exchange ⇒ KE]] (via [[key-exchange#multi-party-key-exchange|Multi-party key exchange]])
+- [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]] (via [[key-exchange#multiparty-non-interactive-key-exchange|Multiparty non-interactive key exchange]])
 - [[multi-party-nike-to-three-party-nike|Multiparty NIKE ⇒ Three-party NIKE]] (via [[key-exchange#multiparty-non-interactive-key-exchange|Multiparty non-interactive key exchange]])
 - [[non-interactive-key-exchange-to-ke|NIKE ⇒ KE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
 - [[three-party-nike-to-ke|Three-party NIKE ⇒ KE]] (via [[key-exchange#three-party-nike|Three-party NIKE]])
@@ -384,6 +387,7 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 - [[ke-to-multi-party-key-exchange|KE with bit-string keys ⇒ Multi-party key exchange]] (via [[key-exchange#multi-party-key-exchange|Multi-party key exchange]])
 - [[kem-to-ke|KEM ⇒ KE with bit-string keys]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
 - [[multi-party-key-exchange-to-ke|Multi-party key exchange ⇒ KE]]
+- [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
 - [[multi-party-nike-to-three-party-nike|Multiparty NIKE ⇒ Three-party NIKE]] (via [[key-exchange#three-party-nike|Three-party NIKE]])
 - [[non-interactive-key-exchange-to-ke|NIKE ⇒ KE]]
 - [[ot-to-ke|OT ⇒ KE]]

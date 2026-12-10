@@ -101,13 +101,29 @@ test("XMSS requires a second-preimage-resistant hash and a PRF at one width", ()
   assert.ok(!xmss.hypotheses.includes("hash-function"));
   assert.deepStrictEqual(xmss.hypotheses, ["same-width-spr-and-prf"]);
   assert.strictEqual(xmss.conclusion, "bounded-stateful-ds");
-  // A hash of one width and a PRF of another, supplied independently, do not
-  // give the same-width pair, so they cannot instantiate XMSS directly.
+  // A hash of one width and a PRF of another, supplied independently, give the
+  // same-width pair only through the width adapter (blockwise hash, GGM over
+  // the PRF at the common width), never by instantiating XMSS directly.
+  const components = [
+    "length-halving-second-preimage-resistance",
+    "compression-function-prf",
+  ];
+  const adapterId =
+    "red-length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf";
+  const adapter = edge(adapterId);
+  assert.deepStrictEqual(
+    [...adapter.hypotheses].sort(),
+    [...components].sort(),
+  );
+  assert.strictEqual(adapter.conclusion, "same-width-spr-and-prf");
+  assert.ok(reaches(components, "same-width-spr-and-prf"));
   assert.ok(
-    !reaches(
-      ["length-halving-second-preimage-resistance", "compression-function-prf"],
-      "same-width-spr-and-prf",
-    ),
+    !closure(
+      reductions.filter((r: any) => r.id !== adapterId),
+      components,
+      { relativizes },
+    ).scopes.has("same-width-spr-and-prf"),
+    "only the width adapter joins the components",
   );
   // The pair gives back each component.
   for (const node of [

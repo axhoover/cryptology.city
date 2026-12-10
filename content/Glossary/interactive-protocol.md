@@ -25,7 +25,7 @@ A **two-party protocol** $\Pi = (\Setup, P_1, P_2)$ consists of:
 
 Each party $P_i$ has private inputs $\mathbf{x}_i$ and private random coins $\rho_i$. The parties exchange messages in sequence according to the protocol specification until both halt.
 
-When $\Setup$ is trivial (no public parameters are needed), we write $\pp = 1^\secpar$ and omit it.
+When $\Setup$ is trivial (no public parameters are needed), $\pp = 1^\secpar$ and is omitted.
 
 ## Execution
 
@@ -35,7 +35,7 @@ $$
 \langle P_1(\pp, \mathbf{x}_1),\, P_2(\pp, \mathbf{x}_2) \rangle \to (\mathsf{out}_1,\, \mathsf{out}_2),
 $$
 
-where $\mathsf{out}_i$ is the output of $P_i$. When we wish to make randomness explicit, we write $P_i(\pp, \mathbf{x}_i;\, \rho_i)$.
+where $\mathsf{out}_i$ is the output of $P_i$; $P_i(\pp, \mathbf{x}_i;\, \rho_i)$ makes the random coins explicit.
 
 ## View
 
@@ -45,7 +45,7 @@ $$
 \View_{P_i} \;=\; (\mathbf{x}_i,~\rho_i,~\mathbf{m}_i),
 $$
 
-where $\mathbf{m}_i = (m_i^{(1)}, m_i^{(2)}, \ldots)$ is the ordered sequence of messages $P_i$ received. The view determines $P_i$'s behavior completely: given $\View_{P_i}$, one can recompute all messages $P_i$ sent and its final output.
+where $\mathbf{m}_i = (m_i^{(1)}, m_i^{(2)}, \ldots)$ is the ordered sequence of messages $P_i$ received. The view and $\pp$ determine $P_i$'s behavior completely: given both, one can recompute all messages $P_i$ sent and its final output.
 
 ## Transcript
 
@@ -74,11 +74,11 @@ Point-to-point channels between every pair that are authenticated, as above, and
 
 ### Broadcast channel
 
-A channel on which a party's message reaches every party, every party knowing that all parties received the same message. Over authenticated channels without setup, a [[byzantine-broadcast|Byzantine broadcast]] protocol emulates it if and only if fewer than a third of the parties are corrupted ([Authenticated channels ⇒ Broadcast against $t < n/3$ (Lamport–Shostak–Pease)](authenticated-channels-to-byzantine-broadcast-t-lt-n-over-3-lsp82); [[no-authenticated-channels-to-byzantine-broadcast-flm85|No reduction from authenticated channels to Byzantine broadcast]]) — [[LSP82 - The Byzantine Generals Problem|LSP82]].
+A channel on which a party's message reaches every party, every party knowing that all parties received the same message. Over authenticated channels without setup and with $n \ge 3$, a [[byzantine-broadcast|Byzantine broadcast]] protocol emulates it if and only if fewer than a third of the parties are corrupted ([Authenticated channels ⇒ Broadcast against $t < n/3$ (Lamport–Shostak–Pease)](authenticated-channels-to-byzantine-broadcast-t-lt-n-over-3-lsp82); [[no-authenticated-channels-to-byzantine-broadcast-flm85|No reduction from authenticated channels to Byzantine broadcast]]) — [[LSP82 - The Byzantine Generals Problem|LSP82]].
 
 ### Correlated randomness
 
-Before the inputs are chosen, a trusted dealer samples $(r_1, \ldots, r_n)$ from a distribution that the protocol specifies, which may depend on $n$, $\secpar$ and the functionality but not on the inputs, and hands $r_i$ to $P_i$ privately; this is the preprocessing model. Random OT correlations — [[Bea95 - Precomputing Oblivious Transfer|Bea95]] — and multiplication triples, sharings of $a$, $b$ and $ab$ for uniform $a, b$, as consumed by the online phases of [[BDOZ11 - Semi-homomorphic Encryption and Multiparty Computation|BDOZ11]] and [[DPSZ12 - Multiparty Computation from Somewhat Homomorphic Encryption|DPSZ12]], are examples. Triples descend from Beaver's circuit randomization, in which the random gate values are prepared within a secret-sharing-based protocol rather than by a dealer — [[Bea91 - Efficient Multiparty Protocols Using Circuit Randomization|Bea91]].
+Before the inputs are chosen, a trusted dealer samples $(r_1, \ldots, r_n)$ from a distribution that the protocol specifies, which may depend on $n$, $\secpar$ and the functionality but not on the inputs, and hands $r_i$ to $P_i$ privately; this is the preprocessing model. Random OT correlations — [[Bea95 - Precomputing Oblivious Transfer|Bea95]] — and multiplication triples, sharings of $a$, $b$ and $ab$ for uniform $a, b$, as consumed by the online phases of [[BDOZ11 - Semi-homomorphic Encryption and Multiparty Computation|BDOZ11]] ([[correlated-randomness-to-uc-mpc-bdoz11|Correlated randomness ⇒ UC MPC]]) and [[DPSZ12 - Multiparty Computation from Somewhat Homomorphic Encryption|DPSZ12]], are examples. Triples descend from Beaver's circuit randomization, in which the random gate values are prepared within a secret-sharing-based protocol rather than by a dealer — [[Bea91 - Efficient Multiparty Protocols Using Circuit Randomization|Bea91]].
 
 <!-- BEGIN GENERATED participates-in 809e534c5095 -->
 

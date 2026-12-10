@@ -54,7 +54,7 @@ $$
 
 It is **$\varepsilon$-fair**, or has **bias** at most $\varepsilon$, if the honest party outputs a bit even when the other party aborts and $\Pr\!\left[\Game^{\mathrm{coin}}_{\calA}(\secpar) = 1\right] \le 1/2 + \varepsilon(\secpar)$ for all efficient $\calA$ and all sufficiently large $\secpar$.
 
-Every protocol on this page, including each variation, is correct as defined under [[#Correctness|Correctness]]; [[#Coin flipping with constant bias|constant-bias]] protocols are moreover perfectly correct, which the constant-bias ⇒ OWF theorem needs — [[BHT14 - Coin Flipping of Any Constant Bias Implies One-Way Functions|BHT14]] (arXiv 2105.01400v1, Remark 2.11). Without correctness, the protocol in which each party outputs its own uniform coin has bias $0$. As an object, coin flipping denotes a correct protocol that is secure with abort.
+Every protocol on this page, including each variation, is correct as defined under [[#Correctness|Correctness]]; [[#Coin flipping with constant bias|constant-bias]] protocols are moreover perfectly correct, as in the constant-bias ⇒ OWF theorem, which still holds when the common bit is $1$ with any constant probability in $(0, 1)$ but whose proof relies critically on the honest parties always agreeing — [[BHT14 - Coin Flipping of Any Constant Bias Implies One-Way Functions|BHT14]] (arXiv 2105.01400v1, Definition 2.9, Remark 2.11). Without correctness, the protocol in which each party outputs its own uniform coin has bias $0$. As an object, coin flipping denotes a correct protocol that is secure with abort.
 
 # Variations
 

@@ -41,13 +41,13 @@ Predicates $b_1, \ldots, b_\ell$ are **simultaneously hardcore** for $f$ if $(f(
 ## Specific hardcore predicates
 
 - **Discrete logarithm.** For a prime $p$ and a generator $g$ of $\ZZ_p^*$, the half-interval predicate $[x \ge (p-1)/2]$ is hardcore for $x \mapsto g^x \bmod p$ on $\{0, \ldots, p-2\}$ if [[discrete-logarithm#dlog-in-the-multiplicative-group-of-a-prime-field|DLOG]] is hard in $\ZZ_p^*$ ([[dlog-to-prg-bm84|DLOG ⇒ PRG]]) — [[BM84 - How to Generate Cryptographically Strong Sequences of Pseudo-Random Bits|BM84]]. The least significant bit of $x$ is not: $x$ is even if and only if $g^x$ is a quadratic residue modulo $p$, which Euler's criterion decides — standard.
-- **RSA and Rabin.** Predicting the least significant bit of $x$ from $(N, e, x^e \bmod N)$ with non-negligible advantage is probabilistic polynomial-time equivalent to inverting RSA, so the least significant bit is hardcore for the RSA function if the [[rsa-assumption|RSA assumption]] holds ([[rsa-to-pke-rsa78|RSA ⇒ CPA-secure PKE]]); the same equivalence holds for the Rabin function $x \mapsto x^2 \bmod N$ on $\QR_N$, for a [[factoring#factoring-blum-integers|Blum integer]] $N$, where squaring is a permutation — [[ACGS88 - RSA and Rabin Functions Certain Parts are as Hard as the Whole|ACGS88]]. Inverting the Rabin function is as hard as [[factoring|factoring]] $N$ ([[factoring-blum-integers-to-tdp-rab79|Factoring ⇒ TDP (Rabin)]]) — [[Rab79 - Digitalized Signatures and Public-Key Functions as Intractable as Factorization|Rab79]].
+- **RSA and Rabin.** Predicting the least significant bit of $x$ from $(N, e, x^e \bmod N)$ with non-negligible advantage is probabilistic polynomial-time equivalent to inverting RSA, so the least significant bit is hardcore for the RSA function if the [[rsa-assumption|RSA assumption]] holds ([[rsa-to-pke-rsa78|RSA ⇒ CPA-secure PKE]]) — [[ACGS88 - RSA and Rabin Functions Certain Parts are as Hard as the Whole|ACGS88]]. For a [[factoring#factoring-blum-integers|Blum integer]] $N$, the _modified Rabin function_ sends each $x$ in the set $M_N$ of elements $x < N/2$ of $\ZZ_N^*$ with Jacobi symbol $\left(\frac{x}{N}\right) = 1$ to whichever of $x^2 \bmod N$ and $N - (x^2 \bmod N)$ is below $N/2$, and permutes $M_N$; inverting it is as hard as [[factoring|factoring]] $N$, as for Rabin's function $x \mapsto x^2 \bmod N$ ([[factoring-blum-integers-to-tdp-rab79|Factoring ⇒ TDP (Rabin)]]) — [[Rab79 - Digitalized Signatures and Public-Key Functions as Intractable as Factorization|Rab79]], [[ACGS88 - RSA and Rabin Functions Certain Parts are as Hard as the Whole|ACGS88]]. Predicting the least significant bit of $x \in M_N$ from its image with non-negligible advantage is again probabilistic polynomial-time equivalent to inverting, so the least significant bit is hardcore for the modified Rabin function if factoring Blum integers is hard — [[ACGS88 - RSA and Rabin Functions Certain Parts are as Hard as the Whole|ACGS88]] (Section 6, Theorem 3 and its corollary).
 
 ## Uses
 
 A hardcore predicate of a [[one-way-permutation|one-way permutation]] gives a [[pseudorandom-generator|PRG]] ([[owp-to-prg-yao82a-gl89|OWP ⇒ PRG]]) — [[BM84 - How to Generate Cryptographically Strong Sequences of Pseudo-Random Bits|BM84]], [[Yao82a - Theory and Applications of Trapdoor Functions|Yao82a]]; a hardcore predicate of a [[trapdoor-permutation|trapdoor permutation]] gives a [[public-key-encryption#cpa-security|CPA-secure PKE]] ([[tdp-to-pke|TDP ⇒ PKE]]) — [[GM84 - Probabilistic encryption|GM84]], [[Yao82a - Theory and Applications of Trapdoor Functions|Yao82a]].
 
-<!-- BEGIN GENERATED participates-in d62d99f4c95f -->
+<!-- BEGIN GENERATED participates-in f837d287ece8 -->
 
 ## Participates in
 
@@ -56,6 +56,7 @@ A hardcore predicate of a [[one-way-permutation|one-way permutation]] gives a [[
 - [[cdh-to-non-interactive-key-exchange-dh76|CDH ⇒ NIKE (Diffie–Hellman with a hard-core bit)]]
 - [[enhanced-trapdoor-permutations-to-ot-gkm-00|Enhanced trapdoor permutations ⇒ OT]]
 - [[factoring-blum-integers-and-uowhf-to-pke-cca2-security-hk09|Factoring + UOWHF ⇒ CCA-secure PKE (Hofheinz–Kiltz)]]
+- [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]]
 - [[owf-to-prg-hill99|OWF ⇒ PRG]]
 - [[owp-to-prg-yao82a-gl89|OWP ⇒ PRG (Blum–Micali–Yao)]]
 - [[subset-sum-to-decision-subset-sum-in96|Subset sum at constant density below one ⇒ Decision subset sum]]

@@ -45,9 +45,32 @@ If soundness holds only against efficient provers (using computational hardness)
 
 ### Zero-knowledge
 
-There exists an efficient simulator $(\Sim_1, \Sim_2)$ where $\Sim_1(1^\secpar) \to (\crs, \td)$ outputs a simulated CRS and trapdoor, and $\Sim_2(\td, x) \to \pi$ simulates proofs, such that real and simulated $(crs, \pi)$ pairs are computationally indistinguishable.
+Zero knowledge is non-adaptive and single-theorem: the statement and witness are fixed before $\crs$ is sampled, and the distinguisher sees one proof. With $R$ the witness relation of $L$ ($x \in L$ iff $R(x, w) = 1$ for some $w$), there is an efficient simulator $(\Sim_1, \Sim_2)$, where $\Sim_1(1^\secpar) \to (\crs, \td)$ outputs a simulated reference string and a trapdoor and $\Sim_2(\td, x) \to \pi$ simulates a proof, for the following game.
 
-TODO: this paragraph does not quantify over the statement $x$ and witness $w$ (fixed before $\crs$, or chosen after seeing it) or over the number of proofs. [[#Adaptively zero-knowledge NIZK for NP|Adaptive single-theorem zero knowledge]] is stated separately; each result that takes this notion as a premise and proves statements that depend on $\crs$ needs the same check.
+```pseudocode
+\begin{algorithm}
+\algname{Game}
+\caption{$\Game^{\mathrm{zk}}_{\mathsf{NIZK},\calA}(\secpar)$}
+\begin{algorithmic}
+\State $(x, w, \stA) \gets \calA(1^\secpar)$
+\Comment{$\calA$ must output $(x, w)$ with $R(x, w) = 1$}
+\State $\crs_0 \gets \Setup(1^\secpar)$; $\pi_0 \gets \Prove(\crs_0, x, w)$
+\State $(\crs_1, \td) \gets \Sim_1(1^\secpar)$; $\pi_1 \gets \Sim_2(\td, x)$
+\State $b \getsr \bits$; $b' \gets \calA(\stA, \crs_b, \pi_b)$
+\Return $[b' = b]$
+\end{algorithmic}
+\end{algorithm}
+```
+
+An adversary is admissible if it always outputs $(x, w)$ with $R(x, w) = 1$; without the constraint $\Prove$ is unspecified on $x \notin L$ while $\Sim_2$ still outputs a proof. A NIZK proof system $\mathsf{NIZK}$ for $R$ is **zero-knowledge** if for all efficient admissible $\calA$,
+
+$$
+\Adv^{\mathrm{zk}}_{\mathsf{NIZK},\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{zk}}_{\mathsf{NIZK},\calA}(\secpar) = 1\right] - 1\right|
+$$
+
+is negligible. [[#Adaptively zero-knowledge NIZK for NP|Adaptive zero knowledge]] lets $\calA$ choose $(x, w)$ after seeing $\crs$.
+
+TODO: [[subexponential-modulus-lwe-and-nizk-argument-for-np-to-two-round-mpc-mw16|LWE + NIZK ⇒ Two-round MPC (Mukherjee–Wichs)]] takes [[#NIZK arguments for NP|NIZK arguments for NP]] as a premise, and its parties prove statements about messages sent after $\crs$ is fixed; check against MW16 whether its proof needs adaptive or multi-theorem zero knowledge. The Sketch of [[nizk-to-zap-dn00|NIZK ⇒ Zaps (Dwork–Naor)]] should show that this notion suffices there: a hybrid over the positions $i$ sets $r := \sigma \oplus \rho_i$ for a challenge reference string $\sigma$ and computes the other proofs honestly.
 
 # Variations
 
@@ -139,14 +162,14 @@ See [[succinct-argument|SNARKs]] for more detail.
 
 ## NIZK in the random oracle model
 
-Via the [[fiat-shamir-heuristic|Fiat-Shamir heuristic]], any [[sigma-protocol|sigma protocol]] with a superpolynomial-size challenge space can be compiled to a NIZK argument in the random oracle model by replacing the verifier's random challenge with a hash of the statement and the prover's commitment ([[fiat-shamir-and-honest-verifier-zk-hvzk-to-nizk|HVZK ⇒ NIZK (Fiat–Shamir)]]) — [[FS86 - How to Prove Yourself Practical Solutions to Identification and Signature Problems|FS86]].
+The [[fiat-shamir-heuristic|Fiat–Shamir transform]] replaces the verifier's random challenge by a hash of the statement and the prover's commitment — [[FS86 - How to Prove Yourself Practical Solutions to Identification and Signature Problems|FS86]]. Applied to a [[sigma-protocol|sigma protocol]] with challenge space $C$ such that $1/|C|$ is negligible and whose commitment has min-entropy $\omega(\log \secpar)$, it yields a NIZK argument in the [[random-oracle-model|random oracle model]] ([[fiat-shamir-and-honest-verifier-zk-hvzk-to-nizk|HVZK ⇒ NIZK (Fiat–Shamir)]]) — standard. The simulator samples a challenge, runs the special honest-verifier simulator on it, and programs the oracle at the statement and the simulated commitment; by the min-entropy bound, an adversary making polynomially many oracle queries has queried that point beforehand only with negligible probability.
 
 # Other results
 
 - [[rsa-to-tdp-rsa78|RSA ⇒ TDP]]
 - [[tdp-to-nizk-bfm88|Doubly enhanced certified TDP ⇒ NIZK]]
 - [[hash-function-and-io-to-nizk-sw14|OWF + iO ⇒ Non-adaptively sound NIZK argument]]
-- [[fiat-shamir-and-honest-verifier-zk-hvzk-to-nizk|HVZK ⇒ NIZK (Fiat–Shamir)]] — [[FS86 - How to Prove Yourself Practical Solutions to Identification and Signature Problems|FS86]]
+- [[fiat-shamir-and-honest-verifier-zk-hvzk-to-nizk|HVZK ⇒ NIZK (Fiat–Shamir)]] — folklore; [[FKMV12 - On the Non-malleability of the Fiat-Shamir Transform|FKMV12]]
 - [[no-fiat-shamir-to-nizk-gk03|No fixed-construction reduction from Fiat-Shamir to NIZK]]
 - [[bdh-to-nizk-gro16|DLIN ⇒ NIZK]]
 - NIZK can be used to convert CPA-secure [[public-key-encryption|PKE]] to CCA-secure PKE — [[BFM88 - Non-interactive zero-knowledge and its applications|BFM88]]

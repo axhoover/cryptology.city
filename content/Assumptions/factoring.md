@@ -93,7 +93,7 @@ For $0 \le \alpha \le 1$ and $c > 0$, write $L_N[\alpha, c] := \exp\!\big((c + o
 - **Moduli $N = p^r q$**, which the assumption above excludes, its moduli being squarefree: for $p$ and $q$ of roughly the same size, the lattice algorithm of Boneh, Durfee and Howgrave-Graham, which adapts [[rsa-assumption#attacks|Coppersmith's method]] to $r$-th power divisors, is faster than ECM when $r \approx (\log p)^{1/2}$ and runs in polynomial time when $r$ is as large as $\log p$ — [[BDHG99 - Factoring N = p^r q for Large r|BDHG99]] (as described by [[HH22 - A Deterministic Algorithm for Finding r-Power Divisors|HH22]], arXiv v1, Sections 1.2 and 1.3). For every $N \ge 2$ and $1 \le r \le \log_2 N$, a deterministic algorithm outputs all positive integers $p$ with $p^r \mid N$ in $O\big(N^{1/(4r)} (\log N)^{10 + \varepsilon} / r^3\big)$ bit operations for every $\varepsilon > 0$, with no heuristic assumption — [[HH22 - A Deterministic Algorithm for Finding r-Power Divisors|HH22]] (arXiv v1, Theorem 1.1).
 - **Quantum**: Shor's algorithm — polynomial time $O((\log N)^3)$ — [[Shor97 - Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer|Shor97]]. See [[fac-to-bqp-shor97|FAC ∈ BQP (Shor)]].
 
-<!-- BEGIN GENERATED participates-in e2c412789f48 -->
+<!-- BEGIN GENERATED participates-in abbb84064d93 -->
 
 ## Participates in
 
@@ -110,7 +110,7 @@ For $0 \le \alpha \le 1$ and $c > 0$, write $L_N[\alpha, c] := \exp\!\big((c + o
 - [[fac-to-tfnp|FAC ⊆ TFNP]]
 - [[factoring-blum-integers-and-uowhf-to-pke-cca2-security-hk09|Factoring + UOWHF ⇒ CCA-secure PKE (Hofheinz–Kiltz)]] (via [[factoring#factoring-blum-integers|Factoring Blum integers]])
 - [[factoring-blum-integers-to-bqp-shor97|Factoring Blum integers ∈ BQP (Shor)]] (via [[factoring#factoring-blum-integers|Factoring Blum integers]])
-- [[factoring-blum-integers-to-claw-free-permutations-gmr88|Factoring ⇒ Claw-free permutations (GMR)]] (via [[factoring#factoring-blum-integers|Factoring Blum integers]])
+- [[factoring-blum-integers-to-claw-free-permutations-gmr88|Factoring ⇒ Claw-free TDP (GMR)]] (via [[factoring#factoring-blum-integers|Factoring Blum integers]])
 - [[factoring-blum-integers-to-forward-secure-signature-bm99|Factoring ⇒ Forward-secure signature (Bellare–Miner)]] (via [[factoring#factoring-blum-integers|Factoring Blum integers]])
 - [[factoring-blum-integers-to-identification-scheme-ffs88|Factoring ⇒ ID (Feige–Fiat–Shamir)]] (via [[factoring#factoring-blum-integers|Factoring Blum integers]])
 - [[factoring-blum-integers-to-pke-cpa-security-bg84|Factoring ⇒ CPA-secure PKE (Blum–Goldwasser)]] (via [[factoring#factoring-blum-integers|Factoring Blum integers]])

@@ -25,7 +25,7 @@ $$
 \Delta\big((x, f(x)),\, (\calA(1^n, f(x)), f(x))\big) \ge 1 - \Adv^{\mathrm{pr}}_{f,\calA}(n) \ge 1/2, \qquad x \getsr \bits^n,
 $$
 
-with $\Delta$ the statistical distance — folklore.
+with $\Delta$ the statistical distance — folklore. For a keyed family, $f$ is its function on the coins of its key and input samplers, which is one-way when the family is ([[hash-function#distributional-one-wayness|Distributional one-wayness]]) — standard.
 
 ## Sketch
 

@@ -9,6 +9,7 @@ id: pke
 variants:
   pke-cca1-security: "#cca1-security"
   anonymous-public-key-encryption: "#key-hiding"
+  anonymous-pke-cca2-security: "#ik-cca"
   pke-cca2-security: "#cca-security"
   pke-cpa-security: "#cpa-security"
   perfectly-correct-pke-cpa-security: "#perfectly-correct-cpa-secure-pke"
@@ -226,7 +227,7 @@ is negligible. CCA1 is an intermediate notion between CPA and CCA2 ([[cca-securi
 
 ## Non-malleability
 
-A scheme is **non-malleable** if no efficient adversary, given a challenge ciphertext $c^*$, can produce ciphertexts other than $c^*$ whose plaintexts are related to the challenge plaintext. DDN91 define the notion with a simulator — [[DDN91 - Non-Malleable Cryptography (Extended Abstract)|DDN91]]. BDPR98 compare the probability that the plaintexts of the adversary's ciphertexts stand in a relation of its choice to the challenge plaintext with the probability that they stand in it to an independent plaintext from the same distribution — [[BDPR98 - Relations Among Notions of Security for Public-Key Encryption Schemes|BDPR98]]. The formulation below is indistinguishability under a _parallel_ chosen-ciphertext attack, in which $\calA$ submits one vector of ciphertexts after receiving $c^*$, all at once, and receives their decryptions — [[BS99 - Non-malleable Encryption Equivalence between Two Notions, and an Indistinguishability-Based Characterization|BS99]]. The full version of BS99, which corrects some mistakes of the CRYPTO version, proves indistinguishability under a parallel chosen-ciphertext attack equivalent to a simulation-based definition in the style of DDN91 and to a comparison-based one in the style of BDPR98, for each of chosen-plaintext, chosen-ciphertext and adaptive chosen-ciphertext attacks; its definitions are slightly stronger than the original ones — [[BS06 - Non-Malleable Encryption Equivalence between Two Notions, and an Indistinguishability-based Characterization|BS06]].
+A scheme is **non-malleable** if no efficient adversary, given a challenge ciphertext $c^*$, can produce ciphertexts other than $c^*$ whose plaintexts are related to the challenge plaintext. DDN91 define the notion with a simulator — [[DDN91 - Non-Malleable Cryptography (Extended Abstract)|DDN91]]. BDPR98 compare the probability that the plaintexts of the adversary's ciphertexts stand in a relation of its choice to the challenge plaintext with the probability that they stand in it to an independent plaintext from the same distribution, and count an output with a ciphertext that decrypts to $\bot$ as a loss — [[BDPR98 - Relations Among Notions of Security for Public-Key Encryption Schemes|BDPR98]] (Definition 2.2). The formulation below is indistinguishability under a _parallel_ chosen-ciphertext attack, in which $\calA$ submits one vector of ciphertexts after receiving $c^*$, all at once, and receives their decryptions — [[BS99 - Non-malleable Encryption Equivalence between Two Notions, and an Indistinguishability-Based Characterization|BS99]]. The full version of BS99, which corrects some mistakes of the CRYPTO version, proves indistinguishability under a parallel chosen-ciphertext attack equivalent to a simulation-based definition in the style of DDN91 and to a comparison-based one in the style of BDPR98, for each of chosen-plaintext, chosen-ciphertext and adaptive chosen-ciphertext attacks — [[BS06 - Non-Malleable Encryption Equivalence between Two Notions, and an Indistinguishability-based Characterization|BS06]] (Theorems 5.1–5.3). These two definitions drop the loss on $\bot$, which the original ones of DDN91 and BDPR98 both impose, and let the relation decide whether such an output wins; each original definition is the new one restricted to relations that fail whenever a decryption is $\bot$, so the new definitions imply the original ones — BS06 (Sections 1.3 and 6). Under chosen-plaintext attack the converse fails, under the assumptions of the DDN-Lite scheme's security proof: DDN-Lite meets both original definitions, and an attack of Lindell breaks it under a parallel chosen-ciphertext attack — BS06 (Section 6, Figure 1). The implications and separations that BDPR98 prove between non-malleability and indistinguishability under the three attacks hold unchanged for the parallel notions — BS06 (Section 7, Figure 2).
 
 ```pseudocode
 \begin{algorithm}
@@ -252,7 +253,7 @@ $$
 \Adv^{\mathrm{nm\text{-}cpa}}_{\PKE,\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{nm\text{-}cpa}}_{\PKE,\calA}(\secpar) = 1\right] - 1\right|
 $$
 
-is negligible. An **admissible** adversary submits equal-length messages in $\calM$ and leaves $c^*$ out of its decryption query, whose answer would otherwise contain $m_b$. With $\ell = 0$ the game is the CPA game, and NM-CPA security implies IND-CPA security ([[pke-nm-cpa-security-to-pke-cpa-security-bdpr98|NM-CPA ⇒ IND-CPA]]) — [[BDPR98 - Relations Among Notions of Security for Public-Key Encryption Schemes|BDPR98]]. NM-CPA and IND-CCA1 security are incomparable: if schemes meeting one of them exist, some scheme meets it and not the other ([[no-pke-cca1-security-to-pke-nm-cpa-security-bdpr98|IND-CCA1 ⇏ NM-CPA]], [[no-pke-nm-cpa-security-to-pke-cca1-security-bdpr98|NM-CPA ⇏ IND-CCA1]]) — [[BDPR98 - Relations Among Notions of Security for Public-Key Encryption Schemes|BDPR98]]. Every [[#Perfectly correct CPA-secure PKE|perfectly correct]] IND-CPA-secure scheme can be transformed into an NM-CPA-secure one ([[pke-cpa-security-to-pke-nm-cpa-security-psv06|IND-CPA ⇒ NM-CPA]]) — [[PSV06 - Construction of a Non-malleable Encryption Scheme from Any Semantically Secure One|PSV06]].
+is negligible. An **admissible** adversary submits equal-length messages in $\calM$ and leaves $c^*$ out of its decryption query, whose answer would otherwise contain $m_b$. With $\ell = 0$ the game is the CPA game, and NM-CPA security implies IND-CPA security ([[pke-nm-cpa-security-to-pke-cpa-security-bdpr98|NM-CPA ⇒ IND-CPA]]) — [[BDPR98 - Relations Among Notions of Security for Public-Key Encryption Schemes|BDPR98]]. NM-CPA and IND-CCA1 security are incomparable: if schemes meeting one of them exist, some scheme meets it and not the other ([[no-pke-cca1-security-to-pke-nm-cpa-security-bdpr98|IND-CCA1 ⇏ NM-CPA]], [[no-pke-nm-cpa-security-to-pke-cca1-security-bdpr98|NM-CPA ⇏ IND-CCA1]]) — [[BDPR98 - Relations Among Notions of Security for Public-Key Encryption Schemes|BDPR98]] (Theorems 3.5 and 3.6) for their comparison-based definition, BS06 (Section 7) for the parallel one. Every [[#Perfectly correct CPA-secure PKE|perfectly correct]] IND-CPA-secure scheme can be transformed into an NM-CPA-secure one ([[pke-cpa-security-to-pke-nm-cpa-security-psv06|IND-CPA ⇒ NM-CPA]]) — [[PSV06 - Construction of a Non-malleable Encryption Scheme from Any Semantically Secure One|PSV06]].
 
 ### NM-CCA2
 
@@ -285,6 +286,8 @@ $$
 
 is negligible. Key privacy and CPA security are independent: appending $\pk$ to every ciphertext preserves CPA security and breaks IK-CPA security, and the scheme that outputs $m$ unencrypted is IK-CPA-secure — standard. As an object, key-hiding PKE denotes a scheme with such a message space that is both CPA-secure and IK-CPA-secure.
 
+### IK-CCA
+
 In the IK-CCA game $\calA$ also has decryption oracles under both secret keys in both phases. An **admissible** adversary submits $m \in \calM$ and, after receiving $c^*$, queries neither oracle on $c^*$; without this restriction $\calA$ wins against every scheme whose decryption under the wrong key does not return $m$, by comparing $\calD_0(c^*)$ and $\calD_1(c^*)$ with $m$.
 
 ```pseudocode
@@ -310,7 +313,7 @@ $$
 \Adv^{\mathrm{ik\text{-}cca}}_{\PKE,\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{ik\text{-}cca}}_{\PKE,\calA}(\secpar) = 1\right] - 1\right|
 $$
 
-is negligible.
+is negligible. As an object, CCA key-hiding PKE denotes a scheme with such a message space that is both [[#CCA Security|CCA-secure]] and IK-CCA-secure.
 
 ## OW-CPA security
 
@@ -388,12 +391,14 @@ is negligible. HHK17 (Definition 2.1, Figure 3) count as a win every output $m'$
 - [[leakage-resilient-public-key-encryption|Leakage-resilient PKE]]: CPA security when the adversary also learns up to $\ell$ bits of efficiently computable functions of $\sk$ before the challenge — [[AGV09 - Simultaneous Hardcore Bits and Cryptography against Memory Attacks|AGV09]], [[NS09 - Public-Key Cryptosystems Resilient to Key Leakage|NS09]].
 - [[anamorphic-encryption|Anamorphic encryption]]: an extension of a PKE scheme in which holders of a double key embed covert messages that a holder of the secret key cannot detect — [[PPY22 - Anamorphic Encryption Private Communication against a Dictator|PPY22]].
 
-<!-- BEGIN GENERATED participates-in 66f60412ee36 -->
+<!-- BEGIN GENERATED participates-in d5e889da4bdf -->
 
 ## Participates in
 
 **Builds on Public key encryption**
 
+- [[anonymous-pke-cca2-security-to-anonymous-public-key-encryption|CCA key-hiding PKE ⇒ Key-hiding PKE]] (via [[public-key-encryption#ik-cca|IK-CCA]])
+- [[anonymous-pke-cca2-security-to-pke-cca2-security|CCA key-hiding PKE ⇒ CCA-secure PKE]] (via [[public-key-encryption#ik-cca|IK-CCA]])
 - [[anonymous-public-key-encryption-to-pke-cpa-security|Key-hiding PKE ⇒ CPA-secure PKE]] (via [[public-key-encryption#key-hiding|Key-hiding]])
 - [[cca-security-to-cca1-security|CCA Security ⇒ CCA1 Security]] (via [[public-key-encryption#cca-security|CCA Security]])
 - [[cca1-security-to-cpa-security|CCA1 Security ⇒ CPA Security]] (via [[public-key-encryption#cca1-security|CCA1 Security]])
@@ -423,6 +428,8 @@ is negligible. HHK17 (Definition 2.1, Figure 3) count as a win every output $m'$
 
 **Produces Public key encryption**
 
+- [[anonymous-pke-cca2-security-to-anonymous-public-key-encryption|CCA key-hiding PKE ⇒ Key-hiding PKE]] (via [[public-key-encryption#key-hiding|Key-hiding]])
+- [[anonymous-pke-cca2-security-to-pke-cca2-security|CCA key-hiding PKE ⇒ CCA-secure PKE]] (via [[public-key-encryption#cca-security|CCA Security]])
 - [[anonymous-public-key-encryption-to-pke-cpa-security|Key-hiding PKE ⇒ CPA-secure PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
 - [[cca-security-to-cca1-security|CCA Security ⇒ CCA1 Security]] (via [[public-key-encryption#cca1-security|CCA1 Security]])
 - [[cca1-security-to-cpa-security|CCA1 Security ⇒ CPA Security]] (via [[public-key-encryption#cpa-security|CPA Security]])
@@ -437,7 +444,8 @@ is negligible. HHK17 (Definition 2.1, Figure 3) count as a win every output $m'$
 - [[deniable-encryption-to-pke-cpa-security|Deniable encryption ⇒ CPA-secure PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
 - [[factoring-blum-integers-and-uowhf-to-pke-cca2-security-hk09|Factoring + UOWHF ⇒ CCA-secure PKE (Hofheinz–Kiltz)]] (via [[public-key-encryption#cca-security|CCA Security]])
 - [[factoring-blum-integers-to-pke-cpa-security-bg84|Factoring ⇒ CPA-secure PKE (Blum–Goldwasser)]] (via [[public-key-encryption#cpa-security|CPA Security]])
-- [[group-signature-to-pke-aw04|CPA-anonymous group signatures ⇒ PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
+- [[goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12|Goppa code indistinguishability + LPN + strong OTS ⇒ CCA-secure PKE]] (via [[public-key-encryption#cca-security|CCA Security]])
+- [[group-signature-to-pke-aw04|CPA-anonymous group signatures ⇒ PKE]] (via [[public-key-encryption#perfectly-correct-cpa-secure-pke|Perfectly correct CPA-secure PKE]])
 - [[hash-function-and-io-to-pke-sw14|OWF + iO ⇒ PKE]]
 - [[hash-proof-system-to-pke-cpa-security-cs02|HPS ⇒ CPA-secure PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
 - [[he-to-pke-cpa-security|HE ⇒ IND-CPA PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])
@@ -470,6 +478,7 @@ is negligible. HHK17 (Definition 2.1, Figure 3) count as a win every output $m'$
 - [[pke-ow-cpa-to-pke-ow-pca-hhk17|OW-CPA PKE ⇒ OW-PCA PKE (Fujisaki–Okamoto transform T)]] (via [[public-key-encryption#ow-pca-security|OW-PCA security]])
 - [[pke-ow-pca-to-pke-ow-cpa|OW-PCA-secure PKE ⇒ OW-CPA-secure PKE]] (via [[public-key-encryption#ow-cpa-security|OW-CPA security]])
 - [[qr-to-pke-gm84|QR ⇒ PKE]]
+- [[ddh-and-crhf-to-anonymous-pke-cca2-security-bbdp01|DDH + CRHF ⇒ CCA key-hiding PKE (Cramer–Shoup)]] (via [[public-key-encryption#ik-cca|IK-CCA]])
 - [[ring-lwe-to-ntru-ss11|Ring LWE ⇒ PKE (NTRUEncrypt with Gaussian keys)]]
 - [[rsa-to-ind-cca-pke-oaep-fops01|RSA ⇒ IND-CCA PKE (RSA-OAEP)]] (via [[public-key-encryption#cca-security|CCA Security]])
 - [[rsa-to-pke-rsa78|RSA ⇒ CPA-secure PKE]] (via [[public-key-encryption#cpa-security|CPA Security]])

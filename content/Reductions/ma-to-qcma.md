@@ -9,7 +9,8 @@ hypotheses: [ma]
 conclusion: qcma
 class: free
 model: quantum
-source: folklore
+source:
+  - "[[AN02 - Quantum NP - A Survey|AN02]]"
 security-loss: ""
 rationale:
   model: "The conclusion is a quantum complexity class, and the proof runs the classical verifier on a quantum computer."
@@ -19,7 +20,7 @@ rationale:
 
 ## Statement
 
-$\classMA \subseteq \classQCMA$: every [[merlin-arthur|Merlin–Arthur]] proof system is a [[quantum-classical-merlin-arthur|QCMA]] proof system whose verifier computes classically, with the same classical witnesses, completeness and soundness — folklore.
+$\classMA \subseteq \classQCMA$: every [[merlin-arthur|Merlin–Arthur]] proof system is a [[quantum-classical-merlin-arthur|QCMA]] proof system whose verifier computes classically, with the same classical witnesses, completeness and soundness — [[AN02 - Quantum NP - A Survey|AN02]] (Claim 1).
 
 ## Sketch
 

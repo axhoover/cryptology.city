@@ -254,7 +254,7 @@ is negligible. As an object, one-time CCA-secure SKE denotes a one-time CCA-secu
 - [[searchable-symmetric-encryption|Searchable symmetric encryption]]: an encrypted index that a server searches with keyword tokens, learning only a specified leakage function — [[SWP00 - Practical Techniques for Searches on Encrypted Data|SWP00]], [[CGKO06 - Searchable Symmetric Encryption Improved Definitions and Efficient Constructions|CGKO06]].
 - [[order-preserving-encryption|Order-preserving and order-revealing encryption]]: deterministic encryption whose ciphertexts reveal the order of the plaintexts — [[BCLO09 - Order-Preserving Symmetric Encryption|BCLO09]], [[CLWW16 - Practical Order-Revealing Encryption with Limited Leakage|CLWW16]].
 
-<!-- BEGIN GENERATED participates-in 095832fb13fd -->
+<!-- BEGIN GENERATED participates-in ffb45528d97e -->
 
 ## Participates in
 
@@ -285,7 +285,7 @@ is negligible. As an object, one-time CCA-secure SKE denotes a one-time CCA-secu
 - [[mac-and-ske-to-cca-security|Arbitrary-length SUF-CMA MAC + CPA-secure SKE ⇒ CCA-secure SKE]] (via [[symmetric-key-encryption#cca-security|CCA Security]])
 - [[one-time-cca-ske-to-ske|One-time CCA-secure SKE ⇒ SKE]]
 - [[perfectly-secret-ske-to-ske|Perfectly secret SKE ⇒ SKE]]
-- [[prc-to-ske-cg24|PRC ⇒ SKE]]
+- [PRC ⇒ IND\$-CPA-secure SKE](prc-to-ske-cg24) (via [IND\$-CPA Security](symmetric-key-encryption#ind-cpa-security))
 - [[prf-to-ske|Length-preserving PRF ⇒ CPA-secure SKE]] (via [[symmetric-key-encryption#cpa-security|CPA Security]])
 - [[prg-to-long-message-ske|PRG ⇒ One-time SKE for messages longer than the key]] (via [[symmetric-key-encryption#messages-longer-than-the-key|Messages longer than the key]])
 - [[prp-to-cpa-security-bdjr97|PRP on bit strings ⇒ CPA-secure SKE (CBC)]] (via [[symmetric-key-encryption#cpa-security|CPA Security]])

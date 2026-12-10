@@ -5,7 +5,7 @@ title: "AK07"
 source: https://arxiv.org/abs/quant-ph/0604056
 authors: Scott Aaronson, Greg Kuperberg
 venue: CCC 2007
-published: 2006-04-07
+published: 2006-04-10
 aliases:
   - AK07
 bibtex: |
@@ -27,4 +27,4 @@ bibtex: |
 
 ## Abstract
 
-This paper studies whether quantum proofs are more powerful than classical proofs, or in complexity terms, whether QMA = QCMA. We give three results. First, we give a quantum oracle separation between QMA and QCMA. More concretely, we show that there exists a quantum unitary oracle relative to which QMA ≠ QCMA. This gives the first evidence that quantum proofs are more powerful than classical proofs. Second, we show that any quantum oracle separation between QMA and QCMA requires Ω(√N) quantum oracle queries, which means that "black-box" lower bound techniques cannot yield a super-polynomial separation. Third, we show that if a quantum oracle U is drawn at random, then with probability 1, relative to U, QCMA does not contain a particular problem in QMA. We also study the analogous question for advice: is BQP/qpoly strictly more powerful than BQP/poly? We show that there exists a quantum oracle relative to which BQP/qpoly ≠ BQP/poly.
+This paper studies whether quantum proofs are more powerful than classical proofs, or in complexity terms, whether QMA=QCMA. We prove three results about this question. First, we give a "quantum oracle separation" between QMA and QCMA. More concretely, we show that any quantum algorithm needs $\Omega(\sqrt{2^n/(m+1)})$ queries to find an $n$-qubit "marked state" $\lvert\psi\rangle$, even if given an $m$-bit classical description of $\lvert\psi\rangle$ together with a quantum black box that recognizes $\lvert\psi\rangle$. Second, we give an explicit QCMA protocol that nearly achieves this lower bound. Third, we show that, in the one previously-known case where quantum proofs seemed to provide an exponential advantage, classical proofs are basically just as powerful. In particular, Watrous gave a QMA protocol for verifying non-membership in finite groups. Under plausible group-theoretic assumptions, we give a QCMA protocol for the same problem. Even with no assumptions, our protocol makes only polynomially many queries to the group oracle. We end with some conjectures about quantum versus classical oracles, and about the possibility of a classical oracle separation between QMA and QCMA.

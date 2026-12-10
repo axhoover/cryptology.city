@@ -603,7 +603,7 @@ for (const p of pages) {
         f,
         1,
         "edge-circumvented-by",
-        `circumvented-by must be a non-empty YAML list of reduction ids, e.g.\n  circumvented-by: [red-oihf-to-ot-bh26]\nOmit the key when no reduction page records the circumvention; describe it in the Notes instead.`,
+        `circumvented-by must be a non-empty YAML list of reduction ids, e.g.\n  circumvented-by: [red-cdh-to-ind-id-cpa-dg17a]\nOmit the key when no reduction page records the circumvention; describe it in the Notes instead.`,
       );
   }
 
@@ -994,7 +994,7 @@ for (const p of pages) {
       p.file,
       1,
       "edge-circumvented-by",
-      `circumvented-by "${id}" is not the id of any reduction page. List the "id:" of a page under content/Reductions/ (e.g. red-oihf-to-ot-bh26); if the circumventing result has no reduction page yet, create one or keep it in the Notes. ${near.length ? `Did you mean: ${near.join(", ")}?` : ""}`,
+      `circumvented-by "${id}" is not the id of any reduction page. List the "id:" of a page under content/Reductions/ (e.g. red-cdh-to-ind-id-cpa-dg17a); if the circumventing result has no reduction page yet, create one or keep it in the Notes. ${near.length ? `Did you mean: ${near.join(", ")}?` : ""}`,
     );
   }
 }

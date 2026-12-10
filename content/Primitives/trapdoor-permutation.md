@@ -114,7 +114,7 @@ An $(n, k)$-lossy trapdoor function is _highly lossy_ if its residual leakage is
 - Signing $m \in \calD_f$ as $\Invert(\td, m)$, the proposal of [[DH76 - New Directions in Cryptography|DH76]] as credited by [[GB08 - Lecture Notes on Cryptography|GB08]], Section 10.2, admits the forgery $(\Eval(f, \sigma), \sigma)$ for every $\sigma \in \calD_f$, with no signing query — [[GB08 - Lecture Notes on Cryptography|GB08]], Section 10.3.1; for RSA see the [[no-rsa-to-ds-textbook-rsa|barrier for textbook RSA signatures]]. Full-domain hash signs $\Invert(\td, H(m))$ instead, with $H$ a random oracle onto $\calD_f$, and is EUF-CMA-unforgeable in the [[random-oracle-model|random-oracle model]] ([[tdp-to-ds-br93|TDP ⇒ DS]]) — [[BR93 - Random Oracles are Practical A Paradigm for Designing Efficient Protocols|BR93]].
 - An enhanced trapdoor permutation yields semi-honest [[oblivious-transfer|OT]] ([[enhanced-trapdoor-permutations-to-ot-gkm-00|Enhanced trapdoor permutations ⇒ OT]]) — [[EGL85 - A randomized protocol for signing contracts|EGL85]], [[Gol04 - Foundations of Cryptography Basic Applications|Gol04]].
 
-<!-- BEGIN GENERATED participates-in 12897022f9df -->
+<!-- BEGIN GENERATED participates-in bd298a5d1e55 -->
 
 ## Participates in
 
@@ -159,7 +159,7 @@ An $(n, k)$-lossy trapdoor function is _highly lossy_ if its residual leakage is
 - [[ddh-to-lossy-trapdoor-function-pw08|DDH ⇒ Highly lossy TDF (Peikert–Waters)]] (via [[trapdoor-permutation#highly-lossy-trapdoor-functions|Highly lossy trapdoor functions]])
 - [[doubly-enhanced-certified-tdp-to-enhanced-trapdoor-permutation|Doubly enhanced certified TDP ⇒ Enhanced TDP]] (via [[trapdoor-permutation#enhanced-trapdoor-permutations|Enhanced trapdoor permutations]])
 - [[enhanced-trapdoor-permutation-to-tdp|Enhanced TDP ⇒ TDP]]
-- [[factoring-blum-integers-to-claw-free-permutations-gmr88|Factoring ⇒ Claw-free permutations (GMR)]] (via [[trapdoor-permutation#claw-free-permutations|Claw-free permutations]])
+- [[factoring-blum-integers-to-claw-free-permutations-gmr88|Factoring ⇒ Claw-free TDP (GMR)]] (via [[trapdoor-permutation#claw-free-trapdoor-permutations|Claw-free trapdoor permutations]])
 - [[factoring-blum-integers-to-tdp-rab79|Factoring ⇒ TDP (Rabin)]]
 - [[highly-lossy-trapdoor-function-to-lossy-trapdoor-function|Highly lossy TDF ⇒ Lossy TDF]] (via [[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]])
 - [[lossy-trapdoor-function-to-injective-trapdoor-function-pw08|Lossy TDF ⇒ Injective TDF]] (via [[trapdoor-permutation#injective-trapdoor-functions|Injective trapdoor functions]])

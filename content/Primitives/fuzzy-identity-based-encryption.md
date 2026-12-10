@@ -24,7 +24,7 @@ A Fuzzy IBE scheme is a tuple of efficient algorithms $\mathsf{FIBE} = (\Setup, 
 - $\Enc(\pp, \omega', m) \to c,$ is a randomized algorithm that takes $\pp$, an attribute set $\omega' \subseteq \calU$ used as the encryption identity, and $m \in \calM$, outputting $c \in \calC$,
 - $\Dec(\sk_\omega, c) \to m,$ is a deterministic algorithm that takes $\sk_\omega$ and $c$, outputting $m \in \calM$ or $\bot$.
 
-Decryption succeeds if and only if $|\omega \cap \omega'| \ge t$. The threshold $t = 0$ is excluded: every key would decrypt every ciphertext and an [[#IND-FIBE-CPA Security|admissible]] adversary could make no key query, so the notion would be [[public-key-encryption#cpa-security|CPA-secure PKE]] with public key $\pp$ — standard.
+[[#Correctness|Correctness]] constrains $\Dec$ only when $|\omega \cap \omega'| \ge t$; it does not require $\bot$ otherwise. The threshold $t = 0$ is excluded: every key would decrypt every ciphertext and an [[#IND-FIBE-CPA Security|admissible]] adversary could make no key query, so the notion would be [[public-key-encryption#cpa-security|CPA-secure PKE]] with public key $\pp$ — standard.
 
 ## Properties
 

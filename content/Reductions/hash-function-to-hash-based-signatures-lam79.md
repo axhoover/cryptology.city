@@ -63,5 +63,5 @@ A forgery on $\hat{m} \ne m$ reveals a preimage of some $y_{i,1-m_i}$ that the s
 
 ## Notes
 
-- The Winternitz variant signs several message bits per hash chain, trading $\hash$ evaluations for signature size — [[Mer89 - A Certified Digital Signature|Mer89]].
+- The Winternitz one-time signature was first mentioned in [[Mer89 - A Certified Digital Signature|Mer89]], as a generalization of Merkle's one-time signature — [[BDE+11 - On the Security of the Winternitz One-Time Signature Scheme|BDE+11]] (Section 2.1), [[BH12 - XMSS A Practical Forward Secure Signature Scheme Based on Minimal Security Assumptions (Full Version)|BH12]] (Section 2). It writes the message and a checksum in base $w$ and signs each digit $b$ by iterating a function $b$ times on a secret input. For $\ell$-bit messages and $n$-bit function outputs, a signature has about $\ell n/\log_2 w$ bits and signing takes about $w\ell/\log_2 w$ hash evaluations, so $w$ trades signature size against signing time — [[BDE+11 - On the Security of the Winternitz One-Time Signature Scheme|BDE+11]] (Sections 1 and 2.1).
 - Efficiency: for $\ell$-bit messages the keys hold $2\ell$ preimages and images and a signature holds $\ell$ preimages; signing evaluates nothing and verification evaluates $\hash$ $\ell$ times. Signing a collision-resistant hash of the message makes $\ell = O(\secpar)$ — standard.

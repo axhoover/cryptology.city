@@ -139,16 +139,17 @@ technique outside its scope, is listed on the barrier in the optional
 `circumvented-by`, by reduction id:
 
 ```yaml
-# content/Barriers/no-oihf-to-ot-bh26.md
+# content/Barriers/no-ddh-to-ibe-prv12.md
 class: fully-black-box
-circumvented-by: [red-oihf-to-ot-bh26] # BH26's non-black-box OIHF ⇒ OT
+circumvented-by: [red-cdh-to-ind-id-cpa-dg17a] # DG17a's non-black-box CDH ⇒ IBE
 ```
 
 The lint allows the key only on barriers and requires each entry to be the `id`
 of a reduction page. `relations.json` carries it as `circumventedBy`, and the
 generated "Participates in" sections name the circumventing reduction beside
 the barrier. The circumventing reduction's hypotheses may differ from the
-barrier's: `no-zkp-to-argument-systems` (hypotheses `[zkp]`) lists Bar01's
+barrier's: PRV12's barrier has hypotheses `[ddh]` and DG17a's reduction `[cdh]`,
+and `no-zkp-to-argument-systems` (hypotheses `[zkp]`) lists Bar01's
 `{crhf} ⇒ constant-round-zk-argument`. A circumvention with no reduction page
 yet stays in the barrier's Statement or Notes until the page exists.
 
@@ -374,8 +375,7 @@ models have no page.
   not `[dlog, rom]`, so one theorem always yields one hyperedge. Two
   exceptions keep the model's node as a hypothesis. When it is the only
   hypothesis, since a hyperedge needs one, `{model} ⇒ X` reads "X holds in the
-  model": `{rom} ⇒ oblivious-interactive-hash-function`
-  (`rom-to-oihf-bh26`), `{agm} ⇒ kea` (`agm-to-kea`). On a barrier, which has
+  model": `{agm} ⇒ kea` (`agm-to-kea`). On a barrier, which has
   no `model` field, the model's node is the hypothesis, and the barrier says X
   fails in the model: `{rom} ⇏ ke` (`no-rom-to-ke-hmo-19`). A lower bound on
   attacks in an idealised model is therefore a reduction, never a barrier: Sho97's

@@ -42,7 +42,7 @@ As an object, COM denotes a $(1-\varepsilon)$-[[#Correctness|correct]] scheme, f
 
 ### Correctness
 
-A commitment scheme $\mathsf{COM} = (\Gen, \Com, \Open)$ is $(1-\varepsilon)$-**correct**, for a function $\varepsilon = \varepsilon(\secpar)$, if for all $\secpar \in \NN$ and $m \in \calM$,
+A commitment scheme $\mathsf{COM} = (\Gen, \Com, \Open)$ is $(1-\varepsilon)$-**correct**, for a function $\varepsilon = \varepsilon(\secpar)$, if for all $\secpar \in \NN$ and $m \in \calM$, chosen as any function of $\pp$ when $\calM$ depends on $\pp$,
 
 $$
 \Pr\!\left[\Open(\pp, c, d) = m\right] \ge 1 - \varepsilon(\secpar),
@@ -120,14 +120,14 @@ A _trapdoor commitment_ (or equivocable commitment) is a commitment scheme with 
 
 ## Vector commitments
 
-A _vector commitment_ with message space $\calM$ is a tuple of efficient algorithms $(\Gen, \Com, \Open, \Vrfy)$:
+A _vector commitment_ is a tuple of efficient algorithms $(\Gen, \Com, \Open, \Vrfy)$ with respect to a message space $\calM$, which may depend on $\pp$:
 
 - $\Gen(1^\secpar, 1^n) \to \pp$, a randomized algorithm generating public parameters for vectors of length $n$;
 - $\Com(\pp, (m_1, \ldots, m_n)) \to (c, \mathit{aux})$, a randomized algorithm committing to a vector in $\calM^n$, with commitment $c$ and auxiliary data $\mathit{aux}$ kept by the committer;
 - $\Open(\pp, \mathit{aux}, i) \to \pi$, an algorithm producing an opening proof for position $i \in [n]$;
 - $\Vrfy(\pp, c, i, m, \pi) \to \bits$, a deterministic algorithm checking that position $i$ of $c$ holds $m$.
 
-It is $(1-\varepsilon)$-**correct**, for a function $\varepsilon = \varepsilon(\secpar)$, if for all $\secpar$, all $(m_1, \ldots, m_n) \in \calM^n$ and all $i \in [n]$,
+It is $(1-\varepsilon)$-**correct**, for a function $\varepsilon = \varepsilon(\secpar)$, if for all $\secpar$, all $(m_1, \ldots, m_n) \in \calM^n$, chosen as any function of $\pp$ when $\calM$ depends on $\pp$, and all $i \in [n]$,
 
 $$
 \Pr\!\left[\Vrfy(\pp, c, i, m_i, \Open(\pp, \mathit{aux}, i)) = 1\right] \ge 1 - \varepsilon(\secpar),
@@ -155,7 +155,7 @@ $$
 
 is negligible.
 
-A vector commitment is **concise** if there is one polynomial $q$, fixed before $n$, such that for every polynomial $n = n(\secpar)$ and all sufficiently large $\secpar$, every $c$ output by $\Com$ and every $\pi$ output by $\Open$ has length at most $q(\secpar)$. [[CF13 - Vector Commitments and Their Applications|CF13]], who introduced vector commitments and position binding, require the size of the commitment and of each opening to be independent of $n$ (Section 3); the definition above asks only for a bound independent of $n$, and so also admits sizes that grow with $\log n$. Sizes at most $p(\secpar, \log n)$, for a polynomial $p$ with non-negative coefficients fixed before $n$, are concise with $q(\secpar) := p(\secpar, \secpar)$, since $n \le 2^\secpar$ for all sufficiently large $\secpar$. Without conciseness, the scheme with $c := (m_1, \ldots, m_n)$, an empty $\pi$ and a $\Vrfy$ that compares $m$ with the $i$-th entry of $c$ is perfectly correct and position binding; for $|\calM| \ge 2$ it is not concise, since $|c| \ge n$ exceeds $q(\secpar)$ for $n = q(\secpar) + 1$.
+A vector commitment is **concise** if there is one polynomial $q$, fixed before $n$, such that for every polynomial $n = n(\secpar)$ and all sufficiently large $\secpar$, every $c$ output by $\Com$ and every $\pi$ output by $\Open$ has length at most $q(\secpar)$. [[CF13 - Vector Commitments and Their Applications|CF13]], who introduced vector commitments and position binding, require the size of the commitment and of each opening to be independent of $n$ (Section 3); the definition above asks only for a bound independent of $n$, and so also admits sizes that grow with $\log n$. Sizes at most $p(\secpar, \log n)$, for a polynomial $p$ with non-negative coefficients fixed before $n$, are concise with $q(\secpar) := p(\secpar, \secpar)$, since $n \le 2^\secpar$ for all sufficiently large $\secpar$. Without conciseness, the scheme with $c := (m_1, \ldots, m_n)$, an empty $\pi$ and a $\Vrfy$ that compares $m$ with the $i$-th entry of $c$ is perfectly correct and position binding; when $|\calM| \ge 2$ for every $\pp$ it is not concise, since $|c| \ge n$ exceeds $q(\secpar)$ for $n = q(\secpar) + 1$.
 
 As a node, a vector commitment denotes a concise scheme that, for every polynomial $n = n(\secpar)$, is $(1-\varepsilon)$-correct for a negligible function $\varepsilon(\secpar)$ and position binding. A [[polynomial-commitment|PCS]] gives one ([[pcs-to-vector-commitments|PCS ⇒ vector commitments]]) — folklore.
 

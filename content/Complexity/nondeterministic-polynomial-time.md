@@ -24,7 +24,7 @@ See the complexity zoo entry [here](https://complexityzoo.net/Complexity_Zoo:N#n
 
 ## Notable problems
 
-- SAT is $\classNP$-complete — [[Coo71 - The Complexity of Theorem-Proving Procedures|Coo71]]. Twenty-one combinatorial problems, among them clique, vertex cover, Hamiltonian cycle and subset sum, are $\classNP$-complete under polynomial-time many-one reductions — [[Kar72 - Reducibility among Combinatorial Problems|Kar72]].
+- SAT is $\classNP$-complete — [[Coo71 - The Complexity of Theorem-Proving Procedures|Coo71]]. Cook reduced every problem in $\classNP$ to the set of 3DNF tautologies by polynomial-time oracle (Cook) reductions, hence to SAT, as a 3DNF formula is a tautology if and only if its negation, a 3CNF formula, is unsatisfiable; re-interpreted, his reduction is a many-one (Karp) reduction to SAT — [[Gol08 - Computational Complexity A Conceptual Perspective|Gol08]] (Chapter 2 notes). Levin proved independently that $\classNP$-complete ("universal") search problems exist — [[Gol08 - Computational Complexity A Conceptual Perspective|Gol08]] (Chapter 2 notes). Twenty-one combinatorial problems, among them clique, vertex cover, Hamiltonian cycle and subset sum, are $\classNP$-complete under polynomial-time many-one reductions, a notion that originates in Karp's paper — [[Kar72 - Reducibility among Combinatorial Problems|Kar72]], [[Gol08 - Computational Complexity A Conceptual Perspective|Gol08]].
 
 ## Known relationships
 
@@ -45,7 +45,7 @@ $$
 
 the probability also over the coins of $\calA$, so that the error is measured in the instance length $n = |x|$ — [[BT03 - On Worst-Case to Average-Case Reductions for NP Problems|BT03]]. Without the length condition the notion would follow from $\classNP \not\subseteq \classBPP$: with $D(1^n)$ uniform on $\bits^{\lfloor \log n \rfloor}$ and $p(n) = 3n$, an algorithm that errs with probability below $1/(3n)$ under $D(1^n)$ for all but finitely many $n$ errs with probability below $1/3$ on all but finitely many inputs — folklore.
 
-<!-- BEGIN GENERATED participates-in 3848a5dde83c -->
+<!-- BEGIN GENERATED participates-in 15cfcdb93c35 -->
 
 ## Participates in
 
@@ -74,6 +74,7 @@ the probability also over the coins of $\calA$, so that the error is measured in
 
 - [[no-bqp-to-np|No relativizing reduction from BQP to NP]]
 - [[no-he-to-szk-bl13|No reduction from NP to compact FHE]]
+- [[no-np-to-bqp-bbbv97|No relativizing reduction from NP to BQP]]
 - [[no-np-to-cpir-lv15|No fully-black-box reduction from NP to one-round sublinear cPIR]]
 - [[no-np-to-gapsvp-ar04|No Karp reduction from NP to GapSVP for γ ≥ c√n unless NP = coNP]]
 - [[no-np-to-gapsvp-gg00|No Karp reduction from NP to GapSVP for γ ≥ √(n/log n) unless coNP ⊆ AM]]
