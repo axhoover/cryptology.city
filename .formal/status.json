@@ -210,6 +210,11 @@
       "lean": "CityKEX.hint_necessary",
       "status": "Proved"
     },
+    "139cce28-8e69-59c0-b4c5-df7e8fa9db44": {
+      "kind": "theorem",
+      "lean": "CityQOTP.qotp_private",
+      "status": "Proved"
+    },
     "142450bd-d8c2-5d5f-8fa4-eb318cc67bb1": {
       "kind": "theorem",
       "lean": "CitySieve.derivative_mul_mem_adjoin",
@@ -265,9 +270,19 @@
       "lean": "CityOAEP.spdow_pdow",
       "status": "Proved"
     },
+    "18543728-3711-508e-8072-d37fd5697ea2": {
+      "kind": "theorem",
+      "lean": "CityQOTP.pqc_iff_one_design",
+      "status": "Proved"
+    },
     "18a133f3-ab4e-5c59-9a5d-f4ad981eac3c": {
       "kind": "theorem",
       "lean": "CityOT.iknp_ro",
+      "status": "Proved"
+    },
+    "18f3c23f-dc2f-5460-9d36-2feaca85aaeb": {
+      "kind": "theorem",
+      "lean": "CityMoE.moe_bound",
       "status": "Proved"
     },
     "18f57b38-2f5e-5f2b-acfa-2d89a279a931": {
@@ -308,6 +323,11 @@
     "1e48e7f5-00c0-58e8-ae66-0873cc384b10": {
       "kind": "theorem",
       "lean": "CityEM.one_key",
+      "status": "Proved"
+    },
+    "1ed05c78-57d9-545d-83cb-d6bf08a9e0cc": {
+      "kind": "theorem",
+      "lean": "CityQOTP.pqc_key_lower_bound",
       "status": "Proved"
     },
     "1f0c350b-125e-5fd0-9dd0-93ea1b0381bc": {
@@ -430,6 +450,11 @@
       "lean": "CityHBS.merkle_sig",
       "status": "Proved"
     },
+    "2b16835d-260b-563e-a63c-b8da5693d562": {
+      "kind": "theorem",
+      "lean": "CityQOTP.pqc_side_info",
+      "status": "Proved"
+    },
     "2b36ace8-15f8-5263-a672-bde4833f6ae8": {
       "kind": "theorem",
       "lean": "CityElGamal.eg_cpa_converse",
@@ -453,6 +478,11 @@
     "2e8eb56e-830d-5d60-9ab2-46fd4d0db0fd": {
       "kind": "theorem",
       "lean": "CityFO.fo_composite",
+      "status": "Proved"
+    },
+    "2ec593f2-27a5-58da-89bc-dff8209b18b9": {
+      "kind": "theorem",
+      "lean": "CityPuzzle.puzzle_ots",
       "status": "Proved"
     },
     "2f50a8ad-489e-5b18-9563-a2c64159955a": {
@@ -645,6 +675,11 @@
       "lean": "CityLWEForms.drop_samples",
       "status": "Proved"
     },
+    "4266f03f-40ae-5cf3-b05f-b1805b32a89e": {
+      "kind": "theorem",
+      "lean": "CityQOTP.qotp_side_info",
+      "status": "Proved"
+    },
     "42e9a43d-ffc6-5621-ae2e-9d61d0641f9a": {
       "kind": "theorem",
       "lean": "CityKEX.dbl_uniform",
@@ -754,6 +789,11 @@
       "kind": "definition",
       "lean": "CryptologyCity_SchnorrROM"
     },
+    "4fcfff52-ac68-58f6-834f-c22ea4cb0915": {
+      "kind": "theorem",
+      "lean": "CityPuzzle.qprg_puzzle",
+      "status": "Proved"
+    },
     "501ca074-2bfe-5794-80da-7281beca6e92": {
       "kind": "theorem",
       "lean": "CityLWEForms.lwr_from_lwe",
@@ -819,6 +859,11 @@
       "lean": "PIRLB.spir_batch",
       "status": "Proved"
     },
+    "57d0cd2b-2cf9-5eb9-b607-e2830e19fd1d": {
+      "kind": "theorem",
+      "lean": "CityQOTP.pauli_twirl",
+      "status": "Proved"
+    },
     "58815de5-3f36-50c1-905e-7a66b6f0316b": {
       "kind": "theorem",
       "lean": "CitySHE.she_secure",
@@ -869,6 +914,11 @@
       "lean": "CityKEX.kex_agree",
       "status": "Proved"
     },
+    "6042972d-d403-55a5-ae2c-d7de01c44766": {
+      "kind": "theorem",
+      "lean": "CityQOTP.pqc_output_mixed",
+      "status": "Proved"
+    },
     "60a3c8dd-ff70-5f94-8ca8-c73ca85a5019": {
       "kind": "theorem",
       "lean": "CityOLDC.lemma2",
@@ -877,6 +927,11 @@
     "60f917de-51ec-5fd6-8915-5ed737628c52": {
       "kind": "theorem",
       "lean": "CryptologyCity.schnorr_sim_bound",
+      "status": "Proved"
+    },
+    "628dfad2-e2f5-5fd4-95d0-3c4fddaa2a74": {
+      "kind": "theorem",
+      "lean": "CityQCom.flavor_hiding",
       "status": "Proved"
     },
     "6297177b-a894-5106-a35a-94729d9498c0": {
@@ -972,7 +1027,7 @@
     "6b5367e0-e7e1-4977-8b6a-f8f7eaaf0203": {
       "kind": "theorem",
       "lean": "HILL.PRG.theorem_6_3",
-      "status": "Open"
+      "status": "Proved"
     },
     "6b9151ff-1aef-5347-ad73-d2fde3f4029d": {
       "kind": "theorem",
@@ -997,6 +1052,11 @@
     "6e3f0e25-5e1e-5adb-8b1f-043235e31ffb": {
       "kind": "theorem",
       "lean": "CityOkamoto.okamoto_wi",
+      "status": "Proved"
+    },
+    "6e467ca9-f63e-5db4-9ca6-3af32a13c231": {
+      "kind": "theorem",
+      "lean": "CityMoE.overlap_lemma",
       "status": "Proved"
     },
     "7125b695-5232-5492-bf2c-4f445aec8f4c": {
@@ -1338,6 +1398,11 @@
       "lean": "CityRSA.perm_iff",
       "status": "Proved"
     },
+    "954e8884-8265-5dc6-a1c0-8c6b70eb353c": {
+      "kind": "theorem",
+      "lean": "CityQCom.sum_binding",
+      "status": "Proved"
+    },
     "95706885-be9d-5c04-85f1-2695a2b23791": {
       "kind": "theorem",
       "lean": "CityGG.sim",
@@ -1361,6 +1426,11 @@
     "98cddcca-6402-51fa-b990-8b0c20845e88": {
       "kind": "theorem",
       "lean": "CityYao.yao_correct",
+      "status": "Proved"
+    },
+    "98e60aee-1db9-525c-8a57-febeb129fd56": {
+      "kind": "theorem",
+      "lean": "CityQOTP.pqc_entropy_lower_bound",
       "status": "Proved"
     },
     "991862e0-8f30-5434-99b0-83c4e08009c9": {
@@ -1433,6 +1503,11 @@
       "lean": "OneRoundORAM.partition_restricted",
       "status": "Proved"
     },
+    "9ea53bdd-a39d-5306-9336-8d3d3913e049": {
+      "kind": "theorem",
+      "lean": "CityPuzzle.ots_puzzle",
+      "status": "Proved"
+    },
     "9f724ce3-3f08-4ec3-9ca3-eb8e9ed9a154": {
       "kind": "theorem",
       "lean": "ShannonSecrecy.perfect_secrecy_card_msg_le_card_key",
@@ -1496,6 +1571,11 @@
     "a5d1b4d8-bf14-5413-a3ef-64731985709b": {
       "kind": "theorem",
       "lean": "CityLPN.hb_complete",
+      "status": "Proved"
+    },
+    "a5f319b7-811f-5623-9d45-33723a774719": {
+      "kind": "theorem",
+      "lean": "CityMoE.bb84_overlap",
       "status": "Proved"
     },
     "a703b764-2afc-5d95-b045-c849e039775d": {
@@ -1758,6 +1838,11 @@
       "lean": "CityLyu.hvzk",
       "status": "Proved"
     },
+    "bca003a9-db44-5df6-8422-0eeed248e29a": {
+      "kind": "theorem",
+      "lean": "CityPuzzle.penc_puzzle",
+      "status": "Proved"
+    },
     "bd5038ce-34a3-5515-bef0-0759ec9bc0d9": {
       "kind": "theorem",
       "lean": "CityNTRU.fone_correct",
@@ -1801,6 +1886,11 @@
     "c0b6baab-4961-5ac2-92a8-81df91309768": {
       "kind": "theorem",
       "lean": "CityDMO.main",
+      "status": "Proved"
+    },
+    "c0d9c3a9-fc16-5750-b870-77b118615046": {
+      "kind": "theorem",
+      "lean": "CityMoE.moe_tight",
       "status": "Proved"
     },
     "c223a7da-6f39-5a07-8a4e-dfe75397c190": {
@@ -1921,6 +2011,11 @@
     "cc6b577f-a741-5119-a567-800e0f9cb2d7": {
       "kind": "theorem",
       "lean": "CityLWEForms.many_secrets",
+      "status": "Proved"
+    },
+    "cce7d68c-3f42-56d7-a814-ad48899c434b": {
+      "kind": "theorem",
+      "lean": "CityQCom.flavor_binding",
       "status": "Proved"
     },
     "cd28b54a-0741-5428-bd14-a2903295bf8f": {
@@ -2171,6 +2266,11 @@
     "ea31a6bf-1861-58f5-aba6-dd51d60091a8": {
       "kind": "theorem",
       "lean": "CityGMW.gmw_zk",
+      "status": "Proved"
+    },
+    "ea9e04be-ed4a-558d-a64a-55df5bf599d1": {
+      "kind": "theorem",
+      "lean": "CityQCom.binding_hiding_tradeoff",
       "status": "Proved"
     },
     "eb11c04a-c64a-57af-ba8f-888e69690625": {
