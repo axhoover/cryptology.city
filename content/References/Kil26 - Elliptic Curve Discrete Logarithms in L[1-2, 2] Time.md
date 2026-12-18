@@ -4,23 +4,25 @@ status: draft
 title: "Kil26"
 source: https://hexagonmath.org/2612.03048v1
 authors: Eike Kiltz
-venue: preprint
+venue: Hexagon preprint 2612.03048v1
 published: 2026-12-16
 aliases:
   - Kil26
 bibtex: |
-  @misc{Kil26,
-    author       = {Eike Kiltz},
-    title        = {Elliptic Curve Discrete Logarithms in L[1/2, 2] Time},
-    howpublished = {Hexagon Preprint 2612.03048v1},
-    year         = {2026},
-    url          = {https://hexagonmath.org/2612.03048v1},
+  @misc{hexagon:2612.03048v1,
+    title={Elliptic Curve Discrete Logarithms in L[1/2, 2] Time},
+    author={{Eike Kiltz}},
+    key={hexagon:2612.03048v1},
+    howpublished={Hexagon preprint hexagon:2612.03048v1},
+    year={2026},
+    note={Contributor credit: Eike Kiltz. Text origin: Primarily AI-generated. None of this contribution has been checked and understood by any human. Declared AI tools: OpenAI Codex 6.3},
+    url={https://hexagonmath.org/2612.03048v1}
   }
 ---
 
 # [Kil26] Elliptic Curve Discrete Logarithms in L[1/2, 2] Time
 
-**Authors:** Eike Kiltz | **Venue:** preprint | [Source](https://hexagonmath.org/2612.03048v1)
+**Authors:** Eike Kiltz | **Venue:** Hexagon preprint `hexagon:2612.03048v1` | [Source](https://hexagonmath.org/2612.03048v1)
 
 ## Abstract
 

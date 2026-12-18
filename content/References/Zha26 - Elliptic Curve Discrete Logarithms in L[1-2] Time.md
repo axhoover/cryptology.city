@@ -4,23 +4,25 @@ status: draft
 title: "Zha26"
 source: https://hexagonmath.org/2612.02490v1
 authors: Kaiyi Zhang
-venue: preprint
+venue: Hexagon preprint 2612.02490v1
 published: 2026-12-16
 aliases:
   - Zha26
 bibtex: |
-  @misc{Zha26,
-    author       = {Kaiyi Zhang},
-    title        = {Elliptic Curve Discrete Logarithms in L[1/2] Time},
-    howpublished = {Hexagon Preprint 2612.02490v1},
-    year         = {2026},
-    url          = {https://hexagonmath.org/2612.02490v1},
+  @misc{hexagon:2612.02490v1,
+    title={Elliptic Curve Discrete Logarithms in L[1/2] Time},
+    author={{Kaiyi Zhang}},
+    key={hexagon:2612.02490v1},
+    howpublished={Hexagon preprint hexagon:2612.02490v1},
+    year={2026},
+    note={Contributor credit: Kaiyi Zhang. Text origin: Primarily AI-generated. None of this contribution has been checked and understood by any human. Declared AI tools: OpenAI Codex; Lean FRO Lean 4 4.30.0-rc2},
+    url={https://hexagonmath.org/2612.02490v1}
   }
 ---
 
 # [Zha26] Elliptic Curve Discrete Logarithms in L[1/2] Time
 
-**Authors:** Kaiyi Zhang | **Venue:** preprint | [Source](https://hexagonmath.org/2612.02490v1)
+**Authors:** Kaiyi Zhang | **Venue:** Hexagon preprint `hexagon:2612.02490v1` | [Source](https://hexagonmath.org/2612.02490v1)
 
 ## Abstract
 
@@ -38,4 +40,4 @@ Our approach reduces the search for a discrete logarithm to the evaluation of we
 
 Unrefereed and, by the author's statement, primarily AI-generated and awaiting human review; Hexagon records "human understanding: no parts" for the submission and does not peer-review. Hexagon is a preprint repository for the mathematical sciences and theoretical computer science.
 
-Theorem 1.1, the existence of a single-tape deterministic machine meeting $L_q[1/2, c]$ for some $c > 0$, is machine-checked: the declarations `ECSolve.elliptic_discrete_logarithm` and `ECSolve.order_and_logarithm` are proved in `Verification.lean` of the archived release `ec-dlog-lean-v1` (Lean 4.30.0-rc2), with the audit admitting only propositional extensionality, classical choice and the quotient axiom, and the exported proofs also accepted by the independent kernels nanoda and con-leche (Section 2.2). That release is not on [prove2.me](https://prove2.me). The explicit constant $\sqrt{12}$ of Theorem 1.2 is proved by hand and uses a different search procedure.
+Theorem 1.1, the existence of a single-tape deterministic machine meeting $L_q[1/2, c]$ for some $c > 0$, is machine-checked: the declarations `ECSolve.elliptic_discrete_logarithm` and `ECSolve.order_and_logarithm` are proved in `Verification.lean` of the archived release `ec-dlog-lean-v1` (Lean 4.30.0-rc2), with the audit admitting only propositional extensionality, classical choice and the quotient axiom, and the exported proofs also accepted by the independent kernels nanoda and con-leche (Section 2.2). That release is [`ec-dlog-lean-v1`](https://github.com/kzoacn/math/releases/tag/ec-dlog-lean-v1), not on [prove2.me](https://prove2.me); the manuscript's own Lean checks and examples for the explicit bound are released separately, as [`ec-dlog-sqrt12-v1`](https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1). The explicit constant $\sqrt{12}$ of Theorem 1.2 is proved by hand and uses a different search procedure.

@@ -455,6 +455,7 @@ When linking externally to a paper inline (rare — prefer the wiki reference), 
 - `https://eprint.iacr.org/<year>/<num>` (no `.pdf` suffix unless explicitly linking the PDF).
 - `https://arxiv.org/abs/<id>` (not the `pdf/` form).
 - `https://doi.org/<doi>` for DOIs.
+- `https://hexagonmath.org/<id>v<version>` for Hexagon preprints, always version-pinned; the record's identifier is `hexagon:<id>v<version>` (see `CONTRIBUTING.md`).
 
 The reference-fixer bot will normalize anything else and may revert non-canonical forms in PRs.
 

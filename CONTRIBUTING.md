@@ -78,6 +78,19 @@ cryptobib_key: EC:SilWic25 # exactly ONE of cryptobib_key | bibtex
 Use `bibtex:` (a YAML block scalar) for papers cryptobib does not carry; add
 `cryptobib_pending: true` if cryptobib is expected to pick the paper up later.
 
+A preprint on [Hexagon](https://hexagonmath.org) carries that repository's own
+permanent identifier, `hexagon:YYMM.NNNNNvV`, one per version. Cite it by that
+identifier and pin the version: `source` is
+`https://hexagonmath.org/<id>v<V>`, `venue` is `Hexagon preprint <id>v<V>`, the
+H1 byline names `hexagon:<id>v<V>`, and `bibtex` is the block the record's
+_Copy BibTeX_ button gives, whose key is `hexagon:<id>v<V>` and whose `note`
+records the contributor credit and the declared AI tools. The wiki's own
+citation key stays author or organization initials plus year, as everywhere
+else (`Zha26`, `Kil26`; `Ano26` for an anonymous contributor) — the Hexagon
+identifier is the paper's address, not its key. Hexagon does not peer-review,
+and a withdrawn work keeps its record, so a Notes section says what the record
+claims about refereeing and provenance.
+
 ## Worked examples
 
 ### Primitive (`content/Primitives/`)

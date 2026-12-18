@@ -4,23 +4,25 @@ status: draft
 title: "Ano26"
 source: https://hexagonmath.org/2612.03004v1
 authors: Anonymous
-venue: preprint
+venue: Hexagon preprint 2612.03004v1
 published: 2026-12-16
 aliases:
   - Ano26
 bibtex: |
-  @misc{Ano26,
-    author       = {{Anonymous}},
-    title        = {Uniform Unconditional $L_Q[1/3]$ Discrete Logarithms in Finite Fields of Odd Characteristic},
-    howpublished = {Hexagon Preprint 2612.03004v1},
-    year         = {2026},
-    url          = {https://hexagonmath.org/2612.03004v1},
+  @misc{hexagon:2612.03004v1,
+    title={Uniform Unconditional $L_Q[1/3]$ Discrete Logarithms in Finite Fields of Odd Characteristic},
+    author={{Anonymous}},
+    key={hexagon:2612.03004v1},
+    howpublished={Hexagon preprint hexagon:2612.03004v1},
+    year={2026},
+    note={Contributor credit: Anonymous. Text origin: Primarily AI-generated. Some parts of this contribution, but not all, have been checked and understood by a human. Declared AI tools: OpenAI ChatGPT 6.3 Astra; Google Gemini 4 Neon; Google Gemini 4 Carbon},
+    url={https://hexagonmath.org/2612.03004v1}
   }
 ---
 
 # [Ano26] Uniform Unconditional $L_Q[1/3]$ Discrete Logarithms in Finite Fields of Odd Characteristic
 
-**Authors:** Anonymous | **Venue:** preprint | [Source](https://hexagonmath.org/2612.03004v1)
+**Authors:** Anonymous | **Venue:** Hexagon preprint `hexagon:2612.03004v1` | [Source](https://hexagonmath.org/2612.03004v1)
 
 ## Abstract
 
