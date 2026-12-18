@@ -32,4 +32,4 @@ For $Q = [x]P$ with $P$ of known prime order $\ell$ and $\log q = (\log \ell)^{O
 
 # Notes
 
-Unrefereed; Hexagon records the submission as primarily AI-generated text with "human understanding: no parts", and the tool used as OpenAI Codex 6.3. The argument follows [[Zha26 - Elliptic Curve Discrete Logarithms in L[1-2] Time|Zha26]] and improves the leading constant by needing $g$ rather than $2g$ base-$B$ digit levels, which lowers the frequency count per interpolation point from $Y^4$ to $Y^2$ (Section 1.1). No Lean formalization.
+Unrefereed; Hexagon records the submission as primarily AI-generated text with "human understanding: no parts", and the tool used as OpenAI Codex 6.3. The argument follows [[Zha26 - Elliptic Curve Discrete Logarithms in L(1-2) Time|Zha26]] and improves the leading constant by needing $g$ rather than $2g$ base-$B$ digit levels, which lowers the frequency count per interpolation point from $Y^4$ to $Y^2$ (Section 1.1). No Lean formalization.

@@ -7,6 +7,8 @@
 //
 // Checks, per page:
 //   frontmatter    parses, has the required fields for its `type`, values valid
+//   link-brackets  no wikilink target contains "[" or "]", which Quartz's
+//                  wikilink parser excludes, leaving the link as raw text
 //   wikilinks      every [[target]] resolves to a page slug, alias, folder, or
 //                  embedded file; known-missing targets live in
 //                  scripts/stub-inventory.json and only warn; no unescaped `$`
@@ -1277,6 +1279,27 @@ for (const p of pages) {
         );
       }
     }
+  }
+}
+
+// -------------------------------------------------- brackets in wikilinks ----
+// ObsidianFlavoredMarkdown's wikilinkRegex excludes "[" and "]" from the link
+// target (quartz/plugins/transformers/ofm.ts), so a target naming a file whose
+// name contains a bracket never becomes an anchor: the link renders as raw
+// `[[…]]`. The resolution scan above is laxer than that parser, so the check is
+// separate.
+const BRACKETED_WIKILINK = /\[\[[^\n]*?\]\]/g;
+for (const p of pages) {
+  const scan = stripCode(p.body);
+  for (const m of scan.matchAll(BRACKETED_WIKILINK)) {
+    const inner = m[0].slice(2, -2);
+    if (!/[[\]]/.test(inner)) continue;
+    err(
+      p.file,
+      p.fmLines + lineOf(p.body, m.index),
+      "link-brackets",
+      `"${m[0]}" has "[" or "]" inside the wikilink. ObsidianFlavoredMarkdown excludes both from a link target, so the link renders as raw [[…]] instead of an anchor. Rename the target page without brackets (parentheses are fine) and keep the notation in its H1.`,
+    );
   }
 }
 
