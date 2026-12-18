@@ -152,7 +152,8 @@ is negligible.
 
 - **Lattice reduction (BKZ)**: the NTRU public key $h$ defines a $2n$-dimensional lattice containing short vectors $(f, g)$; BKZ-style algorithms attack this lattice. Parameter sizes have been revised upward over time to maintain security margins against improved BKZ variants.
 - **Meet-in-the-middle**: applies when $d_f$ or $d_g$ is small relative to $n$.
-- NTRU has no known quantum speedup beyond the generic square-root speedup of Grover's algorithm applied to brute-force lattice search.
+- **Densest rank-one submodule in quasi-polynomial quantum time**: for an NTRU lattice modulo $q$ over $R = \ZZ[x]/(x^n + 1)$, $n$ a power of two, a quantum algorithm computes the densest rank-one submodule $L$ of the rank-two module lattice whenever $L$ is denser than the lattice, in time quasi-polynomial in $n$; if the secret key lies in a saturated rank-one submodule $L$ with normalized determinant $\mathrm{nd}(L) < \sqrt{q}$, which $\|(f, g)\| < \sqrt{q}$ implies, the algorithm returns that submodule, as in the search NTRU module problem — [[Ant26 - Galactic Quasi-Polynomial Quantum Algorithms for Integral and Module Lattices|Ant26]] (Theorem D(b), Corollary 13.8 and Section 13.5). Recovering the key from $L$ is not treated, the bounds are asymptotic and galactic (see [[learning-with-errors#quasi-polynomial-quantum-algorithm-for-module-lwe-with-short-secret|Module-LWE]]), the keys of Falcon are not covered, and the rings of [[#NTRU Prime|NTRU Prime]], NTRU-HPS and [[#One-wayness of NTRU-HRSS|NTRU-HRSS]] are not of the form $R$.
+- Apart from that structured regime, NTRU has no known quantum speedup beyond the generic square-root speedup of Grover's algorithm applied to brute-force lattice search.
 
 <!-- BEGIN GENERATED participates-in cbe7892dea6d -->
 
