@@ -1,15 +1,15 @@
 {
   "version": 1,
   "issue": 25,
-  "fingerprint": "543351bdaade2a57",
+  "fingerprint": "0af33edbda73b927",
   "counts": {
     "critical": 11,
     "high": 6,
-    "medium": 392,
+    "medium": 396,
     "low": 7,
     "review": 238,
     "other": 0,
-    "total": 654,
+    "total": 658,
     "good_first": 7
   },
   "hi_keys": [
@@ -31,9 +31,9 @@
     "1|factcheck|**review inbox**: the final-form pass's follow-ups (105 findings, plus its completeness critics') wait in `.review/inbox/` for the next review round, which verifies them (those that need a paper go to needs the paper unverified while the paper hosts are unreachable) and proposes them, up to its cap, on the review page https://claude.ai/artifact/hncb6od1fdbtlg1njxeqfh for decisions; the round moves what it consumed to `.review/inbox/done/`|.review/inbox/, .review/README.md",
     "1|factcheck|re-run the work orders of the reverted commit 42a86a0 (stopped before reporting, no evidence kept): a003 (todo*summary lines 660, 672, 691 at 53919aa: sxdh and sub-exponential lwe premises of jls21), a007 (378, 413, 414: prf/prp reduction pages), a008 (594, 598, 644: nizk), a012 (230, 576, 254, 255: unclonable encryption), a017 (419, 424, 636, 685, 98: hash-function, prc, owf variants), a018 (102, 105, 108, 141, 150), a022 (266, 271, 273, 312, 362: subset sum, bpp, p/poly, coin flipping, nm-cpa, lrw2), a023 (381, 384, 390, 392, 398: bqp, prp ⇒ mac), a028 (529, 534, 545, 696, 570: generic group model, chw26), and prose batches prose-05 (quantum interactive proofs, qma, qszk) and prose-11 (interactive protocol, lattice trapdoor, monotone span program). its new pages (quantum bit commitment, the bbbv97 barrier, the il89 coin-flipping edge, my22a, clx26b and 18 reference stubs, several of 2026 papers) were never checked — \\|git show 42a86a0*"
   ],
-  "high_water_total": 654,
-  "last_comment_run": 24,
-  "last_comment_fingerprint": "543351bdaade2a57",
-  "runs": 24,
-  "updated_at": "2026-12-12T17:28:25.359Z"
+  "high_water_total": 658,
+  "last_comment_run": 25,
+  "last_comment_fingerprint": "0af33edbda73b927",
+  "runs": 25,
+  "updated_at": "2026-12-19T08:45:01.257Z"
 }
