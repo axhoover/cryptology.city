@@ -44,7 +44,7 @@ $$
 
 is negligible — standard. The target carries $k + 1$ exponents because $e(g^{a_1}, \ldots, g^{a_k})$ is computable from the input. The computational version, outputting $e(g, \ldots, g)^{a_1 \cdots a_{k+1}}$ from $g^{a_1}, \ldots, g^{a_{k+1}}$, is the multilinear Diffie–Hellman problem of [[BS03 - Applications of Multilinear Forms to Cryptography|BS03]].
 
-A $k$-multilinear map lets $k + 1$ parties agree on a key in one round: party $i$ publishes $g^{a_i}$ and computes $e(g^{a_1}, \ldots, g^{a_{i-1}}, g^{a_{i+1}}, \ldots, g^{a_{k+1}})^{a_i} = e(g, \ldots, g)^{a_1 \cdots a_{k+1}}$ — [[BS03 - Applications of Multilinear Forms to Cryptography|BS03]]. For $k = 2$ this is the tripartite protocol of [[Jou04 - A One Round Protocol for Tripartite Diffie–Hellman|Jou04]]. Under $k$-MDDH the key is pseudorandom to an eavesdropper, so the protocol is a [[key-exchange#multiparty-non-interactive-key-exchange|multiparty NIKE]] — standard.
+A $k$-multilinear map lets $k + 1$ parties agree on a key in one round: party $i$ publishes $g^{a_i}$ and computes $e(g^{a_1}, \ldots, g^{a_{i-1}}, g^{a_{i+1}}, \ldots, g^{a_{k+1}})^{a_i} = e(g, \ldots, g)^{a_1 \cdots a_{k+1}}$ — [[BS03 - Applications of Multilinear Forms to Cryptography|BS03]]. For $k = 2$ this is the tripartite protocol of [[Jou04 - A One Round Protocol for Tripartite Diffie–Hellman|Jou04]]. Under $k$-MDDH the key is pseudorandom to an eavesdropper, so the protocol is a [[non-interactive-key-exchange#multiparty-non-interactive-key-exchange|multiparty NIKE]] — standard.
 
 ## Graded encodings
 

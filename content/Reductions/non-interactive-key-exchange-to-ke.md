@@ -19,7 +19,7 @@ rationale:
 
 ## Statement
 
-Let $(\Setup, \Gen, \Combine)$ be a [[key-exchange#non-interactive-key-exchange-nike|NIKE]]. In the following two-message protocol, $A$ samples $\pp \gets \Setup(1^\secpar)$ and $(\pk_A, \sk_A) \gets \Gen(\pp)$ and sends $(\pp, \pk_A)$; $B$ samples $(\pk_B, \sk_B) \gets \Gen(\pp)$ and replies $\pk_B$; $A$ outputs $\Combine(\sk_A, \pk_B)$ and $B$ outputs $\Combine(\sk_B, \pk_A)$. The two keys agree by the NIKE's correctness, and the protocol is a [[key-exchange|key exchange]] secure against eavesdroppers — folklore. When $\pp = 1^\secpar$, both parties can send their public keys at once, and the protocol has one round.
+Let $(\Setup, \Gen, \Combine)$ be a [[non-interactive-key-exchange|NIKE]]. In the following two-message protocol, $A$ samples $\pp \gets \Setup(1^\secpar)$ and $(\pk_A, \sk_A) \gets \Gen(\pp)$ and sends $(\pp, \pk_A)$; $B$ samples $(\pk_B, \sk_B) \gets \Gen(\pp)$ and replies $\pk_B$; $A$ outputs $\Combine(\sk_A, \pk_B)$ and $B$ outputs $\Combine(\sk_B, \pk_A)$. The two keys agree by the NIKE's correctness, and the protocol is a [[key-exchange|key exchange]] secure against eavesdroppers — folklore. When $\pp = 1^\secpar$, both parties can send their public keys at once, and the protocol has one round.
 
 ## Sketch
 
