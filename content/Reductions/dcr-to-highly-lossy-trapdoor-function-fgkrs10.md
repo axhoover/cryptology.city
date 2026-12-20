@@ -20,7 +20,7 @@ rationale:
 
 ## Statement
 
-If [[decisional-composite-residuosity|DCR]] is hard, [[trapdoor-permutation#highly-lossy-trapdoor-functions|highly lossy trapdoor functions]] exist, with essentially any required amount of lossiness — [[FGKRS10 - More Constructions of Lossy and Correlation-Secure Trapdoor Functions|FGKRS10]]. The function index is $(N, c)$ with $c$ a random Damgård–Jurik encryption modulo $N^{s+1}$ of $1$ in the injective mode and of $0$ in the lossy mode, and the factorization of $N$ is the trapdoor — [[FGKRS10 - More Constructions of Lossy and Correlation-Secure Trapdoor Functions|FGKRS10]]. The two modes are indistinguishable by semantic security of Damgård–Jurik encryption, which follows from DCR — [[DJ01 - A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System|DJ01]].
+If [[decisional-composite-residuosity|DCR]] is hard, [[lossy-trapdoor-function#highly-lossy-trapdoor-functions|highly lossy trapdoor functions]] exist, with essentially any required amount of lossiness — [[FGKRS10 - More Constructions of Lossy and Correlation-Secure Trapdoor Functions|FGKRS10]]. The function index is $(N, c)$ with $c$ a random Damgård–Jurik encryption modulo $N^{s+1}$ of $1$ in the injective mode and of $0$ in the lossy mode, and the factorization of $N$ is the trapdoor — [[FGKRS10 - More Constructions of Lossy and Correlation-Secure Trapdoor Functions|FGKRS10]]. The two modes are indistinguishable by semantic security of Damgård–Jurik encryption, which follows from DCR — [[DJ01 - A Generalisation, a Simplification and Some Applications of Paillier's Probabilistic Public-Key System|DJ01]].
 
 ## Sketch
 

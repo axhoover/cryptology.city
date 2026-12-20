@@ -19,4 +19,4 @@ rationale:
 
 ## Statement
 
-A [[trapdoor-permutation#highly-lossy-trapdoor-functions|highly lossy trapdoor function]] is a [[trapdoor-permutation#lossy-trapdoor-functions|lossy trapdoor function]] with the same parameters — folklore.
+A [[lossy-trapdoor-function#highly-lossy-trapdoor-functions|highly lossy trapdoor function]] is a [[lossy-trapdoor-function|lossy trapdoor function]] with the same parameters — folklore.

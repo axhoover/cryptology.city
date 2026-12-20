@@ -22,7 +22,7 @@ rationale:
 
 ## Statement
 
-[[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]] yield bit [[oblivious-transfer|oblivious transfer]] secure against semi-honest adversaries — [[PW08 - Lossy trapdoor functions and their applications|PW08]]. The receiver with choice bit $c$ sends an injective-mode index $s_c$, keeping its trapdoor, and a lossy-mode index $s_{1-c}$, and the sender encrypts $x_j$ under $s_j$ with PW08's IND-CPA scheme $(f_{s_j}(u_j), h(u_j) \oplus x_j)$ for uniform $u_j$ and a pairwise-independent $h$.
+[[lossy-trapdoor-function|Lossy trapdoor functions]] yield bit [[oblivious-transfer|oblivious transfer]] secure against semi-honest adversaries — [[PW08 - Lossy trapdoor functions and their applications|PW08]]. The receiver with choice bit $c$ sends an injective-mode index $s_c$, keeping its trapdoor, and a lossy-mode index $s_{1-c}$, and the sender encrypts $x_j$ under $s_j$ with PW08's IND-CPA scheme $(f_{s_j}(u_j), h(u_j) \oplus x_j)$ for uniform $u_j$ and a pairwise-independent $h$.
 
 ## Sketch
 
