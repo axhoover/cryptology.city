@@ -260,6 +260,10 @@ The protocol of Burmester and Desmedt takes two rounds for every $n$ — [[BD94 
 
 The $N$-party generalization of NIKE, including Joux's three-party protocol, is defined at [[non-interactive-key-exchange#Multiparty non-interactive key exchange|multiparty NIKE]].
 
+### Three-party NIKE
+
+The case $N = 3$, which Joux's protocol realizes, is defined at [[non-interactive-key-exchange#Three-party NIKE|three-party NIKE]].
+
 # Other results
 
 - [[ddh-to-non-interactive-key-exchange-nike|DDH ⇒ NIKE]]

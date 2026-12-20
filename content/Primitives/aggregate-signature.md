@@ -21,6 +21,8 @@ An aggregate signature scheme is a [[digital-signature|DS]] scheme $\Pi = (\KeyG
 
 Restrictions such as pairwise-distinct messages belong to a scheme's $\AggVrfy$, not to the game.
 
+The scheme is **compact**: there is a polynomial $p$, fixed with the scheme, such that every output of $\Agg$ on $n$ signatures has length at most $p(\secpar)$, for every $n$. Without this bound, an $\Agg$ that outputs the tuple $(\sigma_1, \ldots, \sigma_n)$, with an $\AggVrfy$ that runs $\Vrfy$ on each component, turns every EUF-CMA-secure [[digital-signature|DS]] scheme into a correct aggregate signature scheme unforgeable in the aggregate chosen-key model, since a winning aggregate contains a forgery under $\pk^*$ in its first component — standard.
+
 ## Properties
 
 ### Correctness
@@ -73,12 +75,12 @@ $$
 
 is negligible.
 
-As an object, an aggregate signature scheme denotes a correct scheme that is unforgeable in the aggregate chosen-key model. Without correctness, an $\AggVrfy$ that rejects every list meets the game — standard.
+As an object, an aggregate signature scheme denotes a correct, compact scheme that is unforgeable in the aggregate chosen-key model. Without correctness, an $\AggVrfy$ that rejects every list meets the game — standard.
 
 # Other results
 
 - In the [[random-oracle-model|random-oracle model]], aggregating [[digital-signature#bls-signatures|BLS signatures]] by multiplication gives an aggregate signature scheme for lists of pairwise-distinct messages, unforgeable in the aggregate chosen-key model if [[co-computational-diffie-hellman|co-CDH]] is hard in a bilinear group pair with an efficiently computable isomorphism ([[co-cdh-to-aggregate-signature-bgls03|co-CDH ⇒ Aggregate signatures (BGLS)]]) — [[BGLS03 - Aggregate and Verifiably Encrypted Signatures from Bilinear Maps|BGLS03]]. An aggregate is one element of $\GG_1$ for every $n$, and verification costs $n + 1$ pairings — [[BGLS03 - Aggregate and Verifiably Encrypted Signatures from Bilinear Maps|BGLS03]].
-- A new analysis of the BGLS scheme lifts the distinct-message restriction, giving an unrestricted aggregate signature scheme in the random-oracle model — [[BNN07 - Unrestricted Aggregate Signatures|BNN07]].
+- In the enhanced BGLS scheme each signer $i$, with $\pk_i = g_2^{x_i}$, signs $\pk_i \| m_i$, its public key prepended to the message, as $\sigma_i = H(\pk_i \| m_i)^{x_i}$, and is secure only for lists whose messages are distinct per signer — [[BNN07 - Unrestricted Aggregate Signatures|BNN07]]. The scheme AS-3 of [[BNN07 - Unrestricted Aggregate Signatures|BNN07]] signs $\pk_i \| m_i$ in the same way, and its $\AggVrfy$ checks only $e(\sigma, g_2) = \prod_{i=1}^n e(H(\pk_i \| m_i), \pk_i)$, with no distinctness check; it is unforgeable in the aggregate chosen-key model for unrestricted lists, in the random-oracle model (Table 1, Theorem 2) — [[BNN07 - Unrestricted Aggregate Signatures|BNN07]]. Two distinct public keys $\pk_1 \ne \pk_2$ signing the same message $m$ hash the distinct inputs $\pk_1 \| m$ and $\pk_2 \| m$. The distinctness check of the basic scheme, which hashes $m$ alone, is not removed.
 
 <!-- BEGIN GENERATED participates-in d8dbec12628b -->
 

@@ -99,6 +99,10 @@ A _claw-free pair of trapdoor permutations_ is a claw-free pair $(f_0, f_1)$ who
 
 Function families sampled either in an injective mode, invertible with a trapdoor, or in an indistinguishable lossy mode with a small image are defined at [[lossy-trapdoor-function|lossy trapdoor function]]; their injective mode is an [[#Injective trapdoor functions|injective trapdoor function]] ([[lossy-trapdoor-function-to-injective-trapdoor-function-pw08|Lossy TDF ⇒ Injective TDF]]) — [[PW08 - Lossy trapdoor functions and their applications|PW08]].
 
+### Highly lossy trapdoor functions
+
+Lossy trapdoor functions with residual leakage at most $\rho n$ for a constant $\rho < 1/2$ are defined at [[lossy-trapdoor-function#Highly lossy trapdoor functions|highly lossy trapdoor functions]].
+
 # Other results
 
 - If [[rsa-assumption|RSA]] is hard, the RSA function $x \mapsto x^e \bmod n$ on $\ZZ_n^*$, with trapdoor $d$, is a trapdoor permutation ([[rsa-to-tdp-rsa78|RSA ⇒ TDP]]) — [[RSA78 - A method for obtaining digital signatures and public-key cryptosystems|RSA78]]; its domain sampler draws up to $\secpar$ uniform elements of $\ZZ_n$ and outputs the first unit, or $1$ if there is none — standard.
