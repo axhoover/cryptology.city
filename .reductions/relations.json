@@ -3036,6 +3036,19 @@
    "unlisted": false
   },
   {
+   "id": "gapsvp-sub-sqrt-n",
+   "kind": "variant",
+   "type": "assumption",
+   "page": "content/Assumptions/shortest-vector-problem.md",
+   "slug": "shortest-vector-problem",
+   "graphSlug": "Assumptions/shortest-vector-problem",
+   "anchor": "#factors-below-square-root-of-n",
+   "of": "gapsvp",
+   "title": "Factors below square root of n",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "garbled-circuits",
    "kind": "object",
    "type": "primitive",
@@ -24341,6 +24354,33 @@
    "title": "NP ⊆ AM"
   },
   {
+   "id": "red-np-to-gapsvp-sub-sqrt-n-hs26",
+   "kind": "implication",
+   "hypotheses": [
+    "np"
+   ],
+   "conclusion": "gapsvp-sub-sqrt-n",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[HS26 - Resolving the Hardness of Approximation Factor for the Euclidean Shortest Vector Problem and More|HS26]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "rationale": {
+    "class": "The result is a deterministic Karp reduction between decision problems, which the reduction-class vocabulary does not classify."
+   },
+   "status": "draft",
+   "page": "content/Reductions/np-to-gapsvp-sub-sqrt-n-hs26.md",
+   "slug": "np-to-gapsvp-sub-sqrt-n-hs26",
+   "graphSlug": "Reductions/np-to-gapsvp-sub-sqrt-n-hs26",
+   "title": "NP ⇒ GapSVP below factor √n (Hair–Sahai)"
+  },
+  {
    "id": "red-np-to-ma",
    "kind": "inclusion",
    "hypotheses": [
@@ -27224,6 +27264,30 @@
    "slug": "polynomial-ratio-lwe-to-barg-for-np-cjj21",
    "graphSlug": "Reductions/polynomial-ratio-lwe-to-barg-for-np-cjj21",
    "title": "LWE with polynomial ratio ⇒ BARG for NP"
+  },
+  {
+   "id": "red-polynomial-ratio-lwe-to-be-ww26",
+   "kind": "implication",
+   "hypotheses": [
+    "polynomial-ratio-lwe"
+   ],
+   "conclusion": "be",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[WW26 - Broadcast Encryption from Plain Learning with Errors|WW26]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/polynomial-ratio-lwe-to-be-ww26.md",
+   "slug": "polynomial-ratio-lwe-to-be-ww26",
+   "graphSlug": "Reductions/polynomial-ratio-lwe-to-be-ww26",
+   "title": "LWE ⇒ BE (Waters–Wu)"
   },
   {
    "id": "red-polynomial-ratio-lwe-to-circuit-private-he-nc1-bdpmw16",

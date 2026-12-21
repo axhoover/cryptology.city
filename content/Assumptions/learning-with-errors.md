@@ -497,7 +497,7 @@ is negligible. As an object, succinct LWE denotes: there are such $n$, $q$ and $
 
 The primary application is attribute-based encryption with $O(1)$-size ciphertexts and secret keys for arbitrary circuits — [[Wee25 - Almost Optimal KP and CP-ABE for Circuits from Succinct LWE|Wee25]].
 
-<!-- BEGIN GENERATED participates-in 5287caf48ee1 -->
+<!-- BEGIN GENERATED participates-in f7f0d42330b8 -->
 
 ## Participates in
 
@@ -525,6 +525,7 @@ The primary application is attribute-based encryption with $O(1)$-size ciphertex
 - [[normal-form-lwe-to-decision-lwe|Normal-form LWE ⇒ Decision LWE]] (via [[learning-with-errors#normal-form-lwe|Normal-form LWE]])
 - [[normal-form-lwe-to-pke-cpa-security-lp11b|Normal-form LWE ⇒ CPA-secure PKE (Lindner–Peikert)]] (via [[learning-with-errors#normal-form-lwe|Normal-form LWE]])
 - [[polynomial-ratio-lwe-to-barg-for-np-cjj21|LWE with polynomial ratio ⇒ BARG for NP]] (via [[learning-with-errors#lwe-with-polynomial-modulus-to-noise-ratio|LWE with polynomial modulus-to-noise ratio]])
+- [[polynomial-ratio-lwe-to-be-ww26|LWE ⇒ BE (Waters–Wu)]] (via [[learning-with-errors#lwe-with-polynomial-modulus-to-noise-ratio|LWE with polynomial modulus-to-noise ratio]])
 - [[polynomial-ratio-lwe-to-circuit-private-he-nc1-bdpmw16|LWE with polynomial ratio ⇒ Circuit-private HE for NC1]] (via [[learning-with-errors#lwe-with-polynomial-modulus-to-noise-ratio|LWE with polynomial modulus-to-noise ratio]])
 - [[polynomial-ratio-lwe-to-lwe|LWE with polynomial ratio ⇒ LWE]] (via [[learning-with-errors#lwe-with-polynomial-modulus-to-noise-ratio|LWE with polynomial modulus-to-noise ratio]])
 - [[polynomial-ratio-lwe-to-normal-form-lwe-acps09|LWE with polynomial ratio ⇒ Normal-form LWE]] (via [[learning-with-errors#lwe-with-polynomial-modulus-to-noise-ratio|LWE with polynomial modulus-to-noise ratio]])

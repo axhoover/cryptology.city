@@ -8,6 +8,7 @@ aliases:
 title: Shortest Vector Problem
 id: gapsvp
 variants:
+  gapsvp-sub-sqrt-n: "#factors-below-square-root-of-n"
   gapsvp-sqrt-n: "#factor-square-root-of-n"
   gapsvp-sqrt-n-over-log-n: "#factor-square-root-of-n-over-log-n"
   gapsvp-poly-factor: "#polynomial-factors"
@@ -23,6 +24,10 @@ An instance of $\mathrm{GapSVP}_\gamma$ is a basis $B$ of an $n$-dimensional lat
 # Variations
 
 A larger approximation factor makes the promise problem easier, so a containment proved for $\mathrm{GapSVP}_\gamma$ holds for every $\gamma' \ge \gamma$ — standard.
+
+## Factors below square root of n
+
+$\mathrm{GapSVP}_\gamma$ for $\gamma(n) = n^{1/2 - \varepsilon}$, for a fixed constant $0 < \varepsilon < 1/2$. For every such $\varepsilon$ it is $\classNP$-hard under deterministic Karp reductions ([[np-to-gapsvp-sub-sqrt-n-hs26|NP ⇒ GapSVP below factor √n]]) — [[HS26 - Resolving the Hardness of Approximation Factor for the Euclidean Shortest Vector Problem and More|HS26]].
 
 ## Factor square root of n
 
@@ -40,7 +45,7 @@ GapSVP is **hard for polynomial factors** if for every constant $c > 0$ no proba
 
 GapSVP is **quantumly hard for polynomial factors** if for every constant $c > 0$ no polynomial-time quantum algorithm solves $\mathrm{GapSVP}_{n^c}$ in the worst case: for every such algorithm and all sufficiently large $n$ there are a basis of an $n$-dimensional lattice $L$ and a rational $d > 0$ with $\lambda_1(L) \le d$ or $\lambda_1(L) > n^c d$ on which it answers wrongly with probability above $1/3$. This is the hypothesis of the quantum reduction to [[learning-with-errors|LWE]] — [[Reg05 - On Lattices, Learning with Errors, Random Linear Codes, and Cryptography|Reg05]].
 
-<!-- BEGIN GENERATED participates-in 1a8aaaaef362 -->
+<!-- BEGIN GENERATED participates-in 56cc50f74a6b -->
 
 ## Participates in
 
@@ -61,6 +66,7 @@ GapSVP is **quantumly hard for polynomial factors** if for every constant $c > 0
 
 - [[gapsvp-poly-factor-quantum-to-gapsvp-poly-factor|Quantum polynomial-factor GapSVP ⇒ GapSVP for polynomial factors]] (via [[shortest-vector-problem#polynomial-factors|Polynomial factors]])
 - [[gapsvp-poly-factor-to-gapsvp|GapSVP for polynomial factors ⇒ GapSVP]]
+- [[np-to-gapsvp-sub-sqrt-n-hs26|NP ⇒ GapSVP below factor √n (Hair–Sahai)]] (via [[shortest-vector-problem#factors-below-square-root-of-n|Factors below square root of n]])
 
 **Barriers**
 
