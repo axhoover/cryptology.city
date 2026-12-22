@@ -17,6 +17,15 @@ source:
 rationale:
   class: "LN18's bound holds for every online ORAM whatever its construction or security proof, so every reduction is ruled out."
   strength: "The hypothesis holds unconditionally, since the linear-scan ORAM is perfectly secure, so the barrier rests on no hardness assumption."
+  formal: "Proved in the oblivious cell-probe model with $w$-bit cells, at most $2^w$ addresses and $m$ bits of client memory, for data structures that err with probability at most $1/32$, below the Statement's $1/3$, and whose access patterns give advantage at most $1/4$ to the information-transfer tests: for array maintenance on $n = 2^{k-1}$ entries of $r$ bits, the expected bandwidth overhead on a fixed sequence of $2^k$ operations is at least $\\min(k, \\lfloor \\log_2 \\lfloor nr/\\max(16m, 1024) \\rfloor \\rfloor + 1)/400$ whenever $\\max(16m, 1024) \\le nr$. Cells larger than the address space, error probability between $1/32$ and $1/3$, and the derivation from computational security are not formalized."
+formal:
+  - theorem: OramLB.array_log
+    prove2me: 6f051075-7141-57b5-8d32-345240bdf5d7
+    covers: part
+  - theorem: OramLB.array_main
+    prove2me: d3e2f91c-cf45-5629-bb25-d79435db6d61
+  - theorem: OramLB.it_node
+    prove2me: f950c4cb-d967-51a3-a9c9-5a6d4ec2033f
 ---
 
 # No reduction from ORAM to sublogarithmic-overhead ORAM

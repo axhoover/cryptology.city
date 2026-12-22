@@ -14,11 +14,35 @@ source:
 security-loss: ""
 rationale:
   class: "The conclusion carries an efficiency requirement, sublinear server time after preprocessing, that lies outside the RTV04 axes."
-  formal: "Proved with explicit parameters and no running times. For prime $d$, $N \\le d^m$, an algebraic somewhat homomorphic encryption scheme correct for $d^m$ terms and total degree $D > m(d-1)$, and a correct preprocessing scheme for polynomial evaluation reading at most $t$ cells, the DEPIR of Algorithm 4.3 is perfectly correct, each answer depends on at most $t$ cells, and the $k$-query advantage of an adaptive adversary equals $k$ times the CPA advantage of a fixed reduction. With the Brakerski–Vaikuntanathan scheme over $\\ZZ_q[Z]/(Z^n + 1)$, a $\\beta$-bounded error distribution and $2 d^{m+1} (dn(\\beta+1))^D < q$, the advantage is at most $k$ times the sum of two Ring-LWE advantages. The preprocessing data structure and the bounds on preprocessing and query time are not formalized."
+  formal: "Proved end to end, with the Brakerski–Vaikuntanathan scheme over $\\ZZ_q[Z]/(Z^n + 1)$ and a two-round Kedlaya–Umans preprocessing data structure, in a cell-probe model that counts cells, cell contents and probes but not running time: for every $\\varepsilon > 0$ there are constants $C, N_0$ such that every $N \\ge N_0$ has parameters $d$ (prime), $m$ and $D$, with $d, D \\le C \\log^C N$, for which, for every $n \\ge 1$, every $q$ coprime to $d$ with $2d^{m+1}(dn(\\beta + 1))^D < q$ and $n + \\log q \\le N$, and every $\\beta$-bounded error distribution, the DEPIR is perfectly correct, stores at most $C N^{1+\\varepsilon} L^C$ cells, each holding a number at most $C \\log^C N$, reads at most $C L^C$ cells per query, sends queries of $mDn\\log q \\le C L^C$ bits, with $L = n + \\log q + \\log N$, and has $k$-query advantage at most $k$ times the sum of two Ring-LWE advantages of fixed reductions; such a $q$ exists whenever $2n \\le N$ and $\\beta \\le N$. Preprocessing and query running times, and the step from these Ring-LWE advantages to hardness with quasi-polynomial approximation factors, are not formalized."
 formal:
+  - theorem: CityDEPIR.depir_asymptotic
+    prove2me: 7c86d4a7-ee58-5e99-a759-610a294a2f81
+    covers: part
+  - theorem: CityDEPIR.depir_concrete
+    prove2me: 2e2a14f2-efbf-562c-a653-281cba12226d
+  - theorem: CityDEPIR.params
+    prove2me: 4a07f55a-f8e2-53d2-b723-c8d2c303f073
+  - theorem: CityDEPIR.lmwDS_correct
+    prove2me: 4d2b4f3b-68b9-53fa-b42c-d82546da6871
+  - theorem: CityDEPIR.lmwDS_local
+    prove2me: d46540b2-a72a-536b-97b5-2a66bec5433e
+  - theorem: CityDEPIR.lmwDS_cost
+    prove2me: 0541b4ef-f998-5518-93c7-36d91c5c4429
+  - theorem: CityDEPIR.kuZ_eval
+    prove2me: fa590ea1-2dc5-5082-8e6e-96d82ee43cef
+  - theorem: CityDEPIR.kuZ_local
+    prove2me: 0d5138e6-21e3-579e-9284-54bc69b98bf4
+  - theorem: CityDEPIR.kuExt_eval
+    prove2me: 96559faf-5499-5756-8841-7e721a1b4207
+  - theorem: CityDEPIR.kuExt_correct
+    prove2me: d0fdd5f5-69d4-5115-9938-b42cdf9f02e6
+  - theorem: CityDEPIR.toPolyPrep_correct
+    prove2me: 7022d16b-ee75-5fb8-923b-414a14a98056
+  - theorem: CityDEPIR.rlwe_scaled
+    prove2me: 681adcbf-f067-5e08-8183-ddabe6b2679a
   - theorem: CityLMW.depir_rlwe
     prove2me: 1f0c350b-125e-5fd0-9dd0-93ea1b0381bc
-    covers: part
   - theorem: CityLMW.depir_main
     prove2me: c08362b9-bb39-5c32-af2c-9de0d714000b
   - theorem: CityLMW.depir_correct
