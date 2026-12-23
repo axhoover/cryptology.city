@@ -20,7 +20,7 @@ rationale:
 
 ## Statement
 
-Let $f$ be an $(n, k)$-[[trapdoor-permutation#highly-lossy-trapdoor-functions|highly lossy trapdoor function]], with residual leakage $r = n - k \le \rho n$ for a constant $\rho < 1/2$, and let $\calH$ be a universal family of functions to $\bits^{\kappa n}$ for a constant $\kappa$ with $2\rho < \kappa < 1$. Then $H_{s, h}(x) := h(f_s(x))$, for a function index $s$ of either mode and $h \getsr \calH$, is a [[hash-function#collision-resistance|collision-resistant hash function]] from $\bits^n$ to $\bits^{\kappa n}$ — [[PW08 - Lossy trapdoor functions and their applications|PW08]].
+Let $f$ be an $(n, k)$-[[lossy-trapdoor-function#highly-lossy-trapdoor-functions|highly lossy trapdoor function]], with residual leakage $r = n - k \le \rho n$ for a constant $\rho < 1/2$, and let $\calH$ be a universal family of functions to $\bits^{\kappa n}$ for a constant $\kappa$ with $2\rho < \kappa < 1$. Then $H_{s, h}(x) := h(f_s(x))$, for a function index $s$ of either mode and $h \getsr \calH$, is a [[hash-function#collision-resistance|collision-resistant hash function]] from $\bits^n$ to $\bits^{\kappa n}$ — [[PW08 - Lossy trapdoor functions and their applications|PW08]].
 
 ## Sketch
 

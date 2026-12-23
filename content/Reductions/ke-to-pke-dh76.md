@@ -19,7 +19,7 @@ rationale:
 
 ## Statement
 
-Let $(\Setup, \Gen, \Combine)$ be a [[key-exchange#non-interactive-key-exchange-nike|NIKE]] with $(1-\varepsilon)$-correctness and key space $\calK$, $|\calK| \ge 2$. The following scheme encrypts bits:
+Let $(\Setup, \Gen, \Combine)$ be a [[non-interactive-key-exchange|NIKE]] with $(1-\varepsilon)$-correctness and key space $\calK$, $|\calK| \ge 2$. The following scheme encrypts bits:
 
 - $\KeyGen(1^\secpar)$ samples $\pp \gets \Setup(1^\secpar)$ and independent $(\pk_i, \sk_i) \gets \Gen(\pp)$ for $i \le \secpar$, and outputs $\pk^* = (\pp, (\pk_i)_{i \le \secpar})$ and $\sk^* = (\sk_i)_{i \le \secpar}$;
 - $\Enc(\pk^*, b)$, for $b \in \bits$, samples fresh $(\pk'_i, \sk'_i) \gets \Gen(\pp)$ for $i \le \secpar$, sets $c_i := \Combine(\sk'_i, \pk_i)$ if $b = 0$ and $c_i \getsr \calK$ if $b = 1$, and outputs $(\pk'_i, c_i)_{i \le \secpar}$;

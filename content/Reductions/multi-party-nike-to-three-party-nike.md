@@ -19,4 +19,4 @@ rationale:
 
 ## Statement
 
-A [[key-exchange#multiparty-non-interactive-key-exchange|multiparty NIKE]], which is an $N$-party NIKE for every polynomial $N = N(\secpar) \ge 2$, is for $N = 3$ a [[key-exchange#three-party-nike|three-party NIKE]], with the same correctness error and the same advantage against every eavesdropper — folklore.
+A [[non-interactive-key-exchange#multiparty-non-interactive-key-exchange|multiparty NIKE]], which is an $N$-party NIKE for every polynomial $N = N(\secpar) \ge 2$, is for $N = 3$ a [[non-interactive-key-exchange#three-party-nike|three-party NIKE]], with the same correctness error and the same advantage against every eavesdropper — folklore.

@@ -20,7 +20,7 @@ rationale:
 
 ## Statement
 
-The injective mode of a [[trapdoor-permutation#lossy-trapdoor-functions|lossy trapdoor function]] whose lossy mode loses $k = \omega(\log \secpar)$ bits is an [[trapdoor-permutation#injective-trapdoor-functions|injective trapdoor function]] — [[PW08 - Lossy trapdoor functions and their applications|PW08]].
+The injective mode of a [[lossy-trapdoor-function|lossy trapdoor function]] whose lossy mode loses $k = \omega(\log \secpar)$ bits is an [[trapdoor-permutation#injective-trapdoor-functions|injective trapdoor function]] — [[PW08 - Lossy trapdoor functions and their applications|PW08]].
 
 ## Sketch
 

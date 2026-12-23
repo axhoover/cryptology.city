@@ -348,15 +348,16 @@
   },
   {
    "id": "aggregate-signature",
-   "kind": "variant",
+   "kind": "object",
    "type": "primitive",
-   "page": "content/Primitives/digital-signature.md",
-   "slug": "digital-signature",
-   "graphSlug": "Primitives/digital-signature",
-   "anchor": "#aggregate-signatures",
-   "of": "ds",
-   "title": "Aggregate signatures",
-   "aliases": [],
+   "page": "content/Primitives/aggregate-signature.md",
+   "slug": "aggregate-signature",
+   "graphSlug": "Primitives/aggregate-signature",
+   "title": "Aggregate signature",
+   "aliases": [
+    "Aggregate signature",
+    "Aggregate signatures"
+   ],
    "unlisted": false
   },
   {
@@ -724,15 +725,18 @@
   },
   {
    "id": "barg-for-np",
-   "kind": "variant",
+   "kind": "object",
    "type": "primitive",
-   "page": "content/Primitives/succinct-argument.md",
-   "slug": "succinct-argument",
-   "graphSlug": "Primitives/succinct-argument",
-   "anchor": "#batch-arguments-for-np",
-   "of": "snark",
-   "title": "Batch arguments for NP",
-   "aliases": [],
+   "page": "content/Primitives/batch-argument.md",
+   "slug": "batch-argument",
+   "graphSlug": "Primitives/batch-argument",
+   "title": "Batch argument",
+   "aliases": [
+    "BARG",
+    "Batch argument",
+    "Batch arguments for NP",
+    "Non-interactive batch argument"
+   ],
    "unlisted": false
   },
   {
@@ -3390,11 +3394,11 @@
    "id": "highly-lossy-trapdoor-function",
    "kind": "variant",
    "type": "primitive",
-   "page": "content/Primitives/trapdoor-permutation.md",
-   "slug": "trapdoor-permutation",
-   "graphSlug": "Primitives/trapdoor-permutation",
+   "page": "content/Primitives/lossy-trapdoor-function.md",
+   "slug": "lossy-trapdoor-function",
+   "graphSlug": "Primitives/lossy-trapdoor-function",
    "anchor": "#highly-lossy-trapdoor-functions",
-   "of": "tdp",
+   "of": "lossy-trapdoor-function",
    "title": "Highly lossy trapdoor functions",
    "aliases": [],
    "unlisted": false
@@ -4736,15 +4740,18 @@
   },
   {
    "id": "lossy-trapdoor-function",
-   "kind": "variant",
+   "kind": "object",
    "type": "primitive",
-   "page": "content/Primitives/trapdoor-permutation.md",
-   "slug": "trapdoor-permutation",
-   "graphSlug": "Primitives/trapdoor-permutation",
-   "anchor": "#lossy-trapdoor-functions",
-   "of": "tdp",
-   "title": "Lossy trapdoor functions",
-   "aliases": [],
+   "page": "content/Primitives/lossy-trapdoor-function.md",
+   "slug": "lossy-trapdoor-function",
+   "graphSlug": "Primitives/lossy-trapdoor-function",
+   "title": "Lossy trapdoor function",
+   "aliases": [
+    "LTDF",
+    "Lossy TDF",
+    "Lossy trapdoor function",
+    "Lossy trapdoor functions"
+   ],
    "unlisted": false
   },
   {
@@ -5336,11 +5343,11 @@
    "id": "multi-party-nike",
    "kind": "variant",
    "type": "primitive",
-   "page": "content/Primitives/key-exchange.md",
-   "slug": "key-exchange",
-   "graphSlug": "Primitives/key-exchange",
+   "page": "content/Primitives/non-interactive-key-exchange.md",
+   "slug": "non-interactive-key-exchange",
+   "graphSlug": "Primitives/non-interactive-key-exchange",
    "anchor": "#multiparty-non-interactive-key-exchange",
-   "of": "ke",
+   "of": "non-interactive-key-exchange",
    "title": "Multiparty non-interactive key exchange",
    "aliases": [],
    "unlisted": false
@@ -5594,15 +5601,16 @@
   },
   {
    "id": "non-interactive-key-exchange",
-   "kind": "variant",
+   "kind": "object",
    "type": "primitive",
-   "page": "content/Primitives/key-exchange.md",
-   "slug": "key-exchange",
-   "graphSlug": "Primitives/key-exchange",
-   "anchor": "#non-interactive-key-exchange-nike",
-   "of": "ke",
-   "title": "Non-interactive key exchange (NIKE)",
-   "aliases": [],
+   "page": "content/Primitives/non-interactive-key-exchange.md",
+   "slug": "non-interactive-key-exchange",
+   "graphSlug": "Primitives/non-interactive-key-exchange",
+   "title": "Non-interactive key exchange",
+   "aliases": [
+    "NIKE",
+    "Non-interactive key exchange"
+   ],
    "unlisted": false
   },
   {
@@ -9799,11 +9807,11 @@
    "id": "three-party-nike",
    "kind": "variant",
    "type": "primitive",
-   "page": "content/Primitives/key-exchange.md",
-   "slug": "key-exchange",
-   "graphSlug": "Primitives/key-exchange",
+   "page": "content/Primitives/non-interactive-key-exchange.md",
+   "slug": "non-interactive-key-exchange",
+   "graphSlug": "Primitives/non-interactive-key-exchange",
    "anchor": "#three-party-nike",
-   "of": "ke",
+   "of": "non-interactive-key-exchange",
    "title": "Three-party NIKE",
    "aliases": [],
    "unlisted": false

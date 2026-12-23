@@ -20,7 +20,7 @@ rationale:
 
 ## Statement
 
-If [[quadratic-residuosity|QR]] is hard for Blum integers, [[trapdoor-permutation#lossy-trapdoor-functions|lossy trapdoor functions]] exist. From modular squaring modulo a Blum integer $N$, FGKRS10 build a collection of $(n, \log_2(4/3))$-lossy trapdoor functions on $\bits^n$, inverted in the injective mode with the factorization of $N$; the injective and lossy indices differ only in one element of $\J_N$, a non-residue in the injective mode and a quadratic residue in the lossy mode, so QR makes the modes indistinguishable — [[FGKRS10 - More Constructions of Lossy and Correlation-Secure Trapdoor Functions|FGKRS10]]. The product of $t$ independent copies is $(tn, t \log_2(4/3))$-lossy, so for $t = \omega(\log \secpar)$ it is a lossy trapdoor function — standard.
+If [[quadratic-residuosity|QR]] is hard for Blum integers, [[lossy-trapdoor-function|lossy trapdoor functions]] exist. From modular squaring modulo a Blum integer $N$, FGKRS10 build a collection of $(n, \log_2(4/3))$-lossy trapdoor functions on $\bits^n$, inverted in the injective mode with the factorization of $N$; the injective and lossy indices differ only in one element of $\J_N$, a non-residue in the injective mode and a quadratic residue in the lossy mode, so QR makes the modes indistinguishable — [[FGKRS10 - More Constructions of Lossy and Correlation-Secure Trapdoor Functions|FGKRS10]]. The product of $t$ independent copies is $(tn, t \log_2(4/3))$-lossy, so for $t = \omega(\log \secpar)$ it is a lossy trapdoor function — standard.
 
 ## Sketch
 

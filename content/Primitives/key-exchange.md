@@ -14,9 +14,6 @@ variants:
   bit-string-key-exchange: "#key-exchange-with-bit-string-keys"
   one-way-key-exchange: "#one-way-security"
   multi-party-key-exchange: "#multi-party-key-exchange"
-  non-interactive-key-exchange: "#non-interactive-key-exchange-nike"
-  multi-party-nike: "#multiparty-non-interactive-key-exchange"
-  three-party-nike: "#three-party-nike"
 formal:
   - theorem: CityKEX.kex_secure
     prove2me: a703b764-2afc-5d95-b045-c849e039775d
@@ -121,55 +118,7 @@ As a node, one-way KE denotes a protocol, with $\mathsf{KE}_A$ and $\mathsf{KE}_
 
 ## Non-interactive key exchange (NIKE)
 
-A NIKE allows any two parties to derive the same shared key, each from its own secret key and the other's public key, with no interaction at all. Diffie-Hellman over a cyclic group is the canonical example: $k = g^{ab}$ given public keys $g^a$ and $g^b$ ([[ddh-to-non-interactive-key-exchange-nike|DDH ⇒ Non-interactive key exchange (NIKE)]]) — [[DH76 - New Directions in Cryptography|DH76]].
-
-A NIKE is a tuple $\Pi = (\Setup, \Gen, \Combine)$ of efficient algorithms with a key space $\calK$, which may depend on $\pp$, has at least two elements for every $\pp$, and from which uniform elements can be sampled efficiently:
-
-- $\Setup(1^\secpar) \to \pp$, a randomized algorithm generating public parameters common to all parties, with $\pp = 1^\secpar$ when there is no setup;
-- $\Gen(\pp) \to (\pk, \sk)$, a randomized algorithm generating a party's key pair;
-- $\Combine(\sk, \pk') \to k$, a deterministic algorithm taking a party's secret key and another party's public key and outputting a shared key $k \in \calK$ or $\bot$.
-
-A NIKE $\Pi$ is $(1-\varepsilon)$-**correct**, for a function $\varepsilon = \varepsilon(\secpar)$, if for all $\secpar \in \NN$,
-
-$$
-\Pr\!\left[\Combine(\sk_1, \pk_2) = \Combine(\sk_2, \pk_1) \ne \bot\right] \ge 1 - \varepsilon(\secpar),
-$$
-
-over $\pp \gets \Setup(1^\secpar)$ and independent $(\pk_1, \sk_1), (\pk_2, \sk_2) \gets \Gen(\pp)$. When $\varepsilon = 0$, $\Pi$ is **perfectly correct**.
-
-### Security for honest key pairs
-
-The adversary sees the public parameters and two honestly generated public keys, and must distinguish their shared key from a uniform key.
-
-```pseudocode
-\begin{algorithm}
-\algname{Game}
-\caption{$\Game^{\mathrm{nike}}_{\Pi,\calA}(\secpar)$}
-\begin{algorithmic}
-\State $\pp \gets \Setup(1^\secpar)$; $b \getsr \bits$
-\State $(\pk_1, \sk_1) \gets \Gen(\pp)$; $(\pk_2, \sk_2) \gets \Gen(\pp)$
-\State $k_0 := \Combine(\sk_1, \pk_2)$; $k_1 \getsr \calK$
-\State $b' \gets \calA(\pp, \pk_1, \pk_2, k_b)$
-\Return $[b' = b]$
-\end{algorithmic}
-\end{algorithm}
-```
-
-A NIKE $\Pi$ is **secure** if for all efficient $\calA$,
-
-$$
-\Adv^{\mathrm{nike}}_{\Pi,\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{nike}}_{\Pi,\calA}(\secpar) = 1\right] - 1\right|
-$$
-
-is negligible.
-
-As a node, NIKE denotes a NIKE that is $(1-\varepsilon)$-correct for a negligible function $\varepsilon(\secpar)$ and secure for honest key pairs.
-
-### CKS models
-
-[[FHKP13 - Non-Interactive Key Exchange|FHKP13]] define stronger models, building on the model of [[CKS08 - The Twin Diffie-Hellman Problem and Applications|CKS08]], in which the adversary interacts with many parties named by identities, which $\Gen$ and $\Combine$ take as additional inputs. In the **CKS-light** model the adversary may register honest identities, whose key pairs the challenger generates and whose public keys it returns; register corrupt identities with public keys of its choice; obtain the key an honest identity shares with a corrupt one; and make one $\mathsf{Test}$ query on two honest identities, answered with their shared key ($b = 0$) or a uniform key ($b = 1$) — [[FHKP13 - Non-Interactive Key Exchange|FHKP13]]. The heavier models of [[FHKP13 - Non-Interactive Key Exchange|FHKP13]], among them **CKS-heavy**, add queries that reveal keys shared by two honest identities and secret keys of honest identities outside the tested pairs, and allow several $\mathsf{Test}$ queries; security in CKS-light implies security in each of them, with a polynomial loss — [[FHKP13 - Non-Interactive Key Exchange|FHKP13]]. Each model comes in a version with dishonest key registration, in which the adversary registers arbitrary public keys for corrupt identities, and one with honest key registration, in which it cannot — [[FHKP13 - Non-Interactive Key Exchange|FHKP13]].
-
-[[CKS08 - The Twin Diffie-Hellman Problem and Applications|CKS08]] give a twinned variant of the Diffie–Hellman NIKE and prove it secure under [[computational-diffie-hellman|CDH]] in the [[random-oracle-model|random-oracle model]] against adversaries that also obtain the keys honest parties share with public keys of the adversary's choice; their trapdoor test answers these queries without a DDH oracle.
+A key exchange in which each party publishes one public key, computed without seeing the other's, and derives the shared key from its own secret key and the other's public key; defined on its own page, [[non-interactive-key-exchange|NIKE]]. Every NIKE gives a two-message key exchange ([[non-interactive-key-exchange-to-ke|NIKE ⇒ KE]]) — folklore.
 
 ## Authenticated key exchange (AKE)
 
@@ -309,39 +258,11 @@ The protocol of Burmester and Desmedt takes two rounds for every $n$ — [[BD94 
 
 ## Multiparty non-interactive key exchange
 
-For $N \ge 2$, an $N$-party NIKE is a tuple $\Pi = (\Setup, \mathsf{Publish}, \mathsf{KeyDer})$ of efficient algorithms with a key space $\calK$, which may depend on $\pp$ and has at least two elements for every $\pp$:
-
-- $\Setup(1^\secpar, 1^N) \to \pp$, a randomized algorithm generating public parameters, with $\pp = (1^\secpar, 1^N)$ when there is no setup;
-- $\mathsf{Publish}(\pp, i) \to (\mathit{msg}_i, \sk_i)$, a randomized algorithm run by party $i \in [N]$, which publishes $\mathit{msg}_i$ and keeps $\sk_i$;
-- $\mathsf{KeyDer}(\pp, i, \sk_i, (\mathit{msg}_j)_{j \ne i}) \to k$, an algorithm outputting party $i$'s key $k \in \calK$.
-
-$\Pi$ is $(1-\varepsilon)$-**correct**, for a function $\varepsilon = \varepsilon(\secpar)$, if for all $\secpar \in \NN$, $\Pr[k_1 = \cdots = k_N] \ge 1 - \varepsilon(\secpar)$ for $k_i \gets \mathsf{KeyDer}(\pp, i, \sk_i, (\mathit{msg}_j)_{j \ne i})$, over $\pp \gets \Setup(1^\secpar, 1^N)$ and independent $(\mathit{msg}_i, \sk_i) \gets \mathsf{Publish}(\pp, i)$ for $i \in [N]$.
-
-```pseudocode
-\begin{algorithm}
-\algname{Game}
-\caption{$\Game^{\mathrm{mnike}}_{\Pi,\calA}(\secpar)$}
-\begin{algorithmic}
-\State $\pp \gets \Setup(1^\secpar, 1^N)$; $b \getsr \bits$
-\State $(\mathit{msg}_i, \sk_i) \gets \mathsf{Publish}(\pp, i)$ for every $i \in [N]$
-\State $K_0 \gets \mathsf{KeyDer}(\pp, 1, \sk_1, (\mathit{msg}_j)_{j \ne 1})$; $K_1 \getsr \calK$
-\State $b' \gets \calA(\pp, \mathit{msg}_1, \ldots, \mathit{msg}_N, K_b)$
-\Return $[b' = b]$
-\end{algorithmic}
-\end{algorithm}
-```
-
-$\Pi$ is **secure** if for all efficient $\calA$,
-
-$$
-\Adv^{\mathrm{mnike}}_{\Pi,\calA}(\secpar) := \left|2\Pr\!\left[\Game^{\mathrm{mnike}}_{\Pi,\calA}(\secpar) = 1\right] - 1\right|
-$$
-
-is negligible. As a node, multiparty NIKE denotes, for every polynomial $N = N(\secpar) \ge 2$, an $N$-party NIKE that is $(1-\varepsilon)$-correct for a negligible function $\varepsilon(\secpar)$ and secure. For $N = 2$ and a $\mathsf{Publish}$ that ignores $i$, the syntax is that of a two-party [[#Non-interactive key exchange (NIKE)|NIKE]]; in general, every multiparty NIKE gives a two-party NIKE, by letting each party publish messages for both roles and a nonce that decides its role, repeating $\secpar$ times and taking a Goldreich–Levin bit of the keys ([[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]]) — folklore. [[indistinguishability-obfuscation|iO]] and [[hash-function#preimage-resistance-one-wayness|one-way functions]] give multiparty NIKE, for every polynomial $N$ fixed in advance and without trusted setup ([[io-and-owf-to-multi-party-nike-bz14|iO + OWF ⇒ Multiparty NIKE (Boneh–Zhandry)]]) — [[BZ14 - Multiparty Key Exchange, Efficient Traitor Tracing, and More from Indistinguishability Obfuscation|BZ14]].
+The $N$-party generalization of NIKE, including Joux's three-party protocol, is defined at [[non-interactive-key-exchange#Multiparty non-interactive key exchange|multiparty NIKE]].
 
 ### Three-party NIKE
 
-A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a node, it denotes a three-party NIKE that is $(1-\varepsilon)$-correct for a negligible function $\varepsilon(\secpar)$ and secure. Multiparty NIKE gives it as the case $N = 3$ ([[multi-party-nike-to-three-party-nike|Multiparty NIKE ⇒ Three-party NIKE]]) — folklore, and it gives a two-party key exchange ([[three-party-nike-to-ke|Three-party NIKE ⇒ KE]]) — folklore.
+The case $N = 3$, which Joux's protocol realizes, is defined at [[non-interactive-key-exchange#Three-party NIKE|three-party NIKE]].
 
 # Other results
 
@@ -357,7 +278,7 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 - HMQV, a hashed variant of the MQV protocol of [[LMQSV03 - An Efficient Protocol for Authenticated Key Agreement|LMQSV03]], is a two-message protocol: $A$, with static key pair $(a, g^a)$, sends $X = g^x$, and $B$, with $(b, g^b)$, sends $Y = g^y$; with $d = \bar H(X, B)$ and $e = \bar H(Y, A)$, both compute $\sigma = (Y g^{be})^{x + da} = (X g^{ad})^{y + eb}$ and the session key $H(\sigma)$ — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. As originally posted, with $H$ and $\bar H$ modeled as random oracles, HMQV was claimed secure in the CK model under [[computational-diffie-hellman|CDH]], with some further properties under the gap Diffie–Hellman assumption and [[knowledge-of-exponent|KEA1]] — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. That claim fails for the protocol as stated, which does not check that $X$, $Y$ and the static public keys lie in the intended prime-order group; the revised [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]] requires each party to verify that the Diffie–Hellman values it receives are non-identity elements of that group, and its security claims are for this validated protocol. [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]] also gives attacks on MQV in the CK model.
 - [[Men05 - Another look at HMQV|Men05]] gives attacks on the unvalidated HMQV in the CK model that recover a victim's static secret key, by sending elements of small order and enumerating the revealed session keys over the small subgroup, and identifies flaws in the original security proof of [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]; it proposes a patched variant, HMQV-1.
 
-<!-- BEGIN GENERATED participates-in f194d05a6d2f -->
+<!-- BEGIN GENERATED participates-in 0c0745378f0d -->
 
 ## Participates in
 
@@ -367,28 +288,17 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 - [[bit-string-key-exchange-to-ke|KE with bit-string keys ⇒ KE]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
 - [[ke-to-distributional-owf|KE ⇒ Distributional OWF]]
 - [[ke-to-multi-party-key-exchange|KE with bit-string keys ⇒ Multi-party key exchange]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
-- [[ke-to-pke-dh76|NIKE ⇒ PKE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
 - [[multi-party-key-exchange-to-ke|Multi-party key exchange ⇒ KE]] (via [[key-exchange#multi-party-key-exchange|Multi-party key exchange]])
-- [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]] (via [[key-exchange#multiparty-non-interactive-key-exchange|Multiparty non-interactive key exchange]])
-- [[multi-party-nike-to-three-party-nike|Multiparty NIKE ⇒ Three-party NIKE]] (via [[key-exchange#multiparty-non-interactive-key-exchange|Multiparty non-interactive key exchange]])
-- [[non-interactive-key-exchange-to-ke|NIKE ⇒ KE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
-- [[three-party-nike-to-ke|Three-party NIKE ⇒ KE]] (via [[key-exchange#three-party-nike|Three-party NIKE]])
 
 **Produces Key exchange**
 
 - [[authenticated-key-exchange-ake-to-ke|Authenticated key exchange (AKE) ⇒ KE]]
 - [[bit-string-key-exchange-to-ke|KE with bit-string keys ⇒ KE]]
 - [[cdh-to-bit-string-key-exchange|CDH ⇒ KE with bit-string keys (hashed Diffie–Hellman)]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
-- [[cdh-to-non-interactive-key-exchange-dh76|CDH ⇒ NIKE (Diffie–Hellman with a hard-core bit)]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
 - [[cdh-to-one-way-key-exchange|CDH ⇒ One-way KE (Diffie–Hellman)]] (via [[key-exchange#one-way-security|One-way security]])
-- [[dbdh-to-three-party-nike-jou04|DBDH ⇒ Three-party NIKE (Joux)]] (via [[key-exchange#three-party-nike|Three-party NIKE]])
-- [[ddh-to-non-interactive-key-exchange-nike|DDH ⇒ Non-interactive key exchange (NIKE)]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
-- [[io-and-owf-to-multi-party-nike-bz14|iO + OWF ⇒ Multiparty NIKE (Boneh–Zhandry)]] (via [[key-exchange#multiparty-non-interactive-key-exchange|Multiparty non-interactive key exchange]])
 - [[ke-to-multi-party-key-exchange|KE with bit-string keys ⇒ Multi-party key exchange]] (via [[key-exchange#multi-party-key-exchange|Multi-party key exchange]])
 - [[kem-to-ke|KEM ⇒ KE with bit-string keys]] (via [[key-exchange#key-exchange-with-bit-string-keys|Key exchange with bit-string keys]])
 - [[multi-party-key-exchange-to-ke|Multi-party key exchange ⇒ KE]]
-- [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]] (via [[key-exchange#non-interactive-key-exchange-nike|Non-interactive key exchange (NIKE)]])
-- [[multi-party-nike-to-three-party-nike|Multiparty NIKE ⇒ Three-party NIKE]] (via [[key-exchange#three-party-nike|Three-party NIKE]])
 - [[non-interactive-key-exchange-to-ke|NIKE ⇒ KE]]
 - [[ot-to-ke|OT ⇒ KE]]
 - [[pke-to-ke|PKE ⇒ KE]]

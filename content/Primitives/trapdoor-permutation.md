@@ -10,8 +10,6 @@ title: Trapdoor permutation
 id: tdp
 variants:
   bit-string-tdp: "#trapdoor-permutations-over-bit-strings"
-  lossy-trapdoor-function: "#lossy-trapdoor-functions"
-  highly-lossy-trapdoor-function: "#highly-lossy-trapdoor-functions"
   enhanced-trapdoor-permutation: "#enhanced-trapdoor-permutations"
   doubly-enhanced-certified-tdp: "#doubly-enhanced-certified-trapdoor-permutations"
   injective-trapdoor-function: "#injective-trapdoor-functions"
@@ -99,11 +97,11 @@ A _claw-free pair of trapdoor permutations_ is a claw-free pair $(f_0, f_1)$ who
 
 ## Lossy trapdoor functions
 
-An $(n, k)$-_lossy trapdoor function_ samples a function index $s$ in one of two computationally indistinguishable modes: in the injective mode $f_s : \bits^n \to \calR$ is injective and inverted by $\Invert$ with the trapdoor, one-wayness not being assumed, and in the lossy mode $f_s$ has at most $2^{n-k}$ images, so it loses at least $k$ bits of its input — [[PW08 - Lossy trapdoor functions and their applications|PW08]]. A _lossy trapdoor function_ is an $(n, k)$-lossy one with $k = \omega(\log \secpar)$; without a lower bound on $k$, every injective trapdoor function is an $(n, 0)$-lossy one, with the same index in both modes. $r := n - k$ is the _residual leakage_. Lossy TDFs imply injective trapdoor functions ([[lossy-trapdoor-function-to-injective-trapdoor-function-pw08|Lossy TDF ⇒ Injective TDF]]) — [[PW08 - Lossy trapdoor functions and their applications|PW08]] — and IND-CCA-secure encryption ([[lossy-trapdoor-functions-to-pke|Lossy trapdoor functions ⇒ IND-CCA PKE]]) — [[MY10 - Chosen-Ciphertext Security from Slightly Lossy Trapdoor Functions|MY10]].
+Function families sampled either in an injective mode, invertible with a trapdoor, or in an indistinguishable lossy mode with a small image are defined at [[lossy-trapdoor-function|lossy trapdoor function]]; their injective mode is an [[#Injective trapdoor functions|injective trapdoor function]] ([[lossy-trapdoor-function-to-injective-trapdoor-function-pw08|Lossy TDF ⇒ Injective TDF]]) — [[PW08 - Lossy trapdoor functions and their applications|PW08]].
 
 ### Highly lossy trapdoor functions
 
-An $(n, k)$-lossy trapdoor function is _highly lossy_ if its residual leakage is $r \le \rho n$ for a constant $\rho < 1/2$, the regime in which it yields collision-resistant hashing ([[lossy-trapdoor-function-to-crhf-pw08|Highly lossy TDF ⇒ CRHF]]) — [[PW08 - Lossy trapdoor functions and their applications|PW08]].
+Lossy trapdoor functions with residual leakage at most $\rho n$ for a constant $\rho < 1/2$ are defined at [[lossy-trapdoor-function#Highly lossy trapdoor functions|highly lossy trapdoor functions]].
 
 # Other results
 
@@ -114,7 +112,7 @@ An $(n, k)$-lossy trapdoor function is _highly lossy_ if its residual leakage is
 - Signing $m \in \calD_f$ as $\Invert(\td, m)$, the proposal of [[DH76 - New Directions in Cryptography|DH76]] as credited by [[GB08 - Lecture Notes on Cryptography|GB08]], Section 10.2, admits the forgery $(\Eval(f, \sigma), \sigma)$ for every $\sigma \in \calD_f$, with no signing query — [[GB08 - Lecture Notes on Cryptography|GB08]], Section 10.3.1; for RSA see the [[no-rsa-to-ds-textbook-rsa|barrier for textbook RSA signatures]]. Full-domain hash signs $\Invert(\td, H(m))$ instead, with $H$ a random oracle onto $\calD_f$, and is EUF-CMA-unforgeable in the [[random-oracle-model|random-oracle model]] ([[tdp-to-ds-br93|TDP ⇒ DS]]) — [[BR93 - Random Oracles are Practical A Paradigm for Designing Efficient Protocols|BR93]].
 - An enhanced trapdoor permutation yields semi-honest [[oblivious-transfer|OT]] ([[enhanced-trapdoor-permutations-to-ot-gkm-00|Enhanced trapdoor permutations ⇒ OT]]) — [[EGL85 - A randomized protocol for signing contracts|EGL85]], [[Gol04 - Foundations of Cryptography Basic Applications|Gol04]].
 
-<!-- BEGIN GENERATED participates-in bd298a5d1e55 -->
+<!-- BEGIN GENERATED participates-in 3f230c768dfb -->
 
 ## Participates in
 
@@ -136,11 +134,6 @@ An $(n, k)$-lossy trapdoor function is _highly lossy_ if its residual leakage is
 - [[enhanced-trapdoor-permutation-to-two-party-computation-ors15|Enhanced TDP ⇒ 2PC with expected-time simulation (Ostrovsky–Richelson–Scafuro)]] (via [[trapdoor-permutation#enhanced-trapdoor-permutations|Enhanced trapdoor permutations]])
 - [[enhanced-trapdoor-permutation-to-uc-mpc-clos02|Enhanced TDP ⇒ UC MPC in the CRS model (CLOS)]] (via [[trapdoor-permutation#enhanced-trapdoor-permutations|Enhanced trapdoor permutations]])
 - [[enhanced-trapdoor-permutations-to-ot-gkm-00|Enhanced trapdoor permutations ⇒ OT]] (via [[trapdoor-permutation#enhanced-trapdoor-permutations|Enhanced trapdoor permutations]])
-- [[highly-lossy-trapdoor-function-to-lossy-trapdoor-function|Highly lossy TDF ⇒ Lossy TDF]] (via [[trapdoor-permutation#highly-lossy-trapdoor-functions|Highly lossy trapdoor functions]])
-- [[lossy-trapdoor-function-to-crhf-pw08|Highly lossy TDF ⇒ CRHF]] (via [[trapdoor-permutation#highly-lossy-trapdoor-functions|Highly lossy trapdoor functions]])
-- [[lossy-trapdoor-function-to-injective-trapdoor-function-pw08|Lossy TDF ⇒ Injective TDF]] (via [[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]])
-- [[lossy-trapdoor-function-to-ot-pw08|Lossy TDF ⇒ OT]] (via [[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]])
-- [[lossy-trapdoor-functions-to-pke|Lossy trapdoor functions ⇒ IND-CCA PKE]] (via [[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]])
 - [[tdp-to-cpir-ko00|TDP ⇒ cPIR with total communication below n (Kushilevitz–Ostrovsky)]]
 - [[tdp-to-ds-br93|TDP ⇒ DS (full-domain hash, random oracle model)]]
 - [[tdp-to-fixed-ring-ring-signature-rst01|TDP over bit strings ⇒ Ring signatures with fixed-ring unforgeability (Rivest–Shamir–Tauman)]] (via [[trapdoor-permutation#trapdoor-permutations-over-bit-strings|Trapdoor permutations over bit strings]])
@@ -155,17 +148,11 @@ An $(n, k)$-lossy trapdoor function is _highly lossy_ if its residual leakage is
 - [[bit-string-tdp-to-tdp|TDP over bit strings ⇒ TDP]]
 - [[claw-free-trapdoor-permutations-to-claw-free-permutations|Claw-free TDP ⇒ Claw-free permutations]] (via [[trapdoor-permutation#claw-free-permutations|Claw-free permutations]])
 - [[claw-free-trapdoor-permutations-to-tdp|Claw-free TDP ⇒ TDP]]
-- [[dcr-to-highly-lossy-trapdoor-function-fgkrs10|DCR ⇒ Highly lossy TDF (Freeman–Goldreich–Kiltz–Rosen–Segev)]] (via [[trapdoor-permutation#highly-lossy-trapdoor-functions|Highly lossy trapdoor functions]])
-- [[ddh-to-lossy-trapdoor-function-pw08|DDH ⇒ Highly lossy TDF (Peikert–Waters)]] (via [[trapdoor-permutation#highly-lossy-trapdoor-functions|Highly lossy trapdoor functions]])
 - [[doubly-enhanced-certified-tdp-to-enhanced-trapdoor-permutation|Doubly enhanced certified TDP ⇒ Enhanced TDP]] (via [[trapdoor-permutation#enhanced-trapdoor-permutations|Enhanced trapdoor permutations]])
 - [[enhanced-trapdoor-permutation-to-tdp|Enhanced TDP ⇒ TDP]]
 - [[factoring-blum-integers-to-claw-free-permutations-gmr88|Factoring ⇒ Claw-free TDP (GMR)]] (via [[trapdoor-permutation#claw-free-trapdoor-permutations|Claw-free trapdoor permutations]])
 - [[factoring-blum-integers-to-tdp-rab79|Factoring ⇒ TDP (Rabin)]]
-- [[highly-lossy-trapdoor-function-to-lossy-trapdoor-function|Highly lossy TDF ⇒ Lossy TDF]] (via [[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]])
 - [[lossy-trapdoor-function-to-injective-trapdoor-function-pw08|Lossy TDF ⇒ Injective TDF]] (via [[trapdoor-permutation#injective-trapdoor-functions|Injective trapdoor functions]])
-- [[lwe-to-lossy-trapdoor-function-pw08|LWE ⇒ Lossy TDF (Peikert–Waters)]] (via [[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]])
-- [[phi-hiding-to-lossy-trapdoor-function-kos10|Φ-Hiding ⇒ Lossy TDF (Kiltz–O'Neill–Smith)]] (via [[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]])
-- [[qr-to-lossy-trapdoor-function-fgkrs10|QR ⇒ Lossy TDF (Freeman–Goldreich–Kiltz–Rosen–Segev)]] (via [[trapdoor-permutation#lossy-trapdoor-functions|Lossy trapdoor functions]])
 - [[rsa-to-bit-string-tdp-rst01|RSA ⇒ TDP over bit strings]] (via [[trapdoor-permutation#trapdoor-permutations-over-bit-strings|Trapdoor permutations over bit strings]])
 - [[rsa-to-claw-free-trapdoor-permutations|RSA ⇒ Claw-free TDP]] (via [[trapdoor-permutation#claw-free-trapdoor-permutations|Claw-free trapdoor permutations]])
 - [[rsa-to-tdp-rsa78|RSA ⇒ TDP]]

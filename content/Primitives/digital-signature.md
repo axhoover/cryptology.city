@@ -18,7 +18,6 @@ variants:
   eddsa: "#eddsa"
   edl-signature: "#edl-signatures"
   katz-wang-signature: "#katz-wang-signatures"
-  aggregate-signature: "#aggregate-signatures"
   structure-preserving-signature: "#structure-preserving-signatures"
   short-structure-preserving-signature: "#optimally-short-structure-preserving-signatures"
   one-time-quantum-public-key-signature: "#one-time-signatures-with-quantum-public-keys"
@@ -218,51 +217,7 @@ In [[threshold-signature#threshold-bls|threshold BLS]], any $t+1$ signature shar
 
 ## Aggregate signatures
 
-An aggregate signature scheme is a DS scheme $(\KeyGen, \Sign, \Vrfy)$ with two further algorithms. $\Agg((\pk_1, m_1, \sigma_1), \ldots, (\pk_n, m_n, \sigma_n)) \to \sigma$ combines $n$ signatures, by possibly different signers on possibly different messages, into one, and $\AggVrfy((\pk_1, m_1), \ldots, (\pk_n, m_n), \sigma) \to b$ checks an aggregate. Restrictions such as pairwise-distinct messages belong to a scheme's $\AggVrfy$, not to the game. In the **aggregate chosen-key model** the adversary gets one honest key $\pk^*$ and a signing oracle for it, chooses every other key itself with no registration, and wins with an aggregate that verifies on a list whose first entry is $(\pk^*, m_1)$ for a message $m_1$ it never queried — [[BGLS03 - Aggregate and Verifiably Encrypted Signatures from Bilinear Maps|BGLS03]].
-
-```pseudocode
-\begin{algorithm}
-\algname{Game}
-\caption{$\Game^{\mathrm{agg}}_{\Pi,\calA}(\secpar)$}
-\begin{algorithmic}
-\State $(\sk^*, \pk^*) \gets \KeyGen(1^\secpar)$; $\calQ \gets \{\}$
-\State $((\pk_i, m_i)_{i \le n}, \sigma) \gets \calA^{\calO}(1^\secpar, \pk^*)$
-\Comment{$\pk_2, \ldots, \pk_n$ are arbitrary}
-\If{$\pk_1 \ne \pk^*$ or $m_1 \in \calQ$}
-\Return $0$
-\EndIf
-\Return $[\AggVrfy((\pk_i, m_i)_{i \le n}, \sigma)]$
-\end{algorithmic}
-\end{algorithm}
-```
-
-```pseudocode
-\begin{algorithm}
-\algname{Oracle}
-\caption{$\calO(m)$}
-\begin{algorithmic}
-\State $\sigma \gets \Sign(\sk^*, m)$
-\State $\calQ \gets \calQ \cup \{m\}$
-\Return $\sigma$
-\end{algorithmic}
-\end{algorithm}
-```
-
-An aggregate signature scheme $\Pi$ is **unforgeable in the aggregate chosen-key model** if for all efficient $\calA$,
-
-$$
-\Adv^{\mathrm{agg}}_{\Pi,\calA}(\secpar) := \Pr\!\left[\Game^{\mathrm{agg}}_{\Pi,\calA}(\secpar) = 1\right]
-$$
-
-is negligible.
-
-An aggregate signature scheme $\Pi$ is **correct** if for every polynomial $n = n(\secpar) \ge 1$ and all pairwise-distinct $m_1, \ldots, m_n \in \calM$,
-
-$$
-\Pr\!\left[\AggVrfy\big((\pk_i, m_i)_{i \le n}, \Agg((\pk_i, m_i, \sigma_i)_{i \le n})\big) = 1\right] \ge 1 - \negl(\secpar),
-$$
-
-over $(\sk_i, \pk_i) \gets \KeyGen(1^\secpar)$, $\sigma_i \gets \Sign(\sk_i, m_i)$ and the coins of $\Agg$. As an object, an aggregate signature scheme denotes a correct scheme that is unforgeable in the aggregate chosen-key model. Without correctness, an $\AggVrfy$ that rejects every list meets the game — standard.
+Schemes whose signatures by several signers on several messages compress into one aggregate are defined at [[aggregate-signature|aggregate signature]]; [[#BLS signatures|BLS signatures]] aggregate by multiplication ([[co-cdh-to-aggregate-signature-bgls03|co-CDH ⇒ Aggregate signatures (BGLS)]]) — [[BGLS03 - Aggregate and Verifiably Encrypted Signatures from Bilinear Maps|BGLS03]].
 
 ## Waters signatures
 
@@ -787,7 +742,7 @@ is negligible — [[MY22 - One-Wayness in Quantum Cryptography|MY22]] (arXiv v3,
 - For Waters signatures, whose signatures re-randomize publicly, every simple reduction of EUF-CMA security to a non-interactive hardness assumption, one that runs the forger only as straight-line instances one after another — [[MP18 - On the Security Loss of Unique Signatures|MP18]] — loses a factor $\Omega(q_S)$ for $q_S$ signing queries, unless the assumption is false ([[no-tight-non-interactive-assumption-to-waters-signature-hjk12|the barrier for Waters signatures]]) — [[HJK12 - Waters Signatures with Optimal Security Reduction|HJK12]]. Coron's earlier meta-reduction, stated for schemes with unique signatures, gives the corresponding bound for BLS signatures in the random-oracle model ([[no-tight-non-interactive-assumption-to-boneh-lynn-shacham-signature-cor02|the barrier for BLS signatures]]) — [[Cor02 - Optimal Security Proofs for PSS and Other Signature Schemes|Cor02]], [[KK12 - Optimal Security Proofs for Full Domain Hash, Revisited|KK12]].
 - For signature schemes whose relation between verification and signing keys is unique or re-randomizable, the security loss of passing from single-user EUF-CMA to multi-user EUF-CMA with adaptive corruptions cannot be avoided by simple reductions from any non-interactive assumption in a very general class, unless that assumption is false — [[BJLS16 - On the Impossibility of Tight Cryptographic Reductions|BJLS16]]. Their meta-reduction refines the one of [[Cor02 - Optimal Security Proofs for PSS and Other Signature Schemes|Cor02]].
 
-<!-- BEGIN GENERATED participates-in ecc0cecffd53 -->
+<!-- BEGIN GENERATED participates-in 7838e744a86d -->
 
 ## Participates in
 
@@ -826,7 +781,6 @@ is negligible — [[MY22 - One-Wayness in Quantum Cryptography|MY22]] (arXiv v3,
 - [[arbitrary-length-crhf-and-ds-fixed-length-to-ds-arbitrary-length-rog06|Arbitrary-length CRHF + fixed-length DS ⇒ DS for arbitrary-length messages (hash-then-sign)]] (via [[digital-signature#arbitrary-length-messages|Arbitrary-length messages]])
 - [[bilinear-pairing-and-q-sdh-to-ds-bb04a|Bilinear pairing + q-SDH ⇒ DS (Boneh–Boyen)]]
 - [[boneh-lynn-shacham-signature-to-ds|BLS signatures ⇒ DS]]
-- [[co-cdh-to-aggregate-signature-bgls03|co-CDH ⇒ Aggregate signatures (BGLS)]] (via [[digital-signature#aggregate-signatures|Aggregate signatures]])
 - [[co-cdh-to-ds|co-CDH ⇒ BLS signatures]] (via [[digital-signature#bls-signatures|BLS signatures]])
 - [[dlog-and-rom-to-schnorr-signatures-sch91|DLOG ⇒ Schnorr signatures]] (via [[digital-signature#schnorr-signatures|Schnorr signatures]])
 - [[dlog-to-bls-signatures-fkl18|DLOG ⇒ BLS signatures]] (via [[digital-signature#bls-signatures|BLS signatures]])

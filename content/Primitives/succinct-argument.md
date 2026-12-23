@@ -17,7 +17,6 @@ variants:
   interactive-succinct-argument: "#interactive-succinct-arguments"
   snarg-for-p: "#snargs-for-p"
   sublinear-snarg-for-np: "#snargs-for-np-with-sublinear-proofs"
-  barg-for-np: "#batch-arguments-for-np"
   universal-snark: "#universalupdatable-snarks"
   fully-succinct-snark: "#fully-succinct-snarks"
   designated-verifier-snarg: "#designated-verifier-snargs"
@@ -194,7 +193,7 @@ A **designated-verifier SNARG** is a preprocessing argument $(\Setup, \Prove, \V
 
 ## Batch arguments for NP
 
-A **batch argument (BARG)** for $\classNP$ is a non-interactive argument in the CRS model for statements $(C, x_1, \ldots, x_k)$, true when every $x_i$ has a witness $w_i$ with $C(x_i, w_i) = 1$, for a Boolean circuit $C$. It consists of $\Setup(1^\secpar, k, |C|) \to \crs$, where a construction may ignore $k$ or $|C|$, $\Prove(\crs, C, x_1, \ldots, x_k, w_1, \ldots, w_k) \to \pi$ and $\Vrfy(\crs, C, x_1, \ldots, x_k, \pi) \to \bits$. A proof has size $\poly(\secpar, |C|, \log k)$ and $\Vrfy$ runs in polynomial time. It is complete if for every true statement with its witnesses $w_1, \ldots, w_k$, fixed before the setup runs, $\Vrfy$ accepts the honest proof with probability at least $1 - \negl(\secpar)$, over the coins of the setup and of the prover. Soundness is non-adaptive: for every false statement $(C, x_1, \ldots, x_k)$, some $x_i$ having no witness, fixed before $\crs$ is sampled, every efficient prover makes $\Vrfy$ accept with negligible probability — [[CJJ21 - SNARGs for P from LWE|CJJ21]]. Without the size bound the $k$ witnesses form a proof — standard. CJJ21 construct one from LWE ([[polynomial-ratio-lwe-to-barg-for-np-cjj21|LWE with polynomial ratio ⇒ BARG for NP]]).
+Non-interactive arguments that $k$ statements are each satisfiable for one circuit, with a proof of size $\poly(\secpar, |C|, \log k)$ and non-adaptive soundness, are defined at [[batch-argument|batch argument]]; the LWE-based one is the main ingredient of the [[#SNARGs for P|SNARG for P]] of [[CJJ21 - SNARGs for P from LWE|CJJ21]] ([[polynomial-ratio-lwe-to-snarg-for-p-cjj21|LWE with polynomial ratio ⇒ SNARG for P]]).
 
 # Other results
 
@@ -204,7 +203,7 @@ A **batch argument (BARG)** for $\classNP$ is a non-interactive argument in the 
 - [[bilinear-pairing-to-snark-gro16|Bilinear pairing ⇒ zk-SNARK]]: Groth16 is knowledge-sound in the generic bilinear group model — [[Gro16 - On the Size of Pairing-based Non-interactive Arguments|Gro16]]; in the algebraic group model its knowledge soundness reduces tightly to the $q$-DLOG assumption ([[bilinear-pairing-and-q-dlog-to-zk-snark-fkl18|Bilinear pairing + q-DLOG ⇒ zk-SNARK]]) — [[FKL18 - The Algebraic Group Model and its Applications|FKL18]]
 - [[no-falsifiable-assumption-to-snark-gro16|No fully-black-box reduction from Falsifiable assumption to SNARK]]
 
-<!-- BEGIN GENERATED participates-in 738abe3d43f6 -->
+<!-- BEGIN GENERATED participates-in 39c240f404e2 -->
 
 ## Participates in
 
@@ -220,7 +219,6 @@ A **batch argument (BARG)** for $\classNP$ is a non-interactive argument in the 
 
 **Produces Succinct argument**
 
-- [[bilinear-pairing-and-k-linear-assumption-to-barg-for-np-ww22|Bilinear pairing + k-Lin ⇒ BARG for NP]] (via [[succinct-argument#batch-arguments-for-np|Batch arguments for NP]])
 - [[bilinear-pairing-and-q-dlog-to-universal-snark-gwc19|Bilinear pairing + q-DLOG ⇒ Universal SNARK (PLONK)]] (via [[succinct-argument#universalupdatable-snarks|Universal/updatable SNARKs]])
 - [[bilinear-pairing-and-q-dlog-to-zk-snark-fkl18|Bilinear pairing + q-DLOG ⇒ zk-SNARK (Groth16 in the AGM)]] (via [[succinct-argument#zk-snark|zk-SNARK]])
 - [[bilinear-pairing-to-snark-gro16|Bilinear pairing ⇒ zk-SNARK]] (via [[succinct-argument#zk-snark|zk-SNARK]])
@@ -231,14 +229,12 @@ A **batch argument (BARG)** for $\classNP$ is a non-interactive argument in the 
 - [[linear-only-vector-encryption-to-designated-verifier-snarg-bisw17|Linear-only vector encryption ⇒ Designated-verifier SNARG (lattice-based)]] (via [[succinct-argument#designated-verifier-snargs|Designated-verifier SNARGs]])
 - [[pcs-to-snark|Extractable PCS ⇒ SNARK]]
 - [[polylog-cpir-to-dv-delegation-for-p-bhk17|PIR with polylogarithmic communication ⇒ Designated-verifier delegation for P]] (via [[succinct-argument#designated-verifier-delegation-for-p|Designated-verifier delegation for P]])
-- [[polynomial-ratio-lwe-to-barg-for-np-cjj21|LWE with polynomial ratio ⇒ BARG for NP]] (via [[succinct-argument#batch-arguments-for-np|Batch arguments for NP]])
 - [[polynomial-ratio-lwe-to-snarg-for-p-cjj21|LWE with polynomial ratio ⇒ SNARG for P]] (via [[succinct-argument#snargs-for-p|SNARGs for P]])
 - [[prime-order-dlog-to-interactive-succinct-argument-bccgp16|DLOG ⇒ Succinct arguments for NP (Bootle et al.)]] (via [[succinct-argument#interactive-succinct-arguments|Interactive succinct arguments]])
 - [[qrom-to-zk-snark-cms19|QROM ⇒ zk-SNARK (Micali's construction in the QROM)]] (via [[succinct-argument#zk-snark|zk-SNARK]])
 - [[rom-to-snark-mic00|ROM ⇒ SNARK (Micali's CS proofs)]]
 - [[snark-and-crhf-to-fully-succinct-snark-bcct13|SNARK + CRHF ⇒ Fully succinct SNARK (bootstrapping)]] (via [[succinct-argument#fully-succinct-snarks|Fully succinct SNARKs]])
 - [[snark-to-recursive-snarks|SNARK ⇒ Recursive SNARKs]] (via [[succinct-argument#recursive-snarks|Recursive SNARKs]])
-- [[subgroup-decision-to-barg-for-np-ww22|Subgroup decision ⇒ BARG for NP]] (via [[succinct-argument#batch-arguments-for-np|Batch arguments for NP]])
 - [[succinct-state-restoration-iop-to-transparent-succinct-argument-bcs16|Succinct state-restoration-sound IOP ⇒ STARK (BCS transform)]] (via [[succinct-argument#stark|STARK]])
 - [[transparent-succinct-argument-to-snark|STARK ⇒ SNARK]]
 - [[universal-snark-to-snark|Universal SNARK ⇒ SNARK]]
