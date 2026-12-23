@@ -14,6 +14,11 @@ source:
 security-loss: "additive 2^{-k} for lossiness k: an inverter with success ε distinguishes the modes with advantage ε − 2^{-k}"
 rationale:
   class: "The injective trapdoor function is the lossy function's injective mode, used only as an oracle, and the reduction distinguishes the modes by running any inverter once as an oracle."
+  formal: "The Lean proves that every inverter of the injective mode succeeds with probability at most the mode-distinguishing advantage of one fixed reduction plus $L/|X|$, where $L$ bounds the number of lossy-mode images, which is $2^{-k}$ when the lossy mode loses $k$ bits; injectivity and trapdoor inversion are part of the lossy TDF's correctness."
+formal:
+  - theorem: CityLTDF.ltdf_owf
+    prove2me: b262b1c9-9667-52e3-9aab-66c896919369
+    covers: statement
 ---
 
 # Lossy TDF ⇒ Injective TDF

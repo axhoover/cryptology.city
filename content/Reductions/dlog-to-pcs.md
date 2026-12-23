@@ -15,6 +15,19 @@ security-loss: ""
 rationale:
   class: "One fixed construction, a Pedersen vector commitment with the inner-product argument, uses only the group operation, and the extractor runs the prover only as an oracle, rewinding it over a tree of challenges, or forking it in the random-oracle version."
   model: "The wiki's PCS syntax makes an opening a non-interactive proof, so openings apply Fiat–Shamir to the public-coin inner-product argument; the interactive BCCGP16 protocol needs no random oracle."
+  formal: "The Lean proves, in the random-oracle model, soundness under DLOG and knowledge soundness of the non-interactive inner-product argument obtained by strong Fiat–Shamir, for a $q$-query prover with error $(q+1)\\kappa$ and an extractor making at most $7^k + q(7^k - 1)$ prover runs in expectation; the polynomial commitment built on it, committing to coefficient vectors and proving $f(z) = y$, is not formalized."
+formal:
+  - theorem: CityIPAFC.ipa_fs_ks_c
+    prove2me: aa4eddfe-b955-51c9-9c09-c759cb7504ee
+    covers: part
+  - theorem: CityIPAF.ipa_fs_sound_dl
+    prove2me: 3ba77e4d-fe49-5b9c-a92e-c5709548a17d
+  - theorem: CityIPAFC.afkC_cost
+    prove2me: 6e333d67-afa1-5260-bffe-988f455032ad
+  - theorem: CityIPAF.afk_valid
+    prove2me: 2cbe2389-41dc-595c-8f58-7fb6a2f1933f
+  - theorem: CityIPAF.afk_success
+    prove2me: 83ae7fb2-4dbe-5a1c-8b3c-162cfbfdb262
 ---
 
 # DLOG ⇒ PCS

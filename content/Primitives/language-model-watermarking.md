@@ -8,6 +8,25 @@ title: Language model watermarking
 id: language-model-watermarking
 variants:
   substring-complete-language-model-watermarking: "#substring-complete-watermarks"
+formal:
+  - theorem: CityMUWM.mu_robust
+    prove2me: 837056e0-91e6-5b49-a6ba-8abe14b29795
+  - theorem: CityMUWM.mu_sound
+    prove2me: d0080331-e047-5776-8920-395889979d25
+  - theorem: CityMUWM.mu_undetectable
+    prove2me: 1ef87e88-08e4-5060-bb7a-47778c909317
+  - theorem: CityMUWM.mu_consistent
+    prove2me: c1a0abeb-b6be-5f65-94b4-d157219e4177
+  - theorem: CityMUWM.lbit_robust
+    prove2me: bb236078-df5c-5bed-b59e-effce388dae3
+  - theorem: CityMUWM.lbit_sound
+    prove2me: 02db7353-e876-5cbf-b592-964e308ad0bf
+  - theorem: CityMUWM.lbit_undetectable
+    prove2me: b7a8252a-a016-5d2c-ab35-454e68c77f01
+  - theorem: CityMUWM.lossy_descendants
+    prove2me: 174b8302-0728-5a22-b0f7-9a7ab5b28aca
+  - theorem: CityMUWM.balls_bins
+    prove2me: 0dac8ca9-49d5-5035-892a-d909ebf414f0
 ---
 
 # Language model watermarking

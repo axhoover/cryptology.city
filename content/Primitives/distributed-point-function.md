@@ -10,6 +10,26 @@ id: dpf
 variants:
   function-secret-sharing: "#function-secret-sharing-fss"
   multi-point-function-secret-sharing: "#multi-point-functions"
+formal:
+  - theorem: CityFSS.small_class
+    prove2me: fdd0afc0-3212-54fb-b94b-3ddcd16ce26d
+    variant: function-secret-sharing
+  - theorem: CityFSS.interval
+    prove2me: ddb14a3a-6c91-571a-b127-505e94c2766b
+    variant: function-secret-sharing
+  - theorem: CityFSS.dcf_from_dpf
+    prove2me: f123e3c0-8a98-5afd-8d41-f5e4aa408e4a
+    variant: function-secret-sharing
+  - theorem: CityFSS.dcf_tree
+    prove2me: d23b1b44-fdae-5737-a7cf-c19ea989ea14
+    variant: function-secret-sharing
+  - theorem: CityFSS.fss_sum
+    prove2me: db75927e-4e71-5c51-8484-9fed0e0d000d
+    variant: function-secret-sharing
+  - theorem: CityFSS.sketch_verify
+    prove2me: 8886d5df-3289-53e3-83e7-3093bd592d3f
+  - theorem: CityPCG.tree_full_pr
+    prove2me: 6cb473c2-bd74-5752-ac48-4990240fdaee
 ---
 
 # Distributed Point Functions

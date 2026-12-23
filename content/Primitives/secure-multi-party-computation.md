@@ -33,6 +33,18 @@ formal:
   - theorem: CityBGW.beaver_private
     prove2me: 89a52257-99f6-57ff-a785-81e070ad3e41
     variant: mpc-with-preprocessing
+  - theorem: CityMPC.spdz_secure
+    prove2me: c6574853-56fb-5cb9-b830-97e813f21687
+    variant: mpc-with-preprocessing
+  - theorem: CityMPC.spdz_correct
+    prove2me: 04a506a1-3f89-5807-93c0-10ebdef0ae72
+    variant: mpc-with-preprocessing
+  - theorem: CityMPC.mac_sound
+    prove2me: a99d451b-21a7-5651-9d9f-2040c0a15f87
+    variant: mpc-with-preprocessing
+  - theorem: CityMPC.beaver_auth
+    prove2me: bf59e212-1369-593c-815d-d3cfca72cfa2
+    variant: mpc-with-preprocessing
 ---
 
 # Secure multi-party computation

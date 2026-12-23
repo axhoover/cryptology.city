@@ -252,7 +252,29 @@
    "of": "abe",
    "title": "Selective Security",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLatABE.bgg_secure",
+     "prove2me": "df531bd1-306d-5ddd-9092-1f89b29f9110"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLatABE.bgg_correct",
+     "prove2me": "5bb26163-b9f4-56ea-b1eb-dd92badc30b6"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLatABE.bgg_evalct",
+     "prove2me": "7614d78a-360e-5996-a1d1-a01b0cb84168"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLatABE.bgg_evalsim",
+     "prove2me": "47edfaaf-2d9e-5f8e-b453-48246738e3ee"
+    }
+   ]
   },
   {
    "id": "accumulator",
@@ -1111,7 +1133,14 @@
    "of": "he",
    "title": "Bootstrappable SHE",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityE2E.gsw_bootstrappable",
+     "prove2me": "599845eb-8d16-5bf4-a767-847a8ac7cb0b"
+    }
+   ]
   },
   {
    "id": "bounded-collusion-fe",
@@ -1383,7 +1412,49 @@
    "of": "cpir",
    "title": "PIR with client preprocessing",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPrepPIR.main",
+     "prove2me": "07c952de-6c7c-5144-a2a5-9f6e65271df1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPrepPIR.correct_real",
+     "prove2me": "bff50447-fa90-5542-b1eb-d6782d3c3fd2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPrepPIR.private_real",
+     "prove2me": "1a114f1c-ff58-5e17-9b9d-813e584ee49e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPrepPIR.data_private",
+     "prove2me": "7c337b41-40ad-57a3-9ba7-9749dad0d6ae"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPrepPIR.server_local",
+     "prove2me": "6b0caf00-be9c-59a7-82c9-d312d4b1cf92"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPrepPIR.correct_ideal",
+     "prove2me": "7e8c4473-0a4e-5255-9b7a-8147fb7c1efb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPrepPIR.private_ideal",
+     "prove2me": "8d2d2a25-3657-501f-b9b2-1aa71b30731e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPrepPIR.binTail_le",
+     "prove2me": "a889cbf9-f822-506b-883d-bf2a9ce7fec0"
+    }
+   ]
   },
   {
    "id": "cls-hardness",
@@ -1540,7 +1611,14 @@
    "of": "he",
    "title": "Compact FHE",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityE2E.boot_fhe_lwe",
+     "prove2me": "069090fd-f2c8-5089-9c8d-8357face962a"
+    }
+   ]
   },
   {
    "id": "compact-prime-order-dlog",
@@ -2245,7 +2323,19 @@
     "DPFs",
     "Distributed Point Functions"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.sketch_verify",
+     "prove2me": "8886d5df-3289-53e3-83e7-3093bd592d3f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.tree_full_pr",
+     "prove2me": "6cb473c2-bd74-5752-ac48-4990240fdaee"
+    }
+   ]
   },
   {
    "id": "dpke",
@@ -2644,6 +2734,21 @@
      "kind": "theorem",
      "lean": "CityBCS.fischlin_complete",
      "prove2me": "0faaa45b-3f52-51e6-a2bf-03096f5ff408"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.fs_rbr",
+     "prove2me": "bbc2bb88-f8b1-5341-8cbd-0c2852b11db8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.fs_sound",
+     "prove2me": "cb02659b-35df-5402-a925-06861a364b4a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAF.weak_fs_attack",
+     "prove2me": "3a6d4904-f31b-59b3-b528-05c54318062b"
     }
    ]
   },
@@ -2907,7 +3012,34 @@
    "of": "dpf",
    "title": "Function secret sharing (FSS)",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.small_class",
+     "prove2me": "fdd0afc0-3212-54fb-b94b-3ddcd16ce26d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.interval",
+     "prove2me": "ddb14a3a-6c91-571a-b127-505e94c2766b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.dcf_from_dpf",
+     "prove2me": "f123e3c0-8a98-5afd-8d41-f5e4aa408e4a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.dcf_tree",
+     "prove2me": "d23b1b44-fdae-5737-a7cf-c19ea989ea14"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.fss_sum",
+     "prove2me": "db75927e-4e71-5c51-8484-9fed0e0d000d"
+    }
+   ]
   },
   {
    "id": "functional-encryption",
@@ -3153,7 +3285,59 @@
     "GKR",
     "GKR protocol"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.gkr_sound",
+     "prove2me": "f1f886c6-a20c-51da-82c4-7299ee53b8aa"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.gkr_rbr",
+     "prove2me": "7ce71c85-7959-5887-8d51-d52f48dec256"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.gkr_identity",
+     "prove2me": "318fe9b2-6c82-5b17-b1f1-884e9bab9c8b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.gkr_enum",
+     "prove2me": "eb44733c-82a2-526f-92db-74bab1bf1a71"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.sumcheck_sound",
+     "prove2me": "cbc495a5-ca76-58d2-bce5-1414203a8d12"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.sound_to_rbr",
+     "prove2me": "82c39dbd-3e67-5eb8-9e56-76b77e2255ea"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.rbr_sound",
+     "prove2me": "6679be9c-2e53-5576-b245-1ebcffe6093e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.arg_sound",
+     "prove2me": "b3d3988d-2abc-519a-94c3-da5056d3080f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.arg_sound_sis",
+     "prove2me": "457782e1-f373-5871-a803-8d378e115f12"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.arg_complete",
+     "prove2me": "85baa1e3-48d9-59ff-b8b4-3e37afee0e97"
+    }
+   ]
   },
   {
    "id": "goppa-code-indistinguishability",
@@ -3897,7 +4081,24 @@
    "of": "ibe",
    "title": "IND-sID-CPA Security (Selective)",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLatABE.abb_secure",
+     "prove2me": "946f6f99-149d-56db-957a-d9cf2fa83339"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLatABE.abb_correct",
+     "prove2me": "4fb019af-45ff-534e-a328-1fc49664b8c8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLatABE.abb_frd",
+     "prove2me": "a9d1f6c2-a83a-5d03-83ed-f8fc53dd8b43"
+    }
+   ]
   },
   {
    "id": "index",
@@ -4397,7 +4598,54 @@
     "Watermarking",
     "Language model watermarking"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.mu_robust",
+     "prove2me": "837056e0-91e6-5b49-a6ba-8abe14b29795"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.mu_sound",
+     "prove2me": "d0080331-e047-5776-8920-395889979d25"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.mu_undetectable",
+     "prove2me": "1ef87e88-08e4-5060-bb7a-47778c909317"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.mu_consistent",
+     "prove2me": "c1a0abeb-b6be-5f65-94b4-d157219e4177"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.lbit_robust",
+     "prove2me": "bb236078-df5c-5bed-b59e-effce388dae3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.lbit_sound",
+     "prove2me": "02db7353-e876-5cbf-b592-964e308ad0bf"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.lbit_undetectable",
+     "prove2me": "b7a8252a-a016-5d2c-ab35-454e68c77f01"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.lossy_descendants",
+     "prove2me": "174b8302-0728-5a22-b0f7-9a7ab5b28aca"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMUWM.balls_bins",
+     "prove2me": "0dac8ca9-49d5-5035-892a-d909ebf414f0"
+    }
+   ]
   },
   {
    "id": "large-universe-fuzzy-ibe",
@@ -4622,6 +4870,11 @@
      "kind": "theorem",
      "lean": "CityGSW.lhl_matrix",
      "prove2me": "b4cac52b-d81d-55f3-9cae-8eb0f81e1c96"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityE2E.lev_fhe_lwe",
+     "prove2me": "5be22265-1607-517e-ac91-f09a40fb42d9"
     }
    ]
   },
@@ -5323,6 +5576,26 @@
      "kind": "theorem",
      "lean": "CityBGW.beaver_private",
      "prove2me": "89a52257-99f6-57ff-a785-81e070ad3e41"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.spdz_secure",
+     "prove2me": "c6574853-56fb-5cb9-b830-97e813f21687"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.spdz_correct",
+     "prove2me": "04a506a1-3f89-5807-93c0-10ebdef0ae72"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.mac_sound",
+     "prove2me": "a99d451b-21a7-5651-9d9f-2040c0a15f87"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.beaver_auth",
+     "prove2me": "bf59e212-1369-593c-815d-d3cfca72cfa2"
     }
    ]
   },
@@ -7042,7 +7315,39 @@
     "Pseudorandom Codes",
     "Pseudorandom error-correcting code"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPRCWM.multibit_pseudorandom",
+     "prove2me": "20c7a37e-04d6-5844-8bec-83c21c80414e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRCWM.multibit_correct",
+     "prove2me": "def843fb-1c39-5113-a569-c82a140202e3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRCWM.multibit_sound",
+     "prove2me": "ed25eee2-7048-595f-b656-e8c691a40005"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRCWM.constrate_pseudorandom",
+     "prove2me": "42c0aa04-9e3a-516b-99d0-f7ea6e6bfa59"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRCWM.constrate_correct",
+     "prove2me": "947a8954-a91a-57f0-bd64-2edd04367c46"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRCWM.constrate_sound",
+     "prove2me": "746e76ad-8cfc-51e6-bd49-1ccd9961c217"
+    }
+   ]
   },
   {
    "id": "pre",
@@ -7323,7 +7628,49 @@
     "PCG",
     "Pseudorandom correlation generator"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.vole_pcg",
+     "prove2me": "3870216b-d921-5404-923a-e2cde812d170"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.vole_correct_v2",
+     "prove2me": "500ec8b5-edc3-5af3-ba65-9f7e8130ee2a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.vole_sec0",
+     "prove2me": "90adceef-2128-53d1-8ea6-4b326fe7ac71"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.vole_sec1",
+     "prove2me": "7d44b8e2-5030-5f82-8e4f-87d28f160ea2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.vole_relation",
+     "prove2me": "e9fcd852-0032-58df-9b4c-d1b9ca84e44c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.silent_ot",
+     "prove2me": "dad4a525-f28f-5698-a7f3-f98b3e125d4d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.rot_pcg",
+     "prove2me": "b7c2cd75-a148-55da-b80f-89b562a8799b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPCG.cr_rom",
+     "prove2me": "39bf33d7-2b2b-5b3e-bc49-050450811673"
+    }
+   ]
   },
   {
    "id": "pseudorandom-injective-function",
@@ -7416,7 +7763,14 @@
    "of": "prf",
    "title": "Puncturable PRFs",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIO.inj_prfs",
+     "prove2me": "743e51b4-731b-5f68-8273-13414b018dc8"
+    }
+   ]
   },
   {
    "id": "pure-one-way-state-generator",
@@ -8985,7 +9339,69 @@
    "of": "oram",
    "title": "Statistically secure ORAM",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.corollary",
+     "prove2me": "2c9beed1-72f7-5fbc-9435-ff8227684241"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.recursive",
+     "prove2me": "600dd7f0-3e29-56cd-8ae0-dbe9bbf0c347"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.theorem_1",
+     "prove2me": "f1602ab9-7f25-598e-98d1-befdf00c8d9d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.oblivious",
+     "prove2me": "da9bc7cb-02cb-532d-8fce-903bc650599f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.correct",
+     "prove2me": "2f516a04-7112-5cac-a311-e0fc6dec7ebc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.invariant",
+     "prove2me": "45cf1576-1b35-5c4c-b4eb-74a3be37e9ef"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.lemma_1",
+     "prove2me": "c53f651d-70ee-5698-82f1-a4d3c3302d9b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.lemma_2",
+     "prove2me": "d67b5d18-3148-5b6c-bddb-e3daf86caa59"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.lemma_3",
+     "prove2me": "7ceace8f-fabf-5f06-a271-3cc12384e833"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.lemma_4",
+     "prove2me": "1137472d-10ae-5def-8ccf-ee39550c85cc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.lemma_5",
+     "prove2me": "3ed011b4-df69-573b-a1ea-ac14862c402f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "PathORAM.lemma_6",
+     "prove2me": "88760ece-a4fa-517e-9121-1ee8a441ce9e"
+    }
+   ]
   },
   {
    "id": "statistical-zap-argument",
@@ -10556,7 +10972,14 @@
    "of": "io",
    "title": "Virtual black-box obfuscation (VBB)",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIO.vbb_impossible",
+     "prove2me": "688a96c7-c595-5fe4-a0e3-6e016e78b1d5"
+    }
+   ]
   },
   {
    "id": "vrf-selective-pseudorandomness",
@@ -15849,8 +16272,27 @@
    "heuristic": false,
    "securityLoss": "a factor polynomial in n, from a hybrid over the entries of the encrypted matrix",
    "rationale": {
-    "class": "The function uses only the group operations, and the mode-indistinguishability reduction runs any distinguisher only as an oracle on matrices built from its DDH challenges."
+    "class": "The function uses only the group operations, and the mode-indistinguishability reduction runs any distinguisher only as an oracle on matrices built from its DDH challenges.",
+    "formal": "The Lean proves, for a finite group of prime order and $n$-bit inputs, that the DDH matrix function is perfectly correct, its lossy keys have at most $|\\GG|$ images, and distinguishing injective from lossy keys has advantage at most $2n$ times the DDH advantage of one fixed hybrid reduction; it proves the same for the all-but-one variant and composes both into IND-CCA2 encryption from DDH, while the claim for groups of arbitrary order is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.ddh_ltdf",
+     "prove2me": "eb90db11-c820-5293-8e4c-81e30e7240f1",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.ddh_abo",
+     "prove2me": "674608b3-8422-57d2-be29-18b3e0be265b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.cca2_ddh",
+     "prove2me": "b16d9a0e-003c-53d3-bcc2-0c5d784ea12b"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ddh-to-lossy-trapdoor-function-pw08.md",
    "slug": "ddh-to-lossy-trapdoor-function-pw08",
@@ -16762,8 +17204,37 @@
    "securityLoss": "",
    "rationale": {
     "class": "One fixed construction, a Pedersen vector commitment with the inner-product argument, uses only the group operation, and the extractor runs the prover only as an oracle, rewinding it over a tree of challenges, or forking it in the random-oracle version.",
-    "model": "The wiki's PCS syntax makes an opening a non-interactive proof, so openings apply Fiat–Shamir to the public-coin inner-product argument; the interactive BCCGP16 protocol needs no random oracle."
+    "model": "The wiki's PCS syntax makes an opening a non-interactive proof, so openings apply Fiat–Shamir to the public-coin inner-product argument; the interactive BCCGP16 protocol needs no random oracle.",
+    "formal": "The Lean proves, in the random-oracle model, soundness under DLOG and knowledge soundness of the non-interactive inner-product argument obtained by strong Fiat–Shamir, for a $q$-query prover with error $(q+1)\\kappa$ and an extractor making at most $7^k + q(7^k - 1)$ prover runs in expectation; the polynomial commitment built on it, committing to coefficient vectors and proving $f(z) = y$, is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIPAFC.ipa_fs_ks_c",
+     "prove2me": "aa4eddfe-b955-51c9-9c09-c759cb7504ee",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAF.ipa_fs_sound_dl",
+     "prove2me": "3ba77e4d-fe49-5b9c-a92e-c5709548a17d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAFC.afkC_cost",
+     "prove2me": "6e333d67-afa1-5260-bffe-988f455032ad"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAF.afk_valid",
+     "prove2me": "2cbe2389-41dc-595c-8f58-7fb6a2f1933f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAF.afk_success",
+     "prove2me": "83ae7fb2-4dbe-5a1c-8b3c-162cfbfdb262"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/dlog-to-pcs.md",
    "slug": "dlog-to-pcs",
@@ -17036,8 +17507,17 @@
    "heuristic": false,
    "securityLoss": "tight: one oracle call, advantage-preserving",
    "rationale": {
-    "class": "One fixed construction calls the DPF only through its key generation and evaluation algorithms, and the privacy reduction runs any query distinguisher once as an oracle on the key it receives, which makes it a DPF hiding adversary."
+    "class": "One fixed construction calls the DPF only through its key generation and evaluation algorithms, and the privacy reduction runs any query distinguisher once as an oracle on the key it receives, which makes it a DPF hiding adversary.",
+    "formal": "The Lean proves the construction for the tree DPF rather than an arbitrary one: the two answers add up to the requested record, each server's query distributions for two indices are indistinguishable up to the tree-DPF security bounds, each query is a key of $\\secpar + n(\\secpar+2)$ bits plus one ring element and each answer one ring element, so communication is $O(\\secpar \\log N)$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.pir",
+     "prove2me": "c470727e-1ccc-5c48-ab84-4f4a81400370",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/dpf-to-computational-multi-server-pir-gi14.md",
    "slug": "dpf-to-computational-multi-server-pir-gi14",
@@ -19321,8 +19801,32 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "class": "The punctured-programs construction obfuscates circuits containing the code of puncturable PRFs built from the one-way function, so it uses the hypotheses non-black-box."
+    "class": "The punctured-programs construction obfuscates circuits containing the code of puncturable PRFs built from the one-way function, so it uses the hypotheses non-black-box.",
+    "formal": "The Lean proves IND-CPA and indistinguishability of explanation for the Sahai–Waters scheme built from iO, set-puncturable PRFs, a PRG and an underlying IND-CPA PKE, each advantage bounded by advantages of explicit reductions plus a statistical term $|V|/|U|$ with the iO samplers admissible except with bounded probability, and sender deniability with $\\mathsf{Fake}$ given by $\\mathsf{Explain}$; the puncturable PRFs and the PKE are hypotheses rather than built from a one-way function, and decryption, hence correctness, is not modelled."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIO.den_deny",
+     "prove2me": "5cfb268b-c36c-512b-b08e-509f1f8bdf53",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIO.den_cpa",
+     "prove2me": "fe22ea8a-37c3-51bc-a164-ec12c087059e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIO.den_explain",
+     "prove2me": "23c9cef9-5c5b-5c75-ace7-09b4a4983caa"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIO.den_adm",
+     "prove2me": "6c4cdbd9-1be4-55af-83c5-815fc04d8e39"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/hash-function-and-io-to-deniable-encryption-sw14.md",
    "slug": "hash-function-and-io-to-deniable-encryption-sw14",
@@ -19349,8 +19853,17 @@
    "heuristic": false,
    "securityLoss": "additive: the forging probability is at most the iO advantage plus the punctured-PRF advantage plus the probability of inverting the one-way function, with the punctured PRF built from the one-way function at a polynomial loss",
    "rationale": {
-    "class": "The verification key obfuscates a circuit containing the code of a puncturable PRF built from the one-way function, so the construction is not black-box in the one-way function."
+    "class": "The verification key obfuscates a circuit containing the code of a puncturable PRF built from the one-way function, so the construction is not black-box in the one-way function.",
+    "formal": "The Lean proves that every selective forger's success probability is at most the sum of the advantages of explicit reductions to iO, to a selectively secure puncturable PRF and to the one-wayness of $f$, with the iO sampler always admissible; the puncturable PRF is a hypothesis rather than built from a one-way function, and correctness is not among the public items."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIO.sig_sel",
+     "prove2me": "b4517150-a869-5699-befe-88e567bc3e43",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/hash-function-and-io-to-ds-sw14.md",
    "slug": "hash-function-and-io-to-ds-sw14",
@@ -19379,8 +19892,17 @@
    "rationale": {
     "class": "The obfuscated circuits contain the code of a puncturable PRF built from the one-way function, so the construction is not black-box in the OWF, and SW14 do not place it in the RTV04 hierarchy.",
     "model": "A trusted setup publishes the obfuscated programs as the common reference string.",
-    "securityLoss": "For a false statement fixed in advance the prover program can use the key punctured at it, being functionally equivalent since no witness exists, and so can the verifier program with $f(F(K, x))$ hard-wired; the simulator computes the same $F(K, x)$ the prover outputs."
+    "securityLoss": "For a false statement fixed in advance the prover program can use the key punctured at it, being functionally equivalent since no witness exists, and so can the verifier program with $f(F(K, x))$ hard-wired; the simulator computes the same $F(K, x)$ the prover outputs.",
+    "formal": "The Lean proves non-adaptive soundness: against a prover that fixes a false statement before the CRS, its success probability is at most the advantages of two explicit iO distinguishers, a selective puncturable-PRF distinguisher and an inverter for $f$; zero knowledge is not among the public items, and the puncturable PRF is a hypothesis rather than built from a one-way function."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIO.nizk_sound",
+     "prove2me": "c117ef00-3891-5554-af7b-baf378281591",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/hash-function-and-io-to-nizk-sw14.md",
    "slug": "hash-function-and-io-to-nizk-sw14",
@@ -19407,8 +19929,22 @@
    "heuristic": false,
    "securityLoss": "additive: at most twice the sum of the PRG, iO and punctured-PRF advantages, one hybrid each, and $2^{-\\secpar}$ for a uniform $t^*$ in the PRG's image, with the PRG and the punctured PRF built from the one-way function at a polynomial loss",
    "rationale": {
-    "class": "The construction obfuscates a circuit containing the code of a puncturable PRF and a PRG built from the one-way function, so it is not black-box in the OWF, and SW14 state no reduction notion."
+    "class": "The construction obfuscates a circuit containing the code of a puncturable PRF and a PRG built from the one-way function, so it is not black-box in the OWF, and SW14 state no reduction notion.",
+    "formal": "The Lean proves correctness and IND-CPA security of the Sahai–Waters scheme from iO for its sampler, a selectively secure puncturable PRF and a PRG, with the sampler admissible except with probability $|R|/|T|$, and IND-CCA security of the corresponding KEM up to an extra $2q/|T|$ for $q$ phase-one decapsulation queries; the puncturable PRF and the PRG are hypotheses rather than built from a one-way function."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIO.pke_cpa",
+     "prove2me": "df7c1c72-afce-55f4-9dd8-e23df65ac481",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIO.kem_cca",
+     "prove2me": "c5c344d5-ce47-5238-88ae-c292e3bff74d"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/hash-function-and-io-to-pke-sw14.md",
    "slug": "hash-function-and-io-to-pke-sw14",
@@ -22046,8 +22582,17 @@
    "heuristic": false,
    "securityLoss": "additive: a collision finder with success ε distinguishes the modes with advantage at least about ε − 2^{2r−κn}",
    "rationale": {
-    "class": "The hash composes the lossy function, used only as an oracle, with a universal hash, and the reduction distinguishes the modes by running any collision finder once as an oracle."
+    "class": "The hash composes the lossy function, used only as an oracle, with a universal hash, and the reduction distinguishes the modes by running any collision finder once as an oracle.",
+    "formal": "The Lean proves, for an injective-mode index $s$, a universal family to $M$ and lossy keys with at most $L$ images, that every collision finder succeeds with probability at most the mode-distinguishing advantage of one fixed reduction plus $L^2/(2|M|)$, which with $L = 2^{\\rho n}$ and $|M| = 2^{\\kappa n}$ is negligible for $2\\rho < \\kappa$; hashing with a lossy-mode index is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.ltdf_crhf",
+     "prove2me": "fba98713-0d9a-54bf-8185-0d7d645cd136",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/lossy-trapdoor-function-to-crhf-pw08.md",
    "slug": "lossy-trapdoor-function-to-crhf-pw08",
@@ -22073,8 +22618,17 @@
    "heuristic": false,
    "securityLoss": "additive 2^{-k} for lossiness k: an inverter with success ε distinguishes the modes with advantage ε − 2^{-k}",
    "rationale": {
-    "class": "The injective trapdoor function is the lossy function's injective mode, used only as an oracle, and the reduction distinguishes the modes by running any inverter once as an oracle."
+    "class": "The injective trapdoor function is the lossy function's injective mode, used only as an oracle, and the reduction distinguishes the modes by running any inverter once as an oracle.",
+    "formal": "The Lean proves that every inverter of the injective mode succeeds with probability at most the mode-distinguishing advantage of one fixed reduction plus $L/|X|$, where $L$ bounds the number of lossy-mode images, which is $2^{-k}$ when the lossy mode loses $k$ bits; injectivity and trapdoor inversion are part of the lossy TDF's correctness."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.ltdf_owf",
+     "prove2me": "b262b1c9-9667-52e3-9aab-66c896919369",
+     "covers": "statement"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/lossy-trapdoor-function-to-injective-trapdoor-function-pw08.md",
    "slug": "lossy-trapdoor-function-to-injective-trapdoor-function-pw08",
@@ -22132,8 +22686,27 @@
    "heuristic": false,
    "securityLoss": "for PW08's construction, a constant number of hybrids plus a statistical leftover-hash term",
    "rationale": {
-    "class": "The construction calls the lossy TDF's sampling, evaluation and inversion algorithms only as oracles, the all-but-one TDF and one-time signature are built from it black-box, and each hybrid's reduction runs the adversary only as an oracle."
+    "class": "The construction calls the lossy TDF's sampling, evaluation and inversion algorithms only as oracles, the all-but-one TDF and one-time signature are built from it black-box, and each hybrid's reduction runs the adversary only as an oracle.",
+    "formal": "The Lean proves perfect correctness and IND-CPA security of the scheme $(F_s(x), h(x) + m)$ with advantage at most two mode-distinguishing advantages plus $\\sqrt{L|M|/|X|}$, all-but-one lossy TDFs from lossy TDFs, and perfect correctness and IND-CCA2 security of the PW08 scheme from a lossy TDF, an all-but-one lossy TDF and a strongly unforgeable one-time signature, each bounded by advantages of fixed reductions plus a leftover-hash term; MY10's construction from slightly lossy TDFs is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.pw_cca2",
+     "prove2me": "40ebc014-ab2f-5fa7-81f6-91083f9e4fdf",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.ltdf_cpa",
+     "prove2me": "16fc1fdd-0dbe-5574-acd5-d8f6acb158cd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.abo_of_ltdf",
+     "prove2me": "cdc45e12-4c0f-57a2-8f31-ae4eb78943da"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/lossy-trapdoor-functions-to-pke.md",
    "slug": "lossy-trapdoor-functions-to-pke",
@@ -22600,8 +23173,27 @@
    "securityLoss": "a factor about the number of random-oracle queries, from guessing the challenge identity's query",
    "rationale": {
     "class": "The scheme is one fixed construction from LWE samples and a lattice trapdoor, and the reduction runs the IBE adversary only as an oracle on a public key built from its LWE challenge.",
-    "model": "The reduction programs the hash from identities to syndromes, modelled as a random oracle, by sampling each preimage first."
+    "model": "The reduction programs the hash from identities to syndromes, modelled as a random oracle, by sampling each preimage first.",
+    "formal": "The Lean proves, for adaptive identities with at most $Q_H$ hashed identities, $\\Adv^{\\text{ind-id-cpa}} \\le 2Q_H \\cdot \\Adv^{\\text{lwe}}(\\calR) + 2\\varepsilon_{\\mathrm{TG}} + 2Q_H\\varepsilon_{\\mathrm{Pre}} + 4Q_H\\varepsilon_{\\mathrm{Img}}$ for one fixed reduction $\\calR$ using $m+1$ LWE samples, and correctness for every hash function whenever preimages satisfy $\\|\\mathbf{e}\\|_\\infty \\le \\beta$, noise is at most $B$ in absolute value and $4B(m\\beta+1)+2 \\le q$; that trapdoor generation is $\\varepsilon_{\\mathrm{TG}}$-close to uniform and preimage sampling is $\\varepsilon_{\\mathrm{Pre}}$-close to the ideal conditional distribution are hypotheses, not derived from GPV08's lattice algorithms, and the polynomial modulus-to-noise regime is not fixed."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLatIBE.gpv_secure",
+     "prove2me": "9649595b-6b93-56c4-879d-0bf3cd641d08",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLatIBE.gpv_correct",
+     "prove2me": "888ac6ac-e6ad-518c-9c98-ef6c220af996"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLatIBE.lhl_leak",
+     "prove2me": "7a679190-0df5-5f82-bada-08009f3ae917"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/lwe-to-ibe-gpv08.md",
    "slug": "lwe-to-ibe-gpv08",
@@ -22711,8 +23303,27 @@
    "securityLoss": "a factor polynomial in $n$, from a hybrid over the independent LWE secrets of the encrypted matrix",
    "rationale": {
     "class": "The function uses only LWE samples and linear algebra modulo q, and the mode-indistinguishability reduction runs any distinguisher only as an oracle on indices built from its LWE challenges.",
-    "securityLoss": "The index encrypts the matrix under several LWE secrets sharing one public matrix, so mode indistinguishability passes through a uniform index by one LWE hybrid per secret."
+    "securityLoss": "The index encrypts the matrix under several LWE secrets sharing one public matrix, so mode indistinguishability passes through a uniform index by one LWE hybrid per secret.",
+    "formal": "The Lean proves, for a variant of PW08's LWE construction with composite modulus $q = \\Delta p$, $p$ prime, $2^\\ell \\le p$ and errors bounded by $\\beta$ with $2w\\ell\\beta < \\Delta$, that the function on $w\\ell$-bit inputs is perfectly correct, its lossy keys have at most $q^n(2w\\ell\\beta+1)^w$ images, and distinguishing the modes has advantage at most $2w$ times the decision-LWE advantage of one fixed reduction; it proves the same for a scalar-branch all-but-one variant (not PW08's) and composes both into IND-CCA2 encryption, while the parameter regime in which these bounds give lossiness and the worst-case connection are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.lwe_ltdf",
+     "prove2me": "7df19552-0025-57bb-bfda-8274cc3cc3e6",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.lwe_abo",
+     "prove2me": "0f05ea90-d2e5-5894-91a8-f44b5c55ba92"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityLTDF.cca2_lwe",
+     "prove2me": "c64c1ce4-7227-5475-adcb-213ce6646f05"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/lwe-to-lossy-trapdoor-function-pw08.md",
    "slug": "lwe-to-lossy-trapdoor-function-pw08",
@@ -22767,6 +23378,112 @@
    ],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "The Lean proves, for the Fiat–Shamir NIZK for directed Hamiltonicity from $t+1$ parallel repetitions of Blum's protocol committing with Regev encryption, hashed by the Peikert–Shiehian hash bootstrapped through GSW, adaptive soundness bounded by statistical terms plus averages of decision-LWE advantages of fixed reductions, and non-adaptive single-theorem zero knowledge bounded by a statistical term plus $2(t+1)(2n^2+1)$ times the decision-LWE advantage of one fixed reduction; explicit parameters make every statistical term at most $2^{-\\secpar}$ with LWE at quasi-polynomial modulus-to-noise ratio $2^{\\Theta(\\log^2(\\secpar+n))}$, not polynomial. Soundness and zero knowledge are both computational, so neither of PS19's two modes is obtained exactly, and perfect completeness is proved for the abstract scheme but not among the public items for the LWE instance."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityE2E.nizk_sound_lwe",
+     "prove2me": "a2eb4c1b-ee05-5a29-8b86-0467486412ea",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityE2E.nizk_zk_lwe",
+     "prove2me": "7d60bb20-1710-5dfd-9820-338258a3ada3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityE2EPar.nizk_params",
+     "prove2me": "e8592785-10f8-5511-8b14-c0e6d01e84c0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityE2E.ps_lwe_ci",
+     "prove2me": "f7c71f67-d008-5fec-8de3-a665c674c1c0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.ps_sis_ci",
+     "prove2me": "065fe665-046c-54ba-ae37-5666e58f7d6d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.ps_stat_ci",
+     "prove2me": "dd25262d-31f9-56b8-9bf9-eef07f5a5504"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.ps_stat_indist",
+     "prove2me": "d6332249-fc05-50c9-928f-241acd2a9ebd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.nizk_sound_sis",
+     "prove2me": "de284ce0-f51c-550e-a9ef-871ae38abe2c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.nizk_sound",
+     "prove2me": "c8782717-74cd-57db-b533-b3e02edd0b91"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.nizk_zk",
+     "prove2me": "871d5523-9a7c-53a9-9d0e-ac5d3bb4692e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.boot_ci",
+     "prove2me": "0d99b886-5186-571f-be52-5b91ed5025fe"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.fhc_eval",
+     "prove2me": "21308c6e-2437-5f06-8dcf-6834d7ae7e23"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.com_hiding",
+     "prove2me": "c03d9e68-3048-5740-8b86-fc0d1aad9cd5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.blum_trapdoor",
+     "prove2me": "b7787d46-d6c7-5017-8008-0eb0adae4d4d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.blum_hvzk",
+     "prove2me": "bc76ce5d-e515-51b1-9a26-deb84ccb51b7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.par_props",
+     "prove2me": "8845a812-ba91-5520-8578-1f1d0c0c3d0e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.par_hvzk",
+     "prove2me": "39f0ff0f-b885-5ab9-8aaa-9ddf5cd04d83"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.cpa_hybrid",
+     "prove2me": "9a0ad5bf-70a4-5c11-8f0d-85d0f8ed8b03"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.fs_zk",
+     "prove2me": "52f16a75-84cb-5357-92fb-fdf0a2f12281"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.nizk_complete",
+     "prove2me": "996585a3-672b-53d4-b2f0-a69b408ca141"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/lwe-to-nizk-ps19.md",
    "slug": "lwe-to-nizk-ps19",
@@ -25306,8 +26023,37 @@
    "heuristic": false,
    "securityLoss": "polynomial: a hybrid over the OT invocations, $n(n-1)$ per AND gate; in the OT-hybrid model the protocol is perfectly secure",
    "rationale": {
-    "class": "The protocol calls the OT protocol only through its next-message functions, and the hybrid reduction turns any view distinguisher, used as an oracle, into a distinguisher for an OT privacy game."
+    "class": "The protocol calls the OT protocol only through its next-message functions, and the hybrid reduction turns any view distinguisher, used as an oracle, into a distinguisher for an OT privacy game.",
+    "formal": "The Lean proves, for every Boolean circuit and every coalition of any size, that $n$-party GMW in the OT-hybrid model is perfectly correct and perfectly private (the coalition's view is simulated exactly from its inputs and the output), and that replacing each ideal OT call by a perfectly correct semi-honest OT protocol costs at most the sum, over the OT calls, of the OT simulation advantages of explicit reductions; the OT protocol must be perfectly correct and functionalities are deterministic circuits."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.gmw_private",
+     "prove2me": "dd3ad165-692a-5f25-817f-9ecbecf84ad0",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.gmw_compose",
+     "prove2me": "c133ea94-4f87-519e-a2c3-ed7001b3e423"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.gmw_correct",
+     "prove2me": "d25f8cd2-094e-5d13-b2bd-5d4fa84a279f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.compose_step",
+     "prove2me": "1935325a-1d8a-5463-883c-d084c889b256"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityMPC.compose_sim",
+     "prove2me": "729e4315-32b1-5f5a-bb38-cf2f0ab5b742"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ot-to-semi-honest-security-gmw87.md",
    "slug": "ot-to-semi-honest-security-gmw87",
@@ -25547,6 +26293,37 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "The Lean proves, for the CGZ scheme over a binary model with a PRF $F$, undetectability with advantage at most $\\Adv^{\\mathrm{prf}}_F(\\calR) + \\binom{Q}{2}2^{-\\secpar}$ against $Q$ adaptive prompts, soundness with $\\Pr_k[\\mathsf{Detect}_k(x) = 1] \\le \\Adv^{\\mathrm{prf}}_F(\\calR_x) + |x|(4/5)^\\secpar$ for every fixed text $x$, and completeness for $b(L) = (4/\\ln 2)\\secpar\\sqrt{L}$ with failure probability at most a PRF advantage plus $\\exp(-\\secpar^2/2 + (L_{\\max} + \\secpar\\sqrt{L_{\\max}})/2^g) + 2L_{\\max}/2^\\secpar$, the middle factor accounting for $(m+g)$-bit discretization of the model's probabilities; the PRF is a hypothesis rather than built from a one-way function, and only binary-token models are formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCGZ.undetectable",
+     "prove2me": "b30de59e-fd86-586c-876b-0673e6777447",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCGZ.sound",
+     "prove2me": "f85c0d4e-c4da-504a-a52e-760ee7879566"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCGZ.complete",
+     "prove2me": "c7887e5a-ca5f-5dc3-8290-0aa165d9e9ea"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCGZ.exp_tail",
+     "prove2me": "92a852c1-02d5-501d-a6c6-dac19315d3f1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCGZ.low_entropy",
+     "prove2me": "cb8389ae-ab93-5b7f-9c9d-ac5c1d74fcb2"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/owf-to-language-model-watermarking-cgz24.md",
    "slug": "owf-to-language-model-watermarking-cgz24",
@@ -26026,8 +26803,27 @@
    "heuristic": false,
    "securityLoss": "none: an adversary finding a target collision with probability ε inverts the permutation with probability ε(1 - 2^{-n})",
    "rationale": {
-    "class": "The hash evaluates the permutation only as an oracle, and one fixed reduction embeds its inversion challenge in the key it hands any target-collision finder, which it runs once as an oracle."
+    "class": "The hash evaluates the permutation only as an oracle, and one fixed reduction embeds its inversion challenge in the key it hands any target-collision finder, which it runs once as an oracle.",
+    "formal": "The Lean proves $\\Adv^{\\text{tcr}}(\\calA) \\le |Y|/(|Y|-1) \\cdot \\Adv^{\\text{inv}}_\\pi(\\calR)$ for one fixed reduction $\\calR$ when the hash is a two-to-one chop of a pairwise-uniform, collision-accessible family applied to $\\pi$, that the affine maps $y \\mapsto ay + b$ over a field of characteristic $2$ satisfy these hypotheses, and that the target-collision advantage against a composition of independently keyed stages is at most the sum of the stages' advantages under fixed reductions."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySigOWP.ny_uowhf",
+     "prove2me": "8c12e333-4f04-5ad0-a738-20b21514a9ae",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigOWP.affine_pairwise",
+     "prove2me": "5ec628ce-16cf-5a74-9170-43a838099f1c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigOWP.tcr_compose",
+     "prove2me": "f3179fed-450f-5cb9-8ed2-6ff6c9d8e296"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/owp-to-uowhf-ny89.md",
    "slug": "owp-to-uowhf-ny89",
@@ -26657,8 +27453,22 @@
    "heuristic": false,
    "securityLoss": "additive: twice the CPA advantage plus the NIZK zero-knowledge and soundness advantages",
    "rationale": {
-    "class": "The proof system proves an NP statement about the encryption algorithm's circuit, so the construction uses the scheme's code."
+    "class": "The proof system proves an NP statement about the encryption algorithm's circuit, so the construction uses the scheme's code.",
+    "formal": "The Lean proves that for every IND-CCA1 adversary against Naor–Yung double encryption over a perfectly correct scheme, the advantage is at most two adaptive zero-knowledge advantages, two IND-CPA advantages and twice the probability of an accepted proof of a false statement under the simulated reference string (bounded by adaptive soundness plus one more zero-knowledge advantage), each of a fixed reduction; correctness of the scheme is not among the public items."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCCA.ny_cca1",
+     "prove2me": "b12d277b-b0b5-5df7-b0a1-80e309870dd1",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCCA.multi_cpa",
+     "prove2me": "311f398f-8ba0-583e-b4a6-a3df36e08d8a"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/pke-cpa-security-and-nizk-to-pke-cca1-security-ny90.md",
    "slug": "pke-cpa-security-and-nizk-to-pke-cca1-security-ny90",
@@ -26686,8 +27496,27 @@
    "heuristic": false,
    "securityLoss": "polynomial",
    "rationale": {
-    "class": "The proof system proves an NP statement about the encryption algorithm's circuit, so the construction uses the scheme's code."
+    "class": "The proof system proves an NP statement about the encryption algorithm's circuit, so the construction uses the scheme's code.",
+    "formal": "The Lean proves IND-CCA2 security of the Dolev–Dwork–Naor scheme from IND-CPA, adaptive zero knowledge, adaptive soundness and strong one-time unforgeability, and of Naor–Yung double encryption with a one-time simulation-sound NIZK (Sahai's scheme), each advantage bounded by advantages of fixed reductions, and that Naor–Yung with malleable proofs has IND-CCA2 advantage exactly $1$; Sah99's construction of one-time simulation-sound NIZK from any NIZK and a one-way function, non-malleability and correctness are not among the public items."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCCA.ddn_cca2",
+     "prove2me": "866749a3-9147-56dd-bbcc-4fc9a384f48b",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCCA.sahai_cca2",
+     "prove2me": "6a60e697-f398-57a0-9aa7-9bf0adf45dcf"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCCA.ny_not_cca2",
+     "prove2me": "d2baaf82-4124-534d-81d0-f84b691bbba7"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/pke-cpa-security-and-nizk-to-pke-cca2-security-ddn91.md",
    "slug": "pke-cpa-security-and-nizk-to-pke-cca2-security-ddn91",
@@ -28587,8 +29416,27 @@
    "heuristic": false,
    "securityLoss": "polynomial: a factor the number of PRG invocations in key generation, from the hybrid over them, for the PRG at the output length the construction uses; stretching a given PRG to that length adds its own loss",
    "rationale": {
-    "class": "GI14 use the PRG only as an oracle, replacing random key portions at each recursion level by seeds expanded at evaluation time, and prove hiding by a hybrid over PRG invocations that runs the DPF adversary only as an oracle."
+    "class": "GI14 use the PRG only as an oracle, replacing random key portions at each recursion level by seeds expanded at evaluation time, and prove hiding by a hybrid over PRG invocations that runs the DPF adversary only as an oracle.",
+    "formal": "The Lean proves correctness of the BGI16 tree DPF for every PRG and that each party's key is indistinguishable from uniform up to the advantages of $n$ fixed PRG reductions and one conversion reduction, with keys of $\\secpar + n(\\secpar+2)$ bits plus one group element for domain $\\bits^n$, and correctness and security of the Chor–Gilboa square-root DPF; GI14's construction with keys of length $O(\\secpar (\\log N)^{\\log_2 3})$ is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.dpf_secure",
+     "prove2me": "4ab67d5b-9c7e-5f07-9412-5f4e4f93e22e",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.dpf_correct",
+     "prove2me": "cbc16e15-214e-5f68-81be-789465d1d95b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFSS.sqrt_dpf",
+     "prove2me": "61ae486b-29e7-53c5-87fa-f17279f0fa13"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prg-to-dpf-gi14.md",
    "slug": "prg-to-dpf-gi14",
@@ -28748,8 +29596,17 @@
    "heuristic": false,
    "securityLoss": "a factor 2n for input length n: n PRG hybrids, one per level of the path to $x^*$, from each of the real and ideal worlds to the world where the sibling seeds and the challenge are independent and uniform; this is for the length-doubling $G$, and stretching a given PRG to $G$ adds its own loss",
    "rationale": {
-    "class": "The GGM construction calls the length-doubling PRG only as an oracle, and the reduction embeds its PRG challenge at one level of the path to the punctured point, running the adversary once as an oracle."
+    "class": "The GGM construction calls the length-doubling PRG only as an oracle, and the reduction embeds its PRG challenge at one level of the path to the punctured point, running the adversary once as an oracle.",
+    "formal": "The Lean proves selective security of GGM with single-point puncturing, $\\Adv^{\\mathrm{pprf}} \\le 2n \\cdot \\Adv^{\\mathrm{prg}}(\\calR)$ for a reduction $\\calR$ fixed before $G$ that makes at most $n$ generator queries; correctness of evaluation from the punctured key is not among the public items."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIO.ggm_punctured",
+     "prove2me": "b9b81784-a053-5b9b-81d6-b4c874c9c49e",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prg-to-puncturable-prf-bw13.md",
    "slug": "prg-to-puncturable-prf-bw13",
@@ -29259,8 +30116,72 @@
    "securityLoss": "",
    "rationale": {
     "class": "One fixed construction uses the group only through group operations on the public generators, and the extractor runs the prover only as an oracle, rewinding it over a tree of challenges and turning two distinct openings into a nontrivial discrete-log relation among the generators.",
-    "model": "The public parameters are uniformly random group elements sampled by the setup, and soundness needs that no party knows discrete-logarithm relations among them."
+    "model": "The public parameters are uniformly random group elements sampled by the setup, and soundness needs that no party knows discrete-logarithm relations among them.",
+    "formal": "The Lean proves, for the Bulletproofs variant of the recursive inner-product argument over a group of prime order $p$ with $2^k$-dimensional vectors, perfect completeness and knowledge soundness with knowledge error $\\kappa = ((p-1)^k - (p-7)^k)/(p-1)^k$: an extractor making at most $7^k$ prover queries in expectation outputs a witness or a non-trivial discrete-log relation with probability $P$ satisfying $\\varepsilon \\le \\kappa + (1-\\kappa)P$, and the discrete-log relation assumption reduces to DLOG; zero knowledge, the argument for arithmetic circuit satisfiability and its communication and computation costs are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIPAX.ipa_ks_eff",
+     "prove2me": "79b61411-c1f6-5a37-af4a-84ed30f639e7",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAX.ipa_sound_eff_dl",
+     "prove2me": "7454944d-7cef-5426-b3fc-eeb9d491b26c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPA.ipa_ks",
+     "prove2me": "f4366def-d501-55ab-a696-cfebc8b22a33"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPA.ipa_sound_dl",
+     "prove2me": "a8ea5277-3167-5ef2-ad4a-5d74f208f5a0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPA.ipa_complete",
+     "prove2me": "f8415091-089f-5fd9-97c1-5c8686706b72"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPA.round_extract",
+     "prove2me": "1c4917ce-44d5-5f9b-b7e3-4e3771e002dd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPA.ipa_extract",
+     "prove2me": "3edc9d72-791c-59b7-8de2-923122cf1945"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPA.tree_density",
+     "prove2me": "c0c86c0e-184b-5867-a22d-37f6bea1f1a9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPA.dlr_dlog",
+     "prove2me": "78cab138-327c-5aef-84cd-47b3d8a755ea"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPA.verify_multiexp",
+     "prove2me": "0373bdc1-8415-5d93-8f90-711b5ed127d5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAX.ipa_find_success",
+     "prove2me": "8d11466d-8a48-5158-b6f1-43cd45bd0437"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAX.ipa_find_cost",
+     "prove2me": "14b9b0dc-3beb-5c2c-bb01-8ecbbe05ab67"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prime-order-dlog-to-interactive-succinct-argument-bccgp16.md",
    "slug": "prime-order-dlog-to-interactive-succinct-argument-bccgp16",
@@ -29788,8 +30709,17 @@
    "heuristic": false,
    "securityLoss": "additive: the sender-deniability advantage is at most the CPA advantage plus the explanation advantage",
    "rationale": {
-    "class": "The construction sets Fake to run Explain on the ciphertext as an oracle, and the two hybrid reductions run the deniability adversary as a black box."
+    "class": "The construction sets Fake to run Explain on the ciphertext as an oracle, and the two hybrid reductions run the deniability adversary as a black box.",
+    "formal": "The Lean proves, for every scheme and adversary, $\\Adv^{\\mathrm{deny}} \\le \\Adv^{\\mathrm{ioe}}(\\calB') + \\Adv^{\\mathrm{cpa}}(\\calB)$ for fixed reductions $\\calB$, $\\calB'$, with $\\mathsf{Fake}(\\pk, m, r, m') = \\mathsf{Explain}(\\pk, \\Enc(\\pk, m; r), m')$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIO.den_cdno",
+     "prove2me": "e566eb7a-49ad-5464-b28a-b551d5aad50b",
+     "covers": "statement"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/publicly-deniable-encryption-to-deniable-encryption.md",
    "slug": "publicly-deniable-encryption-to-deniable-encryption",
@@ -32373,8 +33303,17 @@
    "securityLoss": "tight up to statistical terms and the advantage against the derandomizing PRF: one run of the forger, with every hash value programmed as the image of a self-sampled short preimage, and a forgery differs from that preimage except with negligible probability",
    "rationale": {
     "class": "Hash-and-sign is one fixed construction from the trapdoor generator and preimage sampler, and the reduction runs any forger once as an oracle, programming the random oracle with self-sampled preimages.",
-    "model": "The GPV08 reduction programs the random oracle by sampling each preimage first."
+    "model": "The GPV08 reduction programs the random oracle by sampling each preimage first.",
+    "formal": "The Lean proves SUF-CMA in the random-oracle model with $\\Adv \\le \\Adv^{\\text{sis}}_{2\\beta}(\\calR) + \\varepsilon_{\\mathrm{TG}} + Q_H(\\varepsilon_{\\mathrm{Pre}} + \\varepsilon_{\\mathrm{Img}} + \\delta)$ for one fixed reduction $\\calR$, with $Q_H$ hashed messages, preimages bounded in $\\ell_\\infty$ norm by $\\beta$ and $\\delta$ the sampler's prediction error; the closeness of trapdoor generation and preimage sampling to their ideal distributions is a hypothesis rather than derived from a Gaussian sampler at parameter $s$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityLatIBE.fdh_secure",
+     "prove2me": "9d95d993-4d64-52bf-b0ba-28b0fa897402",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/sis-to-ds.md",
    "slug": "sis-to-ds",
@@ -36961,8 +37900,27 @@
    "heuristic": false,
    "securityLoss": "a factor polynomial in the number of signing queries and the tree depth, from guessing where the forgery departs from the signer's tree",
    "rationale": {
-    "class": "The signer calls the hash family and the one-time scheme only as oracles, and the reduction runs any forger once as an oracle, planting either a one-time verification key or, after committing to that node's input as the target, the challenge hash key at a guessed node."
+    "class": "The signer calls the hash family and the one-time scheme only as oracles, and the reduction runs any forger once as an oracle, planting either a one-time verification key or, after committing to that node's input as the target, the challenge hash key at a guessed node.",
+    "formal": "The Lean proves that the depth-$d$ authentication tree with hashed node messages is unforgeable against adaptive chosen-message attacks with advantage at most $(d+1)2^d$ times the one-time and target-collision advantages of fixed reductions, so it signs an a-priori bounded number $2^d$ of messages with all node keys generated up front, and instantiates it with Lamport signatures and the Naor–Yung hash from one-way permutations; an unbounded-message, EUF-CMA scheme and its correctness are not among the public items."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CitySigOWP.tree_sig",
+     "prove2me": "957c4c69-78d7-5162-bd6b-0e7c8ee36abe",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigOWP.sig_owp",
+     "prove2me": "3eef08d1-9c9c-59e8-bb5c-54e0523560c3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigOWP.lamport_ots",
+     "prove2me": "5a5b9024-c593-5ec4-af94-fc7036f31658"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/uowhf-and-ots-to-ds-ny89.md",
    "slug": "uowhf-and-ots-to-ds-ny89",
@@ -37471,8 +38429,22 @@
    "heuristic": false,
    "securityLoss": "tight: the undetectability distinguisher is forwarded to the PRC pseudorandomness game, and with uniform coins the outputs are exactly the model's",
    "rationale": {
-    "class": "For each ε, generation calls the encoder of the code for p = 1/2 − ε and detection its decoder, both only as oracles, and one fixed reduction runs any distinguisher between watermarked and unwatermarked text as an oracle against PRC pseudorandomness."
+    "class": "For each ε, generation calls the encoder of the code for p = 1/2 − ε and detection its decoder, both only as oracles, and one fixed reduction runs any distinguisher between watermarked and unwatermarked text as an oracle against PRC pseudorandomness.",
+    "formal": "The Lean proves that $\\mathsf{W}[\\mathsf{PRC}]$ is undetectable, with advantage at most the PRC pseudorandomness advantage of one fixed reduction making $Q\\lceil L_{\\max}/n \\rceil$ encoding queries, and sound, accepting every fixed string $t$ with probability at most $|t| \\cdot n \\lceil L_{\\max}/n \\rceil \\varepsilon_s$ when the PRC has soundness error $\\varepsilon_s$; substring completeness is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityPRCWM.wm_undetectable",
+     "prove2me": "fc18aada-2db5-5fd1-aac7-05e1667a9fc0",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityPRCWM.wm_sound",
+     "prove2me": "e93f44c8-b1b3-5a39-bfa9-653b12f5bc63"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/zero-bit-prc-to-watermarking-cg24.md",
    "slug": "zero-bit-prc-to-watermarking-cg24",

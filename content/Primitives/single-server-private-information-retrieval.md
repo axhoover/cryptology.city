@@ -16,6 +16,31 @@ variants:
   polylog-cpir: "#pir-with-polylogarithmic-communication"
   keyword-pir: "#keyword-pir"
   client-preprocessing-pir: "#pir-with-client-preprocessing"
+formal:
+  - theorem: CityPrepPIR.main
+    prove2me: 07c952de-6c7c-5144-a2a5-9f6e65271df1
+    variant: client-preprocessing-pir
+  - theorem: CityPrepPIR.correct_real
+    prove2me: bff50447-fa90-5542-b1eb-d6782d3c3fd2
+    variant: client-preprocessing-pir
+  - theorem: CityPrepPIR.private_real
+    prove2me: 1a114f1c-ff58-5e17-9b9d-813e584ee49e
+    variant: client-preprocessing-pir
+  - theorem: CityPrepPIR.data_private
+    prove2me: 7c337b41-40ad-57a3-9ba7-9749dad0d6ae
+    variant: client-preprocessing-pir
+  - theorem: CityPrepPIR.server_local
+    prove2me: 6b0caf00-be9c-59a7-82c9-d312d4b1cf92
+    variant: client-preprocessing-pir
+  - theorem: CityPrepPIR.correct_ideal
+    prove2me: 7e8c4473-0a4e-5255-9b7a-8147fb7c1efb
+    variant: client-preprocessing-pir
+  - theorem: CityPrepPIR.private_ideal
+    prove2me: 8d2d2a25-3657-501f-b9b2-1aa71b30731e
+    variant: client-preprocessing-pir
+  - theorem: CityPrepPIR.binTail_le
+    prove2me: a889cbf9-f822-506b-883d-bf2a9ce7fec0
+    variant: client-preprocessing-pir
 ---
 
 # Private Information Retrieval

@@ -21,6 +21,43 @@ variants:
   sublogarithmic-oram: "#sublogarithmic-overhead-oram"
   oram-with-server-computation: "#oram-with-server-computation"
   constant-bandwidth-oram: "#constant-bandwidth-oram"
+formal:
+  - theorem: PathORAM.corollary
+    prove2me: 2c9beed1-72f7-5fbc-9435-ff8227684241
+    variant: statistical-oram
+  - theorem: PathORAM.recursive
+    prove2me: 600dd7f0-3e29-56cd-8ae0-dbe9bbf0c347
+    variant: statistical-oram
+  - theorem: PathORAM.theorem_1
+    prove2me: f1602ab9-7f25-598e-98d1-befdf00c8d9d
+    variant: statistical-oram
+  - theorem: PathORAM.oblivious
+    prove2me: da9bc7cb-02cb-532d-8fce-903bc650599f
+    variant: statistical-oram
+  - theorem: PathORAM.correct
+    prove2me: 2f516a04-7112-5cac-a311-e0fc6dec7ebc
+    variant: statistical-oram
+  - theorem: PathORAM.invariant
+    prove2me: 45cf1576-1b35-5c4c-b4eb-74a3be37e9ef
+    variant: statistical-oram
+  - theorem: PathORAM.lemma_1
+    prove2me: c53f651d-70ee-5698-82f1-a4d3c3302d9b
+    variant: statistical-oram
+  - theorem: PathORAM.lemma_2
+    prove2me: d67b5d18-3148-5b6c-bddb-e3daf86caa59
+    variant: statistical-oram
+  - theorem: PathORAM.lemma_3
+    prove2me: 7ceace8f-fabf-5f06-a271-3cc12384e833
+    variant: statistical-oram
+  - theorem: PathORAM.lemma_4
+    prove2me: 1137472d-10ae-5def-8ccf-ee39550c85cc
+    variant: statistical-oram
+  - theorem: PathORAM.lemma_5
+    prove2me: 3ed011b4-df69-573b-a1ea-ac14862c402f
+    variant: statistical-oram
+  - theorem: PathORAM.lemma_6
+    prove2me: 88760ece-a4fa-517e-9121-1ee8a441ce9e
+    variant: statistical-oram
 ---
 
 # Oblivious RAM

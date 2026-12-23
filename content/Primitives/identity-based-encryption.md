@@ -12,6 +12,16 @@ variants:
   subexp-ind-sid-cpa: "#sub-exponential-ind-sid-cpa-security"
   anonymous-ibe: "#anonymous-ibe"
   anonymous-ibe-unbounded-identities: "#anonymous-ibe-for-arbitrary-length-identities"
+formal:
+  - theorem: CityLatABE.abb_secure
+    prove2me: 946f6f99-149d-56db-957a-d9cf2fa83339
+    variant: ind-sid-cpa
+  - theorem: CityLatABE.abb_correct
+    prove2me: 4fb019af-45ff-534e-a328-1fc49664b8c8
+    variant: ind-sid-cpa
+  - theorem: CityLatABE.abb_frd
+    prove2me: a9d1f6c2-a83a-5d03-83ed-f8fc53dd8b43
+    variant: ind-sid-cpa
 ---
 
 # Identity-based encryption

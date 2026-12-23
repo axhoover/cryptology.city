@@ -14,6 +14,11 @@ source:
 security-loss: "tight: one oracle call, advantage-preserving"
 rationale:
   class: "One fixed construction calls the DPF only through its key generation and evaluation algorithms, and the privacy reduction runs any query distinguisher once as an oracle on the key it receives, which makes it a DPF hiding adversary."
+  formal: "The Lean proves the construction for the tree DPF rather than an arbitrary one: the two answers add up to the requested record, each server's query distributions for two indices are indistinguishable up to the tree-DPF security bounds, each query is a key of $\\secpar + n(\\secpar+2)$ bits plus one ring element and each answer one ring element, so communication is $O(\\secpar \\log N)$."
+formal:
+  - theorem: CityFSS.pir
+    prove2me: c470727e-1ccc-5c48-ab84-4f4a81400370
+    covers: part
 ---
 
 # DPF ⇒ Computational Multi-server PIR

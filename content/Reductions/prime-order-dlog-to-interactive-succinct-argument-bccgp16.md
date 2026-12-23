@@ -15,6 +15,33 @@ security-loss: ""
 rationale:
   class: "One fixed construction uses the group only through group operations on the public generators, and the extractor runs the prover only as an oracle, rewinding it over a tree of challenges and turning two distinct openings into a nontrivial discrete-log relation among the generators."
   model: "The public parameters are uniformly random group elements sampled by the setup, and soundness needs that no party knows discrete-logarithm relations among them."
+  formal: "The Lean proves, for the Bulletproofs variant of the recursive inner-product argument over a group of prime order $p$ with $2^k$-dimensional vectors, perfect completeness and knowledge soundness with knowledge error $\\kappa = ((p-1)^k - (p-7)^k)/(p-1)^k$: an extractor making at most $7^k$ prover queries in expectation outputs a witness or a non-trivial discrete-log relation with probability $P$ satisfying $\\varepsilon \\le \\kappa + (1-\\kappa)P$, and the discrete-log relation assumption reduces to DLOG; zero knowledge, the argument for arithmetic circuit satisfiability and its communication and computation costs are not formalized."
+formal:
+  - theorem: CityIPAX.ipa_ks_eff
+    prove2me: 79b61411-c1f6-5a37-af4a-84ed30f639e7
+    covers: part
+  - theorem: CityIPAX.ipa_sound_eff_dl
+    prove2me: 7454944d-7cef-5426-b3fc-eeb9d491b26c
+  - theorem: CityIPA.ipa_ks
+    prove2me: f4366def-d501-55ab-a696-cfebc8b22a33
+  - theorem: CityIPA.ipa_sound_dl
+    prove2me: a8ea5277-3167-5ef2-ad4a-5d74f208f5a0
+  - theorem: CityIPA.ipa_complete
+    prove2me: f8415091-089f-5fd9-97c1-5c8686706b72
+  - theorem: CityIPA.round_extract
+    prove2me: 1c4917ce-44d5-5f9b-b7e3-4e3771e002dd
+  - theorem: CityIPA.ipa_extract
+    prove2me: 3edc9d72-791c-59b7-8de2-923122cf1945
+  - theorem: CityIPA.tree_density
+    prove2me: c0c86c0e-184b-5867-a22d-37f6bea1f1a9
+  - theorem: CityIPA.dlr_dlog
+    prove2me: 78cab138-327c-5aef-84cd-47b3d8a755ea
+  - theorem: CityIPA.verify_multiexp
+    prove2me: 0373bdc1-8415-5d93-8f90-711b5ed127d5
+  - theorem: CityIPAX.ipa_find_success
+    prove2me: 8d11466d-8a48-5158-b6f1-43cd45bd0437
+  - theorem: CityIPAX.ipa_find_cost
+    prove2me: 14b9b0dc-3beb-5c2c-bb01-8ecbbe05ab67
 ---
 
 # DLOG ⇒ Succinct arguments for NP (Bootle et al.)

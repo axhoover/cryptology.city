@@ -14,6 +14,13 @@ source:
 security-loss: "additive: at most twice the sum of the PRG, iO and punctured-PRF advantages, one hybrid each, and $2^{-\\secpar}$ for a uniform $t^*$ in the PRG's image, with the PRG and the punctured PRF built from the one-way function at a polynomial loss"
 rationale:
   class: "The construction obfuscates a circuit containing the code of a puncturable PRF and a PRG built from the one-way function, so it is not black-box in the OWF, and SW14 state no reduction notion."
+  formal: "The Lean proves correctness and IND-CPA security of the Sahai–Waters scheme from iO for its sampler, a selectively secure puncturable PRF and a PRG, with the sampler admissible except with probability $|R|/|T|$, and IND-CCA security of the corresponding KEM up to an extra $2q/|T|$ for $q$ phase-one decapsulation queries; the puncturable PRF and the PRG are hypotheses rather than built from a one-way function."
+formal:
+  - theorem: CityIO.pke_cpa
+    prove2me: df7c1c72-afce-55f4-9dd8-e23df65ac481
+    covers: part
+  - theorem: CityIO.kem_cca
+    prove2me: c5c344d5-ce47-5238-88ae-c292e3bff74d
 ---
 
 # OWF + iO ⇒ PKE

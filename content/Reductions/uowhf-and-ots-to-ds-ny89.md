@@ -14,6 +14,15 @@ source:
 security-loss: "a factor polynomial in the number of signing queries and the tree depth, from guessing where the forgery departs from the signer's tree"
 rationale:
   class: "The signer calls the hash family and the one-time scheme only as oracles, and the reduction runs any forger once as an oracle, planting either a one-time verification key or, after committing to that node's input as the target, the challenge hash key at a guessed node."
+  formal: "The Lean proves that the depth-$d$ authentication tree with hashed node messages is unforgeable against adaptive chosen-message attacks with advantage at most $(d+1)2^d$ times the one-time and target-collision advantages of fixed reductions, so it signs an a-priori bounded number $2^d$ of messages with all node keys generated up front, and instantiates it with Lamport signatures and the Naor–Yung hash from one-way permutations; an unbounded-message, EUF-CMA scheme and its correctness are not among the public items."
+formal:
+  - theorem: CitySigOWP.tree_sig
+    prove2me: 957c4c69-78d7-5162-bd6b-0e7c8ee36abe
+    covers: part
+  - theorem: CitySigOWP.sig_owp
+    prove2me: 3eef08d1-9c9c-59e8-bb5c-54e0523560c3
+  - theorem: CitySigOWP.lamport_ots
+    prove2me: 5a5b9024-c593-5ec4-af94-fc7036f31658
 ---
 
 # UOWHF + One-time signature ⇒ DS (Naor–Yung)

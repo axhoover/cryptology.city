@@ -14,6 +14,11 @@ source:
 security-loss: "additive: the forging probability is at most the iO advantage plus the punctured-PRF advantage plus the probability of inverting the one-way function, with the punctured PRF built from the one-way function at a polynomial loss"
 rationale:
   class: "The verification key obfuscates a circuit containing the code of a puncturable PRF built from the one-way function, so the construction is not black-box in the one-way function."
+  formal: "The Lean proves that every selective forger's success probability is at most the sum of the advantages of explicit reductions to iO, to a selectively secure puncturable PRF and to the one-wayness of $f$, with the iO sampler always admissible; the puncturable PRF is a hypothesis rather than built from a one-way function, and correctness is not among the public items."
+formal:
+  - theorem: CityIO.sig_sel
+    prove2me: b4517150-a869-5699-befe-88e567bc3e43
+    covers: part
 ---
 
 # OWF + iO ⇒ Selectively unforgeable DS

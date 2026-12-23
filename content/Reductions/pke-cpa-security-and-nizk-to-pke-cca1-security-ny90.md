@@ -15,6 +15,13 @@ source:
 security-loss: "additive: twice the CPA advantage plus the NIZK zero-knowledge and soundness advantages"
 rationale:
   class: "The proof system proves an NP statement about the encryption algorithm's circuit, so the construction uses the scheme's code."
+  formal: "The Lean proves that for every IND-CCA1 adversary against Naor–Yung double encryption over a perfectly correct scheme, the advantage is at most two adaptive zero-knowledge advantages, two IND-CPA advantages and twice the probability of an accepted proof of a false statement under the simulated reference string (bounded by adaptive soundness plus one more zero-knowledge advantage), each of a fixed reduction; correctness of the scheme is not among the public items."
+formal:
+  - theorem: CityCCA.ny_cca1
+    prove2me: b12d277b-b0b5-5df7-b0a1-80e309870dd1
+    covers: part
+  - theorem: CityCCA.multi_cpa
+    prove2me: 311f398f-8ba0-583e-b4a6-a3df36e08d8a
 ---
 
 # CPA-secure PKE + NIZK ⇒ CCA1-secure PKE (Naor–Yung)

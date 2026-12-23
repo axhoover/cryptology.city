@@ -13,6 +13,11 @@ source: folklore
 security-loss: "additive: the sender-deniability advantage is at most the CPA advantage plus the explanation advantage"
 rationale:
   class: "The construction sets Fake to run Explain on the ciphertext as an oracle, and the two hybrid reductions run the deniability adversary as a black box."
+  formal: "The Lean proves, for every scheme and adversary, $\\Adv^{\\mathrm{deny}} \\le \\Adv^{\\mathrm{ioe}}(\\calB') + \\Adv^{\\mathrm{cpa}}(\\calB)$ for fixed reductions $\\calB$, $\\calB'$, with $\\mathsf{Fake}(\\pk, m, r, m') = \\mathsf{Explain}(\\pk, \\Enc(\\pk, m; r), m')$."
+formal:
+  - theorem: CityIO.den_cdno
+    prove2me: e566eb7a-49ad-5464-b28a-b551d5aad50b
+    covers: statement
 ---
 
 # Publicly deniable encryption ⇒ Deniable encryption

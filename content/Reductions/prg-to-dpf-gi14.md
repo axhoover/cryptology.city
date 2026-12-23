@@ -14,6 +14,15 @@ source:
 security-loss: "polynomial: a factor the number of PRG invocations in key generation, from the hybrid over them, for the PRG at the output length the construction uses; stretching a given PRG to that length adds its own loss"
 rationale:
   class: "GI14 use the PRG only as an oracle, replacing random key portions at each recursion level by seeds expanded at evaluation time, and prove hiding by a hybrid over PRG invocations that runs the DPF adversary only as an oracle."
+  formal: "The Lean proves correctness of the BGI16 tree DPF for every PRG and that each party's key is indistinguishable from uniform up to the advantages of $n$ fixed PRG reductions and one conversion reduction, with keys of $\\secpar + n(\\secpar+2)$ bits plus one group element for domain $\\bits^n$, and correctness and security of the Chor–Gilboa square-root DPF; GI14's construction with keys of length $O(\\secpar (\\log N)^{\\log_2 3})$ is not formalized."
+formal:
+  - theorem: CityFSS.dpf_secure
+    prove2me: 4ab67d5b-9c7e-5f07-9412-5f4e4f93e22e
+    covers: part
+  - theorem: CityFSS.dpf_correct
+    prove2me: cbc16e15-214e-5f68-81be-789465d1d95b
+  - theorem: CityFSS.sqrt_dpf
+    prove2me: 61ae486b-29e7-53c5-87fa-f17279f0fa13
 ---
 
 # PRG ⇒ DPF

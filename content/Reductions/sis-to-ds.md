@@ -15,6 +15,11 @@ security-loss: "tight up to statistical terms and the advantage against the dera
 rationale:
   class: "Hash-and-sign is one fixed construction from the trapdoor generator and preimage sampler, and the reduction runs any forger once as an oracle, programming the random oracle with self-sampled preimages."
   model: "The GPV08 reduction programs the random oracle by sampling each preimage first."
+  formal: "The Lean proves SUF-CMA in the random-oracle model with $\\Adv \\le \\Adv^{\\text{sis}}_{2\\beta}(\\calR) + \\varepsilon_{\\mathrm{TG}} + Q_H(\\varepsilon_{\\mathrm{Pre}} + \\varepsilon_{\\mathrm{Img}} + \\delta)$ for one fixed reduction $\\calR$, with $Q_H$ hashed messages, preimages bounded in $\\ell_\\infty$ norm by $\\beta$ and $\\delta$ the sampler's prediction error; the closeness of trapdoor generation and preimage sampling to their ideal distributions is a hypothesis rather than derived from a Gaussian sampler at parameter $s$."
+formal:
+  - theorem: CityLatIBE.fdh_secure
+    prove2me: 9d95d993-4d64-52bf-b0ba-28b0fa897402
+    covers: part
 ---
 
 # SIS ⇒ SUF-CMA DS

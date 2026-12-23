@@ -6,6 +6,27 @@ aliases:
   - GKR protocol
 title: GKR protocol
 id: gkr-protocol
+formal:
+  - theorem: CityGKR.gkr_sound
+    prove2me: f1f886c6-a20c-51da-82c4-7299ee53b8aa
+  - theorem: CityGKR.gkr_rbr
+    prove2me: 7ce71c85-7959-5887-8d51-d52f48dec256
+  - theorem: CityGKR.gkr_identity
+    prove2me: 318fe9b2-6c82-5b17-b1f1-884e9bab9c8b
+  - theorem: CityGKR.gkr_enum
+    prove2me: eb44733c-82a2-526f-92db-74bab1bf1a71
+  - theorem: CityGKR.sumcheck_sound
+    prove2me: cbc495a5-ca76-58d2-bce5-1414203a8d12
+  - theorem: CityGKR.sound_to_rbr
+    prove2me: 82c39dbd-3e67-5eb8-9e56-76b77e2255ea
+  - theorem: CityGKR.rbr_sound
+    prove2me: 6679be9c-2e53-5576-b245-1ebcffe6093e
+  - theorem: CityGKR.arg_sound
+    prove2me: b3d3988d-2abc-519a-94c3-da5056d3080f
+  - theorem: CityGKR.arg_sound_sis
+    prove2me: 457782e1-f373-5871-a803-8d378e115f12
+  - theorem: CityGKR.arg_complete
+    prove2me: 85baa1e3-48d9-59ff-b8b4-3e37afee0e97
 ---
 
 # GKR protocol

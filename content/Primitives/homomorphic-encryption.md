@@ -53,6 +53,15 @@ formal:
   - theorem: CityGSW.lhl_matrix
     prove2me: b4cac52b-d81d-55f3-9cae-8eb0f81e1c96
     variant: leveled-fully-homomorphic-encryption
+  - theorem: CityE2E.lev_fhe_lwe
+    prove2me: 5be22265-1607-517e-ac91-f09a40fb42d9
+    variant: leveled-fully-homomorphic-encryption
+  - theorem: CityE2E.boot_fhe_lwe
+    prove2me: 069090fd-f2c8-5089-9c8d-8357face962a
+    variant: compact-fhe
+  - theorem: CityE2E.gsw_bootstrappable
+    prove2me: 599845eb-8d16-5bf4-a767-847a8ac7cb0b
+    variant: bootstrappable-somewhat-homomorphic-encryption
 ---
 
 # Homomorphic encryption

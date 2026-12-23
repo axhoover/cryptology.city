@@ -12,6 +12,19 @@ variants:
   ideal-prc: "#ideal-prc"
   adaptively-robust-prc: "#adaptive-robustness"
   substitution-robust-zero-bit-prc: "#substitution-robust-zero-bit-prc"
+formal:
+  - theorem: CityPRCWM.multibit_pseudorandom
+    prove2me: 20c7a37e-04d6-5844-8bec-83c21c80414e
+  - theorem: CityPRCWM.multibit_correct
+    prove2me: def843fb-1c39-5113-a569-c82a140202e3
+  - theorem: CityPRCWM.multibit_sound
+    prove2me: ed25eee2-7048-595f-b656-e8c691a40005
+  - theorem: CityPRCWM.constrate_pseudorandom
+    prove2me: 42c0aa04-9e3a-516b-99d0-f7ea6e6bfa59
+  - theorem: CityPRCWM.constrate_correct
+    prove2me: 947a8954-a91a-57f0-bd64-2edd04367c46
+  - theorem: CityPRCWM.constrate_sound
+    prove2me: 746e76ad-8cfc-51e6-bd49-1ccd9961c217
 ---
 
 # Pseudorandom error-correcting code

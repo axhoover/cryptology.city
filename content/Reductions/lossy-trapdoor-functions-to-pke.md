@@ -17,6 +17,15 @@ via:
 security-loss: "for PW08's construction, a constant number of hybrids plus a statistical leftover-hash term"
 rationale:
   class: "The construction calls the lossy TDF's sampling, evaluation and inversion algorithms only as oracles, the all-but-one TDF and one-time signature are built from it black-box, and each hybrid's reduction runs the adversary only as an oracle."
+  formal: "The Lean proves perfect correctness and IND-CPA security of the scheme $(F_s(x), h(x) + m)$ with advantage at most two mode-distinguishing advantages plus $\\sqrt{L|M|/|X|}$, all-but-one lossy TDFs from lossy TDFs, and perfect correctness and IND-CCA2 security of the PW08 scheme from a lossy TDF, an all-but-one lossy TDF and a strongly unforgeable one-time signature, each bounded by advantages of fixed reductions plus a leftover-hash term; MY10's construction from slightly lossy TDFs is not formalized."
+formal:
+  - theorem: CityLTDF.pw_cca2
+    prove2me: 40ebc014-ab2f-5fa7-81f6-91083f9e4fdf
+    covers: part
+  - theorem: CityLTDF.ltdf_cpa
+    prove2me: 16fc1fdd-0dbe-5574-acd5-d8f6acb158cd
+  - theorem: CityLTDF.abo_of_ltdf
+    prove2me: cdc45e12-4c0f-57a2-8f31-ae4eb78943da
 ---
 
 # Lossy trapdoor functions ⇒ IND-CCA PKE

@@ -13,6 +13,12 @@ formal:
     prove2me: 0711129f-a50b-5bba-87ee-5f66f3333fea
   - theorem: CityBCS.fischlin_complete
     prove2me: 0faaa45b-3f52-51e6-a2bf-03096f5ff408
+  - theorem: CityGKR.fs_rbr
+    prove2me: bbc2bb88-f8b1-5341-8cbd-0c2852b11db8
+  - theorem: CityCIFS.fs_sound
+    prove2me: cb02659b-35df-5402-a925-06861a364b4a
+  - theorem: CityIPAF.weak_fs_attack
+    prove2me: 3a6d4904-f31b-59b3-b528-05c54318062b
 ---
 
 # Fiat-Shamir Heuristic
