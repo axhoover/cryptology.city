@@ -1193,7 +1193,29 @@
     "BPP",
     "Bounded-Error Probabilistic Polynomial-Time"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "HardRand.main",
+     "prove2me": "7ec34134-3cc3-5ab0-866e-8b3853a7b54f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "HardRand.prg_bpp",
+     "prove2me": "6edb8e2e-0e89-597e-9cc5-1f318fb0c2e4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "HardRand.nw_prg",
+     "prove2me": "0318c74b-d729-590d-9e33-8a7a52d7efad"
+    },
+    {
+     "kind": "theorem",
+     "lean": "HardRand.worst_to_avg",
+     "prove2me": "c2b9849c-977c-5152-a11b-fcdd27549f33"
+    }
+   ]
   },
   {
    "id": "bqp",
@@ -4338,7 +4360,14 @@
     "IP",
     "Interactive Proof Systems"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIP.ip_eq_pspace",
+     "prove2me": "8d8e82ab-76a2-5bf5-bcb0-87d5a317f5cb"
+    }
+   ]
   },
   {
    "id": "ippe",
@@ -21784,6 +21813,22 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "The Lean proves IP $\\subseteq$ PSPACE, via the statement that for every verifier and every rational threshold $t$, deciding whether some prover makes it accept $x$ with probability at least $t$ is in PSPACE; computing the maximum acceptance probability itself is not stated."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIP.ip_subset_pspace",
+     "prove2me": "334f2ba6-30c1-5f3f-bf1d-cc6ce3a815bb",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIP.maxacc_pspace",
+     "prove2me": "de2ebc5e-c124-5cb4-bccb-d404542dcee1"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ip-to-pspace-ccg-94.md",
    "slug": "ip-to-pspace-ccg-94",
@@ -29637,8 +29682,37 @@
    "heuristic": false,
    "securityLoss": "factor $q\\ell$ for $q$ queries on $\\ell$-bit inputs: a hybrid over the $\\ell$ tree levels, each step a hybrid over the at most $q$ nodes queried at that level; this is for the length-doubling $G$, and stretching a given PRG to $G$ adds its own loss",
    "rationale": {
-    "class": "The construction calls the length-doubling PRG only as an oracle, once per input bit, and the hybrid reduction runs any PRF distinguisher only as an oracle to build a PRG distinguisher."
+    "class": "The construction calls the length-doubling PRG only as an oracle, once per input bit, and the hybrid reduction runs any PRF distinguisher only as an oracle to build a PRG distinguisher.",
+    "formal": "The Lean proves, for a length-doubling $G$ on any finite seed space and inputs of any length $\\ell$, that a reduction fixed before $G$ turns every $q$-query adaptive distinguisher into a PRG distinguisher making at most $q\\ell$ generator queries with $\\Adv^{\\mathrm{prf}} \\le q\\ell \\cdot \\Adv^{\\mathrm{prg}}_G$; it also proves that GGM over a generator doubled from any one-bit-stretch $G$ on $s$-bit seeds, which every PRG yields by truncation, has $\\Adv^{\\mathrm{prf}} \\le q\\ell s \\cdot \\Adv^{\\mathrm{prg}}_G$, and that stretching by $t$ iterations loses a factor $t$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityGGM.main",
+     "prove2me": "c3d24d48-b119-59d9-911b-0e4e8daee6e5",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGGM.tree",
+     "prove2me": "cf0231e2-ac36-5151-93ec-55fc38eed431"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGGM.multi",
+     "prove2me": "0cfa6681-d470-58a4-90cc-814b56bdd97d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGGM.onebit",
+     "prove2me": "d55801ef-2700-54cf-a643-aa9556924a28"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGGM.stretch_prg",
+     "prove2me": "28904cb0-b505-5628-9300-66a11c1c4982"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/prg-to-prf-ggm86.md",
    "slug": "prg-to-prf-ggm86",
@@ -29680,6 +29754,11 @@
      "kind": "theorem",
      "lean": "CityIO.ggm_correct",
      "prove2me": "bebbfd46-3ef9-587f-93aa-646ed2cb6d97"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGGM.punctured",
+     "prove2me": "89b9a56b-a9a5-5215-bf1c-a34875ef3824"
     }
    ],
    "status": "draft",
@@ -30713,6 +30792,47 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "The Lean proves that every language in PSPACE, TQBF in particular, has a public-coin interactive proof with perfect completeness and soundness error $1/3$ via Shen's protocol, with Mathlib TM2 polynomial-space deciders bridged to complexitylib's multi-tape machines."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIP.pspace_subset_ip",
+     "prove2me": "5f16ae60-f2ff-5c16-8505-49279218b940",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIP.tqbf_mem",
+     "prove2me": "93b030da-36c0-5e7a-8542-5cca28557f19"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIP.tqbf_protocol",
+     "prove2me": "203c0971-6f62-5158-a654-785881975f15"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIP.shen_sound",
+     "prove2me": "cb739e04-776f-55c6-b691-b93c2b902fc6"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIP.shen_complete",
+     "prove2me": "921a70a3-062a-5f68-8473-027c92f4aac8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIP.arith_value",
+     "prove2me": "77e3f0fd-a972-51bb-a2e6-58d3c5ed7ad3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIP.polyTime_multitape",
+     "prove2me": "11152bbf-2e89-5cb3-98bb-514a39e03817"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/pspace-to-ip-sha90.md",
    "slug": "pspace-to-ip-sha90",

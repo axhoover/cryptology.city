@@ -6,6 +6,9 @@ aliases:
   - Interactive Proof Systems
 title: Interactive Proof Systems
 id: ip
+formal:
+  - theorem: CityIP.ip_eq_pspace
+    prove2me: 8d8e82ab-76a2-5bf5-bcb0-87d5a317f5cb
 ---
 
 # Interactive Proof Systems

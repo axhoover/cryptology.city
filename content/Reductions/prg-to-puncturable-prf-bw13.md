@@ -23,6 +23,8 @@ formal:
     covers: part
   - theorem: CityIO.ggm_correct
     prove2me: bebbfd46-3ef9-587f-93aa-646ed2cb6d97
+  - theorem: CityGGM.punctured
+    prove2me: 89b9a56b-a9a5-5215-bf1c-a34875ef3824
 ---
 
 # PRG ⇒ puncturable PRF
