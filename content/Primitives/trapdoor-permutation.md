@@ -112,7 +112,7 @@ Lossy trapdoor functions with residual leakage at most $\rho n$ for a constant $
 - Signing $m \in \calD_f$ as $\Invert(\td, m)$, the proposal of [[DH76 - New Directions in Cryptography|DH76]] as credited by [[GB08 - Lecture Notes on Cryptography|GB08]], Section 10.2, admits the forgery $(\Eval(f, \sigma), \sigma)$ for every $\sigma \in \calD_f$, with no signing query — [[GB08 - Lecture Notes on Cryptography|GB08]], Section 10.3.1; for RSA see the [[no-rsa-to-ds-textbook-rsa|barrier for textbook RSA signatures]]. Full-domain hash signs $\Invert(\td, H(m))$ instead, with $H$ a random oracle onto $\calD_f$, and is EUF-CMA-unforgeable in the [[random-oracle-model|random-oracle model]] ([[tdp-to-ds-br93|TDP ⇒ DS]]) — [[BR93 - Random Oracles are Practical A Paradigm for Designing Efficient Protocols|BR93]].
 - An enhanced trapdoor permutation yields semi-honest [[oblivious-transfer|OT]] ([[enhanced-trapdoor-permutations-to-ot-gkm-00|Enhanced trapdoor permutations ⇒ OT]]) — [[EGL85 - A randomized protocol for signing contracts|EGL85]], [[Gol04 - Foundations of Cryptography Basic Applications|Gol04]].
 
-<!-- BEGIN GENERATED participates-in 3f230c768dfb -->
+<!-- BEGIN GENERATED participates-in 461a17eca943 -->
 
 ## Participates in
 
@@ -152,6 +152,7 @@ Lossy trapdoor functions with residual leakage at most $\rho n$ for a constant $
 - [[enhanced-trapdoor-permutation-to-tdp|Enhanced TDP ⇒ TDP]]
 - [[factoring-blum-integers-to-claw-free-permutations-gmr88|Factoring ⇒ Claw-free TDP (GMR)]] (via [[trapdoor-permutation#claw-free-trapdoor-permutations|Claw-free trapdoor permutations]])
 - [[factoring-blum-integers-to-tdp-rab79|Factoring ⇒ TDP (Rabin)]]
+- [[io-and-owf-to-bit-string-tdp-cla26p|iO + OWF ⇒ TDP over bit strings]] (via [[trapdoor-permutation#trapdoor-permutations-over-bit-strings|Trapdoor permutations over bit strings]])
 - [[lossy-trapdoor-function-to-injective-trapdoor-function-pw08|Lossy TDF ⇒ Injective TDF]] (via [[trapdoor-permutation#injective-trapdoor-functions|Injective trapdoor functions]])
 - [[rsa-to-bit-string-tdp-rst01|RSA ⇒ TDP over bit strings]] (via [[trapdoor-permutation#trapdoor-permutations-over-bit-strings|Trapdoor permutations over bit strings]])
 - [[rsa-to-claw-free-trapdoor-permutations|RSA ⇒ Claw-free TDP]] (via [[trapdoor-permutation#claw-free-trapdoor-permutations|Claw-free trapdoor permutations]])

@@ -453,3 +453,21 @@ test("LRSW99's pairing-free GGM bound does not feed CL04 signatures", () => {
     "standard-model LRSW still gives CL04",
   );
 });
+
+test("negligible-error iO from LPN does not give TDPs through Cla26p", () => {
+  // Cla26b's obfuscator errs on a 2^-λ fraction of its coins; Cla26p's
+  // iO + OWF => TDP needs a perfectly correct obfuscator.
+  const r = live(["subexponential-lpn-inverse-polynomial-noise", "owf"]);
+  assert.ok(r.derived.has("negligible-error-io"));
+  assert.ok(!r.derived.has("io"), "negligible-error iO must not derive iO");
+  assert.ok(
+    !r.derived.has("bit-string-tdp"),
+    "LPN at inverse-polynomial noise + OWF must not derive a TDP",
+  );
+  assert.ok(
+    live(["io", "owf"]).used.includes(
+      "red-io-and-owf-to-bit-string-tdp-cla26p",
+    ),
+    "perfectly correct iO + OWF still gives a TDP",
+  );
+});

@@ -22,6 +22,7 @@ variants:
   distributional-owf: "#distributional-one-wayness"
   subexponential-owf: "#sub-exponential-one-wayness"
   size-verifiable-owf: "#size-verifiable-one-wayness"
+  goldreich-owf: "#one-wayness-of-goldreichs-function"
   crhf: "#collision-resistance"
   arbitrary-length-crhf: "#arbitrary-length-collision-resistance"
   second-preimage-resistance: "#second-preimage-resistance"
@@ -149,6 +150,10 @@ A hash function $\hash$ is **sub-exponentially one-way** if there is a constant
 $\varepsilon > 0$ such that for all sufficiently large $\secpar$, every
 adversary $\calA$ of size at most $2^{\secpar^{\varepsilon}}$ has
 $\Adv^{\mathrm{pr}}_{\hash,\calA}(\secpar) \le 2^{-\secpar^{\varepsilon}}$.
+
+### One-wayness of Goldreich's function
+
+For a predicate $P : \FF_2^5 \to \FF_2$ and a list $A = (a_1, \ldots, a_m)$ of $5$-tuples of positions in $[n]$, Goldreich's function maps $s \in \FF_2^n$ to $f_A(s) = (P(s_{a_1}), \ldots, P(s_{a_m}))$, where $s_a$ is the $5$-bit string of the bits of $s$ at the positions of $a$ — [[Gol00 - Candidate One-Way Functions Based on Expander Graphs|Gol00]]. With the predicate $P(x) = x_1 + x_2 + x_3 + x_4 x_5$, **Goldreich's function is one-way** if there is an integer $d \ge 1$ such that, for $m = n^{1+1/d}$ (with $n$ a power of two and $m$ rounded down to one), $A$ and $s$ uniform, every polynomial $S$ and all sufficiently large $n$, no circuit of size $S(n)$ given $A$ and $f_A(s)$ outputs some $s'$ with $f_A(s') = f_A(s)$ with probability above $1/2$ — [[Cla26a - Public-Key Encryption from Three XORs and an AND Gate|Cla26a]], Assumption 10.1. It is **sub-exponentially one-way** if the same holds for circuits of size $2^{n^\delta}$, for some $\delta > 0$. The known attacks leave $d \ge 3$ as the range of interest — [[Cla26a - Public-Key Encryption from Three XORs and an AND Gate|Cla26a]]. One-wayness gives CCA-secure [[public-key-encryption|PKE]] ([[goldreich-owf-to-pke-cca2-security-cla26a|Goldreich OWF ⇒ IND-CCA PKE]]) — [[Cla26a - Public-Key Encryption from Three XORs and an AND Gate|Cla26a]].
 
 ### Size-verifiable one-wayness
 
@@ -503,12 +508,13 @@ TODO: definition and game.
 - [[chameleon-hash-function|Chameleon hash functions]] are randomized collision-resistant hash functions whose trapdoor lets its holder find collisions — [[KR00 - Chameleon Signatures|KR00]].
 - [[no-np-to-hash-function-aggm06|No non-adaptive reduction from NP to inverting a one-way function unless coNP ⊆ AM]] — [[AGGM06 - On basing one-way functions on NP-hardness|AGGM06]]
 - An explicit function, the direct product of [[universal-one-way-function|Levin's universal one-way function]], is one-way if and only if a one-way function exists — [[Lev85 - One-Way Functions and Pseudorandom Generators|Lev85]]
+- For rate $r \ge 8$ and any sponge-compliant padding, the sponge with capacity $c$ over a uniformly random permutation is indifferentiable from a random oracle against quantum distinguishers: one simulator, making at most three oracle queries per permutation query, bounds the advantage of every distinguisher of cost at most $q$ by $15 q \sqrt{(q+4)/2^c}$, and quantum collision search matches this at about $2^{c/3}$ queries — [[Cla26j - The Sponge Is a Random Oracle up to the Quantum Collision Attack|Cla26j]], Theorem 1.1.
 
 ## Unknown results
 
 - Whether one-way functions imply collision-resistant hash functions is open. No relativizing construction exists, even from one-way permutations ([[no-owp-to-crhf-sim98|No relativizing reduction from OWP to CRHF]]) — [[Sim98 - Finding Collisions on a One-Way Street Can Secure Hash Functions Be Based on General Assumptions|Sim98]].
 
-<!-- BEGIN GENERATED participates-in be4cea7ae14b -->
+<!-- BEGIN GENERATED participates-in ea6b5851fd73 -->
 
 ## Participates in
 
@@ -533,6 +539,7 @@ TODO: definition and game.
 - [[ddh-and-uowhf-to-pke-cca2-security-cs98|DDH + UOWHF ⇒ CCA-secure PKE (Cramer–Shoup)]] (via [[hash-function#target-collision-resistance-universal-one-wayness|Target collision resistance (universal one-wayness)]])
 - [[distributional-owf-to-owf-il89|Distributional OWF ⇒ OWF (Impagliazzo–Luby)]] (via [[hash-function#distributional-one-wayness|Distributional one-wayness]])
 - [[factoring-blum-integers-and-uowhf-to-pke-cca2-security-hk09|Factoring + UOWHF ⇒ CCA-secure PKE (Hofheinz–Kiltz)]] (via [[hash-function#target-collision-resistance-universal-one-wayness|Target collision resistance (universal one-wayness)]])
+- [[goldreich-owf-to-pke-cca2-security-cla26a|Goldreich OWF ⇒ IND-CCA PKE]] (via [[hash-function#one-wayness-of-goldreichs-function|One-wayness of Goldreich's function]])
 - [[hash-function-and-hash-based-signatures-to-ds-mer89|Arbitrary-length CRHF + One-time signature ⇒ Stateful DS (Merkle)]] (via [[hash-function#arbitrary-length-collision-resistance|Arbitrary-length collision resistance]])
 - [[hash-function-and-io-to-deniable-encryption-sw14|OWF + iO ⇒ Deniable encryption]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[hash-function-and-io-to-ds-sw14|OWF + iO ⇒ Selectively unforgeable DS]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
@@ -544,6 +551,7 @@ TODO: definition and game.
 - [[hash-function-to-hash-based-signatures-lam79|OWF ⇒ One-time signatures (Lamport)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[hash-function-to-secret-key-pir-sk-pir-bm26|OWF ⇒ Secret-Key PIR (SK-PIR)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[hash-function-to-zkp-gmw91|Non-uniform OWF ⇒ ZKP]] (via [[hash-function#one-wayness-against-non-uniform-adversaries|One-wayness against non-uniform adversaries]])
+- [[io-and-owf-to-bit-string-tdp-cla26p|iO + OWF ⇒ TDP over bit strings]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[io-and-owf-to-multi-party-nike-bz14|iO + OWF ⇒ Multiparty NIKE (Boneh–Zhandry)]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[length-halving-second-preimage-resistance-and-compression-function-prf-to-same-width-spr-and-prf|Length-halving SPR hash + Compression-function PRF ⇒ Same-width SPR hash and PRF]] (via [[hash-function#length-halving-second-preimage-resistance|Length-halving second-preimage resistance]])
 - [[length-halving-second-preimage-resistance-to-second-preimage-resistance|Length-halving second-preimage resistance ⇒ Second-preimage resistance]] (via [[hash-function#length-halving-second-preimage-resistance|Length-halving second-preimage resistance]])
@@ -579,6 +587,7 @@ TODO: definition and game.
 - [[snark-and-crhf-to-fully-succinct-snark-bcct13|SNARK + CRHF ⇒ Fully succinct SNARK (bootstrapping)]] (via [[hash-function#collision-resistance|Collision resistance]])
 - [[snark-to-nizk|Sublinear SNARG + OWF ⇒ NIZK argument]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[strong-rsa-to-ds|Strong RSA + CRHF ⇒ DS]] (via [[hash-function#collision-resistance|Collision resistance]])
+- [[subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q|Sub-exponential iO + OWF + worst-case-hard SZK ⇒ Lossy TDF]] (via [[hash-function#sub-exponential-one-wayness|Sub-exponential one-wayness]])
 - [[subexponential-io-and-owf-to-tdp-bpw16|Sub-exponential iO + Sub-exponential OWF ⇒ TDP (Bitansky–Paneth–Wichs)]] (via [[hash-function#sub-exponential-one-wayness|Sub-exponential one-wayness]])
 - [[subexponential-owf-to-owf|Sub-exponential OWF ⇒ OWF]] (via [[hash-function#sub-exponential-one-wayness|Sub-exponential one-wayness]])
 - [[suf-cma-mac-and-weakly-collision-resistant-hash-to-arbitrary-length-suf-cma-mac-bck96|Fixed-length SUF-CMA MAC + arbitrary-length weakly collision-resistant hash ⇒ arbitrary-length SUF-CMA MAC (NMAC)]] (via [[hash-function#arbitrary-length-weak-collision-resistance|Arbitrary-length weak collision resistance]])
@@ -663,6 +672,7 @@ TODO: definition and game.
 - [[no-hash-function-to-semantic-security-cgh98|No fixed-construction reduction from Hash function to semantically secure PKE (random-oracle instantiation)]]
 - [[no-io-and-owf-to-owp-as16|No fully-black-box reduction from iO + OWF to domain-invariant OWP]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[no-io-and-owp-to-crhf-as15|No fully-black-box reduction from iO + OWP to CRHF]] (via [[hash-function#collision-resistance|Collision resistance]])
+- [[no-np-to-crhf-cla26u|No adaptive black-box reduction from NP to CRHF]] (via [[hash-function#collision-resistance|Collision resistance]])
 - [[no-np-to-hash-function-aggm06|No reduction from NP to OWF]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]])
 - [[no-np-to-size-verifiable-owf-bb15|No fully-black-box reduction from NP to size-verifiable OWF]] (via [[hash-function#size-verifiable-one-wayness|Size-verifiable one-wayness]])
 - [[no-owf-to-four-message-zk-argument-hpv20|No fully-black-box reduction from OWF to four-message ZK arguments]] (via [[hash-function#preimage-resistance-one-wayness|Preimage resistance (one-wayness)]]) — circumvented by [[owf-to-four-message-zk-argument-bjy97|OWF ⇒ Four-message ZK arguments for NP]]

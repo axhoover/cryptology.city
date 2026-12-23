@@ -184,6 +184,7 @@ A **key-expanding weak PRF** is a [[pseudorandom-function#weak-prfs|weak PRF]] w
 - [[ddh-to-prf-nr97|DDH ⇒ PRF (Naor–Reingold)]]
 - [[prf-to-ske|Length-preserving PRF ⇒ CPA-secure SKE]]
 - [[prf-to-mac|Length-preserving PRF ⇒ MAC]]
+- If [[learning-parity-with-noise|LPN]] is hard for circuits of polynomial size, with any polynomial number of samples, at some noise rate $\eta \le 1/2 - 1/\poly(N)$, then a weighted majority vote of secret parities of the input is a [[pseudorandom-function#weak-prfs|weak PRF]] in $\mathrm{TC}^0$, and there is a PRF on $N$-bit inputs in $\mathrm{NC}^1$ — [[Cla26l - Shallow Pseudorandom Functions from LPN, by a Weighted Vote|Cla26l]], Theorem 1.1.
 
 <!-- BEGIN GENERATED participates-in b83086a8166b -->
 

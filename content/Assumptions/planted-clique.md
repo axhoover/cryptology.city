@@ -10,6 +10,7 @@ title: Planted clique assumption
 id: pc
 variants:
   ghjs25-planted-clique: "#ghjs25-planted-clique-conjecture"
+  pc-search-all-sublinear-sizes: "#search-planted-clique-at-every-size-below-the-square-root"
 ---
 
 # Planted clique assumption
@@ -71,6 +72,10 @@ $$
 
 — [[GHJS25 - Public-Key Encryption from Planted Clique and Noisy k-LIN Over Expanders|GHJS25]] (arXiv v1, Conjectures 1.1 and 4.1), who write the size bound as $n^{O((\log n)^\alpha)}$. The left-hand side is $\Adv^{\mathrm{pc}}_{n,\lceil n^\delta \rceil,\calA}$, reading $n^\delta$ as $\lceil n^\delta \rceil$. The conjecture is stated in the graph size $n$, not in a security parameter; the size bound $n^{O((\log n)^\alpha)} = 2^{O((\log n)^{1+\alpha})}$ exceeds every polynomial in $n$ and is below $2^{n^\epsilon}$ for every $\epsilon > 0$. It is stated for one $\delta$ against adversaries of size $n^{O((\log n)^\alpha)}$, while the base assumption quantifies every $\delta \in (0, 1/2)$ against polynomial-size adversaries, so neither contains the other by definition. GHJS25 take $n = 2^{(\log \secpar)^{1/(1+\alpha)}}$, so that adversaries of size $\poly(\secpar)$ have size $n^{O((\log n)^\alpha)}$, build a public-key bit encryption scheme with constant distinguishing advantage, and amplify it to a semantically secure one — [[GHJS25 - Public-Key Encryption from Planted Clique and Noisy k-LIN Over Expanders|GHJS25]].
 
+## Search planted clique at every size below the square root
+
+**Search planted clique is hard at every size below the square root** if for every function $\kappa$ with $1 \le \kappa(N) = o(\sqrt{N})$, every constant $C$ and all sufficiently large $N$, no circuit of size $N^C$, given $G \sim \calG(N, 1/2)$ with a clique planted on $\kappa(N)$ uniformly random vertices, outputs the planted vertex set with probability at least $0.9$ — [[Cla26g - Key Agreement from Planted Clique|Cla26g]], Assumption 1.1. It is a search assumption over every size $o(\sqrt{N})$, including sizes such as $\sqrt{N}/\log N$ that exceed $N^\delta$ for every $\delta < 1/2$, so neither it nor the base assumption implies the other by definition. It gives [[key-exchange|key agreement]] ([[pc-search-all-sublinear-sizes-to-ke-cla26g|Search planted clique ⇒ KE]]) — [[Cla26g - Key Agreement from Planted Clique|Cla26g]].
+
 ## Planted dense subgraph
 
 Planted dense subgraph generalizes planted clique: a random $k$-vertex subgraph with edge density $q > 1/2$ is embedded in $G(n,1/2)$. The distinguishing threshold depends on the signal-to-noise ratio $(q-1/2)^2/(q(1-q))$; planted clique is the special case $q = 1$.
@@ -80,7 +85,7 @@ Planted dense subgraph generalizes planted clique: a random $k$-vertex subgraph 
 - **Spectral**: For $k = \Omega(\sqrt{n})$, the top eigenvector of $\mathbf{G} - \tfrac{1}{2}\mathbf{J}$ (where $\mathbf{J}$ is the all-ones matrix) concentrates on $S$, enabling detection and recovery in polynomial time — [[AKS98 - Finding a Large Hidden Clique in a Random Graph|AKS98]]
 - **Degree threshold**: Vertices in the planted clique have expected degree $\tfrac{n-1}{2} + \tfrac{k-1}{2}$ versus $\tfrac{n-1}{2}$ for unplanted vertices; the $k$ vertices of highest degree are $S$ with high probability when $k \ge c_0\sqrt{n \log n}$ for a sufficiently large constant $c_0$ — [[Kuc95 - Expected complexity of graph partitioning problems|Kuc95]]
 
-<!-- BEGIN GENERATED participates-in fbeffaa94c46 -->
+<!-- BEGIN GENERATED participates-in c8126c1022f7 -->
 
 ## Participates in
 
@@ -88,5 +93,6 @@ Planted dense subgraph generalizes planted clique: a random $k$-vertex subgraph 
 
 - [[noisy-k-lin-and-pc-to-pke-ghjs25|Noisy k-LIN + PC ⇒ PKE]] (via [[planted-clique#ghjs25-planted-clique-conjecture|GHJS25 planted clique conjecture]])
 - [PC + Search noisy $k$-LIN ⇒ PKE](pc-and-search-noisy-k-lin-to-pke-ghjs25) (via [[planted-clique#ghjs25-planted-clique-conjecture|GHJS25 planted clique conjecture]])
+- [[pc-search-all-sublinear-sizes-to-ke-cla26g|Search planted clique ⇒ KE]] (via [[planted-clique#search-planted-clique-at-every-size-below-the-square-root|Search planted clique at every size below the square root]])
 
 <!-- END GENERATED participates-in -->

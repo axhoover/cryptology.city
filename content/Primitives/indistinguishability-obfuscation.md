@@ -13,6 +13,7 @@ variants:
   statistical-io: "#statistical-io"
   post-quantum-io: "#post-quantum-io"
   sampler-io: "#io-for-sampled-circuit-pairs"
+  negligible-error-io: "#io-with-negligible-correctness-error"
 ---
 
 # Indistinguishability Obfuscation
@@ -90,6 +91,16 @@ iO is **sub-exponentially secure** if there is a constant $\varepsilon > 0$ such
 
 An efficient, perfectly correct obfuscator $i\calO$ is **statistically secure** if for all circuit families as in the indistinguishability game, the distributions $i\calO(1^\secpar, C_{0,\secpar})$ and $i\calO(1^\secpar, C_{1,\secpar})$ are within negligible statistical distance — [[GR07 - On Best-Possible Obfuscation|GR07]]. [[statistical-io-to-io|Statistical iO is iO]], but it does not exist even for 3-CNF formulas unless the polynomial hierarchy collapses to its second level ([[no-io-to-statistical-io-gr07|No reduction from iO to statistical iO]]) — [[GR07 - On Best-Possible Obfuscation|GR07]].
 
+## iO with negligible correctness error
+
+An efficient obfuscator $i\calO$ has **negligible correctness error** if there is a negligible $\nu$ such that for all $\secpar \in \NN$ and circuits $C$,
+
+$$
+\Pr\!\left[\exists x : i\calO(1^\secpar, C)(x) \ne C(x)\right] \le \nu(\secpar)
+$$
+
+over the coins of $i\calO$, and it satisfies the [[#Indistinguishability|indistinguishability]] property. A perfectly correct obfuscator has negligible correctness error ([[io-to-negligible-error-io|iO ⇒ negligible-error iO]]) — folklore. Results that assume perfect correctness, such as [[io-and-owf-to-bit-string-tdp-cla26p|iO + OWF ⇒ TDP over bit strings]] — [[Cla26p - A Block Cipher Whose Key Can Hide Any Swap, Permutable Pseudorandom Permutations from One-Way Functions|Cla26p]] — do not apply to it as stated.
+
 ## Post-quantum iO
 
 An indistinguishability obfuscator $i\calO$ is **post-quantum** if it satisfies the [[#Indistinguishability|indistinguishability]] property with "all efficient adversaries $\calA$" replaced by "all efficient quantum adversaries $\calA$"; the obfuscator, its input circuits and its output circuits stay classical. The hidden-subspace quantum money of [[AC12 - Quantum Money from Hidden Subspaces|AC12]], instantiated with "indistinguishability obfuscation that is secure against quantum computers" and a [[injective-one-way-function#post-quantum-one-wayness|post-quantum injective one-way function]], is a secure [[quantum-money#mini-schemes|mini-scheme]] ([[io-and-injective-one-way-function-to-public-key-quantum-money-zha19|Post-quantum iO + Post-quantum injective OWF ⇒ QM mini-scheme]]) — [[Zha19 - Quantum Lightning Never Strikes the Same State Twice|Zha19]].
@@ -110,8 +121,9 @@ A differing-inputs obfuscator requires that for every efficient sampler of $(C_0
 - iO together with one-way functions (or close variants of them) also yields injective trapdoor functions, CCA-secure PKE and oblivious transfer — [[SW14 - How to Use Indistinguishability Obfuscation Deniable Encryption, and More|SW14]]
 - [[fe-to-io|Sub-exponential weakly compact FE ⇒ iO]]
 - VBB obfuscation is impossible for general circuits — [[BGI+01 - On the (Im)possibility of Obfuscating Programs|BGI+01]]; efficient iO is best-possible obfuscation: it leaks no more than any other circuit of comparable size computing the same function — [[GR07 - On Best-Possible Obfuscation|GR07]]
+- If one-way functions exist, there is no approximate VBB obfuscator for general circuits that is correct on a fraction of inputs bounded away from one half by any constant: from any one-way function there is a family of functions whose key prefix is hidden from oracle access but extracted, with probability $1 - 2^{-n}$, from every circuit that agrees with the function on a $1/2 + 1/p(n)$ fraction of inputs, for a polynomial $p$ fixed in advance — [[Cla26s - One-Way Functions Rule Out Approximate Obfuscation|Cla26s]], Theorem 1.1. One-way functions secure against circuits also rule out VBB obfuscation in the random-oracle model — [[Cla26s - One-Way Functions Rule Out Approximate Obfuscation|Cla26s]]. The earlier route used trapdoor permutations to make errors detectable — [[Cla26s - One-Way Functions Rule Out Approximate Obfuscation|Cla26s]].
 
-<!-- BEGIN GENERATED participates-in 612cd9d00fa6 -->
+<!-- BEGIN GENERATED participates-in b28bb217210c -->
 
 ## Participates in
 
@@ -124,10 +136,12 @@ A differing-inputs obfuscator requires that for every efficient sampler of $(C_0
 - [[hash-function-and-io-to-nizk-sw14|OWF + iO ⇒ Non-adaptively sound NIZK argument]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
 - [[hash-function-and-io-to-pke-sw14|OWF + iO ⇒ PKE]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
 - [[io-and-np-not-in-io-bpp-to-owf-kmnpry14|iO + NP ⊄ io-BPP ⇒ OWF]]
+- [[io-and-owf-to-bit-string-tdp-cla26p|iO + OWF ⇒ TDP over bit strings]]
 - [[io-and-owf-to-multi-party-nike-bz14|iO + OWF ⇒ Multiparty NIKE (Boneh–Zhandry)]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
 - [[io-and-owp-to-cls-hardness-hy17|iO + OWP ⇒ CLS hardness]]
 - [[io-and-owp-to-ppad-hardness-gps16|iO + OWP ⇒ PPAD hardness]]
 - [[hash-function-and-io-to-fe-sw14|iO + PKE + SS-NIZK ⇒ FE]]
+- [[io-to-negligible-error-io|iO ⇒ negligible-error iO]]
 - [[io-to-statistical-zk-argument-kmnpry14|iO ⇒ Statistical ZK arguments for NP]]
 - [[io-to-witness-encryption|iO ⇒ Witness encryption]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
 - [[owf-and-io-to-fe-wat15|OWF + iO ⇒ FE]]
@@ -137,6 +151,7 @@ A differing-inputs obfuscator requires that for every efficient sampler of $(C_0
 - [[statistical-io-to-io|Statistical iO ⇒ iO]] (via [[indistinguishability-obfuscation#statistical-io|Statistical iO]])
 - [[statistical-io-to-sampler-io|Statistical iO ⇒ iO for sampled circuit pairs]] (via [[indistinguishability-obfuscation#statistical-io|Statistical iO]])
 - [[subclasses-to-hash-function|Sub-exponential injective OWF + iO ⇒ PPAD hardness]] (via [[indistinguishability-obfuscation#sub-exponentially-secure-io|Sub-exponentially secure iO]])
+- [[subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q|Sub-exponential iO + OWF + worst-case-hard SZK ⇒ Lossy TDF]] (via [[indistinguishability-obfuscation#sub-exponentially-secure-io|Sub-exponentially secure iO]])
 - [[subexponential-io-and-owf-to-tdp-bpw16|Sub-exponential iO + Sub-exponential OWF ⇒ TDP (Bitansky–Paneth–Wichs)]] (via [[indistinguishability-obfuscation#sub-exponentially-secure-io|Sub-exponentially secure iO]])
 - [[subexponential-io-and-rerandomizable-encryption-to-he-cltv15|Sub-exponential iO + Rerandomizable encryption ⇒ Compact FHE (CLTV)]] (via [[indistinguishability-obfuscation#sub-exponentially-secure-io|Sub-exponentially secure iO]])
 - [[subexponential-io-to-io|Sub-exponentially secure iO ⇒ iO]] (via [[indistinguishability-obfuscation#sub-exponentially-secure-io|Sub-exponentially secure iO]])
@@ -148,6 +163,7 @@ A differing-inputs obfuscator requires that for every efficient sampler of $(C_0
 - [[differing-inputs-obfuscation-dio-to-io|Differing-inputs obfuscation (diO) ⇒ iO]]
 - [[differing-inputs-obfuscation-to-sampler-io|Differing-inputs obfuscation (diO) ⇒ iO for sampled circuit pairs]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
 - [[fe-to-io|Sub-exponential weakly compact FE ⇒ iO]]
+- [[io-to-negligible-error-io|iO ⇒ negligible-error iO]] (via [[indistinguishability-obfuscation#io-with-negligible-correctness-error|iO with negligible correctness error]])
 - [[mmap-to-io-gghrsw13|MMap + Leveled FHE ⇒ iO]]
 - [[post-quantum-io-to-io|Post-quantum iO ⇒ iO]]
 - [[sampler-io-to-io|iO for sampled circuit pairs ⇒ iO]]
@@ -155,6 +171,7 @@ A differing-inputs obfuscator requires that for every efficient sampler of $(C_0
 - [[statistical-io-to-sampler-io|Statistical iO ⇒ iO for sampled circuit pairs]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
 - [[subexponential-io-to-io|Sub-exponentially secure iO ⇒ iO]]
 - [[subexponential-io-to-sampler-io|Sub-exponentially secure iO ⇒ iO for sampled circuit pairs]] (via [[indistinguishability-obfuscation#io-for-sampled-circuit-pairs|iO for sampled circuit pairs]])
+- [[subexponential-lpn-inverse-polynomial-noise-to-negligible-error-io-cla26b|Subexponential LPN at inverse-polynomial noise ⇒ negligible-error iO]] (via [[indistinguishability-obfuscation#io-with-negligible-correctness-error|iO with negligible correctness error]])
 
 **Barriers**
 
