@@ -12,6 +12,7 @@ variants:
   subexponential-lpn: "#subexponential-lpn"
   subexponential-lpn-above-half: "#subexponential-lpn-with-exponent-above-12"
   subexponential-lpn-fp: "#sub-exponential-lpn-over-large-fields"
+  subexponential-lpn-inverse-polynomial-noise: "#subexponential-lpn-at-inverse-polynomial-noise"
   polylog-dimension-lpn: "#polylogarithmic-dimension-lpn"
   lpn-mid-noise: "#mid-noise-lpn"
   ring-lpn: "#ring-lpn"
@@ -116,6 +117,10 @@ There is a constant $\delta \in (0, 1)$ with the following property. Take any $\
 
 The noise distribution $D_r(p)$ of [[JLS21 - Indistinguishability obfuscation from well-founded assumptions|JLS21]], which is $0$ with probability $1 - r$ and uniform in $\ZZ_p$, $0$ included, with probability $r$, is within statistical distance $r/p$ of the noise above at rate $r$ in each coordinate, so $m$ samples change by at most $m r / p = 2^{-\Omega(\secpar)}$ — standard.
 
+#### Subexponential LPN at inverse-polynomial noise
+
+There are constants $\delta \in (0, 1)$ and $\varepsilon > 0$ such that for every constant $C$ and all sufficiently large $k$, every circuit of size at most $2^{k^\varepsilon}$ has advantage at most $2^{-k^\varepsilon}$ in the game above against $(k, k^{-\delta})$-LPN with $m = k^C$ samples — [[Cla26b - Obfuscation from LPN Alone|Cla26b]], Theorem 1.1, which fixes $C$ as a function of $\delta$. The best known attacks take time $2^{O(k^{1-\delta})}$, so the assumption is believed for every $\varepsilon < 1 - \delta$ — [[Cla26b - Obfuscation from LPN Alone|Cla26b]]. Neither this variant nor [[#Subexponential LPN|subexponential LPN]] implies the other by definition: the noise here is lower, and the hardness exponent may be smaller. It gives [[indistinguishability-obfuscation|iO]] ([[subexponential-lpn-inverse-polynomial-noise-to-io-cla26b|Subexponential LPN at inverse-polynomial noise ⇒ iO]]) — [[Cla26b - Obfuscation from LPN Alone|Cla26b]].
+
 ## Known Results
 
 - [[noise-level-to-pke-ale03|Mid-noise LPN ⇒ PKE]]
@@ -205,7 +210,7 @@ Sparse Ring-LPN yields pseudorandom correlation generators for OLE and authentic
 - **Walsh–Hadamard final step.** Keeping every sample in BKW's last stage and recovering the last block of $\mathbf{s}$ with a fast Walsh–Hadamard transform reduces the number of samples needed; applied to the parameters of the HB+ authentication protocol, this gives an attack with work factor $2^{52}$ — [[LF06 - An Improved LPN Algorithm|LF06]].
 - **Decoding.** $m$ samples are a decoding instance for a random binary $[m, k]$ code under Bernoulli noise, so the information-set-decoding attacks on [[syndrome-decoding|syndrome decoding]] apply — standard.
 
-<!-- BEGIN GENERATED participates-in 82572a31f032 -->
+<!-- BEGIN GENERATED participates-in 8c10cf1d50d7 -->
 
 ## Participates in
 
@@ -215,6 +220,8 @@ Sparse Ring-LPN yields pseudorandom correlation generators for OLE and authentic
 - [[goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12|Goppa code indistinguishability + LPN + strong OTS ⇒ CCA-secure PKE]]
 - [[lpn-constant-noise-to-prg-bfkl93|Constant-noise LPN ⇒ PRG]] (via [[learning-parity-with-noise#constant-noise-lpn|Constant-noise LPN]])
 - [[lpn-high-noise-to-lpn-constant-noise|High-noise LPN ⇒ Constant-noise LPN]] (via [[learning-parity-with-noise#high-noise-lpn|High-noise LPN]])
+- [[lpn-high-noise-to-perfectly-correct-pke-cpa-security-cla26e|High-noise LPN ⇒ Perfectly correct PKE]] (via [[learning-parity-with-noise#high-noise-lpn|High-noise LPN]])
+- [[lpn-high-noise-to-small-modulus-lwe-cla26f|High-noise LPN ⇒ LWE with a small power-of-two modulus]] (via [[learning-parity-with-noise#high-noise-lpn|High-noise LPN]])
 - [[lpn-low-noise-and-ddh-to-nizk-argument-for-np-bkm20|Low-noise LPN + DDH ⇒ NIZK argument for NP]] (via [[learning-parity-with-noise#low-noise-lpn|Low-noise LPN]])
 - [[lpn-mid-noise-to-lpn-high-noise|Mid-noise LPN ⇒ High-noise LPN]] (via [[learning-parity-with-noise#mid-noise-lpn|Mid-noise LPN]])
 - [[lpn-mid-noise-to-pke-cca2-security-kmp14|Mid-noise LPN ⇒ IND-CCA PKE]] (via [[learning-parity-with-noise#mid-noise-lpn|Mid-noise LPN]])
@@ -225,7 +232,10 @@ Sparse Ring-LPN yields pseudorandom correlation generators for OLE and authentic
 - [[noise-level-to-pke-ale03|Mid-noise LPN ⇒ PKE]] (via [[learning-parity-with-noise#mid-noise-lpn|Mid-noise LPN]])
 - [[partially-homomorphic-encryption-phe-and-sparse-learning-parity-with-noise-to-somewhat-homomorphic-encryption-she-chkv25|Additively homomorphic encryption + Sparse LPN ⇒ SHE]] (via [[learning-parity-with-noise#sparse-learning-parity-with-noise|Sparse Learning Parity with Noise]])
 - [[sparse-learning-parity-with-noise-to-pseudorandom-correlation-generators-pcg|Sparse Learning Parity with Noise ⇒ Pseudorandom correlation generators (PCG)]] (via [[learning-parity-with-noise#sparse-learning-parity-with-noise|Sparse Learning Parity with Noise]])
+- [[sparse-lpn-to-leveled-fully-homomorphic-encryption-cla26d|Sparse LPN ⇒ Leveled FHE]] (via [[learning-parity-with-noise#sparse-learning-parity-with-noise|Sparse Learning Parity with Noise]])
+- [[sparse-lpn-to-pke-cca2-security-cla26c|Sparse LPN ⇒ IND-CCA PKE (constant noise)]] (via [[learning-parity-with-noise#sparse-learning-parity-with-noise|Sparse Learning Parity with Noise]])
 - [[subexponential-lpn-above-half-to-subexponential-lpn|Subexponential LPN with exponent above 1/2 ⇒ Subexponential LPN]] (via [[learning-parity-with-noise#subexponential-lpn-with-exponent-above-12|Subexponential LPN with exponent above 1/2]])
+- [[subexponential-lpn-inverse-polynomial-noise-to-io-cla26b|Subexponential LPN at inverse-polynomial noise ⇒ iO]] (via [[learning-parity-with-noise#subexponential-lpn-at-inverse-polynomial-noise|Subexponential LPN at inverse-polynomial noise]])
 - [[subexponential-lpn-to-crhf-yzw-19|Subexponential LPN ⇒ CRHF]] (via [[learning-parity-with-noise#subexponential-lpn-with-exponent-above-12|Subexponential LPN with exponent above 1/2]])
 - [[subexponential-lpn-to-ot-yz16|Subexponential LPN ⇒ OT]] (via [[learning-parity-with-noise#subexponential-lpn|Subexponential LPN]])
 - [[subexponential-lpn-to-pke-yz16|Subexponential LPN ⇒ IND-CCA PKE]] (via [[learning-parity-with-noise#subexponential-lpn|Subexponential LPN]])

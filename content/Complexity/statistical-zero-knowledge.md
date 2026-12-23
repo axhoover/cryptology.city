@@ -11,6 +11,7 @@ variants:
   coszk: "#coszk"
   statistical-difference: "#statistical-difference"
   szk-hardness: "#average-case-hardness"
+  szk-worst-case-hardness: "#worst-case-hardness"
 ---
 
 # Statistical zero-knowledge
@@ -52,7 +53,11 @@ $$
 
 where $\Pi(x) = 1$ if $x \in \Pi_Y$ and $\Pi(x) = 0$ if $x \in \Pi_N$, and the probability is also over the coins of $\calA$ — standard.
 
-<!-- BEGIN GENERATED participates-in b6773ec53262 -->
+## Worst-case hardness
+
+$\classSZK$ is **hard in the worst case** if some promise problem $\Pi \in \classSZK$ has the following property: for every polynomial $q$ and all sufficiently large $s$, no circuit of size $q(s)$ decides $\Pi$ on all its instances of size at most $s$ — [[Cla26q - Lossy Trapdoor Functions from Obfuscation and Worst-Case Hardness|Cla26q]], Definition 6.1. Excluding circuits that succeed for infinitely many $s$ makes this almost-everywhere hardness. Since [[#Statistical Difference|Statistical Difference]] is complete for $\classSZK$ under reductions that enlarge instances polynomially, $\classSZK$ is hard in the worst case exactly when Statistical Difference is — [[Cla26q - Lossy Trapdoor Functions from Obfuscation and Worst-Case Hardness|Cla26q]]. With sub-exponentially secure perfectly correct iO and one-way functions it gives [[lossy-trapdoor-function|lossy trapdoor functions]] ([[subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q|Sub-exponential iO + OWF + worst-case-hard SZK ⇒ Lossy TDF]]) — [[Cla26q - Lossy Trapdoor Functions from Obfuscation and Worst-Case Hardness|Cla26q]].
+
+<!-- BEGIN GENERATED participates-in 8e84fca9f368 -->
 
 ## Participates in
 
@@ -61,6 +66,7 @@ where $\Pi(x) = 1$ if $x \in \Pi_Y$ and $\Pi(x) = 0$ if $x \in \Pi_N$, and the p
 - [[coszk-to-szk-oka96|SZK = coSZK]] (via [[statistical-zero-knowledge#coszk|coSZK]])
 - [[honest-verifier-szk-to-szk-gsv98|HVSZK = SZK]] (via [[statistical-zero-knowledge#honest-verifier-szk|Honest-verifier SZK]])
 - [[statistical-difference-to-szk-sv03|Statistical Difference is SZK-complete]] (via [[statistical-zero-knowledge#statistical-difference|Statistical Difference]])
+- [[subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q|Sub-exponential iO + OWF + worst-case-hard SZK ⇒ Lossy TDF]] (via [[statistical-zero-knowledge#worst-case-hardness|Worst-case hardness]])
 - [[szk-hardness-to-owf-ost91|Average-case-hard SZK ⇒ OWF]] (via [[statistical-zero-knowledge#average-case-hardness|Average-case hardness]])
 - [[szk-to-am|SZK ⊆ AM]]
 - [[szk-to-coam|SZK ⊆ coAM]]

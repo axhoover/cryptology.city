@@ -27,6 +27,7 @@ variants:
   module-lwe-rank-1: "#rank-1-module-lwe"
   module-lwe-rank-n: "#degree-1-module-lwe"
   polynomial-ratio-lwe: "#lwe-with-polynomial-modulus-to-noise-ratio"
+  small-modulus-lwe: "#lwe-with-a-small-power-of-two-modulus"
   normal-form-lwe: "#normal-form-lwe"
   quasi-polynomial-lwe: "#quasi-polynomially-hard-lwe"
   lwr: "#learning-with-rounding"
@@ -201,6 +202,10 @@ LWE is hard **with polynomial modulus-to-noise ratio** if for every constant $c 
 ### Quasi-polynomially hard LWE
 
 LWE with polynomial modulus-to-noise ratio is **quasi-polynomially hard** if for every choice of $c$, $q$ and $m$ above and every constant $d \ge 1$, for all sufficiently large $n$ every adversary $\calA$ of size at most $2^{(\log n)^d}$ has $\Adv^{\text{lwe}}_{n,q,\chi,m,\calA}(\secpar) \le 2^{-(\log n)^d}$, with $\chi$ the discrete Gaussian of width $\alpha q$. Quasi-polynomial hardness of LWE at polynomial modulus-to-noise ratio is the assumption behind the statistical zap arguments of [[BLNWW25 - A Hidden-Bits Approach to Statistical ZAPs from LWE|BLNWW25]] ([[quasi-polynomial-lwe-to-statistical-zap-argument-blnww25|Quasi-polynomially hard LWE ⇒ Statistical zap arguments]]).
+
+## LWE with a small power-of-two modulus
+
+LWE is hard **with a small power-of-two modulus** if for every constant $C$, every power of two $q \le 2^{C\sqrt{\log n}}$, every width $s \ge 1$ and every $m = \poly(n)$, decision LWE is hard against circuits of size $\poly(n)$ for $(n, q, \chi, m)$ with uniform $\mathbf{A}$ and $\mathbf{s}$ and $\chi$ the discrete Gaussian of width $s$ reduced modulo $q$ — [[Cla26f - LPN Implies LWE with a Small Modulus|Cla26f]], Theorem 1.1. The modulus-to-noise ratio $q/s \le 2^{O(\sqrt{\log n})}$ is below every power of $n$, so this regime lies outside [[#LWE with polynomial modulus-to-noise ratio|the polynomial-ratio regime]], which takes $\alpha q \ge 2\sqrt{n}$, and outside the reach of worst-case lattice reductions; the errors are of constant width with any polynomial number of samples — [[Cla26f - LPN Implies LWE with a Small Modulus|Cla26f]]. It follows from [[learning-parity-with-noise#high-noise-lpn|high-noise LPN]] ([[lpn-high-noise-to-small-modulus-lwe-cla26f|High-noise LPN ⇒ LWE with a small power-of-two modulus]]) — [[Cla26f - LPN Implies LWE with a Small Modulus|Cla26f]].
 
 ## Normal-form LWE
 
@@ -497,7 +502,7 @@ is negligible. As an object, succinct LWE denotes: there are such $n$, $q$ and $
 
 The primary application is attribute-based encryption with $O(1)$-size ciphertexts and secret keys for arbitrary circuits — [[Wee25 - Almost Optimal KP and CP-ABE for Circuits from Succinct LWE|Wee25]].
 
-<!-- BEGIN GENERATED participates-in 5287caf48ee1 -->
+<!-- BEGIN GENERATED participates-in 59f432a414d6 -->
 
 ## Participates in
 
@@ -557,6 +562,7 @@ The primary application is attribute-based encryption with $O(1)$-size ciphertex
 - [[gapsvp-poly-factor-to-lwe-pei09|Polynomial-factor GapSVP ⇒ LWE (exponential modulus)]]
 - [[gapsvp-to-lwe-reg05|Quantum polynomial-factor GapSVP ⇒ LWE]]
 - [[ideal-svp-to-ring-lwe-lpr10|Quantum polynomial-factor Ideal-SVP ⇒ Ring LWE]] (via [[learning-with-errors#ring-lwe|Ring LWE]])
+- [[lpn-high-noise-to-small-modulus-lwe-cla26f|High-noise LPN ⇒ LWE with a small power-of-two modulus]] (via [[learning-with-errors#lwe-with-a-small-power-of-two-modulus|LWE with a small power-of-two modulus]])
 - [[module-lwe-to-lwe-ls15|Module LWE (degree 1) ⇔ LWE]]
 - [[module-lwe-to-ring-lwe-ls15|Module LWE (rank 1) ⇔ Ring LWE]] (via [[learning-with-errors#ring-lwe|Ring LWE]])
 - [[module-svp-to-module-lwe-ls15|Module-SIVP ⇒ Module LWE]] (via [[learning-with-errors#module-lwe|Module LWE]])

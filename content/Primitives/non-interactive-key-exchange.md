@@ -113,7 +113,7 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 - A NIKE gives a two-message [[key-exchange|key exchange]] ([[non-interactive-key-exchange-to-ke|NIKE ⇒ KE]]) — folklore, and [[public-key-encryption#cpa-security|CPA-secure PKE]] ([[ke-to-pke-dh76|NIKE ⇒ PKE]]) — folklore.
 - Joux's tripartite Diffie–Hellman over a symmetric pairing is a [[#Three-party NIKE|three-party NIKE]] under [[bilinear-map-assumptions#decisional-bdh|decisional BDH]] ([[dbdh-to-three-party-nike-jou04|DBDH ⇒ Three-party NIKE]]) — [[Jou04 - A One Round Protocol for Tripartite Diffie–Hellman|Jou04]].
 
-<!-- BEGIN GENERATED participates-in 34788b8ce06a -->
+<!-- BEGIN GENERATED participates-in 058fbc040523 -->
 
 ## Participates in
 
@@ -133,5 +133,9 @@ A three-party NIKE is an $N$-party NIKE, as defined above, for $N = 3$; as a nod
 - [[io-and-owf-to-multi-party-nike-bz14|iO + OWF ⇒ Multiparty NIKE (Boneh–Zhandry)]] (via [[non-interactive-key-exchange#multiparty-non-interactive-key-exchange|Multiparty non-interactive key exchange]])
 - [[multi-party-nike-to-non-interactive-key-exchange|Multiparty NIKE ⇒ NIKE]]
 - [[multi-party-nike-to-three-party-nike|Multiparty NIKE ⇒ Three-party NIKE]] (via [[non-interactive-key-exchange#three-party-nike|Three-party NIKE]])
+
+**Barriers**
+
+- [[no-non-interactive-key-exchange-to-three-party-nike-cla26t|No relativizing reduction from NIKE to three-party NIKE]]
 
 <!-- END GENERATED participates-in -->

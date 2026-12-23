@@ -3156,6 +3156,19 @@
    "unlisted": false
   },
   {
+   "id": "goldreich-owf",
+   "kind": "variant",
+   "type": "primitive",
+   "page": "content/Primitives/hash-function.md",
+   "slug": "hash-function",
+   "graphSlug": "Primitives/hash-function",
+   "anchor": "#one-wayness-of-goldreichs-function",
+   "of": "hash-function",
+   "title": "One-wayness of Goldreich's function",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "goppa-code-indistinguishability",
    "kind": "variant",
    "type": "assumption",
@@ -6527,6 +6540,19 @@
    "unlisted": false
   },
   {
+   "id": "pc-search-all-sublinear-sizes",
+   "kind": "variant",
+   "type": "assumption",
+   "page": "content/Assumptions/planted-clique.md",
+   "slug": "planted-clique",
+   "graphSlug": "Assumptions/planted-clique",
+   "anchor": "#search-planted-clique-at-every-size-below-the-square-root",
+   "of": "pc",
+   "title": "Search planted clique at every size below the square root",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "pcp",
    "kind": "object",
    "type": "complexity-class",
@@ -8767,6 +8793,19 @@
    "unlisted": false
   },
   {
+   "id": "small-modulus-lwe",
+   "kind": "variant",
+   "type": "assumption",
+   "page": "content/Assumptions/learning-with-errors.md",
+   "slug": "learning-with-errors",
+   "graphSlug": "Assumptions/learning-with-errors",
+   "anchor": "#lwe-with-a-small-power-of-two-modulus",
+   "of": "lwe",
+   "title": "LWE with a small power-of-two modulus",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "small-sorting-circuits",
    "kind": "variant",
    "type": "glossary",
@@ -9359,6 +9398,19 @@
    "unlisted": false
   },
   {
+   "id": "subexponential-lpn-inverse-polynomial-noise",
+   "kind": "variant",
+   "type": "assumption",
+   "page": "content/Assumptions/learning-parity-with-noise.md",
+   "slug": "learning-parity-with-noise",
+   "graphSlug": "Assumptions/learning-parity-with-noise",
+   "anchor": "#subexponential-lpn-at-inverse-polynomial-noise",
+   "of": "lpn",
+   "title": "Subexponential LPN at inverse-polynomial noise",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "subexponential-lwe",
    "kind": "variant",
    "type": "assumption",
@@ -9743,6 +9795,19 @@
    "anchor": "#average-case-hardness",
    "of": "szk",
    "title": "Average-case hardness",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
+   "id": "szk-worst-case-hardness",
+   "kind": "variant",
+   "type": "complexity-class",
+   "page": "content/Complexity/statistical-zero-knowledge.md",
+   "slug": "statistical-zero-knowledge",
+   "graphSlug": "Complexity/statistical-zero-knowledge",
+   "anchor": "#worst-case-hardness",
+   "of": "szk",
+   "title": "Worst-case hardness",
    "aliases": [],
    "unlisted": false
   },
@@ -19150,6 +19215,30 @@
    "title": "GGM with preprocessing ⇒ DLOG"
   },
   {
+   "id": "red-goldreich-owf-to-pke-cca2-security-cla26a",
+   "kind": "implication",
+   "hypotheses": [
+    "goldreich-owf"
+   ],
+   "conclusion": "pke-cca2-security",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26a - Public-Key Encryption from Three XORs and an AND Gate|Cla26a]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/goldreich-owf-to-pke-cca2-security-cla26a.md",
+   "slug": "goldreich-owf-to-pke-cca2-security-cla26a",
+   "graphSlug": "Reductions/goldreich-owf-to-pke-cca2-security-cla26a",
+   "title": "Goldreich OWF ⇒ IND-CCA PKE"
+  },
+  {
    "id": "red-goppa-code-indistinguishability-and-lpn-and-strong-one-time-signature-to-pke-cca2-security-ddmn12",
    "kind": "implication",
    "hypotheses": [
@@ -21025,6 +21114,34 @@
    "title": "iO + NP ⊄ io-BPP ⇒ OWF"
   },
   {
+   "id": "red-io-and-owf-to-bit-string-tdp-cla26p",
+   "kind": "implication",
+   "hypotheses": [
+    "io",
+    "owf"
+   ],
+   "conclusion": "bit-string-tdp",
+   "class": "free",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26p - A Block Cipher Whose Key Can Hide Any Swap, Permutable Pseudorandom Permutations from One-Way Functions|Cla26p]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "polynomial",
+   "rationale": {
+    "class": "The permutation is an obfuscation of a circuit that evaluates a pseudorandom permutation built from the one-way function, so the construction uses the function's code."
+   },
+   "status": "draft",
+   "page": "content/Reductions/io-and-owf-to-bit-string-tdp-cla26p.md",
+   "slug": "io-and-owf-to-bit-string-tdp-cla26p",
+   "graphSlug": "Reductions/io-and-owf-to-bit-string-tdp-cla26p",
+   "title": "iO + OWF ⇒ TDP over bit strings"
+  },
+  {
    "id": "red-io-and-owf-to-multi-party-nike-bz14",
    "kind": "implication",
    "hypotheses": [
@@ -22247,6 +22364,54 @@
    "slug": "lpn-high-noise-to-lpn-constant-noise",
    "graphSlug": "Reductions/lpn-high-noise-to-lpn-constant-noise",
    "title": "High-noise LPN ⇒ Constant-noise LPN"
+  },
+  {
+   "id": "red-lpn-high-noise-to-perfectly-correct-pke-cpa-security-cla26e",
+   "kind": "implication",
+   "hypotheses": [
+    "lpn-high-noise"
+   ],
+   "conclusion": "perfectly-correct-pke-cpa-security",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26e - Public-Key Encryption from LPN beyond Alekhnovich's Barrier|Cla26e]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/lpn-high-noise-to-perfectly-correct-pke-cpa-security-cla26e.md",
+   "slug": "lpn-high-noise-to-perfectly-correct-pke-cpa-security-cla26e",
+   "graphSlug": "Reductions/lpn-high-noise-to-perfectly-correct-pke-cpa-security-cla26e",
+   "title": "High-noise LPN ⇒ Perfectly correct PKE"
+  },
+  {
+   "id": "red-lpn-high-noise-to-small-modulus-lwe-cla26f",
+   "kind": "implication",
+   "hypotheses": [
+    "lpn-high-noise"
+   ],
+   "conclusion": "small-modulus-lwe",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26f - LPN Implies LWE with a Small Modulus|Cla26f]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/lpn-high-noise-to-small-modulus-lwe-cla26f.md",
+   "slug": "lpn-high-noise-to-small-modulus-lwe-cla26f",
+   "graphSlug": "Reductions/lpn-high-noise-to-small-modulus-lwe-cla26f",
+   "title": "High-noise LPN ⇒ LWE with a small power-of-two modulus"
   },
   {
    "id": "red-lpn-low-noise-and-ddh-to-nizk-argument-for-np-bkm20",
@@ -26371,6 +26536,30 @@
    "slug": "pc-and-search-noisy-k-lin-to-pke-ghjs25",
    "graphSlug": "Reductions/pc-and-search-noisy-k-lin-to-pke-ghjs25",
    "title": "PC + Search noisy $k$-LIN ⇒ PKE"
+  },
+  {
+   "id": "red-pc-search-all-sublinear-sizes-to-ke-cla26g",
+   "kind": "implication",
+   "hypotheses": [
+    "pc-search-all-sublinear-sizes"
+   ],
+   "conclusion": "ke",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26g - Key Agreement from Planted Clique|Cla26g]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/pc-search-all-sublinear-sizes-to-ke-cla26g.md",
+   "slug": "pc-search-all-sublinear-sizes-to-ke-cla26g",
+   "graphSlug": "Reductions/pc-search-all-sublinear-sizes-to-ke-cla26g",
+   "title": "Search planted clique ⇒ KE"
   },
   {
    "id": "red-pcp-to-np-alm-92",
@@ -32864,6 +33053,54 @@
    "title": "Sparse Learning Parity with Noise ⇒ Pseudorandom correlation generators (PCG)"
   },
   {
+   "id": "red-sparse-lpn-to-leveled-fully-homomorphic-encryption-cla26d",
+   "kind": "implication",
+   "hypotheses": [
+    "sparse-lpn"
+   ],
+   "conclusion": "leveled-fully-homomorphic-encryption",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26d - Leveled Fully Homomorphic Encryption from Sparse LPN|Cla26d]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/sparse-lpn-to-leveled-fully-homomorphic-encryption-cla26d.md",
+   "slug": "sparse-lpn-to-leveled-fully-homomorphic-encryption-cla26d",
+   "graphSlug": "Reductions/sparse-lpn-to-leveled-fully-homomorphic-encryption-cla26d",
+   "title": "Sparse LPN ⇒ Leveled FHE"
+  },
+  {
+   "id": "red-sparse-lpn-to-pke-cca2-security-cla26c",
+   "kind": "implication",
+   "hypotheses": [
+    "sparse-lpn"
+   ],
+   "conclusion": "pke-cca2-security",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26c - Public-Key Encryption from Noisy 3-XOR at Constant Noise|Cla26c]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/sparse-lpn-to-pke-cca2-security-cla26c.md",
+   "slug": "sparse-lpn-to-pke-cca2-security-cla26c",
+   "graphSlug": "Reductions/sparse-lpn-to-pke-cca2-security-cla26c",
+   "title": "Sparse LPN ⇒ IND-CCA PKE (constant noise)"
+  },
+  {
    "id": "red-spir-to-it-pir",
    "kind": "implication",
    "hypotheses": [
@@ -33947,6 +34184,32 @@
    "title": "Sub-exponential injective OWF ⇒ Sub-exponential OWF"
   },
   {
+   "id": "red-subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q",
+   "kind": "implication",
+   "hypotheses": [
+    "subexponential-io",
+    "subexponential-owf",
+    "szk-worst-case-hardness"
+   ],
+   "conclusion": "lossy-trapdoor-function",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26q - Lossy Trapdoor Functions from Obfuscation and Worst-Case Hardness|Cla26q]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q.md",
+   "slug": "subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q",
+   "graphSlug": "Reductions/subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q",
+   "title": "Sub-exponential iO + OWF + worst-case-hard SZK ⇒ Lossy TDF"
+  },
+  {
    "id": "red-subexponential-io-and-owf-to-tdp-bpw16",
    "kind": "implication",
    "hypotheses": [
@@ -34082,6 +34345,30 @@
    "slug": "subexponential-lpn-above-half-to-subexponential-lpn",
    "graphSlug": "Reductions/subexponential-lpn-above-half-to-subexponential-lpn",
    "title": "Subexponential LPN with exponent above 1/2 ⇒ Subexponential LPN"
+  },
+  {
+   "id": "red-subexponential-lpn-inverse-polynomial-noise-to-io-cla26b",
+   "kind": "implication",
+   "hypotheses": [
+    "subexponential-lpn-inverse-polynomial-noise"
+   ],
+   "conclusion": "io",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[Cla26b - Obfuscation from LPN Alone|Cla26b]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "sub-exponential: the obfuscator on circuits of size λ resists adversaries of size 2^λ",
+   "status": "draft",
+   "page": "content/Reductions/subexponential-lpn-inverse-polynomial-noise-to-io-cla26b.md",
+   "slug": "subexponential-lpn-inverse-polynomial-noise-to-io-cla26b",
+   "graphSlug": "Reductions/subexponential-lpn-inverse-polynomial-noise-to-io-cla26b",
+   "title": "Subexponential LPN at inverse-polynomial noise ⇒ iO"
   },
   {
    "id": "red-subexponential-lpn-to-crhf-yzw-19",
@@ -39062,6 +39349,35 @@
    "title": "No tight simple reduction from non-interactive assumptions to Waters signatures"
   },
   {
+   "id": "bar-non-interactive-key-exchange-to-three-party-nike-cla26t",
+   "hypotheses": [
+    "non-interactive-key-exchange"
+   ],
+   "conclusion": "three-party-nike",
+   "class": "relativizing",
+   "consequences": [
+    {
+     "kind": "contradiction",
+     "target": "",
+     "class": "relativizing"
+    }
+   ],
+   "strength": "unconditional",
+   "conditionalOn": [],
+   "circumventedBy": [],
+   "source": [
+    "[[Cla26t - No Black-Box Way to Add a Party to Non-Interactive Key Exchange|Cla26t]]"
+   ],
+   "rationale": {
+    "class": "Relative to the oracle two-party NIKE exists and three-party NIKE does not, so every construction and proof that relativizes, fully-black-box ones included, is ruled out."
+   },
+   "status": "draft",
+   "page": "content/Barriers/no-non-interactive-key-exchange-to-three-party-nike-cla26t.md",
+   "slug": "no-non-interactive-key-exchange-to-three-party-nike-cla26t",
+   "graphSlug": "Barriers/no-non-interactive-key-exchange-to-three-party-nike-cla26t",
+   "title": "No relativizing reduction from NIKE to three-party NIKE"
+  },
+  {
    "id": "bar-np-to-bqp-bbbv97",
    "hypotheses": [
     "np"
@@ -39118,6 +39434,35 @@
    "slug": "no-np-to-cpir-lv15",
    "graphSlug": "Barriers/no-np-to-cpir-lv15",
    "title": "No fully-black-box reduction from NP to one-round sublinear cPIR"
+  },
+  {
+   "id": "bar-np-to-crhf-cla26u",
+   "hypotheses": [
+    "np"
+   ],
+   "conclusion": "crhf",
+   "class": "unstated",
+   "consequences": [
+    {
+     "kind": "complexity",
+     "target": "conp-subset-am",
+     "class": "unstated"
+    }
+   ],
+   "strength": "unconditional",
+   "conditionalOn": [],
+   "circumventedBy": [],
+   "source": [
+    "[[Cla26u - Finding Hash Collisions Is Not NP-Hard Unless the Polynomial Hierarchy Collapses|Cla26u]]"
+   ],
+   "rationale": {
+    "class": "The theorem rules out every randomized polynomial-time reduction that decides an NP-complete language using any collision finder as an oracle, a reduction-only notion with no class in the vocabulary."
+   },
+   "status": "draft",
+   "page": "content/Barriers/no-np-to-crhf-cla26u.md",
+   "slug": "no-np-to-crhf-cla26u",
+   "graphSlug": "Barriers/no-np-to-crhf-cla26u",
+   "title": "No adaptive black-box reduction from NP to CRHF"
   },
   {
    "id": "bar-np-to-gapsvp-ar04",

@@ -75,7 +75,7 @@ An $(n, k)$-lossy trapdoor function is _highly lossy_ if its residual leakage is
 - Under the [[rsa-assumption#φ-hiding|Φ-hiding assumption]], RSA is a lossy trapdoor permutation on $\ZZ_N$ ([[phi-hiding-to-lossy-trapdoor-function-kos10|Φ-Hiding ⇒ Lossy TDF]]) — [[KOS10 - Instantiability of RSA-OAEP under Chosen-Plaintext Attack|KOS10]].
 - Lossy trapdoor functions give [[trapdoor-permutation#injective-trapdoor-functions|injective trapdoor functions]] ([[lossy-trapdoor-function-to-injective-trapdoor-function-pw08|Lossy TDF ⇒ Injective TDF]]) and semi-honest [[oblivious-transfer|OT]] ([[lossy-trapdoor-function-to-ot-pw08|Lossy TDF ⇒ OT]]) — [[PW08 - Lossy trapdoor functions and their applications|PW08]], and [[public-key-encryption#cca-security|IND-CCA-secure PKE]] ([[lossy-trapdoor-functions-to-pke|Lossy trapdoor functions ⇒ IND-CCA PKE]]) — [[PW08 - Lossy trapdoor functions and their applications|PW08]], [[MY10 - Chosen-Ciphertext Security from Slightly Lossy Trapdoor Functions|MY10]].
 
-<!-- BEGIN GENERATED participates-in 48a79a4e6eb3 -->
+<!-- BEGIN GENERATED participates-in 99fa50be3872 -->
 
 ## Participates in
 
@@ -95,5 +95,6 @@ An $(n, k)$-lossy trapdoor function is _highly lossy_ if its residual leakage is
 - [[lwe-to-lossy-trapdoor-function-pw08|LWE ⇒ Lossy TDF (Peikert–Waters)]]
 - [[phi-hiding-to-lossy-trapdoor-function-kos10|Φ-Hiding ⇒ Lossy TDF (Kiltz–O'Neill–Smith)]]
 - [[qr-to-lossy-trapdoor-function-fgkrs10|QR ⇒ Lossy TDF (Freeman–Goldreich–Kiltz–Rosen–Segev)]]
+- [[subexponential-io-and-owf-and-szk-worst-case-hardness-to-lossy-trapdoor-function-cla26q|Sub-exponential iO + OWF + worst-case-hard SZK ⇒ Lossy TDF]]
 
 <!-- END GENERATED participates-in -->
