@@ -3336,6 +3336,26 @@
      "kind": "theorem",
      "lean": "CityGKR.arg_complete",
      "prove2me": "85baa1e3-48d9-59ff-b8b4-3e37afee0e97"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.gkr_complete",
+     "prove2me": "7a899cdd-d499-5f5c-be5e-8b47e8142f2c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.sumcheck_complete",
+     "prove2me": "2da3a420-1d12-5e8b-951f-e66e19c6e4c9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.mle_bool",
+     "prove2me": "4a1204b5-2c82-5499-94cb-4c00a789b094"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityGKR.fs_complete",
+     "prove2me": "24933e07-227d-54f0-a1f7-f4af8fa60ade"
     }
    ]
   },
@@ -7769,6 +7789,11 @@
      "kind": "theorem",
      "lean": "CityIO.inj_prfs",
      "prove2me": "743e51b4-731b-5f68-8273-13414b018dc8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIO.inj_prf",
+     "prove2me": "0fd99778-8a04-5344-bb35-f5c9235f3da6"
     }
    ]
   },
@@ -17233,6 +17258,16 @@
      "kind": "theorem",
      "lean": "CityIPAF.afk_success",
      "prove2me": "83ae7fb2-4dbe-5a1c-8b3c-162cfbfdb262"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAF.ipa_fs_extract",
+     "prove2me": "15d48ee0-cc18-5edb-a5db-622f91ad5930"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAFC.afkC_fst",
+     "prove2me": "10a2d964-9c24-5c03-8020-5b6b82621c1c"
     }
    ],
    "status": "draft",
@@ -19893,7 +19928,7 @@
     "class": "The obfuscated circuits contain the code of a puncturable PRF built from the one-way function, so the construction is not black-box in the OWF, and SW14 do not place it in the RTV04 hierarchy.",
     "model": "A trusted setup publishes the obfuscated programs as the common reference string.",
     "securityLoss": "For a false statement fixed in advance the prover program can use the key punctured at it, being functionally equivalent since no witness exists, and so can the verifier program with $f(F(K, x))$ hard-wired; the simulator computes the same $F(K, x)$ the prover outputs.",
-    "formal": "The Lean proves non-adaptive soundness: against a prover that fixes a false statement before the CRS, its success probability is at most the advantages of two explicit iO distinguishers, a selective puncturable-PRF distinguisher and an inverter for $f$; zero knowledge is not among the public items, and the puncturable PRF is a hypothesis rather than built from a one-way function."
+    "formal": "The Lean proves non-adaptive soundness: against a prover that fixes a false statement before the CRS, its success probability is at most the advantages of two explicit iO distinguishers, a selective puncturable-PRF distinguisher and an inverter for $f$; completeness and perfect zero knowledge rest on a proved pointwise lemma, that the honest proof equals the simulator's $F(k, x)$ under the same CRS, and the puncturable PRF is a hypothesis rather than built from a one-way function."
    },
    "formal": [
     {
@@ -19901,6 +19936,11 @@
      "lean": "CityIO.nizk_sound",
      "prove2me": "c117ef00-3891-5554-af7b-baf378281591",
      "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIO.nizk_zk",
+     "prove2me": "7046218e-14b7-5da4-88cf-1c3c0e0042c5"
     }
    ],
    "status": "draft",
@@ -23379,7 +23419,7 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "formal": "The Lean proves, for the Fiat–Shamir NIZK for directed Hamiltonicity from $t+1$ parallel repetitions of Blum's protocol committing with Regev encryption, hashed by the Peikert–Shiehian hash bootstrapped through GSW, adaptive soundness bounded by statistical terms plus averages of decision-LWE advantages of fixed reductions, and non-adaptive single-theorem zero knowledge bounded by a statistical term plus $2(t+1)(2n^2+1)$ times the decision-LWE advantage of one fixed reduction; explicit parameters make every statistical term at most $2^{-\\secpar}$ with LWE at quasi-polynomial modulus-to-noise ratio $2^{\\Theta(\\log^2(\\secpar+n))}$, not polynomial. Soundness and zero knowledge are both computational, so neither of PS19's two modes is obtained exactly, and perfect completeness is proved for the abstract scheme but not among the public items for the LWE instance."
+    "formal": "The Lean proves, for the Fiat–Shamir NIZK for directed Hamiltonicity from $t+1$ parallel repetitions of Blum's protocol committing with Regev encryption, hashed by the Peikert–Shiehian hash bootstrapped through GSW, adaptive soundness bounded by statistical terms plus averages of decision-LWE advantages of fixed reductions, and non-adaptive single-theorem zero knowledge bounded by a statistical term plus $2(t+1)(2n^2+1)$ times the decision-LWE advantage of one fixed reduction; explicit parameters make every statistical term at most $2^{-\\secpar}$ with LWE at quasi-polynomial modulus-to-noise ratio $2^{\\Theta(\\log^2(\\secpar+n))}$, not polynomial. Soundness and zero knowledge are both computational, so neither of PS19's two modes is obtained exactly; perfect completeness of the LWE instance is proved too."
    },
    "formal": [
     {
@@ -23482,6 +23522,26 @@
      "kind": "theorem",
      "lean": "CityCIFS.nizk_complete",
      "prove2me": "996585a3-672b-53d4-b2f0-a69b408ca141"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityE2E.nizk_complete_lwe",
+     "prove2me": "53cb2778-50fd-5fd0-ba02-f0e6c57df573"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.fs_complete",
+     "prove2me": "3ed83a40-ba6a-5939-9d0f-f7d1e8554ff4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.blum_complete",
+     "prove2me": "45d7e890-16cd-51ce-a9a5-0e4f4d7a2437"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCIFS.inert_eval",
+     "prove2me": "22438c31-6ada-5a18-8ddf-19d3f5191493"
     }
    ],
    "status": "draft",
@@ -27454,7 +27514,7 @@
    "securityLoss": "additive: twice the CPA advantage plus the NIZK zero-knowledge and soundness advantages",
    "rationale": {
     "class": "The proof system proves an NP statement about the encryption algorithm's circuit, so the construction uses the scheme's code.",
-    "formal": "The Lean proves that for every IND-CCA1 adversary against Naor–Yung double encryption over a perfectly correct scheme, the advantage is at most two adaptive zero-knowledge advantages, two IND-CPA advantages and twice the probability of an accepted proof of a false statement under the simulated reference string (bounded by adaptive soundness plus one more zero-knowledge advantage), each of a fixed reduction; correctness of the scheme is not among the public items."
+    "formal": "The Lean proves that for every IND-CCA1 adversary against Naor–Yung double encryption over a perfectly correct scheme, the advantage is at most two adaptive zero-knowledge advantages, two IND-CPA advantages and twice the probability of an accepted proof of a false statement under the simulated reference string (bounded by adaptive soundness plus one more zero-knowledge advantage), each of a fixed reduction; it also proves perfect correctness from perfect correctness of the PKE and perfect completeness of the NIZK."
    },
    "formal": [
     {
@@ -27467,6 +27527,11 @@
      "kind": "theorem",
      "lean": "CityCCA.multi_cpa",
      "prove2me": "311f398f-8ba0-583e-b4a6-a3df36e08d8a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCCA.ny_correct",
+     "prove2me": "b195b953-1926-5996-99a8-4cfc3577d1db"
     }
    ],
    "status": "draft",
@@ -27497,7 +27562,7 @@
    "securityLoss": "polynomial",
    "rationale": {
     "class": "The proof system proves an NP statement about the encryption algorithm's circuit, so the construction uses the scheme's code.",
-    "formal": "The Lean proves IND-CCA2 security of the Dolev–Dwork–Naor scheme from IND-CPA, adaptive zero knowledge, adaptive soundness and strong one-time unforgeability, and of Naor–Yung double encryption with a one-time simulation-sound NIZK (Sahai's scheme), each advantage bounded by advantages of fixed reductions, and that Naor–Yung with malleable proofs has IND-CCA2 advantage exactly $1$; Sah99's construction of one-time simulation-sound NIZK from any NIZK and a one-way function, non-malleability and correctness are not among the public items."
+    "formal": "The Lean proves IND-CCA2 security of the Dolev–Dwork–Naor scheme from IND-CPA, adaptive zero knowledge, adaptive soundness and strong one-time unforgeability, and of Naor–Yung double encryption with a one-time simulation-sound NIZK (Sahai's scheme), each advantage bounded by advantages of fixed reductions, and that Naor–Yung with malleable proofs has IND-CCA2 advantage exactly $1$; it also proves perfect correctness of the DDN scheme, while Sah99's construction of one-time simulation-sound NIZK from any NIZK and a one-way function, and non-malleability, are not formalized."
    },
    "formal": [
     {
@@ -27515,6 +27580,11 @@
      "kind": "theorem",
      "lean": "CityCCA.ny_not_cca2",
      "prove2me": "d2baaf82-4124-534d-81d0-f84b691bbba7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCCA.ddn_correct",
+     "prove2me": "161b71f8-6e59-5e9d-baee-0061a363c78c"
     }
    ],
    "status": "draft",
@@ -29597,14 +29667,19 @@
    "securityLoss": "a factor 2n for input length n: n PRG hybrids, one per level of the path to $x^*$, from each of the real and ideal worlds to the world where the sibling seeds and the challenge are independent and uniform; this is for the length-doubling $G$, and stretching a given PRG to $G$ adds its own loss",
    "rationale": {
     "class": "The GGM construction calls the length-doubling PRG only as an oracle, and the reduction embeds its PRG challenge at one level of the path to the punctured point, running the adversary once as an oracle.",
-    "formal": "The Lean proves selective security of GGM with single-point puncturing, $\\Adv^{\\mathrm{pprf}} \\le 2n \\cdot \\Adv^{\\mathrm{prg}}(\\calR)$ for a reduction $\\calR$ fixed before $G$ that makes at most $n$ generator queries; correctness of evaluation from the punctured key is not among the public items."
+    "formal": "The Lean proves selective security of GGM with single-point puncturing, $\\Adv^{\\mathrm{pprf}} \\le 2n \\cdot \\Adv^{\\mathrm{prg}}(\\calR)$ for a reduction $\\calR$ fixed before $G$ that makes at most $n$ generator queries, and that the key punctured at $x^*$ evaluates to $\\Eval(k, x)$ at every $x \\ne x^*$."
    },
    "formal": [
     {
      "kind": "theorem",
      "lean": "CityIO.ggm_punctured",
      "prove2me": "b9b81784-a053-5b9b-81d6-b4c874c9c49e",
-     "covers": "part"
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIO.ggm_correct",
+     "prove2me": "bebbfd46-3ef9-587f-93aa-646ed2cb6d97"
     }
    ],
    "status": "draft",
@@ -30180,6 +30255,16 @@
      "kind": "theorem",
      "lean": "CityIPAX.ipa_find_cost",
      "prove2me": "14b9b0dc-3beb-5c2c-bb01-8ecbbe05ab67"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAX.ipa_find_tree",
+     "prove2me": "9500c53f-cd58-535d-a0a8-c63abd51a473"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIPAX.dlr_dlog_r",
+     "prove2me": "3e2dc028-3b40-51a4-8488-b3292efea3ac"
     }
    ],
    "status": "draft",
@@ -37901,7 +37986,7 @@
    "securityLoss": "a factor polynomial in the number of signing queries and the tree depth, from guessing where the forgery departs from the signer's tree",
    "rationale": {
     "class": "The signer calls the hash family and the one-time scheme only as oracles, and the reduction runs any forger once as an oracle, planting either a one-time verification key or, after committing to that node's input as the target, the challenge hash key at a guessed node.",
-    "formal": "The Lean proves that the depth-$d$ authentication tree with hashed node messages is unforgeable against adaptive chosen-message attacks with advantage at most $(d+1)2^d$ times the one-time and target-collision advantages of fixed reductions, so it signs an a-priori bounded number $2^d$ of messages with all node keys generated up front, and instantiates it with Lamport signatures and the Naor–Yung hash from one-way permutations; an unbounded-message, EUF-CMA scheme and its correctness are not among the public items."
+    "formal": "The Lean proves that the depth-$d$ authentication tree with hashed node messages is unforgeable against adaptive chosen-message attacks with advantage at most $(d+1)2^d$ times the one-time and target-collision advantages of fixed reductions, so it signs an a-priori bounded number $2^d$ of messages with all node keys generated up front, and instantiates it with Lamport signatures and the Naor–Yung hash from one-way permutations; it also proves correctness, while an EUF-CMA scheme for an unbounded number of messages is not formalized."
    },
    "formal": [
     {
@@ -37919,6 +38004,11 @@
      "kind": "theorem",
      "lean": "CitySigOWP.lamport_ots",
      "prove2me": "5a5b9024-c593-5ec4-af94-fc7036f31658"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySigOWP.tree_correct",
+     "prove2me": "5cdb9619-09e6-5257-afd3-113b023b54fa"
     }
    ],
    "status": "draft",

@@ -16,11 +16,13 @@ rationale:
   class: "The obfuscated circuits contain the code of a puncturable PRF built from the one-way function, so the construction is not black-box in the OWF, and SW14 do not place it in the RTV04 hierarchy."
   model: "A trusted setup publishes the obfuscated programs as the common reference string."
   security-loss: "For a false statement fixed in advance the prover program can use the key punctured at it, being functionally equivalent since no witness exists, and so can the verifier program with $f(F(K, x))$ hard-wired; the simulator computes the same $F(K, x)$ the prover outputs."
-  formal: "The Lean proves non-adaptive soundness: against a prover that fixes a false statement before the CRS, its success probability is at most the advantages of two explicit iO distinguishers, a selective puncturable-PRF distinguisher and an inverter for $f$; zero knowledge is not among the public items, and the puncturable PRF is a hypothesis rather than built from a one-way function."
+  formal: "The Lean proves non-adaptive soundness: against a prover that fixes a false statement before the CRS, its success probability is at most the advantages of two explicit iO distinguishers, a selective puncturable-PRF distinguisher and an inverter for $f$; completeness and perfect zero knowledge rest on a proved pointwise lemma, that the honest proof equals the simulator's $F(k, x)$ under the same CRS, and the puncturable PRF is a hypothesis rather than built from a one-way function."
 formal:
   - theorem: CityIO.nizk_sound
     prove2me: c117ef00-3891-5554-af7b-baf378281591
     covers: part
+  - theorem: CityIO.nizk_zk
+    prove2me: 7046218e-14b7-5da4-88cf-1c3c0e0042c5
 ---
 
 # OWF + iO ⇒ Non-adaptively sound NIZK argument

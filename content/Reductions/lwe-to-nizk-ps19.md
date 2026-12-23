@@ -15,7 +15,7 @@ via:
   - "[[fiat-shamir-heuristic|Fiat–Shamir]]"
 security-loss: ""
 rationale:
-  formal: "The Lean proves, for the Fiat–Shamir NIZK for directed Hamiltonicity from $t+1$ parallel repetitions of Blum's protocol committing with Regev encryption, hashed by the Peikert–Shiehian hash bootstrapped through GSW, adaptive soundness bounded by statistical terms plus averages of decision-LWE advantages of fixed reductions, and non-adaptive single-theorem zero knowledge bounded by a statistical term plus $2(t+1)(2n^2+1)$ times the decision-LWE advantage of one fixed reduction; explicit parameters make every statistical term at most $2^{-\\secpar}$ with LWE at quasi-polynomial modulus-to-noise ratio $2^{\\Theta(\\log^2(\\secpar+n))}$, not polynomial. Soundness and zero knowledge are both computational, so neither of PS19's two modes is obtained exactly, and perfect completeness is proved for the abstract scheme but not among the public items for the LWE instance."
+  formal: "The Lean proves, for the Fiat–Shamir NIZK for directed Hamiltonicity from $t+1$ parallel repetitions of Blum's protocol committing with Regev encryption, hashed by the Peikert–Shiehian hash bootstrapped through GSW, adaptive soundness bounded by statistical terms plus averages of decision-LWE advantages of fixed reductions, and non-adaptive single-theorem zero knowledge bounded by a statistical term plus $2(t+1)(2n^2+1)$ times the decision-LWE advantage of one fixed reduction; explicit parameters make every statistical term at most $2^{-\\secpar}$ with LWE at quasi-polynomial modulus-to-noise ratio $2^{\\Theta(\\log^2(\\secpar+n))}$, not polynomial. Soundness and zero knowledge are both computational, so neither of PS19's two modes is obtained exactly; perfect completeness of the LWE instance is proved too."
 formal:
   - theorem: CityE2E.nizk_sound_lwe
     prove2me: a2eb4c1b-ee05-5a29-8b86-0467486412ea
@@ -58,6 +58,14 @@ formal:
     prove2me: 52f16a75-84cb-5357-92fb-fdf0a2f12281
   - theorem: CityCIFS.nizk_complete
     prove2me: 996585a3-672b-53d4-b2f0-a69b408ca141
+  - theorem: CityE2E.nizk_complete_lwe
+    prove2me: 53cb2778-50fd-5fd0-ba02-f0e6c57df573
+  - theorem: CityCIFS.fs_complete
+    prove2me: 3ed83a40-ba6a-5939-9d0f-f7d1e8554ff4
+  - theorem: CityCIFS.blum_complete
+    prove2me: 45d7e890-16cd-51ce-a9a5-0e4f4d7a2437
+  - theorem: CityCIFS.inert_eval
+    prove2me: 22438c31-6ada-5a18-8ddf-19d3f5191493
 ---
 
 # LWE ⇒ NIZK

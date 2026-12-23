@@ -27,6 +27,14 @@ formal:
     prove2me: 457782e1-f373-5871-a803-8d378e115f12
   - theorem: CityGKR.arg_complete
     prove2me: 85baa1e3-48d9-59ff-b8b4-3e37afee0e97
+  - theorem: CityGKR.gkr_complete
+    prove2me: 7a899cdd-d499-5f5c-be5e-8b47e8142f2c
+  - theorem: CityGKR.sumcheck_complete
+    prove2me: 2da3a420-1d12-5e8b-951f-e66e19c6e4c9
+  - theorem: CityGKR.mle_bool
+    prove2me: 4a1204b5-2c82-5499-94cb-4c00a789b094
+  - theorem: CityGKR.fs_complete
+    prove2me: 24933e07-227d-54f0-a1f7-f4af8fa60ade
 ---
 
 # GKR protocol

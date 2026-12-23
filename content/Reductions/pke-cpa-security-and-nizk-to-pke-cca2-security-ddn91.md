@@ -15,7 +15,7 @@ source:
 security-loss: "polynomial"
 rationale:
   class: "The proof system proves an NP statement about the encryption algorithm's circuit, so the construction uses the scheme's code."
-  formal: "The Lean proves IND-CCA2 security of the Dolev–Dwork–Naor scheme from IND-CPA, adaptive zero knowledge, adaptive soundness and strong one-time unforgeability, and of Naor–Yung double encryption with a one-time simulation-sound NIZK (Sahai's scheme), each advantage bounded by advantages of fixed reductions, and that Naor–Yung with malleable proofs has IND-CCA2 advantage exactly $1$; Sah99's construction of one-time simulation-sound NIZK from any NIZK and a one-way function, non-malleability and correctness are not among the public items."
+  formal: "The Lean proves IND-CCA2 security of the Dolev–Dwork–Naor scheme from IND-CPA, adaptive zero knowledge, adaptive soundness and strong one-time unforgeability, and of Naor–Yung double encryption with a one-time simulation-sound NIZK (Sahai's scheme), each advantage bounded by advantages of fixed reductions, and that Naor–Yung with malleable proofs has IND-CCA2 advantage exactly $1$; it also proves perfect correctness of the DDN scheme, while Sah99's construction of one-time simulation-sound NIZK from any NIZK and a one-way function, and non-malleability, are not formalized."
 formal:
   - theorem: CityCCA.ddn_cca2
     prove2me: 866749a3-9147-56dd-bbcc-4fc9a384f48b
@@ -24,6 +24,8 @@ formal:
     prove2me: 6a60e697-f398-57a0-9aa7-9bf0adf45dcf
   - theorem: CityCCA.ny_not_cca2
     prove2me: d2baaf82-4124-534d-81d0-f84b691bbba7
+  - theorem: CityCCA.ddn_correct
+    prove2me: 161b71f8-6e59-5e9d-baee-0061a363c78c
 ---
 
 # CPA-secure PKE + NIZK ⇒ CCA2-secure PKE (DDN, Sahai)

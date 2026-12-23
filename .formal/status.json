@@ -240,9 +240,19 @@
       "lean": "CityBCS.fischlin_complete",
       "status": "Proved"
     },
+    "0fd99778-8a04-5344-bb35-f5c9235f3da6": {
+      "kind": "theorem",
+      "lean": "CityIO.inj_prf",
+      "status": "Proved"
+    },
     "10358cad-80ec-5453-8cbf-5f1d64d7d8b8": {
       "kind": "theorem",
       "lean": "CityYao.twopc_correct",
+      "status": "Proved"
+    },
+    "10a2d964-9c24-5c03-8020-5b6b82621c1c": {
+      "kind": "theorem",
+      "lean": "CityIPAFC.afkC_fst",
       "status": "Proved"
     },
     "10d88a2b-4f48-4e69-b9c6-bbb60b855ba6": {
@@ -308,6 +318,16 @@
     "1575a2dc-bc93-5b66-9e58-6b2313d9a98b": {
       "kind": "theorem",
       "lean": "CityICM.ic_lazy",
+      "status": "Proved"
+    },
+    "15d48ee0-cc18-5edb-a5db-622f91ad5930": {
+      "kind": "theorem",
+      "lean": "CityIPAF.ipa_fs_extract",
+      "status": "Proved"
+    },
+    "161b71f8-6e59-5e9d-baee-0061a363c78c": {
+      "kind": "theorem",
+      "lean": "CityCCA.ddn_correct",
       "status": "Proved"
     },
     "163d0546-da2e-5766-ac96-2e0d37d14189": {
@@ -480,6 +500,11 @@
       "lean": "CitySieve.square_dependency",
       "status": "Proved"
     },
+    "22438c31-6ada-5a18-8ddf-19d3f5191493": {
+      "kind": "theorem",
+      "lean": "CityCIFS.inert_eval",
+      "status": "Proved"
+    },
     "22b762b4-892d-5a09-a40b-66ecbbf227ef": {
       "kind": "theorem",
       "lean": "CityMD.shaPad_suffixFree",
@@ -528,6 +553,11 @@
     "2460a534-3c44-5cd0-bc46-929d8d7d6256": {
       "kind": "theorem",
       "lean": "CitySieve.qs_root_count",
+      "status": "Proved"
+    },
+    "24933e07-227d-54f0-a1f7-f4af8fa60ade": {
+      "kind": "theorem",
+      "lean": "CityGKR.fs_complete",
       "status": "Proved"
     },
     "26692cd3-022f-50bb-a0e0-db959a0a7c10": {
@@ -613,6 +643,11 @@
     "2d5a43e1-13a2-42ce-9bac-5ec831c46355": {
       "kind": "theorem",
       "lean": "CryptologyCity.VSS.pedersen_binding",
+      "status": "Proved"
+    },
+    "2da3a420-1d12-5e8b-951f-e66e19c6e4c9": {
+      "kind": "theorem",
+      "lean": "CityGKR.sumcheck_complete",
       "status": "Proved"
     },
     "2dff2c29-fdd2-5b0b-98ed-cc14a1ec7a0a": {
@@ -845,9 +880,19 @@
       "lean": "PIRLB.guess_hint",
       "status": "Proved"
     },
+    "3e2dc028-3b40-51a4-8488-b3292efea3ac": {
+      "kind": "theorem",
+      "lean": "CityIPAX.dlr_dlog_r",
+      "status": "Proved"
+    },
     "3ed011b4-df69-573b-a1ea-ac14862c402f": {
       "kind": "theorem",
       "lean": "PathORAM.lemma_5",
+      "status": "Proved"
+    },
+    "3ed83a40-ba6a-5939-9d0f-f7d1e8554ff4": {
+      "kind": "theorem",
+      "lean": "CityCIFS.fs_complete",
       "status": "Proved"
     },
     "3edc9d72-791c-59b7-8de2-923122cf1945": {
@@ -940,6 +985,11 @@
       "lean": "PathORAM.invariant",
       "status": "Proved"
     },
+    "45d7e890-16cd-51ce-a9a5-0e4f4d7a2437": {
+      "kind": "theorem",
+      "lean": "CityCIFS.blum_complete",
+      "status": "Proved"
+    },
     "4641fb5f-84f0-5595-8949-834c3735f5bf": {
       "kind": "theorem",
       "lean": "CitySIS.sis_total",
@@ -988,6 +1038,11 @@
     "4a07f55a-f8e2-53d2-b723-c8d2c303f073": {
       "kind": "theorem",
       "lean": "CityDEPIR.params",
+      "status": "Proved"
+    },
+    "4a1204b5-2c82-5499-94cb-4c00a789b094": {
+      "kind": "theorem",
+      "lean": "CityGKR.mle_bool",
       "status": "Proved"
     },
     "4ab67d5b-9c7e-5f07-9412-5f4e4f93e22e": {
@@ -1109,6 +1164,11 @@
       "lean": "CityGG.dlog_tight",
       "status": "Proved"
     },
+    "53cb2778-50fd-5fd0-ba02-f0e6c57df573": {
+      "kind": "theorem",
+      "lean": "CityE2E.nizk_complete_lwe",
+      "status": "Proved"
+    },
     "544a8545-047a-56c5-b166-6ffc7bf1d9eb": {
       "kind": "theorem",
       "lean": "CitySieve.nfs_heuristic",
@@ -1197,6 +1257,11 @@
     "5c70885a-1331-52f2-a288-47854fc6dfb2": {
       "kind": "theorem",
       "lean": "CityNTRU.eval_one_leak",
+      "status": "Proved"
+    },
+    "5cdb9619-09e6-5257-afd3-113b023b54fa": {
+      "kind": "theorem",
+      "lean": "CitySigOWP.tree_correct",
       "status": "Proved"
     },
     "5cfb268b-c36c-512b-b08e-509f1f8bdf53": {
@@ -1444,6 +1509,11 @@
       "lean": "CityDEPIR.toPolyPrep_correct",
       "status": "Proved"
     },
+    "7046218e-14b7-5da4-88cf-1c3c0e0042c5": {
+      "kind": "theorem",
+      "lean": "CityIO.nizk_zk",
+      "status": "Proved"
+    },
     "7125b695-5232-5492-bf2c-4f445aec8f4c": {
       "kind": "theorem",
       "lean": "CityFHE.lev_correct",
@@ -1586,6 +1656,11 @@
     "7a679190-0df5-5f82-bada-08009f3ae917": {
       "kind": "theorem",
       "lean": "CityLatIBE.lhl_leak",
+      "status": "Proved"
+    },
+    "7a899cdd-d499-5f5c-be5e-8b47e8142f2c": {
+      "kind": "theorem",
+      "lean": "CityGKR.gkr_complete",
       "status": "Proved"
     },
     "7b30f27e-f58c-53e2-9207-72d7179c3479": {
@@ -1951,6 +2026,11 @@
     "94c04670-3079-51f6-a8c5-0dfb52f0a9cb": {
       "kind": "theorem",
       "lean": "CityCS.cs_rand",
+      "status": "Proved"
+    },
+    "9500c53f-cd58-535d-a0a8-c63abd51a473": {
+      "kind": "theorem",
+      "lean": "CityIPAX.ipa_find_tree",
       "status": "Proved"
     },
     "9544e2db-de67-5b3d-a6d0-782f8451b1e9": {
@@ -2358,6 +2438,11 @@
       "lean": "CityLTDF.cca2_ddh",
       "status": "Proved"
     },
+    "b195b953-1926-5996-99a8-4cfc3577d1db": {
+      "kind": "theorem",
+      "lean": "CityCCA.ny_correct",
+      "status": "Proved"
+    },
     "b262b1c9-9667-52e3-9aab-66c896919369": {
       "kind": "theorem",
       "lean": "CityLTDF.ltdf_owf",
@@ -2556,6 +2641,11 @@
     "be9cead3-ed46-5195-8809-bd9f0eaf0d2e": {
       "kind": "theorem",
       "lean": "CityHBS2.hors",
+      "status": "Proved"
+    },
+    "bebbfd46-3ef9-587f-93aa-646ed2cb6d97": {
+      "kind": "theorem",
+      "lean": "CityIO.ggm_correct",
       "status": "Proved"
     },
     "bf59e212-1369-593c-815d-d3cfca72cfa2": {

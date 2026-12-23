@@ -28,6 +28,10 @@ formal:
     prove2me: 2cbe2389-41dc-595c-8f58-7fb6a2f1933f
   - theorem: CityIPAF.afk_success
     prove2me: 83ae7fb2-4dbe-5a1c-8b3c-162cfbfdb262
+  - theorem: CityIPAF.ipa_fs_extract
+    prove2me: 15d48ee0-cc18-5edb-a5db-622f91ad5930
+  - theorem: CityIPAFC.afkC_fst
+    prove2me: 10a2d964-9c24-5c03-8020-5b6b82621c1c
 ---
 
 # DLOG ⇒ PCS

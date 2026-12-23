@@ -42,6 +42,10 @@ formal:
     prove2me: 8d11466d-8a48-5158-b6f1-43cd45bd0437
   - theorem: CityIPAX.ipa_find_cost
     prove2me: 14b9b0dc-3beb-5c2c-bb01-8ecbbe05ab67
+  - theorem: CityIPAX.ipa_find_tree
+    prove2me: 9500c53f-cd58-535d-a0a8-c63abd51a473
+  - theorem: CityIPAX.dlr_dlog_r
+    prove2me: 3e2dc028-3b40-51a4-8488-b3292efea3ac
 ---
 
 # DLOG ⇒ Succinct arguments for NP (Bootle et al.)
