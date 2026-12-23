@@ -5501,6 +5501,19 @@
    "unlisted": false
   },
   {
+   "id": "negligible-error-io",
+   "kind": "variant",
+   "type": "primitive",
+   "page": "content/Primitives/indistinguishability-obfuscation.md",
+   "slug": "indistinguishability-obfuscation",
+   "graphSlug": "Primitives/indistinguishability-obfuscation",
+   "anchor": "#io-with-negligible-correctness-error",
+   "of": "io",
+   "title": "iO with negligible correctness error",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "nexp",
    "kind": "object",
    "type": "complexity-class",
@@ -21257,6 +21270,33 @@
    "title": "iO + PKE + SS-NIZK ⇒ FE"
   },
   {
+   "id": "red-io-to-negligible-error-io",
+   "kind": "implication",
+   "hypotheses": [
+    "io"
+   ],
+   "conclusion": "negligible-error-io",
+   "class": "fully-black-box",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "folklore"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "none",
+   "rationale": {
+    "class": "The construction is the identity on obfuscators, and the reduction forwards any distinguisher unchanged."
+   },
+   "status": "draft",
+   "page": "content/Reductions/io-to-negligible-error-io.md",
+   "slug": "io-to-negligible-error-io",
+   "graphSlug": "Reductions/io-to-negligible-error-io",
+   "title": "iO ⇒ negligible-error iO"
+  },
+  {
    "id": "red-io-to-statistical-zk-argument-kmnpry14",
    "kind": "implication",
    "hypotheses": [
@@ -34347,12 +34387,12 @@
    "title": "Subexponential LPN with exponent above 1/2 ⇒ Subexponential LPN"
   },
   {
-   "id": "red-subexponential-lpn-inverse-polynomial-noise-to-io-cla26b",
+   "id": "red-subexponential-lpn-inverse-polynomial-noise-to-negligible-error-io-cla26b",
    "kind": "implication",
    "hypotheses": [
     "subexponential-lpn-inverse-polynomial-noise"
    ],
-   "conclusion": "io",
+   "conclusion": "negligible-error-io",
    "class": "unstated",
    "model": "standard",
    "models": [
@@ -34365,10 +34405,10 @@
    "heuristic": false,
    "securityLoss": "sub-exponential: the obfuscator on circuits of size λ resists adversaries of size 2^λ",
    "status": "draft",
-   "page": "content/Reductions/subexponential-lpn-inverse-polynomial-noise-to-io-cla26b.md",
-   "slug": "subexponential-lpn-inverse-polynomial-noise-to-io-cla26b",
-   "graphSlug": "Reductions/subexponential-lpn-inverse-polynomial-noise-to-io-cla26b",
-   "title": "Subexponential LPN at inverse-polynomial noise ⇒ iO"
+   "page": "content/Reductions/subexponential-lpn-inverse-polynomial-noise-to-negligible-error-io-cla26b.md",
+   "slug": "subexponential-lpn-inverse-polynomial-noise-to-negligible-error-io-cla26b",
+   "graphSlug": "Reductions/subexponential-lpn-inverse-polynomial-noise-to-negligible-error-io-cla26b",
+   "title": "Subexponential LPN at inverse-polynomial noise ⇒ negligible-error iO"
   },
   {
    "id": "red-subexponential-lpn-to-crhf-yzw-19",

@@ -119,7 +119,7 @@ The noise distribution $D_r(p)$ of [[JLS21 - Indistinguishability obfuscation fr
 
 #### Subexponential LPN at inverse-polynomial noise
 
-There are constants $\delta \in (0, 1)$ and $\varepsilon > 0$ such that for every constant $C$ and all sufficiently large $k$, every circuit of size at most $2^{k^\varepsilon}$ has advantage at most $2^{-k^\varepsilon}$ in the game above against $(k, k^{-\delta})$-LPN with $m = k^C$ samples — [[Cla26b - Obfuscation from LPN Alone|Cla26b]], Theorem 1.1, which fixes $C$ as a function of $\delta$. The best known attacks take time $2^{O(k^{1-\delta})}$, so the assumption is believed for every $\varepsilon < 1 - \delta$ — [[Cla26b - Obfuscation from LPN Alone|Cla26b]]. Neither this variant nor [[#Subexponential LPN|subexponential LPN]] implies the other by definition: the noise here is lower, and the hardness exponent may be smaller. It gives [[indistinguishability-obfuscation|iO]] ([[subexponential-lpn-inverse-polynomial-noise-to-io-cla26b|Subexponential LPN at inverse-polynomial noise ⇒ iO]]) — [[Cla26b - Obfuscation from LPN Alone|Cla26b]].
+There are constants $\delta \in (0, 1)$ and $\varepsilon > 0$ such that for every constant $C$ and all sufficiently large $k$, every circuit of size at most $2^{k^\varepsilon}$ has advantage at most $2^{-k^\varepsilon}$ in the game above against $(k, k^{-\delta})$-LPN with $m = k^C$ samples — [[Cla26b - Obfuscation from LPN Alone|Cla26b]], Theorem 1.1, which fixes $C$ as a function of $\delta$. The best known attacks take time $2^{O(k^{1-\delta})}$, so the assumption is believed for every $\varepsilon < 1 - \delta$ — [[Cla26b - Obfuscation from LPN Alone|Cla26b]]. Neither this variant nor [[#Subexponential LPN|subexponential LPN]] implies the other by definition: the noise here is lower, and the hardness exponent may be smaller. It gives [[indistinguishability-obfuscation#io-with-negligible-correctness-error|iO with negligible correctness error]] ([[subexponential-lpn-inverse-polynomial-noise-to-negligible-error-io-cla26b|Subexponential LPN at inverse-polynomial noise ⇒ negligible-error iO]]) — [[Cla26b - Obfuscation from LPN Alone|Cla26b]].
 
 ## Known Results
 
@@ -210,7 +210,7 @@ Sparse Ring-LPN yields pseudorandom correlation generators for OLE and authentic
 - **Walsh–Hadamard final step.** Keeping every sample in BKW's last stage and recovering the last block of $\mathbf{s}$ with a fast Walsh–Hadamard transform reduces the number of samples needed; applied to the parameters of the HB+ authentication protocol, this gives an attack with work factor $2^{52}$ — [[LF06 - An Improved LPN Algorithm|LF06]].
 - **Decoding.** $m$ samples are a decoding instance for a random binary $[m, k]$ code under Bernoulli noise, so the information-set-decoding attacks on [[syndrome-decoding|syndrome decoding]] apply — standard.
 
-<!-- BEGIN GENERATED participates-in 8c10cf1d50d7 -->
+<!-- BEGIN GENERATED participates-in bb670a1cc9cc -->
 
 ## Participates in
 
@@ -235,7 +235,7 @@ Sparse Ring-LPN yields pseudorandom correlation generators for OLE and authentic
 - [[sparse-lpn-to-leveled-fully-homomorphic-encryption-cla26d|Sparse LPN ⇒ Leveled FHE]] (via [[learning-parity-with-noise#sparse-learning-parity-with-noise|Sparse Learning Parity with Noise]])
 - [[sparse-lpn-to-pke-cca2-security-cla26c|Sparse LPN ⇒ IND-CCA PKE (constant noise)]] (via [[learning-parity-with-noise#sparse-learning-parity-with-noise|Sparse Learning Parity with Noise]])
 - [[subexponential-lpn-above-half-to-subexponential-lpn|Subexponential LPN with exponent above 1/2 ⇒ Subexponential LPN]] (via [[learning-parity-with-noise#subexponential-lpn-with-exponent-above-12|Subexponential LPN with exponent above 1/2]])
-- [[subexponential-lpn-inverse-polynomial-noise-to-io-cla26b|Subexponential LPN at inverse-polynomial noise ⇒ iO]] (via [[learning-parity-with-noise#subexponential-lpn-at-inverse-polynomial-noise|Subexponential LPN at inverse-polynomial noise]])
+- [[subexponential-lpn-inverse-polynomial-noise-to-negligible-error-io-cla26b|Subexponential LPN at inverse-polynomial noise ⇒ negligible-error iO]] (via [[learning-parity-with-noise#subexponential-lpn-at-inverse-polynomial-noise|Subexponential LPN at inverse-polynomial noise]])
 - [[subexponential-lpn-to-crhf-yzw-19|Subexponential LPN ⇒ CRHF]] (via [[learning-parity-with-noise#subexponential-lpn-with-exponent-above-12|Subexponential LPN with exponent above 1/2]])
 - [[subexponential-lpn-to-ot-yz16|Subexponential LPN ⇒ OT]] (via [[learning-parity-with-noise#subexponential-lpn|Subexponential LPN]])
 - [[subexponential-lpn-to-pke-yz16|Subexponential LPN ⇒ IND-CCA PKE]] (via [[learning-parity-with-noise#subexponential-lpn|Subexponential LPN]])
