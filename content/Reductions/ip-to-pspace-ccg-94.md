@@ -11,6 +11,14 @@ class: free
 model: standard
 source: folklore
 security-loss: ""
+rationale:
+  formal: "The Lean proves IP $\\subseteq$ PSPACE, via the statement that for every verifier and every rational threshold $t$, deciding whether some prover makes it accept $x$ with probability at least $t$ is in PSPACE; computing the maximum acceptance probability itself is not stated."
+formal:
+  - theorem: CityIP.ip_subset_pspace
+    prove2me: 334f2ba6-30c1-5f3f-bf1d-cc6ce3a815bb
+    covers: part
+  - theorem: CityIP.maxacc_pspace
+    prove2me: de2ebc5e-c124-5cb4-bccb-d404542dcee1
 ---
 
 # IP ⊆ PSPACE

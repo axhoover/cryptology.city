@@ -6,6 +6,15 @@ aliases:
   - Bounded-Error Probabilistic Polynomial-Time
 title: Bounded-Error Probabilistic Polynomial-Time
 id: bpp
+formal:
+  - theorem: HardRand.main
+    prove2me: 7ec34134-3cc3-5ab0-866e-8b3853a7b54f
+  - theorem: HardRand.prg_bpp
+    prove2me: 6edb8e2e-0e89-597e-9cc5-1f318fb0c2e4
+  - theorem: HardRand.nw_prg
+    prove2me: 0318c74b-d729-590d-9e33-8a7a52d7efad
+  - theorem: HardRand.worst_to_avg
+    prove2me: c2b9849c-977c-5152-a11b-fcdd27549f33
 ---
 
 # Bounded-Error Probabilistic Polynomial-Time

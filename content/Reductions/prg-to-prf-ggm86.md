@@ -15,6 +15,19 @@ source:
 security-loss: "factor $q\\ell$ for $q$ queries on $\\ell$-bit inputs: a hybrid over the $\\ell$ tree levels, each step a hybrid over the at most $q$ nodes queried at that level; this is for the length-doubling $G$, and stretching a given PRG to $G$ adds its own loss"
 rationale:
   class: "The construction calls the length-doubling PRG only as an oracle, once per input bit, and the hybrid reduction runs any PRF distinguisher only as an oracle to build a PRG distinguisher."
+  formal: "The Lean proves, for a length-doubling $G$ on any finite seed space and inputs of any length $\\ell$, that a reduction fixed before $G$ turns every $q$-query adaptive distinguisher into a PRG distinguisher making at most $q\\ell$ generator queries with $\\Adv^{\\mathrm{prf}} \\le q\\ell \\cdot \\Adv^{\\mathrm{prg}}_G$; it also proves that GGM over a generator doubled from any one-bit-stretch $G$ on $s$-bit seeds, which every PRG yields by truncation, has $\\Adv^{\\mathrm{prf}} \\le q\\ell s \\cdot \\Adv^{\\mathrm{prg}}_G$, and that stretching by $t$ iterations loses a factor $t$."
+formal:
+  - theorem: CityGGM.main
+    prove2me: c3d24d48-b119-59d9-911b-0e4e8daee6e5
+    covers: statement
+  - theorem: CityGGM.tree
+    prove2me: cf0231e2-ac36-5151-93ec-55fc38eed431
+  - theorem: CityGGM.multi
+    prove2me: 0cfa6681-d470-58a4-90cc-814b56bdd97d
+  - theorem: CityGGM.onebit
+    prove2me: d55801ef-2700-54cf-a643-aa9556924a28
+  - theorem: CityGGM.stretch_prg
+    prove2me: 28904cb0-b505-5628-9300-66a11c1c4982
 ---
 
 # PRG ⇒ Compression-function PRF (GGM)

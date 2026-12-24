@@ -15,6 +15,19 @@ source:
 security-loss: "polynomial: a hybrid over the OT invocations, $n(n-1)$ per AND gate; in the OT-hybrid model the protocol is perfectly secure"
 rationale:
   class: "The protocol calls the OT protocol only through its next-message functions, and the hybrid reduction turns any view distinguisher, used as an oracle, into a distinguisher for an OT privacy game."
+  formal: "The Lean proves, for every Boolean circuit and every coalition of any size, that $n$-party GMW in the OT-hybrid model is perfectly correct and perfectly private (the coalition's view is simulated exactly from its inputs and the output), and that replacing each ideal OT call by a perfectly correct semi-honest OT protocol costs at most the sum, over the OT calls, of the OT simulation advantages of explicit reductions; the OT protocol must be perfectly correct and functionalities are deterministic circuits."
+formal:
+  - theorem: CityMPC.gmw_private
+    prove2me: dd3ad165-692a-5f25-817f-9ecbecf84ad0
+    covers: part
+  - theorem: CityMPC.gmw_compose
+    prove2me: c133ea94-4f87-519e-a2c3-ed7001b3e423
+  - theorem: CityMPC.gmw_correct
+    prove2me: d25f8cd2-094e-5d13-b2bd-5d4fa84a279f
+  - theorem: CityMPC.compose_step
+    prove2me: 1935325a-1d8a-5463-883c-d084c889b256
+  - theorem: CityMPC.compose_sim
+    prove2me: 729e4315-32b1-5f5a-bb38-cf2f0ab5b742
 ---
 
 # Semi-honest OT ⇒ Semi-honest MPC (GMW)

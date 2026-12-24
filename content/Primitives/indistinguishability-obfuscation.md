@@ -13,6 +13,10 @@ variants:
   statistical-io: "#statistical-io"
   post-quantum-io: "#post-quantum-io"
   sampler-io: "#io-for-sampled-circuit-pairs"
+formal:
+  - theorem: CityIO.vbb_impossible
+    prove2me: 688a96c7-c595-5fe4-a0e3-6e016e78b1d5
+    variant: virtual-black-box-obfuscation
 ---
 
 # Indistinguishability Obfuscation

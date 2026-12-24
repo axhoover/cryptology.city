@@ -15,6 +15,15 @@ source:
 security-loss: "a factor polynomial in n, from a hybrid over the entries of the encrypted matrix"
 rationale:
   class: "The function uses only the group operations, and the mode-indistinguishability reduction runs any distinguisher only as an oracle on matrices built from its DDH challenges."
+  formal: "The Lean proves, for a finite group of prime order and $n$-bit inputs, that the DDH matrix function is perfectly correct, its lossy keys have at most $|\\GG|$ images, and distinguishing injective from lossy keys has advantage at most $2n$ times the DDH advantage of one fixed hybrid reduction; it proves the same for the all-but-one variant and composes both into IND-CCA2 encryption from DDH, while the claim for groups of arbitrary order is not formalized."
+formal:
+  - theorem: CityLTDF.ddh_ltdf
+    prove2me: eb90db11-c820-5293-8e4c-81e30e7240f1
+    covers: part
+  - theorem: CityLTDF.ddh_abo
+    prove2me: 674608b3-8422-57d2-be29-18b3e0be265b
+  - theorem: CityLTDF.cca2_ddh
+    prove2me: b16d9a0e-003c-53d3-bcc2-0c5d784ea12b
 ---
 
 # DDH ⇒ Highly lossy TDF (Peikert–Waters)

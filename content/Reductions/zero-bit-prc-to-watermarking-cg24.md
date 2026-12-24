@@ -14,6 +14,13 @@ source:
 security-loss: "tight: the undetectability distinguisher is forwarded to the PRC pseudorandomness game, and with uniform coins the outputs are exactly the model's"
 rationale:
   class: "For each ε, generation calls the encoder of the code for p = 1/2 − ε and detection its decoder, both only as oracles, and one fixed reduction runs any distinguisher between watermarked and unwatermarked text as an oracle against PRC pseudorandomness."
+  formal: "The Lean proves that $\\mathsf{W}[\\mathsf{PRC}]$ is undetectable, with advantage at most the PRC pseudorandomness advantage of one fixed reduction making $Q\\lceil L_{\\max}/n \\rceil$ encoding queries, and sound, accepting every fixed string $t$ with probability at most $|t| \\cdot n \\lceil L_{\\max}/n \\rceil \\varepsilon_s$ when the PRC has soundness error $\\varepsilon_s$; substring completeness is not formalized."
+formal:
+  - theorem: CityPRCWM.wm_undetectable
+    prove2me: fc18aada-2db5-5fd1-aac7-05e1667a9fc0
+    covers: part
+  - theorem: CityPRCWM.wm_sound
+    prove2me: e93f44c8-b1b3-5a39-bfa9-653b12f5bc63
 ---
 
 # Substitution-robust zero-bit PRC ⇒ Substring-complete watermarking

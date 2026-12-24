@@ -6,6 +6,23 @@ aliases:
   - Pseudorandom correlation generator
 title: Pseudorandom correlation generator
 id: pseudorandom-correlation-generator
+formal:
+  - theorem: CityPCG.vole_pcg
+    prove2me: 3870216b-d921-5404-923a-e2cde812d170
+  - theorem: CityPCG.vole_correct_v2
+    prove2me: 500ec8b5-edc3-5af3-ba65-9f7e8130ee2a
+  - theorem: CityPCG.vole_sec0
+    prove2me: 90adceef-2128-53d1-8ea6-4b326fe7ac71
+  - theorem: CityPCG.vole_sec1
+    prove2me: 7d44b8e2-5030-5f82-8e4f-87d28f160ea2
+  - theorem: CityPCG.vole_relation
+    prove2me: e9fcd852-0032-58df-9b4c-d1b9ca84e44c
+  - theorem: CityPCG.silent_ot
+    prove2me: dad4a525-f28f-5698-a7f3-f98b3e125d4d
+  - theorem: CityPCG.rot_pcg
+    prove2me: b7c2cd75-a148-55da-b80f-89b562a8799b
+  - theorem: CityPCG.cr_rom
+    prove2me: 39bf33d7-2b2b-5b3e-bc49-050450811673
 ---
 
 # Pseudorandom correlation generator

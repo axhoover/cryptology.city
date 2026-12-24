@@ -16,6 +16,13 @@ variants:
   pseudorandom-injective-function: "#pseudorandom-injective-functions"
   puncturable-prf: "#puncturable-prfs"
   weak-prf: "#weak-prfs"
+formal:
+  - theorem: CityIO.inj_prfs
+    prove2me: 743e51b4-731b-5f68-8273-13414b018dc8
+    variant: puncturable-prf
+  - theorem: CityIO.inj_prf
+    prove2me: 0fd99778-8a04-5344-bb35-f5c9235f3da6
+    variant: puncturable-prf
 ---
 
 # Pseudorandom function

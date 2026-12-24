@@ -16,6 +16,15 @@ security-loss: "a factor about the number of random-oracle queries, from guessin
 rationale:
   class: "The scheme is one fixed construction from LWE samples and a lattice trapdoor, and the reduction runs the IBE adversary only as an oracle on a public key built from its LWE challenge."
   model: "The reduction programs the hash from identities to syndromes, modelled as a random oracle, by sampling each preimage first."
+  formal: "The Lean proves, for adaptive identities with at most $Q_H$ hashed identities, $\\Adv^{\\text{ind-id-cpa}} \\le 2Q_H \\cdot \\Adv^{\\text{lwe}}(\\calR) + 2\\varepsilon_{\\mathrm{TG}} + 2Q_H\\varepsilon_{\\mathrm{Pre}} + 4Q_H\\varepsilon_{\\mathrm{Img}}$ for one fixed reduction $\\calR$ using $m+1$ LWE samples, and correctness for every hash function whenever preimages satisfy $\\|\\mathbf{e}\\|_\\infty \\le \\beta$, noise is at most $B$ in absolute value and $4B(m\\beta+1)+2 \\le q$; that trapdoor generation is $\\varepsilon_{\\mathrm{TG}}$-close to uniform and preimage sampling is $\\varepsilon_{\\mathrm{Pre}}$-close to the ideal conditional distribution are hypotheses, not derived from GPV08's lattice algorithms, and the polynomial modulus-to-noise regime is not fixed."
+formal:
+  - theorem: CityLatIBE.gpv_secure
+    prove2me: 9649595b-6b93-56c4-879d-0bf3cd641d08
+    covers: part
+  - theorem: CityLatIBE.gpv_correct
+    prove2me: 888ac6ac-e6ad-518c-9c98-ef6c220af996
+  - theorem: CityLatIBE.lhl_leak
+    prove2me: 7a679190-0df5-5f82-bada-08009f3ae917
 ---
 
 # LWE ⇒ IBE (Gentry–Peikert–Vaikuntanathan, random oracle model)

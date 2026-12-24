@@ -15,6 +15,15 @@ security-loss: "a factor polynomial in $n$, from a hybrid over the independent L
 rationale:
   class: "The function uses only LWE samples and linear algebra modulo q, and the mode-indistinguishability reduction runs any distinguisher only as an oracle on indices built from its LWE challenges."
   security-loss: "The index encrypts the matrix under several LWE secrets sharing one public matrix, so mode indistinguishability passes through a uniform index by one LWE hybrid per secret."
+  formal: "The Lean proves, for a variant of PW08's LWE construction with composite modulus $q = \\Delta p$, $p$ prime, $2^\\ell \\le p$ and errors bounded by $\\beta$ with $2w\\ell\\beta < \\Delta$, that the function on $w\\ell$-bit inputs is perfectly correct, its lossy keys have at most $q^n(2w\\ell\\beta+1)^w$ images, and distinguishing the modes has advantage at most $2w$ times the decision-LWE advantage of one fixed reduction; it proves the same for a scalar-branch all-but-one variant (not PW08's) and composes both into IND-CCA2 encryption, while the parameter regime in which these bounds give lossiness and the worst-case connection are not formalized."
+formal:
+  - theorem: CityLTDF.lwe_ltdf
+    prove2me: 7df19552-0025-57bb-bfda-8274cc3cc3e6
+    covers: part
+  - theorem: CityLTDF.lwe_abo
+    prove2me: 0f05ea90-d2e5-5894-91a8-f44b5c55ba92
+  - theorem: CityLTDF.cca2_lwe
+    prove2me: c64c1ce4-7227-5475-adcb-213ce6646f05
 ---
 
 # LWE ⇒ Lossy TDF (Peikert–Waters)

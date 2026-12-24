@@ -14,6 +14,11 @@ source:
 security-loss: "additive: a collision finder with success ε distinguishes the modes with advantage at least about ε − 2^{2r−κn}"
 rationale:
   class: "The hash composes the lossy function, used only as an oracle, with a universal hash, and the reduction distinguishes the modes by running any collision finder once as an oracle."
+  formal: "The Lean proves, for an injective-mode index $s$, a universal family to $M$ and lossy keys with at most $L$ images, that every collision finder succeeds with probability at most the mode-distinguishing advantage of one fixed reduction plus $L^2/(2|M|)$, which with $L = 2^{\\rho n}$ and $|M| = 2^{\\kappa n}$ is negligible for $2\\rho < \\kappa$; hashing with a lossy-mode index is not formalized."
+formal:
+  - theorem: CityLTDF.ltdf_crhf
+    prove2me: fba98713-0d9a-54bf-8185-0d7d645cd136
+    covers: part
 ---
 
 # Highly lossy TDF ⇒ CRHF

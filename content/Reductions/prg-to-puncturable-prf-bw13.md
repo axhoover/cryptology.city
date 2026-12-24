@@ -16,6 +16,15 @@ source:
 security-loss: "a factor 2n for input length n: n PRG hybrids, one per level of the path to $x^*$, from each of the real and ideal worlds to the world where the sibling seeds and the challenge are independent and uniform; this is for the length-doubling $G$, and stretching a given PRG to $G$ adds its own loss"
 rationale:
   class: "The GGM construction calls the length-doubling PRG only as an oracle, and the reduction embeds its PRG challenge at one level of the path to the punctured point, running the adversary once as an oracle."
+  formal: "The Lean proves selective security of GGM with single-point puncturing, $\\Adv^{\\mathrm{pprf}} \\le 2n \\cdot \\Adv^{\\mathrm{prg}}(\\calR)$ for a reduction $\\calR$ fixed before $G$ that makes at most $n$ generator queries, and that the key punctured at $x^*$ evaluates to $\\Eval(k, x)$ at every $x \\ne x^*$; both assume a length-doubling $G : \\calK \\to \\calK \\times \\calK$, and obtaining one from an arbitrary PRG with its extra hybrid loss is not formalized."
+formal:
+  - theorem: CityIO.ggm_punctured
+    prove2me: b9b81784-a053-5b9b-81d6-b4c874c9c49e
+    covers: part
+  - theorem: CityIO.ggm_correct
+    prove2me: bebbfd46-3ef9-587f-93aa-646ed2cb6d97
+  - theorem: CityGGM.punctured
+    prove2me: 89b9a56b-a9a5-5215-bf1c-a34875ef3824
 ---
 
 # PRG ⇒ puncturable PRF

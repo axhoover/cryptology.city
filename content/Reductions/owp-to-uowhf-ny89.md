@@ -14,6 +14,15 @@ source:
 security-loss: "none: an adversary finding a target collision with probability ε inverts the permutation with probability ε(1 - 2^{-n})"
 rationale:
   class: "The hash evaluates the permutation only as an oracle, and one fixed reduction embeds its inversion challenge in the key it hands any target-collision finder, which it runs once as an oracle."
+  formal: "The Lean proves $\\Adv^{\\text{tcr}}(\\calA) \\le |Y|/(|Y|-1) \\cdot \\Adv^{\\text{inv}}_\\pi(\\calR)$ for one fixed reduction $\\calR$ when the hash is a two-to-one chop of a pairwise-uniform, collision-accessible family applied to $\\pi$, that the affine maps $y \\mapsto ay + b$ over a field of characteristic $2$ satisfy these hypotheses, and that the target-collision advantage against a composition of independently keyed stages is at most the sum of the stages' advantages under fixed reductions."
+formal:
+  - theorem: CitySigOWP.ny_uowhf
+    prove2me: 8c12e333-4f04-5ad0-a738-20b21514a9ae
+    covers: statement
+  - theorem: CitySigOWP.affine_pairwise
+    prove2me: 5ec628ce-16cf-5a74-9170-43a838099f1c
+  - theorem: CitySigOWP.tcr_compose
+    prove2me: f3179fed-450f-5cb9-8ed2-6ff6c9d8e296
 ---
 
 # OWP ⇒ UOWHF (Naor–Yung)

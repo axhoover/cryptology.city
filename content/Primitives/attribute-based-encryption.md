@@ -15,6 +15,19 @@ variants:
   cp-abe-adaptive-security: "#cp-abe-ind-cpa-security"
   cp-abe-selective-security: "#selective-cp-abe-security"
   very-selective-cp-abe: "#very-selective-security"
+formal:
+  - theorem: CityLatABE.bgg_secure
+    prove2me: df531bd1-306d-5ddd-9092-1f89b29f9110
+    variant: abe-selective-security
+  - theorem: CityLatABE.bgg_correct
+    prove2me: 5bb26163-b9f4-56ea-b1eb-dd92badc30b6
+    variant: abe-selective-security
+  - theorem: CityLatABE.bgg_evalct
+    prove2me: 7614d78a-360e-5996-a1d1-a01b0cb84168
+    variant: abe-selective-security
+  - theorem: CityLatABE.bgg_evalsim
+    prove2me: 47edfaaf-2d9e-5f8e-b453-48246738e3ee
+    variant: abe-selective-security
 ---
 
 # Attribute-based encryption
