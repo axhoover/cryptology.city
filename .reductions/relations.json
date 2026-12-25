@@ -28276,7 +28276,7 @@
    "heuristic": false,
    "securityLoss": "",
    "rationale": {
-    "formal": "The Lean proves semi-adaptive somewhere soundness, completeness and CRS indistinguishability of the BARG for NP obtained from CJJ21's $\\log k$-level recursive index BARG and somewhere extractable commitments, with GSW-tree commitments whose CRS indistinguishability reduces to LWE and whose extraction is perfect under a noise bound, so soundness reduces to correlation-intractability errors alone; the correlation-intractable hash is a hypothesis rather than built from LWE, and proof size is not formalized."
+    "formal": "The Lean proves semi-adaptive somewhere soundness, completeness and CRS indistinguishability of the BARG for NP obtained from CJJ21's $\\log k$-level recursive index BARG and somewhere extractable commitments, with GSW-tree commitments whose CRS indistinguishability is bounded per level by $2\\Adv^{\\mathrm{lwe}}$ of a fixed reduction plus the leftover-hash term $N\\sqrt{2^{N-m}}$, $N = (n'+1)k$, and whose extraction is perfect under a noise bound, so soundness reduces to correlation-intractability errors alone; the correlation-intractable hash is a hypothesis rather than built from LWE, and proof size is not formalized."
    },
    "formal": [
     {
@@ -28505,7 +28505,7 @@
    "securityLoss": "polynomial",
    "rationale": {
     "securityLoss": "CJJ21 assume LWE hard only against polynomial-time adversaries, so the soundness reduction runs in polynomial time with polynomially related advantage.",
-    "formal": "The Lean proves completeness and soundness of CJJ21's RAM delegation for $T = 2^L$ steps, built from Merkle trees, GSW-tree commitments with LWE errors bounded by $B_0$ and $4d(n'+1)km B_0 < 2^k$, and the $L$-level recursive index BARG: the soundness error of every prover is at most LWE advantages and collision advantages of fixed reductions plus correlation-intractability errors for the PCPs' bad relations, $O(TL)$ terms in all; the correlation-intractable hash is a hypothesis rather than built from LWE, and the verifier's cost is given as a structural count (one hash call and one PCP query generation per level) rather than a running-time bound."
+    "formal": "The Lean proves completeness and soundness of CJJ21's RAM delegation for $T = 2^L$ steps, built from Merkle trees, GSW-tree commitments with LWE errors bounded by $B_0$ and $4d(n'+1)km B_0 < 2^k$, and the $L$-level recursive index BARG: the soundness error of every prover is at most LWE advantages and collision advantages of fixed reductions, plus correlation-intractability errors for the PCPs' bad relations, plus the GSW leftover-hash terms, $N\\sqrt{2^{N-m}}$ with $N = (n'+1)k$ for each switched commitment key, $O(TL)$ terms in all; the noise condition gives perfect extraction but does not control the leftover-hash terms, which are small only when $m$ exceeds $N$ by enough; the correlation-intractable hash is a hypothesis rather than built from LWE, and the verifier's cost is given as a structural count (one hash call and one PCP query generation per level) rather than a running-time bound."
    },
    "formal": [
     {
