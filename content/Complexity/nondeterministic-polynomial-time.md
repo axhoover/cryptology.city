@@ -45,7 +45,7 @@ $$
 
 the probability also over the coins of $\calA$, so that the error is measured in the instance length $n = |x|$ — [[BT03 - On Worst-Case to Average-Case Reductions for NP Problems|BT03]]. Without the length condition the notion would follow from $\classNP \not\subseteq \classBPP$: with $D(1^n)$ uniform on $\bits^{\lfloor \log n \rfloor}$ and $p(n) = 3n$, an algorithm that errs with probability below $1/(3n)$ under $D(1^n)$ for all but finitely many $n$ errs with probability below $1/3$ on all but finitely many inputs — folklore.
 
-<!-- BEGIN GENERATED participates-in 15cfcdb93c35 -->
+<!-- BEGIN GENERATED participates-in 5e1d72893d3a -->
 
 ## Participates in
 
@@ -53,6 +53,7 @@ the probability also over the coins of $\calA$, so that the error is measured in
 
 - [[io-and-np-not-in-io-bpp-to-owf-kmnpry14|iO + NP ⊄ io-BPP ⇒ OWF]] (via [[nondeterministic-polynomial-time#hardness-at-almost-every-input-length|Hardness at almost every input length]])
 - [[np-to-am-gs86|NP ⊆ AM]]
+- [[np-to-gapsvp-sub-sqrt-n-hs26|NP ⇒ GapSVP below factor √n (Hair–Sahai)]]
 - [[np-to-ma|NP ⊆ MA]]
 - [[np-to-pp|NP ⊆ PP]]
 - [[np-to-pspace|NP ⊆ PSPACE]]
