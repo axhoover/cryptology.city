@@ -13,6 +13,31 @@ variants:
   small-domain-prp: "#small-domain-prps"
   strong-bit-string-prp: "#strong-prps-on-bit-strings"
   strong-pseudorandom-permutation: "#strong-security"
+formal:
+  - theorem: LubyRackoffSix.six_rounds
+    prove2me: dc35ba0e-6e66-5d30-b139-ccb7c62d4db9
+    variant: strong-bit-string-prp
+  - theorem: LubyRackoff.six_round
+    prove2me: 5a3b9ad1-4b15-5578-ad84-c023e2758c5e
+    variant: strong-bit-string-prp
+  - theorem: LubyRackoffSix.six_rounds_multi_user
+    prove2me: 87e2bcfd-a20e-5ba0-81b8-36db214529f1
+    variant: strong-bit-string-prp
+  - theorem: LubyRackoffSix.multiples_of_six_rounds
+    prove2me: c49631b5-fa3f-5546-8875-32fdc22cef7a
+    variant: strong-bit-string-prp
+  - theorem: LubyRackoffSix.queries_are_optimal
+    prove2me: cf556d61-378a-51d9-be30-f50925001e80
+    variant: strong-bit-string-prp
+  - theorem: LubyRackoffSix.five_rounds
+    prove2me: 4f20b91f-2d74-5154-984d-035ad8ef70ae
+    variant: bit-string-prp
+  - theorem: LubyRackoff.five_round
+    prove2me: 671c2bf1-527b-56c6-84f5-0a8ca202110e
+    variant: bit-string-prp
+  - theorem: LubyRackoffSix.five_rounds_are_tight
+    prove2me: cb2ea085-3bcc-5985-be70-d4486139fa34
+    variant: bit-string-prp
 ---
 
 # Pseudorandom permutation
