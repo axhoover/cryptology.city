@@ -1014,7 +1014,24 @@
    "of": "prp",
    "title": "PRPs on bit strings",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoffSix.five_rounds",
+     "prove2me": "4f20b91f-2d74-5154-984d-035ad8ef70ae"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.five_round",
+     "prove2me": "671c2bf1-527b-56c6-84f5-0a8ca202110e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoffSix.five_rounds_are_tight",
+     "prove2me": "cb2ea085-3bcc-5985-be70-d4486139fa34"
+    }
+   ]
   },
   {
    "id": "bit-string-tdp",
@@ -1679,7 +1696,14 @@
    "of": "prf",
    "title": "Compression-function PRFs",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityMD.cascade_prf_reduction",
+     "prove2me": "943024ce-c5f2-5f86-8cb9-fe6ffe13d011"
+    }
+   ]
   },
   {
    "id": "computational-multi-server-pir",
@@ -1973,7 +1997,7 @@
     {
      "kind": "theorem",
      "lean": "CityMD.tree_extract",
-     "prove2me": "9c87e555-a1fc-58db-94d4-01c519e00c30"
+     "prove2me": "47e70a24-9f95-53ba-b7fc-bcc82baa5cac"
     }
    ]
   },
@@ -4417,6 +4441,21 @@
      "kind": "theorem",
      "lean": "CityITPIR.single_server",
      "prove2me": "0983e838-fbf5-5a2c-ab02-b4db0047620d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.dg_main",
+     "prove2me": "1a653c0d-d50d-5599-a863-05434680903e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.dg_scheme",
+     "prove2me": "c31a714a-559a-5e13-a4b7-80f54b8bf6b4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.mv_square",
+     "prove2me": "f43f1ed3-6924-5373-8c82-1a31099467cc"
     }
    ]
   },
@@ -9605,7 +9644,34 @@
    "of": "prp",
    "title": "Strong PRPs on bit strings",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoffSix.six_rounds",
+     "prove2me": "dc35ba0e-6e66-5d30-b139-ccb7c62d4db9"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoff.six_round",
+     "prove2me": "5a3b9ad1-4b15-5578-ad84-c023e2758c5e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoffSix.six_rounds_multi_user",
+     "prove2me": "87e2bcfd-a20e-5ba0-81b8-36db214529f1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoffSix.multiples_of_six_rounds",
+     "prove2me": "c49631b5-fa3f-5546-8875-32fdc22cef7a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "LubyRackoffSix.queries_are_optimal",
+     "prove2me": "cf556d61-378a-51d9-be30-f50925001e80"
+    }
+   ]
   },
   {
    "id": "strong-one-time-signature",
@@ -15122,23 +15188,23 @@
     {
      "kind": "theorem",
      "lean": "CityMD.main",
-     "prove2me": "3d2e5010-eecd-58a2-94d4-a9add5602525",
+     "prove2me": "7178b4f9-07c0-58cd-a5a2-1c5086b59925",
      "covers": "part"
     },
     {
      "kind": "theorem",
      "lean": "CityMD.cr",
-     "prove2me": "b9a2e6f4-cbc7-5aaa-b67e-01c310130183"
+     "prove2me": "3fea8140-a3b5-5119-8f66-3af6267457c1"
     },
     {
      "kind": "theorem",
      "lean": "CityMD.extract",
-     "prove2me": "eed6b2ff-bfe6-56fe-b5e2-ae35b9bbfc5d"
+     "prove2me": "50551f3f-e66d-58c1-afb3-5d6a7e85f94b"
     },
     {
      "kind": "theorem",
      "lean": "CityMD.shaPad_suffixFree",
-     "prove2me": "22b762b4-892d-5a09-a40b-66ecbbf227ef"
+     "prove2me": "79263ef4-b3f3-597c-9690-b84640f5b98f"
     }
    ],
    "status": "draft",
@@ -28231,6 +28297,102 @@
    ],
    "heuristic": false,
    "securityLoss": "",
+   "rationale": {
+    "formal": "The Lean proves semi-adaptive somewhere soundness, completeness and CRS indistinguishability of the BARG for NP obtained from CJJ21's $\\log k$-level recursive index BARG and somewhere extractable commitments, with GSW-tree commitments whose key indistinguishability is bounded by a sum over the $d$ GSW tree levels of $2\\Adv^{\\mathrm{lwe}}$ of a fixed reduction plus the leftover-hash term $\\delta = N\\sqrt{2^{N-m}}$, $N = (n'+1)k$, so each key switch in the recursion costs $d\\delta$ plus LWE advantages, and whose extraction is perfect under a noise bound, so soundness reduces to correlation-intractability errors alone; the correlation-intractable hash is a hypothesis rather than built from LWE, and proof size is not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.np_sound",
+     "prove2me": "2fc95eef-2017-502d-b606-407c9896c1a9",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.np_complete",
+     "prove2me": "bfd84a82-9162-5467-aea7-7fa91e9ec198"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.np_crsInd",
+     "prove2me": "c4875b3c-027a-5f84-a4f7-7be4e5383ab0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.tower_sound",
+     "prove2me": "04e11ea3-1849-5181-8cb1-0b35d73f683b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.tower_complete",
+     "prove2me": "2209363c-a028-5a7c-bd02-b1eb18a6b471"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.tower_crsInd",
+     "prove2me": "853eaab9-67f2-5daa-b103-c12f31b87a17"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.tower_ss_gsw",
+     "prove2me": "d4a42ac9-d0ed-55d5-a053-7f199bf32f0e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.tower_crs_gsw",
+     "prove2me": "c1c6cb7a-5461-55e0-a656-8c9b0e234867"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.tower_cost",
+     "prove2me": "2d0374b7-d4c7-508c-b6b8-b092f05b0c06"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.step_sound",
+     "prove2me": "7b972fbb-64d5-5a9a-aea6-7fc1bb5e4550"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.step_complete",
+     "prove2me": "8660ba07-2f2f-5baf-8f8f-981dbe60afba"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.step_crsInd",
+     "prove2me": "994340e6-8960-587a-b768-faa6d4cb0666"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.gsw_good",
+     "prove2me": "805b83dc-0156-5a31-a981-3007f57c0569"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.gsw_keyInd",
+     "prove2me": "041b1b5a-ecad-56f0-90f4-12a59f9dff91"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.gsw_keyInd_lwe",
+     "prove2me": "10ac387b-10f8-54ea-a47d-5de7e300c41f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.gsw_complete",
+     "prove2me": "8868e3e2-992b-577f-bfe3-4bf1312ff56d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.block_extErr",
+     "prove2me": "2a9c98f4-098a-5daf-bbf8-a6303bace8f8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.block_complete",
+     "prove2me": "eee73458-538a-5229-a15c-ebc2179f86a2"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/polynomial-ratio-lwe-to-barg-for-np-cjj21.md",
    "slug": "polynomial-ratio-lwe-to-barg-for-np-cjj21",
@@ -28364,8 +28526,72 @@
    "heuristic": false,
    "securityLoss": "polynomial",
    "rationale": {
-    "securityLoss": "CJJ21 assume LWE hard only against polynomial-time adversaries, so the soundness reduction runs in polynomial time with polynomially related advantage."
+    "securityLoss": "CJJ21 assume LWE hard only against polynomial-time adversaries, so the soundness reduction runs in polynomial time with polynomially related advantage.",
+    "formal": "The Lean proves completeness and soundness of CJJ21's RAM delegation for $T = 2^L$ steps, built from Merkle trees, GSW-tree commitments with LWE errors bounded by $B_0$ and $4d(n'+1)km B_0 < 2^k$, and the $L$-level recursive index BARG: the soundness error of every prover is at most LWE advantages and collision advantages of fixed reductions, plus correlation-intractability errors for the PCPs' bad relations, plus the GSW leftover-hash terms: writing $\\delta = N\\sqrt{2^{N-m}}$ with $N = (n'+1)k$, each key switch costs $\\delta$ (and two LWE advantages) per GSW tree level, hence $d\\delta$ per switched commitment key, and there are $O(TL)$ key switches before the tree hybrids are expanded; the noise condition gives perfect extraction but does not control the leftover-hash terms, which are small only when $m$ exceeds $N$ by enough; the correlation-intractable hash is a hypothesis rather than built from LWE, and the verifier's cost is given as a structural count (one hash call and one PCP query generation per level) rather than a running-time bound."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.snargp_sound",
+     "prove2me": "6b3e5e13-f9d9-56c1-899f-ff53636e1ae8",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.snargp_complete",
+     "prove2me": "618182ab-ad86-5996-905a-0366e79cc329"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.snargp_cost",
+     "prove2me": "588553cd-d569-5873-8f1a-6cd6e0a06698"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.rdel_sound",
+     "prove2me": "452ab4d0-6214-5b1f-a661-84cad7554592"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.rdel_complete",
+     "prove2me": "c232fc68-0ad6-50b3-a2e6-de445071f5e4"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.ns_nosig",
+     "prove2me": "9637cd41-c0aa-5926-8abd-dec4b5b3897f"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.ns_extErr",
+     "prove2me": "93ccb429-d078-5a42-88fc-d2adb70c5708"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.ns_keyInd",
+     "prove2me": "04bb8a79-2f8e-54bd-b251-f750885ad9e8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.ns_complete",
+     "prove2me": "04c961dd-cf9d-5d76-9892-c477e1f564a6"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.merkle_rd",
+     "prove2me": "06fa57f2-5e21-517c-bc9a-562022c0fd16"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.merkle_wr",
+     "prove2me": "80674e2a-5481-58d0-a7d3-a06357fa4691"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCJJ.merkle_complete",
+     "prove2me": "bb9815a1-340a-5173-9374-67f828d9894a"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/polynomial-ratio-lwe-to-snarg-for-p-cjj21.md",
    "slug": "polynomial-ratio-lwe-to-snarg-for-p-cjj21",
@@ -34052,6 +34278,27 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "none: privacy is perfect, each server's view being independent of $i$",
+   "rationale": {
+    "formal": "The Lean proves that for all $d, \\ell$ the CGKS cube scheme on $[\\ell]^d$ with $2^d$ servers is perfectly correct and perfectly private with total communication exactly $2^d(d\\ell+1)$ bits ($d = 1$ is the two-server scheme with $O(n)$ communication), and that the covering-code two-server simulation of the $d = 3$ scheme is perfectly correct and perfectly private with $12\\ell + 2$ bits for $n \\le \\ell^3$, hence $O(n^{1/3})$."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.two_server_cube_root",
+     "prove2me": "e1aaac5f-877e-579c-8013-2fc6de298776",
+     "covers": "statement"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.cube",
+     "prove2me": "6a0cc92a-6ace-596d-b865-cd729c2c6089"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityITPIR.cgks2_spec",
+     "prove2me": "4ea7b5b2-49db-510c-8fe8-2bac2011b349"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ss-to-it-pir-cgks98.md",
    "slug": "ss-to-it-pir-cgks98",
