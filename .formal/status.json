@@ -450,6 +450,11 @@
       "lean": "CityPrepPIR.private_real",
       "status": "Proved"
     },
+    "1a653c0d-d50d-5599-a863-05434680903e": {
+      "kind": "theorem",
+      "lean": "CityITPIR.dg_main",
+      "status": "Proved"
+    },
     "1b4c637e-a00a-522b-9633-111e2544e2bf": {
       "kind": "theorem",
       "lean": "CityQMoney.design_cloning",
@@ -1185,6 +1190,11 @@
       "lean": "CityElGamal.eg_correct",
       "status": "Proved"
     },
+    "4ea7b5b2-49db-510c-8fe8-2bac2011b349": {
+      "kind": "theorem",
+      "lean": "CityITPIR.cgks2_spec",
+      "status": "Proved"
+    },
     "4efe456f-28d7-5667-904a-5b7c9494f104": {
       "kind": "definition",
       "lean": "CryptologyCity_SchnorrROM"
@@ -1542,6 +1552,11 @@
     "699bec31-38a5-45ee-b6c4-31b00a8fc9ad": {
       "kind": "theorem",
       "lean": "ShorAlgorithms.OrderFinding.order_recovered_prob_ge",
+      "status": "Proved"
+    },
+    "6a0cc92a-6ace-596d-b865-cd729c2c6089": {
+      "kind": "theorem",
+      "lean": "CityITPIR.cube",
       "status": "Proved"
     },
     "6a30b3b3-3934-50ca-b684-12f692bee63f": {
@@ -2973,6 +2988,11 @@
       "lean": "CityLyu.rej_one_dim",
       "status": "Proved"
     },
+    "c31a714a-559a-5e13-a4b7-80f54b8bf6b4": {
+      "kind": "theorem",
+      "lean": "CityITPIR.dg_scheme",
+      "status": "Proved"
+    },
     "c3ca07bb-1e0b-5019-bccc-a1016ac9dfb6": {
       "kind": "theorem",
       "lean": "OptCompact.expander_family",
@@ -3458,6 +3478,11 @@
       "lean": "CityLWE.searchHard_implies_decisionHard",
       "status": "Proved"
     },
+    "e1aaac5f-877e-579c-8013-2fc6de298776": {
+      "kind": "theorem",
+      "lean": "CityITPIR.two_server_cube_root",
+      "status": "Proved"
+    },
     "e2365930-f89f-5b08-bcb4-2c0c96f21a8e": {
       "kind": "theorem",
       "lean": "CityGT.main",
@@ -3711,6 +3736,11 @@
     "f4366def-d501-55ab-a696-cfebc8b22a33": {
       "kind": "theorem",
       "lean": "CityIPA.ipa_ks",
+      "status": "Proved"
+    },
+    "f43f1ed3-6924-5373-8c82-1a31099467cc": {
+      "kind": "theorem",
+      "lean": "CityITPIR.mv_square",
       "status": "Proved"
     },
     "f44f57f4-df8c-50c8-9c34-5624dc8c2e0a": {

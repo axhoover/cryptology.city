@@ -17,6 +17,12 @@ formal:
     prove2me: 3704001b-5d1c-5791-a909-3b34e333cb6b
   - theorem: CityITPIR.single_server
     prove2me: 0983e838-fbf5-5a2c-ab02-b4db0047620d
+  - theorem: CityITPIR.dg_main
+    prove2me: 1a653c0d-d50d-5599-a863-05434680903e
+  - theorem: CityITPIR.dg_scheme
+    prove2me: c31a714a-559a-5e13-a4b7-80f54b8bf6b4
+  - theorem: CityITPIR.mv_square
+    prove2me: f43f1ed3-6924-5373-8c82-1a31099467cc
 ---
 
 # Multi-server Private Information Retrieval
