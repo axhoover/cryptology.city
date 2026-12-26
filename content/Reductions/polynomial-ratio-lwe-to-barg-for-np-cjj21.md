@@ -15,7 +15,7 @@ via:
   - "[[fiat-shamir-heuristic|Fiat–Shamir]]"
 security-loss: ""
 rationale:
-  formal: "The Lean proves semi-adaptive somewhere soundness, completeness and CRS indistinguishability of the BARG for NP obtained from CJJ21's $\\log k$-level recursive index BARG and somewhere extractable commitments, with GSW-tree commitments whose CRS indistinguishability is bounded per level by $2\\Adv^{\\mathrm{lwe}}$ of a fixed reduction plus the leftover-hash term $N\\sqrt{2^{N-m}}$, $N = (n'+1)k$, and whose extraction is perfect under a noise bound, so soundness reduces to correlation-intractability errors alone; the correlation-intractable hash is a hypothesis rather than built from LWE, and proof size is not formalized."
+  formal: "The Lean proves semi-adaptive somewhere soundness, completeness and CRS indistinguishability of the BARG for NP obtained from CJJ21's $\\log k$-level recursive index BARG and somewhere extractable commitments, with GSW-tree commitments whose key indistinguishability is bounded by a sum over the $d$ GSW tree levels of $2\\Adv^{\\mathrm{lwe}}$ of a fixed reduction plus the leftover-hash term $\\delta = N\\sqrt{2^{N-m}}$, $N = (n'+1)k$, so each key switch in the recursion costs $d\\delta$ plus LWE advantages, and whose extraction is perfect under a noise bound, so soundness reduces to correlation-intractability errors alone; the correlation-intractable hash is a hypothesis rather than built from LWE, and proof size is not formalized."
 formal:
   - theorem: CityCJJ.np_sound
     prove2me: 2fc95eef-2017-502d-b606-407c9896c1a9
