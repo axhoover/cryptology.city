@@ -1696,7 +1696,14 @@
    "of": "prf",
    "title": "Compression-function PRFs",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityMD.cascade_prf_reduction",
+     "prove2me": "943024ce-c5f2-5f86-8cb9-fe6ffe13d011"
+    }
+   ]
   },
   {
    "id": "computational-multi-server-pir",
@@ -1990,7 +1997,7 @@
     {
      "kind": "theorem",
      "lean": "CityMD.tree_extract",
-     "prove2me": "9c87e555-a1fc-58db-94d4-01c519e00c30"
+     "prove2me": "47e70a24-9f95-53ba-b7fc-bcc82baa5cac"
     }
    ]
   },
@@ -15181,23 +15188,23 @@
     {
      "kind": "theorem",
      "lean": "CityMD.main",
-     "prove2me": "3d2e5010-eecd-58a2-94d4-a9add5602525",
+     "prove2me": "7178b4f9-07c0-58cd-a5a2-1c5086b59925",
      "covers": "part"
     },
     {
      "kind": "theorem",
      "lean": "CityMD.cr",
-     "prove2me": "b9a2e6f4-cbc7-5aaa-b67e-01c310130183"
+     "prove2me": "3fea8140-a3b5-5119-8f66-3af6267457c1"
     },
     {
      "kind": "theorem",
      "lean": "CityMD.extract",
-     "prove2me": "eed6b2ff-bfe6-56fe-b5e2-ae35b9bbfc5d"
+     "prove2me": "50551f3f-e66d-58c1-afb3-5d6a7e85f94b"
     },
     {
      "kind": "theorem",
      "lean": "CityMD.shaPad_suffixFree",
-     "prove2me": "22b762b4-892d-5a09-a40b-66ecbbf227ef"
+     "prove2me": "79263ef4-b3f3-597c-9690-b84640f5b98f"
     }
    ],
    "status": "draft",

@@ -32,7 +32,7 @@ variants:
   arbitrary-length-weakly-collision-resistant-hash: "#arbitrary-length-weak-collision-resistance"
 formal:
   - theorem: CityMD.tree_extract
-    prove2me: 9c87e555-a1fc-58db-94d4-01c519e00c30
+    prove2me: 47e70a24-9f95-53ba-b7fc-bcc82baa5cac
     variant: crhf
 ---
 
