@@ -3194,6 +3194,19 @@
    "unlisted": false
   },
   {
+   "id": "gapsvp-subexp-poly-factor",
+   "kind": "variant",
+   "type": "assumption",
+   "page": "content/Assumptions/shortest-vector-problem.md",
+   "slug": "shortest-vector-problem",
+   "graphSlug": "Assumptions/shortest-vector-problem",
+   "anchor": "#subexponential-hardness-at-factor-n-to-the-kappa",
+   "of": "gapsvp",
+   "title": "Subexponential hardness at factor n to the kappa",
+   "aliases": [],
+   "unlisted": false
+  },
+  {
    "id": "garbled-circuits",
    "kind": "object",
    "type": "primitive",
@@ -19221,6 +19234,30 @@
    "slug": "gapsvp-poly-factor-to-lwe-pei09",
    "graphSlug": "Reductions/gapsvp-poly-factor-to-lwe-pei09",
    "title": "Polynomial-factor GapSVP ⇒ LWE (exponential modulus)"
+  },
+  {
+   "id": "red-gapsvp-subexp-poly-factor-to-perfectly-correct-pke-cpa-security-hs26b",
+   "kind": "implication",
+   "hypotheses": [
+    "gapsvp-subexp-poly-factor"
+   ],
+   "conclusion": "perfectly-correct-pke-cpa-security",
+   "class": "unstated",
+   "model": "standard",
+   "models": [
+    "standard"
+   ],
+   "source": [
+    "[[HS26b - Public Key Encryption from Subexponential Worst-Case Hardness of GapSVP, which is NP-Complete|HS26b]]"
+   ],
+   "via": [],
+   "heuristic": false,
+   "securityLoss": "",
+   "status": "draft",
+   "page": "content/Reductions/gapsvp-subexp-poly-factor-to-perfectly-correct-pke-cpa-security-hs26b.md",
+   "slug": "gapsvp-subexp-poly-factor-to-perfectly-correct-pke-cpa-security-hs26b",
+   "graphSlug": "Reductions/gapsvp-subexp-poly-factor-to-perfectly-correct-pke-cpa-security-hs26b",
+   "title": "Subexponentially hard GapSVP ⇒ Perfectly correct PKE (Hair–Sahai)"
   },
   {
    "id": "red-gapsvp-to-coam-gg00",
@@ -39799,6 +39836,35 @@
    "slug": "no-he-to-szk-bl13",
    "graphSlug": "Barriers/no-he-to-szk-bl13",
    "title": "No reduction from NP to compact FHE"
+  },
+  {
+   "id": "bar-ideal-prc-to-ke-ww26b",
+   "hypotheses": [
+    "ideal-prc"
+   ],
+   "conclusion": "ke",
+   "class": "fully-black-box",
+   "consequences": [
+    {
+     "kind": "contradiction",
+     "target": "",
+     "class": "fully-black-box"
+    }
+   ],
+   "strength": "unconditional",
+   "conditionalOn": [],
+   "circumventedBy": [],
+   "source": [
+    "[[WW26b - A Fully Black-Box Separation of Key Agreement from Ideal Secret-Key Pseudorandom Codes|WW26b]]"
+   ],
+   "rationale": {
+    "class": "WW26b state the separation for fully-black-box constructions, by an oracle relative to which the hypothesis holds and the conclusion fails."
+   },
+   "status": "draft",
+   "page": "content/Barriers/no-ideal-prc-to-ke-ww26b.md",
+   "slug": "no-ideal-prc-to-ke-ww26b",
+   "graphSlug": "Barriers/no-ideal-prc-to-ke-ww26b",
+   "title": "No fully-black-box reduction from ideal secret-key PRC to KE"
   },
   {
    "id": "bar-ind-shibe-cpa-security-selective-to-ind-hibe-cpa-security",

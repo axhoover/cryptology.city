@@ -181,12 +181,17 @@ The algorithms are galactic: the bounds are asymptotic and the constants are not
 
 A classical recursion along a tower of subfields, with that Gaussian sampler as a black box, extends the attack on search Ring-LWE from power-of-two cyclotomic rings to the ring of integers of every subfield of $\mathbb{Q}(\zeta_M)$ whose degree $\varphi(M)$ is smooth — every prime factor at most a fixed power of $\log(2M)$ — where, given two scalar samples with bounded coefficient errors and a sufficiently large prime modulus, it recovers the secret with constant probability — [[Kim26 - Quasi-Polynomial Quantum Attack on RLWE over Subfields of Smooth-Degree Cyclotomic Fields|Kim26]].
 
+## Decomposed LWE and SIS at quasi-polynomial modulus
+
+With a quasi-polynomial modulus, the decomposed LWE and decomposed SIS assumptions, used in recent constructions of advanced primitives, are false: an explicit polynomial-time attack breaks both, and the schemes that rely on them — [[HSWW26 - Decomposed SIS and LWE are False for Quasi-Polynomial Moduli|HSWW26]]. TODO: define decomposed LWE and decomposed SIS on this page from the paper body.
+
 ## Evasive LWE counterexamples
 
 - If LWE is hard, three [[#Private-coin evasive LWE|private-coin evasive LWE]] variants used in prior constructions are false — [[BUW24 - Evasive LWE Assumptions Definitions Classes and Counterexamples|BUW24]].
 - The private-coin evasive LWE assumptions behind pseudorandom functional encryption (AKY24) and pseudorandom obfuscation (BDJ+24) are false — [[AMYY25 - Evasive LWE Attacks, Variants & Obfustopia|AMYY25]].
 - Public-coin [[#Circular evasive LWE|circular evasive LWE]], the assumption behind ABE for unbounded-depth circuits ([[HLL23 - Attribute-Based Encryption for Circuits of Unbounded Depth from Lattices Garbled Circuits of Optimal Size, Laconic Functional Evaluation, and More|HLL23]]), is false: some sampler satisfies the pre-condition but not the post-condition — [[AMYY25 - Evasive LWE Attacks, Variants & Obfustopia|AMYY25]].
 - Public-coin evasive LWE is false when the pre-condition error may be larger than the post-condition error — [[AMYY25 - Evasive LWE Attacks, Variants & Obfustopia|AMYY25]].
+- The attack on [[#Decomposed LWE and SIS at quasi-polynomial modulus|decomposed LWE]] yields a counterexample to [[#Evasive LWE|public-coin evasive LWE]] — [[HSWW26 - Decomposed SIS and LWE are False for Quasi-Polynomial Moduli|HSWW26]]. TODO: record the modulus, error widths and sampler of the counterexample from the paper body.
 
 # Variations
 
