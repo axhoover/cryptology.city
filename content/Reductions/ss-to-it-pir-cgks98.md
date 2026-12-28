@@ -12,6 +12,16 @@ model: standard
 source:
   - "[[CGKS98 - Private information retrieval|CGKS98]]"
 security-loss: "none: privacy is perfect, each server's view being independent of $i$"
+rationale:
+  formal: "The Lean proves that for all $d, \\ell$ the CGKS cube scheme on $[\\ell]^d$ with $2^d$ servers is perfectly correct and perfectly private with total communication exactly $2^d(d\\ell+1)$ bits ($d = 1$ is the two-server scheme with $O(n)$ communication), and that the covering-code two-server simulation of the $d = 3$ scheme is perfectly correct and perfectly private with $12\\ell + 2$ bits for $n \\le \\ell^3$, hence $O(n^{1/3})$."
+formal:
+  - theorem: CityITPIR.two_server_cube_root
+    prove2me: e1aaac5f-877e-579c-8013-2fc6de298776
+    covers: statement
+  - theorem: CityITPIR.cube
+    prove2me: 6a0cc92a-6ace-596d-b865-cd729c2c6089
+  - theorem: CityITPIR.cgks2_spec
+    prove2me: 4ea7b5b2-49db-510c-8fe8-2bac2011b349
 ---
 
 # Linear SS ⇒ IT-PIR

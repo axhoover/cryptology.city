@@ -23,6 +23,9 @@ formal:
   - theorem: CityIO.inj_prf
     prove2me: 0fd99778-8a04-5344-bb35-f5c9235f3da6
     variant: puncturable-prf
+  - theorem: CityMD.cascade_prf_reduction
+    prove2me: 943024ce-c5f2-5f86-8cb9-fe6ffe13d011
+    variant: compression-function-prf
 ---
 
 # Pseudorandom function

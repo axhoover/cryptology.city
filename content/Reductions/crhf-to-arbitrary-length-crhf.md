@@ -19,14 +19,14 @@ rationale:
   formal: "Proved for any keyed compression family, initial value and suffix-free padding, and in particular for MD-strengthening padding (a $1$, then $0$s, then an $\\ell$-bit length field, on $w$-bit blocks, for messages shorter than $2^\\ell$ bits) in place of the Statement's padding: one fixed collision finder making at most $|\\mathrm{pad}(x)| + |\\mathrm{pad}(x')|$ compression calls has collision advantage at least that of every adversary; the preliminary step to $b \\ge \\secpar$ is not formalized."
 formal:
   - theorem: CityMD.main
-    prove2me: 3d2e5010-eecd-58a2-94d4-a9add5602525
+    prove2me: 7178b4f9-07c0-58cd-a5a2-1c5086b59925
     covers: part
   - theorem: CityMD.cr
-    prove2me: b9a2e6f4-cbc7-5aaa-b67e-01c310130183
+    prove2me: 3fea8140-a3b5-5119-8f66-3af6267457c1
   - theorem: CityMD.extract
-    prove2me: eed6b2ff-bfe6-56fe-b5e2-ae35b9bbfc5d
+    prove2me: 50551f3f-e66d-58c1-afb3-5d6a7e85f94b
   - theorem: CityMD.shaPad_suffixFree
-    prove2me: 22b762b4-892d-5a09-a40b-66ecbbf227ef
+    prove2me: 79263ef4-b3f3-597c-9690-b84640f5b98f
 ---
 
 # CRHF ⇒ Arbitrary-length CRHF (Merkle–Damgård)
