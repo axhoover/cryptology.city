@@ -12,6 +12,7 @@ variants:
   gapsvp-sqrt-n-over-log-n: "#factor-square-root-of-n-over-log-n"
   gapsvp-poly-factor: "#polynomial-factors"
   gapsvp-poly-factor-quantum: "#polynomial-factors-against-quantum-algorithms"
+  gapsvp-subexp-poly-factor: "#subexponential-hardness-at-factor-n-to-the-kappa"
 ---
 
 # Shortest Vector Problem
@@ -40,7 +41,11 @@ GapSVP is **hard for polynomial factors** if for every constant $c > 0$ no proba
 
 GapSVP is **quantumly hard for polynomial factors** if for every constant $c > 0$ no polynomial-time quantum algorithm solves $\mathrm{GapSVP}_{n^c}$ in the worst case: for every such algorithm and all sufficiently large $n$ there are a basis of an $n$-dimensional lattice $L$ and a rational $d > 0$ with $\lambda_1(L) \le d$ or $\lambda_1(L) > n^c d$ on which it answers wrongly with probability above $1/3$. This is the hypothesis of the quantum reduction to [[learning-with-errors|LWE]] — [[Reg05 - On Lattices, Learning with Errors, Random Linear Codes, and Cryptography|Reg05]].
 
-<!-- BEGIN GENERATED participates-in 1a8aaaaef362 -->
+## Subexponential hardness at factor n to the kappa
+
+For a fixed rational $0 < \kappa < 1$, GapSVP is **subexponentially hard at factor $n^\kappa$** if no classical randomized algorithm running in time $2^{n^{1-\kappa} (\ln n)^C} \poly(b)$ solves $\mathrm{GapSVP}_{n^\kappa}$ in the Euclidean norm with bounded error at infinitely many ranks $n$, where $b$ is the input length and $C$ is an absolute constant fixed by [[HS26b - Public Key Encryption from Subexponential Worst-Case Hardness of GapSVP, which is NP-Complete|HS26b]]: every such algorithm, at all sufficiently large $n$, errs with probability above $1/3$ on some instance of rank $n$. At $\kappa = 1/2 - \varepsilon$ the time bound is $2^{n^{1/2+\varepsilon} (\ln n)^C} \poly(b)$ — [[HS26b - Public Key Encryption from Subexponential Worst-Case Hardness of GapSVP, which is NP-Complete|HS26b]]. TODO: record $C$ from the paper body.
+
+<!-- BEGIN GENERATED participates-in 6b9458791bfc -->
 
 ## Participates in
 
@@ -50,6 +55,7 @@ GapSVP is **quantumly hard for polynomial factors** if for every constant $c > 0
 - [[gapsvp-poly-factor-to-gapsvp|GapSVP for polynomial factors ⇒ GapSVP]] (via [[shortest-vector-problem#polynomial-factors|Polynomial factors]])
 - [[gapsvp-poly-factor-to-lwe-blprs13|Polynomial-factor GapSVP ⇒ LWE (polynomial modulus)]] (via [[shortest-vector-problem#polynomial-factors|Polynomial factors]])
 - [[gapsvp-poly-factor-to-lwe-pei09|Polynomial-factor GapSVP ⇒ LWE (exponential modulus)]] (via [[shortest-vector-problem#polynomial-factors|Polynomial factors]])
+- [[gapsvp-subexp-poly-factor-to-perfectly-correct-pke-cpa-security-hs26b|Subexponentially hard GapSVP ⇒ Perfectly correct PKE (Hair–Sahai)]] (via [[shortest-vector-problem#subexponential-hardness-at-factor-n-to-the-kappa|Subexponential hardness at factor n to the kappa]])
 - [[gapsvp-to-coam-gg00|GapSVP ∈ coAM for γ ≥ √(n/log n)]] (via [[shortest-vector-problem#factor-square-root-of-n-over-log-n|Factor square root of n over log n]])
 - [[gapsvp-to-conp-ar04|GapSVP ∈ coNP for γ ≥ c√n]] (via [[shortest-vector-problem#factor-square-root-of-n|Factor square root of n]])
 - [[gapsvp-to-lwe-reg05|Quantum polynomial-factor GapSVP ⇒ LWE]] (via [[shortest-vector-problem#polynomial-factors-against-quantum-algorithms|Polynomial factors against quantum algorithms]])

@@ -278,7 +278,7 @@ The case $N = 3$, which Joux's protocol realizes, is defined at [[non-interactiv
 - HMQV, a hashed variant of the MQV protocol of [[LMQSV03 - An Efficient Protocol for Authenticated Key Agreement|LMQSV03]], is a two-message protocol: $A$, with static key pair $(a, g^a)$, sends $X = g^x$, and $B$, with $(b, g^b)$, sends $Y = g^y$; with $d = \bar H(X, B)$ and $e = \bar H(Y, A)$, both compute $\sigma = (Y g^{be})^{x + da} = (X g^{ad})^{y + eb}$ and the session key $H(\sigma)$ — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. As originally posted, with $H$ and $\bar H$ modeled as random oracles, HMQV was claimed secure in the CK model under [[computational-diffie-hellman|CDH]], with some further properties under the gap Diffie–Hellman assumption and [[knowledge-of-exponent|KEA1]] — [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]. That claim fails for the protocol as stated, which does not check that $X$, $Y$ and the static public keys lie in the intended prime-order group; the revised [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]] requires each party to verify that the Diffie–Hellman values it receives are non-identity elements of that group, and its security claims are for this validated protocol. [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]] also gives attacks on MQV in the CK model.
 - [[Men05 - Another look at HMQV|Men05]] gives attacks on the unvalidated HMQV in the CK model that recover a victim's static secret key, by sending elements of small order and enumerating the revealed session keys over the small subgroup, and identifies flaws in the original security proof of [[Kra05 - HMQV A High-Performance Secure Diffie-Hellman Protocol|Kra05]]; it proposes a patched variant, HMQV-1.
 
-<!-- BEGIN GENERATED participates-in 0c0745378f0d -->
+<!-- BEGIN GENERATED participates-in 24831c4255f4 -->
 
 ## Participates in
 
@@ -306,6 +306,7 @@ The case $N = 3$, which Joux's protocol realizes, is defined at [[non-interactiv
 
 **Barriers**
 
+- [[no-ideal-prc-to-ke-ww26b|No fully-black-box reduction from ideal secret-key PRC to KE]]
 - [[no-ke-to-pke-rud91|No relativizing reduction from KE to PKE]]
 - [[no-ke-to-tdp-rud91|No relativizing reduction from KE to TDP]]
 - [[no-owp-to-ke-ir89|No relativizing reduction from OWP to KE]]

@@ -117,9 +117,10 @@ As an object, a **substitution-robust zero-bit PRC** denotes a family $(\mathsf{
 - [[zero-bit-prc-to-watermarking-cg24|Substitution-robust zero-bit PRC ⇒ Substring-complete watermarking]] — [[CG24 - Pseudorandom Error-Correcting Codes|CG24]]
 - With encoding noise of fixed weight $\eta n$ in place of Bernoulli noise, the zero-bit public-key PRC of [[CG24 - Pseudorandom Error-Correcting Codes|CG24]] is adaptively $\delta$-robust for every constant $\delta \in (0, 1/2)$, and a single-bit variant built from two such codes for every constant $\delta \in (0, 1/4)$, in a public-key game that implies the game of [[#Adaptive robustness]]. The parameters set $\eta = 1/4 - \delta/2$ and $\eta = 1/8 - \delta/2$ respectively, with $d = \Omega(\log^2 n)$ columns in each generator matrix; the zero-bit code is pseudorandom under exact LPN, the variant with noise of fixed weight, whose hardness is polynomially related to that of LPN with the same secret dimension and noise rate — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]] (arXiv v1, Theorems 1 and 2, Corollaries 7 and 9, §4.1, §4.2 and Fact 4.1). No zero-bit PRC is adaptively robust beyond $1/2$, and no single-bit PRC beyond $1/4$ — [[AACDG25 - Ideal Pseudorandom Codes|AACDG25]] (§1.1).
 - Secret-key PRCs admit no black-box robust combiner, even one required to be secure only when all but one candidate PRC is secure — [[DKRR26 - On Robust Combiners for Pseudorandom Codes and PKE with Pseudorandom Ciphertexts|DKRR26]]
+- Secret-key ideal PRCs tolerating a constant fraction of errors do not fully-black-box imply key agreement or PKE ([[no-ideal-prc-to-ke-ww26b|No fully-black-box reduction from ideal secret-key PRC to KE]]) — [[WW26b - A Fully Black-Box Separation of Key Agreement from Ideal Secret-Key Pseudorandom Codes|WW26b]]
 - [[subexponential-lpn-to-prc-cg24|Polylogarithmic-dimension LPN ⇒ PRC]] and [[lwe-to-zero-bit-prc-cg24|Polylogarithmic-dimension LPN ⇒ Substitution-robust zero-bit PRC]] — [[CG24 - Pseudorandom Error-Correcting Codes|CG24]]
 
-<!-- BEGIN GENERATED participates-in f9018583ab4d -->
+<!-- BEGIN GENERATED participates-in e94aa9022061 -->
 
 ## Participates in
 
@@ -137,5 +138,9 @@ As an object, a **substitution-robust zero-bit PRC** denotes a family $(\mathsf{
 - [[lwe-to-zero-bit-prc-cg24|Polylogarithmic-dimension LPN ⇒ Substitution-robust zero-bit PRC]] (via [[pseudorandom-error-correcting-code#substitution-robust-zero-bit-prc|Substitution-robust zero-bit PRC]])
 - [[subexponential-lpn-to-prc-cg24|Polylogarithmic-dimension LPN ⇒ PRC]]
 - [[substitution-robust-zero-bit-prc-to-zero-bit-prc|Substitution-robust zero-bit PRC ⇒ Zero-bit PRC]] (via [[pseudorandom-error-correcting-code#zero-bit-prc|Zero-bit PRC]])
+
+**Barriers**
+
+- [[no-ideal-prc-to-ke-ww26b|No fully-black-box reduction from ideal secret-key PRC to KE]] (via [[pseudorandom-error-correcting-code#ideal-prc|Ideal PRC]])
 
 <!-- END GENERATED participates-in -->
