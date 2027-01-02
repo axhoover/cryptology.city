@@ -43,11 +43,21 @@ The total communication is the maximum of $\sum_{s \in [k]} (|q_s| + |a_s|)$ ove
 
 ### Correctness
 
-A PIR is correct if for all $D \in \bits^n$, $i \in [n]$, and $r \in R$ $$\Recon(i,a_1,\ldots,a_k ; r) = D[i]$$ where each $a_s \leftarrow \Answer(s, q_s, D)$ and $(q_1, \ldots, q_k) \leftarrow \Query(i; r)$.
+A PIR is correct if for all $D \in \bits^n$, $i \in [n]$, and $r \in R$,
+
+$$
+\Recon(i,a_1,\ldots,a_k ; r) = D[i],
+$$
+
+where each $a_s \leftarrow \Answer(s, q_s, D)$ and $(q_1, \ldots, q_k) \leftarrow \Query(i; r)$.
 
 ### Privacy
 
-A PIR is private if for every $i, j \in [n]$, $s \in [k]$, and every query $q$, $$\Pr_r[\Query(i; r)[s] = q] = \Pr_r[\Query(j; r)[s] = q].$$
+A PIR is private if for every $i, j \in [n]$, $s \in [k]$, and every query $q$,
+
+$$
+\Pr_r[\Query(i; r)[s] = q] = \Pr_r[\Query(j; r)[s] = q].
+$$
 
 Intuitively, this means that each server observes the same query uploaded with the same probability.
 
