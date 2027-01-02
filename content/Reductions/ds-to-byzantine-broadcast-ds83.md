@@ -15,6 +15,13 @@ security-loss: "a factor of at most n: the reduction plants the challenge verifi
 rationale:
   class: "The protocol calls the signature scheme only through KeyGen, Sign and Vrfy, and an adversary breaking agreement or validity yields a forgery under an honest party's key, which the reduction obtains by running the adversary as an oracle."
   model: "The protocol needs a public-key infrastructure, a trusted setup that registers every party's verification key before the execution, which is none of the named models."
+  formal: "The Lean proves that the Dolev–Strong protocol run for $t + 1$ rounds solves binary broadcast against any number $t$ of Byzantine faults with ideal (unforgeable) signatures, with at most $2n(n-1)$ honest messages, and that no deterministic protocol does so in $t$ rounds even against $t$ crash faults when $n \\ge t + 2$; the reduction from an EUF-CMA-secure scheme and the setup are not formalized."
+formal:
+  - theorem: CityBA.ds_byz
+    prove2me: 0dc4ab19-a790-50b7-baa6-19b5b4bccc66
+    covers: part
+  - theorem: CityBA.ds_optimal
+    prove2me: e0e9641a-4fe9-5770-98cc-0612345569a7
 ---
 
 # Digital signatures ⇒ Byzantine broadcast (Dolev–Strong)

@@ -6,6 +6,35 @@ aliases:
   - Merkle's puzzles
 title: Merkle puzzles
 id: merkle-puzzles
+formal:
+  - theorem: MerkleKeySize.merkle_puzzles
+    prove2me: a515a10b-7ffc-5992-9035-e400e59a240c
+  - theorem: MerkleKeySize.key_size_at_128_bits
+    prove2me: 0fe64cd3-07d8-5c68-8c16-40fd85a32a43
+  - theorem: MerkleKeySize.merkle_total_length_is_nearly_optimal
+    prove2me: 5da2bfce-ffa8-5262-9970-f3c8a0404f47
+  - theorem: MerkleKeySize.public_key_is_long
+    prove2me: 01a98ca5-42a9-5477-9c14-a84fe8de79ca
+  - theorem: MerkleKeySize.total_length
+    prove2me: 6dae9d10-95f4-558f-9cd7-e5c218f27bbc
+  - theorem: MerkleKeySize.short_public_key
+    prove2me: fc966836-9054-529c-8e27-d743e79073a6
+  - theorem: MerkleKeySize.security_is_at_most_quadratic
+    prove2me: 6e69305d-8f5c-5eb2-bd31-ceb8d3ddae19
+  - theorem: MerkleKeySize.quadratic_security_needs_linear_key
+    prove2me: 50ea9339-8ffc-57cd-bbfd-7b9b54579127
+  - theorem: MerkleKeySize.security_needs_key_length
+    prove2me: 356070a8-e885-5177-8511-974b7c713d45
+  - theorem: MerkleKeySize.first_term_is_needed
+    prove2me: 20c4929f-ff56-57b5-82c1-3e0e8d43a009
+  - theorem: MerkleKeySize.the_attack
+    prove2me: 30da4f4a-30a8-5853-b05a-381bd50c2900
+  - theorem: MerkleKeySize.cost_of_the_attack
+    prove2me: fc2e4028-53d7-5dcc-87e9-859594852572
+  - theorem: MerkleKeySize.eve_decrypts
+    prove2me: 27333135-e8c4-5a29-9417-b78fe75ab11b
+  - theorem: MerkleKeySize.eve_decrypts_if_alice_is_non_adaptive
+    prove2me: e2012579-3b1d-5795-b21d-2fb7d4b71893
 ---
 
 # Merkle puzzles

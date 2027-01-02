@@ -1261,7 +1261,24 @@
     "Broadcast protocol",
     "Byzantine generals problem"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityBA.ds_om",
+     "prove2me": "20532f59-cfbd-5227-b207-7dffd04a9f2d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBA.round_lb",
+     "prove2me": "c38fb98a-8df3-55c0-9cb1-11d6cccbccc5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBA.dr_lb",
+     "prove2me": "908d9a8f-07d8-55cd-a866-70e098d66735"
+    }
+   ]
   },
   {
    "id": "byzantine-broadcast-t-lt-n-over-3",
@@ -2723,7 +2740,24 @@
    "of": "mpc",
    "title": "Fairness",
    "aliases": [],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFair.ghkl_noxor",
+     "prove2me": "157d559a-ee0f-565e-9677-64ae8fc869ec"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFair.ghkl_gt",
+     "prove2me": "cd161b42-4d6b-56ab-be04-2fea063995eb"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFair.noxor_chain",
+     "prove2me": "daebf086-5660-5037-aa71-db55796e9a2c"
+    }
+   ]
   },
   {
    "id": "falsifiable-assumption",
@@ -3235,6 +3269,36 @@
      "kind": "theorem",
      "lean": "CityYao.freexor_correct",
      "prove2me": "b44f36a8-d7ce-5582-8582-a9a61881457e"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHalf.hg_correct",
+     "prove2me": "41d6b537-5a56-581e-b42e-206c40648873"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHalf.hg_private",
+     "prove2me": "cbcc7130-62b5-5b6c-9448-f092243e120b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHalf.hg_oblivious",
+     "prove2me": "b3e9f2e4-604d-55a7-af58-8103938d27b2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHalf.ev_active",
+     "prove2me": "c70ecbd6-2f45-5be5-af42-45e4ce7ba824"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHalf.red_real",
+     "prove2me": "e5f36c61-cf8e-5d8e-9e90-6399f2d8921d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHalf.sim_shape",
+     "prove2me": "c2219aac-62b1-57fd-bdb0-0806004c3b96"
     }
    ]
   },
@@ -4732,6 +4796,26 @@
      "kind": "theorem",
      "lean": "CityMUWM.balls_bins",
      "prove2me": "0dac8ca9-49d5-5035-892a-d909ebf414f0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySand.erasure",
+     "prove2me": "c3e03652-1a69-543b-b9ec-a20fed7b81be"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySand.erasure_degrade",
+     "prove2me": "48ff15e1-58c2-5cd1-a9dd-daca62f28470"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySand.cgz_erasable",
+     "prove2me": "ce6c657e-d892-525e-9a4f-28ce07bc1946"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CitySand.doeblin",
+     "prove2me": "38c45e93-4343-551a-90f2-422935cf4ec8"
     }
    ]
   },
@@ -5453,7 +5537,79 @@
     "Merkle puzzles",
     "Merkle's puzzles"
    ],
-   "unlisted": false
+   "unlisted": false,
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.merkle_puzzles",
+     "prove2me": "a515a10b-7ffc-5992-9035-e400e59a240c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.key_size_at_128_bits",
+     "prove2me": "0fe64cd3-07d8-5c68-8c16-40fd85a32a43"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.merkle_total_length_is_nearly_optimal",
+     "prove2me": "5da2bfce-ffa8-5262-9970-f3c8a0404f47"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.public_key_is_long",
+     "prove2me": "01a98ca5-42a9-5477-9c14-a84fe8de79ca"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.total_length",
+     "prove2me": "6dae9d10-95f4-558f-9cd7-e5c218f27bbc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.short_public_key",
+     "prove2me": "fc966836-9054-529c-8e27-d743e79073a6"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.security_is_at_most_quadratic",
+     "prove2me": "6e69305d-8f5c-5eb2-bd31-ceb8d3ddae19"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.quadratic_security_needs_linear_key",
+     "prove2me": "50ea9339-8ffc-57cd-bbfd-7b9b54579127"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.security_needs_key_length",
+     "prove2me": "356070a8-e885-5177-8511-974b7c713d45"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.first_term_is_needed",
+     "prove2me": "20c4929f-ff56-57b5-82c1-3e0e8d43a009"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.the_attack",
+     "prove2me": "30da4f4a-30a8-5853-b05a-381bd50c2900"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.cost_of_the_attack",
+     "prove2me": "fc2e4028-53d7-5dcc-87e9-859594852572"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.eve_decrypts",
+     "prove2me": "27333135-e8c4-5a29-9417-b78fe75ab11b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "MerkleKeySize.eve_decrypts_if_alice_is_non_adaptive",
+     "prove2me": "e2012579-3b1d-5795-b21d-2fb7d4b71893"
+    }
+   ]
   },
   {
    "id": "mip",
@@ -17809,8 +17965,22 @@
    "securityLoss": "a factor of at most n: the reduction plants the challenge verification key at a uniformly chosen honest party",
    "rationale": {
     "class": "The protocol calls the signature scheme only through KeyGen, Sign and Vrfy, and an adversary breaking agreement or validity yields a forgery under an honest party's key, which the reduction obtains by running the adversary as an oracle.",
-    "model": "The protocol needs a public-key infrastructure, a trusted setup that registers every party's verification key before the execution, which is none of the named models."
+    "model": "The protocol needs a public-key infrastructure, a trusted setup that registers every party's verification key before the execution, which is none of the named models.",
+    "formal": "The Lean proves that the Dolev–Strong protocol run for $t + 1$ rounds solves binary broadcast against any number $t$ of Byzantine faults with ideal (unforgeable) signatures, with at most $2n(n-1)$ honest messages, and that no deterministic protocol does so in $t$ rounds even against $t$ crash faults when $n \\ge t + 2$; the reduction from an EUF-CMA-secure scheme and the setup are not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityBA.ds_byz",
+     "prove2me": "0dc4ab19-a790-50b7-baa6-19b5b4bccc66",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBA.ds_optimal",
+     "prove2me": "e0e9641a-4fe9-5770-98cc-0612345569a7"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ds-to-byzantine-broadcast-ds83.md",
    "slug": "ds-to-byzantine-broadcast-ds83",
@@ -19252,8 +19422,82 @@
    "heuristic": false,
    "securityLoss": "polynomial",
    "rationale": {
-    "class": "The classical worst-case algorithm calls an arbitrary average-case LWE distinguisher only as an oracle, for every distinguisher with noticeable advantage."
+    "class": "The classical worst-case algorithm calls an arbitrary average-case LWE distinguisher only as an oracle, for every distinguisher with noticeable advantage.",
+    "formal": "The Lean proves BLPRS13 Theorem 4.1 (decision LWE in dimension $k$ reduces to binary-secret LWE in dimension $n \\ge (k+1)\\log_2 q + 2\\log_2(1/\\delta)$ with noise $D_{\\sigma(z)}$, $\\sigma(z) \\le \\sqrt{10n}\\,\\alpha$, at loss $m$ times LWE advantages of three fixed reductions plus $37m\\varepsilon + 2m\\sum_{p \\mid q} p^{-(k+1)} + \\delta$), modulus switching (Theorem 3.1 and Corollary 3.2, adding $14\\varepsilon' m$) and their supporting lemmas, together with the classical BDD-sampling step and the YES-instance analysis from Pei09; the worst-case GapSVP to search LWE step and the search-to-decision step are not composed into one theorem, and the final parameter setting is not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.classical_hardness",
+     "prove2me": "4bd85057-d2d0-54b9-bc5c-097469b63e5b",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.bin_lwe_hardness",
+     "prove2me": "17fd4c6d-41e6-5c92-968f-70d05f359ea1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.mod_dim_switch",
+     "prove2me": "495215b7-6650-58e8-ac08-852e0e522e82"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.switch_sample",
+     "prove2me": "3001cd7a-444e-5cd4-976e-281fbd63046d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.bin_secret",
+     "prove2me": "063591cb-98ac-5ba7-88e7-9b2144cf46dc"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.first_errorless",
+     "prove2me": "290f3e9e-c568-566e-b7b5-2b6faa4c18ef"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.ext_lwe",
+     "prove2me": "6825bd24-0022-549c-a37c-e21a9ae9ee72"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.ext_lwe_multi",
+     "prove2me": "bd339649-add1-57c9-9093-93543e4b442d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.quality_binary",
+     "prove2me": "e8f6ba8e-6f53-5bcc-833b-84e5660e5658"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.gauss_inner",
+     "prove2me": "037ad747-a61a-58b7-81f6-d9e33ee45c18"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.pei_conv",
+     "prove2me": "098e29d1-53a7-54ce-b32c-e2919b16d52d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.smoothing_Zn",
+     "prove2me": "e4da89b5-5e9d-57ee-89fb-dfc48d041469"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.bdd_samples",
+     "prove2me": "1becd566-790c-5be5-929e-dd99087691f1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityCLWE.gapsvp_yes",
+     "prove2me": "59e581b2-1bb9-5e61-a584-9e6cf01dc069"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/gapsvp-poly-factor-to-lwe-blprs13.md",
    "slug": "gapsvp-poly-factor-to-lwe-blprs13",
@@ -26111,6 +26355,27 @@
    "via": [],
    "heuristic": false,
    "securityLoss": "additive: the bias $O(1/r)$ with an ideal dealer, plus the simulation advantage of the secure computation replacing it",
+   "rationale": {
+    "formal": "The Lean proves that the $r$-round MNS protocol, in a hybrid model with a trusted dealer computed with abort rather than from OT, has bias at most $(1 - 2^{-r})/(2r)$ against every fail-stop adversary, that this is attained, and that every $2r$-message protocol in that model has bias at least $1/(16r + 6)$; malicious adversaries and the compilation from OT are not formalized."
+   },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFair.mns_fair",
+     "prove2me": "b1526110-c5ac-52d2-85d8-43cc4b567541",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFair.mns_optimal",
+     "prove2me": "c23c9818-1d2b-593e-b4dd-d973d1be3693"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFair.mns_attack",
+     "prove2me": "614305b2-0e8a-56e0-8a54-192e2c3df771"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/ot-to-optimally-fair-coin-flipping-mns09.md",
    "slug": "ot-to-optimally-fair-coin-flipping-mns09",
@@ -26576,7 +26841,7 @@
    "rationale": {
     "class": "The construction calls the one-way function only as an oracle, and one fixed reduction inverts it given oracle access to any PRG distinguisher (hybrid argument plus Goldreich–Levin decoding); HRV10 treat HILL as the reference fully-black-box construction.",
     "securityLoss": "The seed holds many independent inputs to $f$ together with the hashing keys, and the hybrid over the copies and the Goldreich–Levin decoding each lose a polynomial factor.",
-    "formal": "Only the existential equivalence of HILL99 Theorem 6.3 is formalized: one-way functions exist iff PRGs exist, for uniform polynomial-time functions and uniform PPT adversaries. Its PRG witness need not be built from a given $f$, so it does not state the construction from each $f$ that the Statement describes, nor its fully-black-box reduction."
+    "formal": "Only the existential equivalence of HILL99 Theorem 6.3 is formalized: one-way functions exist iff PRGs exist, for uniform polynomial-time functions and uniform PPT adversaries. Its PRG witness need not be built from a given $f$, so it does not state the construction from each $f$ that the Statement describes, nor its fully-black-box reduction. The later entries prove the HRV10 construction from each $f$, using the VZ12 next-block pseudoentropy generator $x \\mapsto (f(x), x)$, in concrete nonuniform black-box form: the generator stretches its seed, and every distinguisher with advantage above $(\\ell - 1)(n_1 + n)(3t\\varepsilon + 7e^{-\\kappa})$ yields an explicit inverter of $f$ with success at least $\\delta$, the parameters being polynomial in $n_1 + n$, $\\kappa$ and $1/\\Delta$; the inverter's size is bounded by gate counts rather than running time."
    },
    "formal": [
     {
@@ -26584,6 +26849,86 @@
      "lean": "HILL.PRG.theorem_6_3",
      "prove2me": "6b5367e0-e7e1-4977-8b6a-f8f7eaaf0203",
      "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.owf_prg",
+     "prove2me": "c09b56c7-3708-5d2d-bccc-2504741b4e03"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.nbpe_prg",
+     "prove2me": "74d5d8e3-87c7-57be-8847-834513cbe937"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.eq_nbpe",
+     "prove2me": "b415e9c7-2341-5de4-86e6-a74f3532d2c3"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.rep_min",
+     "prove2me": "f01d40bc-4ed5-51b1-97de-78600e5150b8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.ext_prg",
+     "prove2me": "0b3aea0c-f6f9-5c44-8f4a-77f171388301"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.bridge_nbpe",
+     "prove2me": "238400c7-44f3-5744-a615-9a6d8851ea3a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.lhl",
+     "prove2me": "b2bd0bfa-7f54-55e6-b70f-d4ba24fcf2d2"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.linhash_universal",
+     "prove2me": "83905941-c3af-5a05-9383-85f36bb32f26"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityHRV.entropy_tail",
+     "prove2me": "aed3bff5-bc08-523b-8adf-901985a6593b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityVZ.owf_nbpe",
+     "prove2me": "328c489b-8638-5717-be24-f3d70351e3c0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityVZ.kl_inversion",
+     "prove2me": "fb88d129-6f38-5b26-ab4d-ede9c09f74f6"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityVZ.kl_chain",
+     "prove2me": "2c10289a-9f2a-5ac2-ae0d-df7654bd6078"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityVZ.shannon_pseudoentropy",
+     "prove2me": "f0203e36-4f50-5914-a474-e62b25b68652"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityVZ.pseudoentropy_kl",
+     "prove2me": "c83b6178-7fc6-5930-8b72-87904b6fe133"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityVZ.minent_pseudoentropy",
+     "prove2me": "6685b5b4-1254-51f7-ab01-bf77523541fe"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityVZ.mw_regularity",
+     "prove2me": "d6f519f1-83a2-50ce-98d5-afa25f8d3002"
     }
    ],
    "status": "draft",
@@ -26690,8 +27035,77 @@
    "heuristic": false,
    "securityLoss": "polynomial",
    "rationale": {
-    "class": "The committer evaluates the one-way function only as an oracle, and the reduction inverts it using any binding-breaking committer only as an oracle."
+    "class": "The committer evaluates the one-way function only as an oracle, and the reduction inverts it using any binding-breaking committer only as an oracle.",
+    "formal": "The Lean proves the two steps of the inaccessible-entropy construction of [[HRVW09 - Inaccessible entropy|HRVW09]] rather than HR07's protocol: every efficient online generator consistent with $G_f(x) = (f(x)$ in $b$-bit blocks$, x)$ yields a fixed inverter of $f$ whose success is at least $2^{-2(n - \\mathrm{AccH} + 1)}$ minus a sampling term, while $G_f$ has real entropy $n$; and the commitment built from any block generator by $t$-wise and universal hashing is honest-receiver statistically hiding up to its low-entropy mass plus $\\sqrt{2^{k_1 + n + n_F - k}}$, and weakly binding up to accessible-entropy, hashing and target-collision terms of fixed reductions; the two steps are not composed into one theorem, and the entropy equalization, gap amplification and parallel repetition that yield a full-fledged commitment are formalized only in part."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityIEG.ieg_owf",
+     "prove2me": "20856ff6-a5fe-5085-8a29-78ca4e39bc19",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIEG.ieg_real",
+     "prove2me": "5937eae6-49d2-56d3-b8b4-5ca9e2d4fe2b"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIEG.equalize_real",
+     "prove2me": "324143db-4c75-5412-9b41-5d06b5f44c03"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIEG.equalize_acc",
+     "prove2me": "365e8a97-d8c3-563a-ae5a-9cdf5d07b3ff"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIEG.dprod_real",
+     "prove2me": "714faad4-8706-5c20-8e2e-0d6c8140c3b7"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIEG.dprod_acc",
+     "prove2me": "3107df02-b965-5130-9c1c-8505343c9187"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIECom.com_ieg",
+     "prove2me": "7d437b39-70e8-54ef-8b03-18ce6c702849"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIECom.hide",
+     "prove2me": "1a88839a-694d-542a-84eb-297912e6e62d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIECom.weak_bind",
+     "prove2me": "e09fa1c4-9319-583c-8965-93e4a4341cb1"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIECom.strong_bind",
+     "prove2me": "d0c372d2-8518-5ad9-9411-7e0d73d30f76"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIECom.nf_bind",
+     "prove2me": "0b8dfdb0-fdee-5079-b784-0e62d6d2f1f6"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIECom.nf_conv",
+     "prove2me": "18844f3c-7dd9-505e-8f9e-790be23ff0b5"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityIECom.low_card",
+     "prove2me": "415e01c1-b40c-582e-9b11-e716865a8106"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/owf-to-statistically-hiding-commitment-hr07.md",
    "slug": "owf-to-statistically-hiding-commitment-hr07",
@@ -26717,8 +27131,67 @@
    "heuristic": false,
    "securityLoss": "polynomial",
    "rationale": {
-    "class": "The hash family evaluates the one-way function only as an oracle, and the reduction inverts it using any target-collision finder only as an oracle."
+    "class": "The hash family evaluates the one-way function only as an oracle, and the reduction inverts it using any target-collision finder only as an oracle.",
+    "formal": "The Lean proves the inaccessible-entropy construction of Haitner, Holenstein, Reingold, Vadhan and Wee (Eurocrypt 2010) rather than Rompel's: for every $f : \\bits^n \\to \\bits^n$ and pairwise- and three-wise-independent $g$, once the input-hash length exceeds an explicit bound in terms of $H(Z \\mid F(Z))$, the collision probability of $f$ and statistical slack, every target-collision finder has advantage at most $t \\cdot 2^c$ times the success of a fixed inverter of $f$ built from it, plus statistical terms; the asymptotic parameter choice that makes the family a UOWHF, its compression and its running time are stated in prose, not formalized."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.uowhf_owf",
+     "prove2me": "cadbfa45-ec7f-5918-b4e3-577febca5805",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.ie_direct",
+     "prove2me": "c1688af8-ca17-5844-b98b-a96706b873a0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.ie_light",
+     "prove2me": "853ef15f-7f60-5ea5-882b-2c40450707a8"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.ie_gap",
+     "prove2me": "2a671b01-9ccc-56c5-8dae-e190af59a053"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.tcr_from_gap",
+     "prove2me": "09969a66-8bd3-5ec9-aa0d-fb45560e91bd"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.amp_real",
+     "prove2me": "f45a9f65-b416-5089-9fa4-c0f16f84d32c"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.amp_acc",
+     "prove2me": "85ff730a-2198-5044-bfc2-e467e867316a"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.reduce_real",
+     "prove2me": "ae86400a-57b7-546f-8119-6e0fedc5fb2d"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.reduce_acc",
+     "prove2me": "9bc7418c-f699-56e3-aa72-20b14750a353"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.shrink_output",
+     "prove2me": "23e9f66b-3e95-567a-a8bc-a8d78462dbb0"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityUOWHF.shift_tcr",
+     "prove2me": "d2685275-70f4-5ba9-9e2a-3188e180beb6"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/owf-to-uowhf-rom90.md",
    "slug": "owf-to-uowhf-rom90",
@@ -38700,8 +39173,22 @@
    "heuristic": false,
    "securityLoss": "polynomial: the input grows from n to n²p(n) bits, and the inverter for f makes polynomially many calls to the inverter for F",
    "rationale": {
-    "class": "F evaluates f only as an oracle on independent blocks, and one fixed reduction inverts f by planting its challenge in a random block of the input of any inverter for F, which it runs only as an oracle."
+    "class": "F evaluates f only as an oracle on independent blocks, and one fixed reduction inverts f by planting its challenge in a random block of the input of any inverter for F, which it runs only as an oracle.",
+    "formal": "The Lean proves the direct product $F_n = f_n^{t(n)}$, $t(n) = n \\cdot q(n)$, fully black-box: for every $d$ one reduction family making at most $n^c + c$ queries inverts $f_n$ with probability greater than $1 - 1/q(n)$ at every large $n$ where an adversary inverts $F_n$ with probability at least $n^{-d}$, with a concrete version for fixed $t$ and round count; only oracle queries are counted, so the reduction's running time is not asserted."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOWFAmp.yao_weak_to_strong",
+     "prove2me": "9d738ff8-1809-5264-bed6-e1b634f6b011",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOWFAmp.yao_concrete",
+     "prove2me": "3cf9fd0c-0989-5a3e-b2aa-96d8b777257d"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/weak-owf-to-owf-yao82a.md",
    "slug": "weak-owf-to-owf-yao82a",
@@ -38728,8 +39215,27 @@
    "heuristic": false,
    "securityLoss": "security preserving: the input grows from n to O(n) bits, and an inverter running in time ε(n)²T(n)/poly(n) with success probability at least ε(n) gives an inverter for f running in time T(n) that fails with probability at most 1/p(n); the constants depend on p",
    "rationale": {
-    "class": "F evaluates f only as an oracle between the steps of an explicit expander, and the reduction inverts f by placing its challenge at a uniform point of a random walk and running any inverter for F only as an oracle."
+    "class": "F evaluates f only as an oracle between the steps of an explicit expander, and the reduction inverts f by placing its challenge at a uniform point of a random walk and running any inverter for F only as an oracle.",
+    "formal": "The Lean proves the expander-walk construction with any $1/2$-expanding steps interleaved with the permutation, fully black-box: for every $d$ one reduction family making at most $n^c + c$ queries inverts $f_n$ with probability greater than $1 - 1/q(n)$ wherever an adversary inverts the amplified function with $t(n) = n \\cdot q(n)$ steps with probability at least $n^{-d}$, with a concrete version and the hitting bound for walks with interleaved permutations, under which a $\\lambda$-expanding walk of $t$ steps misses a set of density $\\alpha$ with probability at most $(1-\\alpha)(1-(1-\\lambda)\\alpha)^t$, i.e. $(1-\\alpha)(1-\\alpha/2)^t$ for the $1/2$-expanding steps of the asymptotic theorem, weaker than the Statement's $(1-\\alpha)^{k/2}$, which needs $\\lambda \\le 1/3$; it counts queries rather than running time, fixes the walk length to $n \\cdot q(n)$ rather than iterating $k(n) = 3n$ as in the Statement, and does not state that the amplified function is a permutation or its security-preserving time bound $T'$."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityOWFAmp.gilvz_weak_to_strong",
+     "prove2me": "815e7d01-0bd2-534a-89f4-7b8408cb8be5",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOWFAmp.gilvz_concrete",
+     "prove2me": "387056fe-6937-5e6c-b1be-7cdeefe38567"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityOWFAmp.walk_hit",
+     "prove2me": "0bd53756-8b75-5bc7-9bbf-2e3a3b2c18c9"
+    }
+   ],
    "status": "draft",
    "page": "content/Reductions/weak-owp-to-owp-gilvz90.md",
    "slug": "weak-owp-to-owp-gilvz90",
@@ -39153,8 +39659,22 @@
     "[[FLM85 - Easy Impossibility Proofs for Distributed Consensus Problems|FLM85]]"
    ],
    "rationale": {
-    "class": "The scenario adversary defeats every broadcast protocol over authenticated channels without setup for t ≥ n/3, whatever its proof or assumptions, so every reduction is ruled out."
+    "class": "The scenario adversary defeats every broadcast protocol over authenticated channels without setup for t ≥ n/3, whatever its proof or assumptions, so every reduction is ruled out.",
+    "formal": "The Lean proves the FLM85 bound for deterministic protocols with any fixed number of rounds: binary Byzantine agreement on a graph against $t \\ge 1$ faults needs $n \\ge 3t + 1$ and vertex connectivity at least $2t + 1$, and weak Byzantine agreement on the complete graph needs $n \\ge 3t + 1$; randomized protocols are not covered."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityBA.flm_graph",
+     "prove2me": "2990efbb-25e6-50f5-97ba-ffa7f164b7d9",
+     "covers": "part"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityBA.weak_ba",
+     "prove2me": "1ca12f64-153b-58c7-81b0-66682010024e"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-authenticated-channels-to-byzantine-broadcast-flm85.md",
    "slug": "no-authenticated-channels-to-byzantine-broadcast-flm85",
@@ -39196,6 +39716,11 @@
      "kind": "theorem",
      "lean": "CityCoin.cleve_sum",
      "prove2me": "a33ca326-0e28-5e40-9c77-879ac8c04527"
+    },
+    {
+     "kind": "theorem",
+     "lean": "CityFair.cleve_hyb",
+     "prove2me": "16b62e1c-1162-50d7-af30-24ad3537792e"
     }
    ],
    "status": "draft",
@@ -39225,8 +39750,17 @@
     "[[Cle86 - Limits on the security of coin flips when half the processors are faulty|Cle86]]"
    ],
    "rationale": {
-    "class": "Cleve's fail-stop attack on the coin flip that a fair XOR protocol induces works whatever the protocol's assumptions or proof, so every reduction is ruled out."
+    "class": "Cleve's fail-stop attack on the coin flip that a fair XOR protocol induces works whatever the protocol's assumptions or proof, so every reduction is ruled out.",
+    "formal": "The Lean proves that in a hybrid model with an input-independent trusted dealer, which includes the plain model, any $r$-message protocol computing XOR with perfect correctness and complete fairness error $\\varepsilon$ against fail-stop adversaries has $\\varepsilon \\ge 1/(8r + 6)$; malicious adversaries and general functions are not covered."
    },
+   "formal": [
+    {
+     "kind": "theorem",
+     "lean": "CityFair.xor_unfair",
+     "prove2me": "3dbac81d-9988-5ac0-a2ac-a6340f11f919",
+     "covers": "part"
+    }
+   ],
    "status": "draft",
    "page": "content/Barriers/no-authenticated-channels-to-fair-mpc-cle86.md",
    "slug": "no-authenticated-channels-to-fair-mpc-cle86",

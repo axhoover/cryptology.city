@@ -9,6 +9,18 @@ id: garbled-circuits
 formal:
   - theorem: CityYao.freexor_correct
     prove2me: b44f36a8-d7ce-5582-8582-a9a61881457e
+  - theorem: CityHalf.hg_correct
+    prove2me: 41d6b537-5a56-581e-b42e-206c40648873
+  - theorem: CityHalf.hg_private
+    prove2me: cbcc7130-62b5-5b6c-9448-f092243e120b
+  - theorem: CityHalf.hg_oblivious
+    prove2me: b3e9f2e4-604d-55a7-af58-8103938d27b2
+  - theorem: CityHalf.ev_active
+    prove2me: c70ecbd6-2f45-5be5-af42-45e4ce7ba824
+  - theorem: CityHalf.red_real
+    prove2me: e5f36c61-cf8e-5d8e-9e90-6399f2d8921d
+  - theorem: CityHalf.sim_shape
+    prove2me: c2219aac-62b1-57fd-bdb0-0806004c3b96
 ---
 
 # Garbled circuit

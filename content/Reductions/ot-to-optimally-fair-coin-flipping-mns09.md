@@ -12,6 +12,16 @@ model: standard
 source:
   - "[[MNS09 - An Optimally Fair Coin Toss|MNS09]]"
 security-loss: "additive: the bias $O(1/r)$ with an ideal dealer, plus the simulation advantage of the secure computation replacing it"
+rationale:
+  formal: "The Lean proves that the $r$-round MNS protocol, in a hybrid model with a trusted dealer computed with abort rather than from OT, has bias at most $(1 - 2^{-r})/(2r)$ against every fail-stop adversary, that this is attained, and that every $2r$-message protocol in that model has bias at least $1/(16r + 6)$; malicious adversaries and the compilation from OT are not formalized."
+formal:
+  - theorem: CityFair.mns_fair
+    prove2me: b1526110-c5ac-52d2-85d8-43cc4b567541
+    covers: part
+  - theorem: CityFair.mns_optimal
+    prove2me: c23c9818-1d2b-593e-b4dd-d973d1be3693
+  - theorem: CityFair.mns_attack
+    prove2me: 614305b2-0e8a-56e0-8a54-192e2c3df771
 ---
 
 # OT ⇒ Optimally fair coin flipping (Moran–Naor–Segev)

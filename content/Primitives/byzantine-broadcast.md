@@ -9,6 +9,13 @@ title: Byzantine broadcast
 id: byzantine-broadcast
 variants:
   byzantine-broadcast-t-lt-n-over-3: "#broadcast-against-t--n3"
+formal:
+  - theorem: CityBA.ds_om
+    prove2me: 20532f59-cfbd-5227-b207-7dffd04a9f2d
+  - theorem: CityBA.round_lb
+    prove2me: c38fb98a-8df3-55c0-9cb1-11d6cccbccc5
+  - theorem: CityBA.dr_lb
+    prove2me: 908d9a8f-07d8-55cd-a866-70e098d66735
 ---
 
 # Byzantine broadcast

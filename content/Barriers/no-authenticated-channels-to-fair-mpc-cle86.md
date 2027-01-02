@@ -16,6 +16,11 @@ source:
   - "[[Cle86 - Limits on the security of coin flips when half the processors are faulty|Cle86]]"
 rationale:
   class: "Cleve's fail-stop attack on the coin flip that a fair XOR protocol induces works whatever the protocol's assumptions or proof, so every reduction is ruled out."
+  formal: "The Lean proves that in a hybrid model with an input-independent trusted dealer, which includes the plain model, any $r$-message protocol computing XOR with perfect correctness and complete fairness error $\\varepsilon$ against fail-stop adversaries has $\\varepsilon \\ge 1/(8r + 6)$; malicious adversaries and general functions are not covered."
+formal:
+  - theorem: CityFair.xor_unfair
+    prove2me: 3dbac81d-9988-5ac0-a2ac-a6340f11f919
+    covers: part
 ---
 
 # No reduction from authenticated channels to fair MPC
