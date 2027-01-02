@@ -15,6 +15,13 @@ source:
 security-loss: "polynomial: the input grows from n to n²p(n) bits, and the inverter for f makes polynomially many calls to the inverter for F"
 rationale:
   class: "F evaluates f only as an oracle on independent blocks, and one fixed reduction inverts f by planting its challenge in a random block of the input of any inverter for F, which it runs only as an oracle."
+  formal: "The Lean proves the direct product $F_n = f_n^{t(n)}$, $t(n) = n \\cdot q(n)$, fully black-box: for every $d$ one reduction family making at most $n^c + c$ queries inverts $f_n$ with probability greater than $1 - 1/q(n)$ at every large $n$ where an adversary inverts $F_n$ with probability at least $n^{-d}$, with a concrete version for fixed $t$ and round count; only oracle queries are counted, so the reduction's running time is not asserted."
+formal:
+  - theorem: CityOWFAmp.yao_weak_to_strong
+    prove2me: 9d738ff8-1809-5264-bed6-e1b634f6b011
+    covers: part
+  - theorem: CityOWFAmp.yao_concrete
+    prove2me: 3cf9fd0c-0989-5a3e-b2aa-96d8b777257d
 ---
 
 # Weak OWF ⇒ OWF (Yao)

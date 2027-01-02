@@ -23,6 +23,8 @@ formal:
     covers: part
   - theorem: CityCoin.cleve_sum
     prove2me: a33ca326-0e28-5e40-9c77-879ac8c04527
+  - theorem: CityFair.cleve_hyb
+    prove2me: 16b62e1c-1162-50d7-af30-24ad3537792e
 ---
 
 # No reduction from authenticated channels to fair coin flipping

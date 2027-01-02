@@ -14,6 +14,37 @@ source:
 security-loss: "polynomial"
 rationale:
   class: "The classical worst-case algorithm calls an arbitrary average-case LWE distinguisher only as an oracle, for every distinguisher with noticeable advantage."
+  formal: "The Lean proves BLPRS13 Theorem 4.1 (decision LWE in dimension $k$ reduces to binary-secret LWE in dimension $n \\ge (k+1)\\log_2 q + 2\\log_2(1/\\delta)$ with noise $D_{\\sigma(z)}$, $\\sigma(z) \\le \\sqrt{10n}\\,\\alpha$, at loss $m$ times LWE advantages of three fixed reductions plus $37m\\varepsilon + 2m\\sum_{p \\mid q} p^{-(k+1)} + \\delta$), modulus switching (Theorem 3.1 and Corollary 3.2, adding $14\\varepsilon' m$) and their supporting lemmas, together with the classical BDD-sampling step and the YES-instance analysis from Pei09; the worst-case GapSVP to search LWE step and the search-to-decision step are not composed into one theorem, and the final parameter setting is not formalized."
+formal:
+  - theorem: CityCLWE.classical_hardness
+    prove2me: 4bd85057-d2d0-54b9-bc5c-097469b63e5b
+    covers: part
+  - theorem: CityCLWE.bin_lwe_hardness
+    prove2me: 17fd4c6d-41e6-5c92-968f-70d05f359ea1
+  - theorem: CityCLWE.mod_dim_switch
+    prove2me: 495215b7-6650-58e8-ac08-852e0e522e82
+  - theorem: CityCLWE.switch_sample
+    prove2me: 3001cd7a-444e-5cd4-976e-281fbd63046d
+  - theorem: CityCLWE.bin_secret
+    prove2me: 063591cb-98ac-5ba7-88e7-9b2144cf46dc
+  - theorem: CityCLWE.first_errorless
+    prove2me: 290f3e9e-c568-566e-b7b5-2b6faa4c18ef
+  - theorem: CityCLWE.ext_lwe
+    prove2me: 6825bd24-0022-549c-a37c-e21a9ae9ee72
+  - theorem: CityCLWE.ext_lwe_multi
+    prove2me: bd339649-add1-57c9-9093-93543e4b442d
+  - theorem: CityCLWE.quality_binary
+    prove2me: e8f6ba8e-6f53-5bcc-833b-84e5660e5658
+  - theorem: CityCLWE.gauss_inner
+    prove2me: 037ad747-a61a-58b7-81f6-d9e33ee45c18
+  - theorem: CityCLWE.pei_conv
+    prove2me: 098e29d1-53a7-54ce-b32c-e2919b16d52d
+  - theorem: CityCLWE.smoothing_Zn
+    prove2me: e4da89b5-5e9d-57ee-89fb-dfc48d041469
+  - theorem: CityCLWE.bdd_samples
+    prove2me: 1becd566-790c-5be5-929e-dd99087691f1
+  - theorem: CityCLWE.gapsvp_yes
+    prove2me: 59e581b2-1bb9-5e61-a584-9e6cf01dc069
 ---
 
 # Polynomial-factor GapSVP ⇒ LWE (polynomial modulus)

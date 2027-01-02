@@ -27,6 +27,14 @@ formal:
     prove2me: 174b8302-0728-5a22-b0f7-9a7ab5b28aca
   - theorem: CityMUWM.balls_bins
     prove2me: 0dac8ca9-49d5-5035-892a-d909ebf414f0
+  - theorem: CitySand.erasure
+    prove2me: c3e03652-1a69-543b-b9ec-a20fed7b81be
+  - theorem: CitySand.erasure_degrade
+    prove2me: 48ff15e1-58c2-5cd1-a9dd-daca62f28470
+  - theorem: CitySand.cgz_erasable
+    prove2me: ce6c657e-d892-525e-9a4f-28ce07bc1946
+  - theorem: CitySand.doeblin
+    prove2me: 38c45e93-4343-551a-90f2-422935cf4ec8
 ---
 
 # Language model watermarking

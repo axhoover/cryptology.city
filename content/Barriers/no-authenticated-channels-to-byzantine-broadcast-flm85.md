@@ -19,6 +19,13 @@ source:
   - "[[FLM85 - Easy Impossibility Proofs for Distributed Consensus Problems|FLM85]]"
 rationale:
   class: "The scenario adversary defeats every broadcast protocol over authenticated channels without setup for t ≥ n/3, whatever its proof or assumptions, so every reduction is ruled out."
+  formal: "The Lean proves the FLM85 bound for deterministic protocols with any fixed number of rounds: binary Byzantine agreement on a graph against $t \\ge 1$ faults needs $n \\ge 3t + 1$ and vertex connectivity at least $2t + 1$, and weak Byzantine agreement on the complete graph needs $n \\ge 3t + 1$; randomized protocols are not covered."
+formal:
+  - theorem: CityBA.flm_graph
+    prove2me: 2990efbb-25e6-50f5-97ba-ffa7f164b7d9
+    covers: part
+  - theorem: CityBA.weak_ba
+    prove2me: 1ca12f64-153b-58c7-81b0-66682010024e
 ---
 
 # No reduction from authenticated channels to Byzantine broadcast

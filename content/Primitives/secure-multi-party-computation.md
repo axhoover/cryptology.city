@@ -45,6 +45,15 @@ formal:
   - theorem: CityMPC.beaver_auth
     prove2me: bf59e212-1369-593c-815d-d3cfca72cfa2
     variant: mpc-with-preprocessing
+  - theorem: CityFair.ghkl_noxor
+    prove2me: 157d559a-ee0f-565e-9677-64ae8fc869ec
+    variant: fair-mpc
+  - theorem: CityFair.ghkl_gt
+    prove2me: cd161b42-4d6b-56ab-be04-2fea063995eb
+    variant: fair-mpc
+  - theorem: CityFair.noxor_chain
+    prove2me: daebf086-5660-5037-aa71-db55796e9a2c
+    variant: fair-mpc
 ---
 
 # Secure multi-party computation

@@ -15,6 +15,15 @@ source:
 security-loss: "security preserving: the input grows from n to O(n) bits, and an inverter running in time ε(n)²T(n)/poly(n) with success probability at least ε(n) gives an inverter for f running in time T(n) that fails with probability at most 1/p(n); the constants depend on p"
 rationale:
   class: "F evaluates f only as an oracle between the steps of an explicit expander, and the reduction inverts f by placing its challenge at a uniform point of a random walk and running any inverter for F only as an oracle."
+  formal: "The Lean proves the expander-walk construction with any $1/2$-expanding steps interleaved with the permutation, fully black-box: for every $d$ one reduction family making at most $n^c + c$ queries inverts $f_n$ with probability greater than $1 - 1/q(n)$ wherever an adversary inverts the amplified function with $t(n) = n \\cdot q(n)$ steps with probability at least $n^{-d}$, with a concrete version and the walk's hitting bound; it counts queries rather than running time, fixes the walk length to $n \\cdot q(n)$ rather than iterating $k(n) = 3n$ as in the Statement, and does not state that the amplified function is a permutation or its security-preserving time bound $T'$."
+formal:
+  - theorem: CityOWFAmp.gilvz_weak_to_strong
+    prove2me: 815e7d01-0bd2-534a-89f4-7b8408cb8be5
+    covers: part
+  - theorem: CityOWFAmp.gilvz_concrete
+    prove2me: 387056fe-6937-5e6c-b1be-7cdeefe38567
+  - theorem: CityOWFAmp.walk_hit
+    prove2me: 0bd53756-8b75-5bc7-9bbf-2e3a3b2c18c9
 ---
 
 # Weak OWP ⇒ OWP (expander walks)
